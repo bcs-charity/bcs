@@ -36,3 +36,70 @@ footer a{color:#ffe082}
 .pagehero{background:#e2f2e6;padding:3rem 2rem;text-align:center}
 .pagehero h1{font-size:3rem;margin:0}
 @media(max-width:900px){nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:1rem 2rem}body.open nav{display:flex}.burger{display:block}.dropdown{position:static;box-shadow:none}.navitem:hover .dropdown{display:block}.twocol{grid-template-columns:1fr}.hero h1{font-size:2.4rem}.logo img{height:54px}}
+
+/* ===== Design switcher (twin only) ===== */
+.design-switcher{position:fixed;right:1rem;bottom:1rem;z-index:200;display:flex;gap:.35rem;align-items:center;background:#111;color:#fff;padding:.5rem .7rem;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-family:Cabin,sans-serif;font-size:.85rem}
+.design-switcher span{font-weight:700;opacity:.75;margin-right:.15rem}
+.design-switcher button{border:0;cursor:pointer;background:transparent;color:#fff;font:inherit;font-weight:600;padding:.35rem .75rem;border-radius:999px}
+.design-switcher button:hover{background:rgba(255,255,255,.18)}
+.design-switcher button.active{background:#fff;color:#111}
+@media(max-width:560px){.design-switcher{left:1rem;right:1rem;justify-content:center;font-size:.8rem}}
+
+/* ===== ORIGINAL: faithful to live production (GoDaddy) =====
+   Emerald/mint green + yellow, serif display, full-width bands,
+   centred huge H1 above hero photo, mint pills with hard shadow. */
+html[data-design="original"] body{font-family:'Open Sans',Cabin,sans-serif;color:#1a1a1a;background:#fff}
+html[data-design="original"] h1,html[data-design="original"] h2,html[data-design="original"] h3{color:#00a35c}
+html[data-design="original"] .announce{background:#3db54a;color:#000;font-size:.9rem}
+html[data-design="original"] .announce a{color:#000;text-decoration:underline}
+html[data-design="original"] header{box-shadow:none;border-bottom:1px solid #e5e5e5;position:static;padding:.6rem 2.2rem}
+html[data-design="original"] nav a{color:#000;letter-spacing:.08em;font-size:.8rem}
+html[data-design="original"] .dropdown a:hover{background:#e8f7ee;color:#00a35c}
+html[data-design="original"] .gethelp{background:#00e68c;color:#000!important;box-shadow:4px 4px 0 #123b2a;border-radius:999px}
+html[data-design="original"] .hero{display:block;min-height:0;background-size:cover;background-position:center 62%;padding-top:0}
+html[data-design="original"] .hero::before{display:none}
+html[data-design="original"] .hero-inner{max-width:none;text-align:center;background:#fff;color:#222;padding:2.6rem 2rem 34vh}
+html[data-design="original"] .hero h1{color:#00b36b;font-size:4.6rem}
+html[data-design="original"] .hero p{max-width:760px;margin:.6rem auto}
+html[data-design="original"] .btn{background:#00e68c;color:#000;box-shadow:5px 5px 0 #123b2a;text-transform:uppercase;letter-spacing:.05em}
+html[data-design="original"] .btn.green{background:#00e68c;color:#000}
+html[data-design="original"] .band{padding:3rem 2.2rem}
+html[data-design="original"] .band.mint{background:#e8f7ee}
+html[data-design="original"] .band.pale{background:#f2f2f2}
+html[data-design="original"] .band.dark{background:#123b2a}
+html[data-design="original"] .wrap{max-width:1100px}
+html[data-design="original"] .card{border-radius:0;box-shadow:none;border:1px solid #e3e3e3}
+html[data-design="original"] .card img,html[data-design="original"] .twocol img{border-radius:0}
+html[data-design="original"] .pagehero{background:#fff;padding:2.6rem 2rem 1rem}
+html[data-design="original"] .pagehero h1{color:#111;font-size:2.6rem}
+html[data-design="original"] footer{background:#ffbe00;color:#222}
+html[data-design="original"] footer a{color:#123b2a}
+html[data-design="original"] .footlinks a{color:#111}
+@media(max-width:900px){html[data-design="original"] .hero h1{font-size:2.6rem}html[data-design="original"] .hero-inner{padding-bottom:26vh}}
+
+/* ===== IMPROVED: current rebuilt design (base styles above) ===== */
+html[data-design="improved"] .announce{background:#0b5e3f}
+
+/* ===== CALM MODERN: purple/cream, soft, narrow, sans ===== */
+html[data-design="calm"] body{background:#fffaf2;color:#332b45}
+html[data-design="calm"] h1,html[data-design="calm"] h2,html[data-design="calm"] h3{font-family:Cabin,sans-serif;font-weight:700;color:#4b2e83;letter-spacing:-.01em}
+html[data-design="calm"] .announce{background:#4b2e83;color:#fff}
+html[data-design="calm"] .announce a{color:#ffd9a0}
+html[data-design="calm"] header{background:#fffaf2;box-shadow:none;border-bottom:3px solid #e8912d}
+html[data-design="calm"] nav a{color:#4b2e83;text-transform:none;letter-spacing:0;font-size:.95rem}
+html[data-design="calm"] .dropdown a:hover{background:#f3eafd}
+html[data-design="calm"] .gethelp{background:#e8912d;color:#fff!important}
+html[data-design="calm"] .hero{min-height:62vh}
+html[data-design="calm"] .hero::before{background:linear-gradient(90deg,rgba(75,46,131,.82),rgba(75,46,131,.2))}
+html[data-design="calm"] .hero h1{color:#fff}
+html[data-design="calm"] .btn{background:#e8912d;color:#fff}
+html[data-design="calm"] .btn.green{background:#15917b}
+html[data-design="calm"] .band.mint{background:#f3eafd}
+html[data-design="calm"] .band.pale{background:#fff3e2}
+html[data-design="calm"] .band.dark{background:#4b2e83}
+html[data-design="calm"] .band.dark h2{color:#ffd9a0}
+html[data-design="calm"] .wrap{max-width:880px}
+html[data-design="calm"] .card{border-radius:20px;border-top:5px solid #e8912d}
+html[data-design="calm"] .pagehero{background:#f3eafd}
+html[data-design="calm"] footer{background:#4b2e83;color:#e6def5}
+html[data-design="calm"] footer a{color:#ffd9a0}
