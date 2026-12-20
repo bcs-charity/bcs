@@ -97,3 +97,8 @@
   // Re-fit when design variant is switched
   new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-design'] });
 })();
+
+// Keep design switcher above cookie banner so DECLINE/ACCEPT stay visible
+(function(){function sync(){var c=document.getElementById('cookie');if(c){document.body.classList.add('cookie-visible');document.documentElement.style.setProperty('--cookie-h',c.offsetHeight+'px');}else{document.body.classList.remove('cookie-visible');}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
+addEventListener('resize',sync);new MutationObserver(sync).observe(document.body||document.documentElement,{childList:true,subtree:true});})();

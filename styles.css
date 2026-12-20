@@ -350,3 +350,22 @@ html[data-design="original"] .big-img{width:min(925px,92vw)!important;max-width:
    Explicit vw height so no cascade/object-fit layer can banner-crop it. */
 html[data-design="original"] .prod-hero{padding-top:calc(1.8rem + 37px)!important}
 html[data-design="original"] .hero-img{width:96vw!important;height:63.45vw!important;max-height:none!important;aspect-ratio:3/2!important;object-fit:cover!important;object-position:center!important}
+
+/* ===== v11 close polish ===== */
+.design-switcher{bottom:1rem;transition:bottom .25s}
+body.cookie-visible .design-switcher{bottom:calc(var(--cookie-h,110px) + 14px)}
+html[data-design="original"] body{font-size:15px;color:#444}
+html[data-design="original"] .psec{padding-left:1rem;padding-right:1rem}
+html[data-design="original"] .wrap,html[data-design="original"] .narrow{max-width:1020px}
+html[data-design="original"] .panel{max-width:880px}
+html[data-design="original"] .big-img{width:min(1100px,94vw)!important;max-width:94vw!important}
+html[data-design="original"] .grey-band,html[data-design="original"] .pale-band{background:#eef7f0}
+html[data-design="original"] .outline-box,html[data-design="original"] .stat-card{border:1px solid #b9d8bf}
+html[data-design="original"] .pbtn{background:#2fa84f;color:#fff;width:auto;display:inline-block;padding:10px 22px;height:auto}
+html[data-design="original"] .wide-btn{display:inline-block;width:auto;max-width:92vw;padding:12px 26px}
+html[data-design="original"] .status-box{background:#e8f7ee}
+html[data-design="original"] .green-num{color:#1e7a34!important;font-weight:700;text-decoration:none}
+.phone-ico{font-size:1rem}
+html[data-design="original"] .chips a{background:#e6e6e6;color:#333;border-radius:4px}
+html[data-design="original"] .podcast-art{aspect-ratio:1100/420;object-fit:cover;object-position:center 30%}
+html[data-design="original"] .safe-caption{margin-top:.8rem}
