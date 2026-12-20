@@ -113,3 +113,56 @@ new MutationObserver(nav).observe(document.documentElement,{attributes:true,attr
 // Possible group finder filter
 (function(){function f(){var i=document.getElementById('groupFilter');if(!i)return;i.addEventListener('input',function(){var q=i.value.toLowerCase();document.querySelectorAll('#groupList article').forEach(function(a){a.style.display=a.dataset.area.indexOf(q)>-1||a.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();
+
+// Possible v15: journey tabs, group filter chips, live office status,
+// animated stats, scroll reveal, search overlay, podcast player UI, quote rotation
+(function(){
+function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
+ready(function(){
+ // journey tabs
+ var tabs=document.querySelectorAll('[data-journey]');
+ tabs.forEach(function(t){t.addEventListener('click',function(){
+   tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+   document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.journey;});
+ });});
+ // group filter chips + search
+ function filterGroups(q){document.querySelectorAll('#groupList article').forEach(function(a){a.style.display=(q==='all'||a.dataset.area.indexOf(q)>-1||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});}
+ document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){
+   document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+   filterGroups(b.dataset.filter);});});
+ var gi=document.getElementById('groupFilter');
+ if(gi)gi.addEventListener('input',function(){filterGroups(gi.value.toLowerCase()||'all');});
+ // live office status: Mon/Wed/Thu 9-15
+ var st=document.getElementById('pxStatus'),dot=document.getElementById('pxDot');
+ if(st){var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,open=[1,3,4].indexOf(d)>-1&&h>=9&&h<15;
+  st.textContent=open?'Our office is open now (until 3pm) — call 020 8427 5720.':'Our office is currently closed. Open Monday, Wednesday and Thursday, 9am to 3pm — leave a message and we will call you back.';
+  if(dot&&open)dot.classList.add('open');}
+ // animated counters + reveal
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting)return;e.target.classList.add('in');
+   e.target.querySelectorAll('[data-count]').forEach(function(el){var end=+el.dataset.count,t0=null;
+     function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1200,1);el.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(step);}
+     requestAnimationFrame(step);});
+   io.unobserve(e.target);});},{threshold:.15}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('in');});
+ // search overlay
+ var ov=document.getElementById('pxSearch');
+ function openSearch(){if(!ov)return;ov.hidden=false;var i=ov.querySelector('input');if(i)i.focus();}
+ function closeSearch(){if(ov)ov.hidden=true;}
+ document.querySelectorAll('[data-open-search]').forEach(function(b){b.addEventListener('click',openSearch);});
+ document.querySelectorAll('[data-close-search]').forEach(function(b){b.addEventListener('click',closeSearch);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();
+   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});
+ // podcast player UI (links to real listening page; progress is illustrative)
+ var play=document.getElementById('pxPlay'),bar=document.getElementById('pxBar'),tm=document.getElementById('pxTime'),playing=false,sec=0,timer=null;
+ if(play)play.addEventListener('click',function(){playing=!playing;play.textContent=playing?'⏸':'▶';
+   play.setAttribute('aria-label',playing?'Pause podcast introduction':'Play podcast introduction');
+   if(playing){timer=setInterval(function(){sec=Math.min(sec+1,189);if(bar)bar.style.width=(sec/189*100)+'%';
+     if(tm)tm.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+' · Introduction (3:09)';
+     if(sec>=189){clearInterval(timer);playing=false;play.textContent='▶';}},1000);}
+   else clearInterval(timer);});
+ // rotating quote
+ var quotes=["“I did not need advice, I needed someone to sit beside me.”","“You will be listened to without judgement.”","“Some days I just needed a gentle voice at the end of the phone.”","“Support for as long as you need it.”"],qi=0;
+ setInterval(function(){var q=document.getElementById('pxQuote');if(!q)return;qi=(qi+1)%quotes.length;q.textContent=quotes[qi];},5200);
+});
+})();
