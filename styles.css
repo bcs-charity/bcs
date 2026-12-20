@@ -206,3 +206,34 @@ html[data-design="original"] h2,html[data-design="original"] .huge{color:#00a35c
 html[data-design="original"] .band{background:#fff}
 html[data-design="original"] footer{background:#fff;color:#222;text-align:center}
 html[data-design="improved"] .psec,html[data-design="calm"] .psec{background:transparent}
+
+/* ===== ORIGINAL v4: scale/overflow corrections ===== */
+html,body{overflow-x:clip;max-width:100%}
+html[data-design="original"] .prod-hero h1{font-size:clamp(2.3rem,calc((100vw - 80px)/15),8rem);white-space:nowrap;max-width:100%}
+@media(max-width:700px){html[data-design="original"] .prod-hero h1{white-space:normal;font-size:2.7rem}}
+html[data-design="original"] .huge{font-size:clamp(2rem,3.4vw,3.6rem)}
+html[data-design="original"] .huge-sm{font-size:clamp(1.6rem,2.4vw,2.4rem)}
+html[data-design="original"] .events h2{font-family:Cabin,sans-serif;font-size:1.35rem;font-weight:700;color:#222}
+html[data-design="original"] .hero-img{width:calc(100vw - 70px);max-width:1850px}
+html[data-design="original"] .big-img{width:min(920px,94vw)}
+html[data-design="original"] .support-row{max-width:1040px}
+html[data-design="original"] .support-row img{width:min(605px,100%);height:auto;justify-self:center}
+html[data-design="original"] header{height:132px}
+html[data-design="original"] .logo img{width:252px;height:102px}
+html[data-design="original"] header.shrunk{height:84px}
+html[data-design="original"] header.shrunk .logo img{width:170px;height:66px}
+html[data-design="original"] nav a{font-size:.88rem}
+html[data-design="original"] .outline-box,html[data-design="original"] .stat-card{border:3px solid #2f7d4f;border-radius:10px}
+html[data-design="original"] .panel,html[data-design="original"] .stat-card{font-family:Georgia,serif}
+html[data-design="original"] .pale-box{border:3px solid #2f7d4f;border-radius:0}
+.line-icon{width:34px;height:34px;vertical-align:-8px;color:#2f7d4f}
+.pill-link .line-icon{width:20px;height:20px;vertical-align:-4px}
+html[data-design="original"] .reading a{border:0;border-radius:0;padding:.35rem 0}
+html[data-design="original"] .reading strong{color:#1f7a5c}
+html[data-design="original"] .times{columns:1}
+html[data-design="original"] .helplines a{color:inherit;text-decoration:none;font-weight:400}
+html[data-design="original"] .dropin-panel{max-width:920px}
+html[data-design="original"] .pbtn{background:#1f7a5c;padding:10px 22px}
+html[data-design="original"] .wide-btn{max-width:640px}
+html[data-design="original"] h1,html[data-design="original"] h2,html[data-design="original"] h3{color:#159a6c}
+html[data-design="original"] .prod-hero h1{color:#0da678}
