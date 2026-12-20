@@ -166,3 +166,41 @@ ready(function(){
  setInterval(function(){var q=document.getElementById('pxQuote');if(!q)return;qi=(qi+1)%quotes.length;q.textContent=quotes[qi];},5200);
 });
 })();
+// Possible v16: deep-link tabs, prefill, live status next opening + urgent,
+// Christmas date-aware, group counts, live search results
+(function(){function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
+ready(function(){
+ function selectTab(name,push){var tabs=document.querySelectorAll('[data-journey]');var found=false;
+  tabs.forEach(function(t){var on=t.dataset.journey===name;if(on)found=true;t.setAttribute('aria-selected',on?'true':'false');});
+  if(!found)return;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==name;});
+  if(push){var u=new URL(location.href);u.searchParams.set('tab',name);history.replaceState(null,'',u);}}
+ document.querySelectorAll('[data-journey]').forEach(function(t){t.addEventListener('click',function(){selectTab(t.dataset.journey,true);});});
+ document.querySelectorAll('[data-goto-tab]').forEach(function(a){a.addEventListener('click',function(){selectTab(a.dataset.gotoTab,true);});});
+ var tab=new URLSearchParams(location.search).get('tab');if(tab)selectTab(tab,false);
+ document.querySelectorAll('[data-prefill]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('pxWho');if(s)s.value=a.dataset.prefill;});});
+ // live status with next opening
+ var st=document.getElementById('pxStatus'),dot=document.getElementById('pxDot'),urg=document.getElementById('pxUrgent');
+ if(st){var n=new Date(),days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],openDays=[1,3,4];
+  var h=n.getHours()+n.getMinutes()/60,open=openDays.indexOf(n.getDay())>-1&&h>=9&&h<15;
+  if(open){st.textContent='Our office is open now until 3pm today — call 020 8427 5720.';if(dot)dot.classList.add('open');}
+  else{var next=null;for(var i=0;i<8;i++){var d=new Date(n);d.setDate(n.getDate()+i);if(openDays.indexOf(d.getDay())>-1&&(i>0||h<9)){next=d;break;}}
+   var label=next?(next.toDateString()===n.toDateString()?'today at 9am':days[next.getDay()]+' at 9am'):'Monday at 9am';
+   st.textContent='Our office is closed now. We next open '+label+' (Mon/Wed/Thu 9am–3pm) — leave a message and we will call you back.';
+   if(urg)urg.hidden=false;}}
+ // Christmas date-aware: open details in Dec/early Jan
+ var cd=document.getElementById('pxChristmasDetails');if(cd){var m=new Date().getMonth();if(m===11||m===0)cd.open=true;}
+ // group counts
+ var arts=[].slice.call(document.querySelectorAll('#groupList article'));
+ function counts(){['all','harrow','hillingdon','children'].forEach(function(k){var el=document.querySelector('[data-count-for="'+k+'"]');
+   if(el)el.textContent='('+(k==='all'?arts.length:arts.filter(function(a){return a.dataset.area.indexOf(k)>-1;}).length)+')';});
+  var gc=document.getElementById('groupCount');if(gc)gc.textContent=arts.filter(function(a){return a.style.display!=='none';}).length+' group(s) shown';}
+ counts();document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){setTimeout(counts,0);});});
+ var gi=document.getElementById('groupFilter');if(gi)gi.addEventListener('input',function(){setTimeout(counts,0);});
+ // live search
+ var pages=[['Children & young people','children-and-young-people.html','children child young'],['Christmas blog','blog.html','christmas grief'],['Training','training.html','training course volunteer'],['Volunteer / join our team','join-our-team.html','volunteer join team'],['Donate','you-can-donate-here-1.html','donate giving'],['Drop-in groups','drop-in-support-groups.html','groups drop harrow hillingdon'],['What to expect','what-to-expect-1.html','help expect listen'],['FAQs','faqs.html','questions help'],['Referrals','visits-and-referrals.html','refer referral child'],['Understanding grief','understanding-grief.html','grief stages'],['Podcast & resources','resources.html','remembered podcast listen'],['Contact us','contact-us-1.html','contact phone email']];
+ var si=document.getElementById('pxSearchInput'),sr=document.getElementById('pxSearchResults');
+ if(si&&sr)si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();sr.innerHTML='';
+  if(q.length<2)return;pages.filter(function(p){return (p[0]+' '+p[2]).toLowerCase().indexOf(q)>-1;}).forEach(function(p){
+   var li=document.createElement('li');var a=document.createElement('a');a.href=p[1];a.textContent=p[0];li.appendChild(a);sr.appendChild(li);});
+  if(!sr.children.length)sr.innerHTML='<li>No matches — try “children”, “groups” or “Christmas”.</li>';});
+});})();
