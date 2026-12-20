@@ -60,12 +60,12 @@
 // Announcement rotation with colour slides + sticky header shrink (production behaviour)
 (function(){
   var msgs=[['Free, confidential bereavement support in Harrow and Hillingdon','#3db54a'],['Office open Monday, Wednesday and Thursday, 9am to 3pm','#ffbe00'],['Support for grieving children, young people and adults','#7ed3a6'],['Support for as long as you need it — no time limit','#a8d8ea']],i=0;
-  function tick(){var a=document.getElementById('announce'),m=document.getElementById('rotmsg');if(!a||!m)return;i=(i+1)%msgs.length;m.textContent=msgs[i][0];if(document.documentElement.getAttribute('data-design')==='original')a.style.background=msgs[i][1];}
+  function tick(){var a=document.getElementById('announce'),m=document.getElementById('rotmsg');if(!a||!m)return;if(document.documentElement.getAttribute('data-design')!=='original')return;i=(i+1)%msgs.length;m.textContent=msgs[i][0];if(document.documentElement.getAttribute('data-design')==='original')a.style.background=msgs[i][1];}
   setInterval(tick,4000);
   addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});
 })();
 // Rotating testimonial quote (production behaviour)
-(function(){var q=["“You will be listened to without judgement.”","“You do not need the right words. We are here to listen.”","“Support for as long as you need it.”","“I did not need advice, I needed someone to sit beside me.”","“Some days I just needed a gentle voice at the end of the phone.”"],i=0;setInterval(function(){var el=document.getElementById('bcQuote');if(!el)return;el.style.opacity='0';setTimeout(function(){i=(i+1)%q.length;el.textContent=q[i];el.style.opacity='1';},650);},5200);})();
+(function(){var q=["“You will be listened to without judgement.”","“You do not need the right words. We are here to listen.”","“Support for as long as you need it.”","“I did not need advice, I needed someone to sit beside me.”","“Some days I just needed a gentle voice at the end of the phone.”"],i=0;setInterval(function(){var el=document.getElementById('bcQuote');if(!el||document.documentElement.getAttribute('data-design')!=='original')return;el.style.opacity='0';setTimeout(function(){i=(i+1)%q.length;el.textContent=q[i];el.style.opacity='1';},650);},5200);})();
 // Auto-fit hero H1 to viewport (mirrors production GoDaddy WideInset JS).
 // Fixed vw sizing clipped on real Chrome where Abril Fatface actually
 // loads (wider than headless fallback) / Windows display scaling shrinks
@@ -290,8 +290,8 @@ document.addEventListener('DOMContentLoaded',function(){
  // skip link
  if(!document.querySelector('.skip-link')){var a=document.createElement('a');a.className='skip-link';a.href='#main';a.textContent='Skip to main content';document.body.insertBefore(a,document.body.firstChild);
   var m=document.querySelector('.possible-home,.band,section');if(m&&!m.id)m.id='main';}
- if(design!=='possible')return;
- // static essential announcement (no rotation)
+ if(design==='original')return;
+ // static essential announcement (no rotation) — Possible + Improved
  var r=document.getElementById('rotmsg');if(r)r.textContent='Free, confidential support · Office open '+BCS_HOURS.label+' · Call 020 8427 5720';
  var q=document.getElementById('pxQuote');if(q)q.textContent='“I did not need advice, I needed someone to sit beside me.”';
  // accessibility persist
@@ -314,4 +314,28 @@ document.addEventListener('DOMContentLoaded',function(){
  // search no-results helpful state
  var si=document.getElementById('pxSearchInput'),sr=document.getElementById('pxSearchResults');
  if(si&&sr)si.addEventListener('input',function(){setTimeout(function(){if(si.value.trim()&&sr.textContent.indexOf('No matches')>-1)sr.innerHTML='<li>No results for that search. Try <a href="children-and-young-people.html">children</a>, <a href="drop-in-support-groups.html">groups</a>, <a href="blog.html">Christmas</a>, or call <a href="tel:02084275720">020 8427 5720</a>.</li>';},0);});
+});
+
+// Improved v21: builder-achievable translations of Possible v20
+document.addEventListener('DOMContentLoaded',function(){
+ var design=document.documentElement.getAttribute('data-design');
+ // accessibility basics persist (custom HTML buttons, builder-achievable)
+ try{if(localStorage.getItem('bcs-bigtext')==='1')document.body.classList.add('imp-bigtext');
+ if(localStorage.getItem('bcs-contrast')==='1')document.body.classList.add('imp-contrast');}catch(e){}
+ document.querySelectorAll('[data-imp-textsize]').forEach(function(b){b.setAttribute('aria-pressed',document.body.classList.contains('imp-bigtext'));
+  b.addEventListener('click',function(){var on=document.body.classList.toggle('imp-bigtext');b.setAttribute('aria-pressed',on);try{localStorage.setItem('bcs-bigtext',on?'1':'0')}catch(e){}});});
+ document.querySelectorAll('[data-imp-contrast]').forEach(function(b){b.setAttribute('aria-pressed',document.body.classList.contains('imp-contrast'));
+  b.addEventListener('click',function(){var on=document.body.classList.toggle('imp-contrast');b.setAttribute('aria-pressed',on);try{localStorage.setItem('bcs-contrast',on?'1':'0')}catch(e){}});});
+ // referral fields + prefill
+ var who=document.getElementById('impWho');
+ function sync(){var f=document.querySelector('.imp-referral-fields');if(f)f.hidden=!(who&&who.value==='Referring someone');}
+ if(who){who.addEventListener('change',sync);sync();}
+ document.querySelectorAll('[data-imp-prefill]').forEach(function(a){a.addEventListener('click',function(){if(who){who.value=a.dataset.impPrefill;sync();}});});
+ // consent + contact validation on simulated form (capture before generic handler)
+ document.querySelectorAll('.imp-sim-form').forEach(function(f){f.addEventListener('submit',function(e){
+  var em=f.querySelector('[name=Email]'),ph=f.querySelector('[name=Phone]');
+  if(em&&ph&&!em.value.trim()&&!ph.value.trim()){e.preventDefault();e.stopImmediatePropagation();alert('Please give an email or a phone number so we can reply.');return;}
+  if(who&&who.value==='Referring someone'){var c=f.querySelector('[name=Consent]');
+   if(c&&!c.checked){e.preventDefault();e.stopImmediatePropagation();alert('Please confirm you have permission to share their details.');return;}}
+ },true);});
 });

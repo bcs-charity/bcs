@@ -720,3 +720,14 @@ html[data-design="possible"] footer p{margin:.35rem 0}
 .px2-contact .px2-quote{margin-top:auto;padding-top:1.4rem}
 
 .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#2c1a52;padding:.7rem 1rem;z-index:999}.skip-link:focus{left:0}.px-check{display:flex;gap:.5rem;align-items:flex-start}.px-child-paths details{margin:.6rem 0}
+
+/* Improved v21 */
+.imp-a11y button{min-height:44px;padding:.5rem 1rem;margin:.2rem;cursor:pointer}
+body.imp-bigtext .improved-home{font-size:1.18rem;line-height:1.65}
+body.imp-contrast .improved-home{background:#fff;color:#000}
+body.imp-contrast .improved-home a{color:#003d1a;text-decoration:underline}
+.imp-child-paths{display:grid;gap:.8rem;margin:1rem 0}
+.imp-referral-fields{border:2px solid #0b5e3f;padding:1rem;margin:1rem 0}
+.imp-consent{display:flex;gap:.6rem;align-items:flex-start}
+html{scroll-padding-top:150px}
+.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.7rem 1rem}
