@@ -331,3 +331,15 @@ html[data-design="original"] .prod-hero{width:100%!important;max-width:none!impo
 html[data-design="original"] .prod-hero h1{width:max-content;max-width:none;margin-left:auto;margin-right:auto}
 html[data-design="original"] .hero-img{width:min(1843px,96vw)!important;max-width:1843px!important;display:block!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:700px){html[data-design="original"] .prod-hero h1{width:auto;max-width:100%}}
+
+/* ===== v9 pure viewport proportions =====
+   PC Chrome rendered hero/H1 at ~70-72% while headless 1920 was full:
+   px caps (1832/1843) + stacked max-width containers shrink differently
+   under display scaling / real font metrics. Hero and headline are now
+   pure vw with no px cap and no constraining parent. */
+html[data-design="original"] body{width:100%;max-width:none;margin:0;padding:0;transform:none}
+html[data-design="original"] .prod-hero{width:100vw!important;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important;transform:none!important}
+html[data-design="original"] .prod-hero h1{width:max-content;max-width:none!important;margin-left:auto;margin-right:auto;transform:none}
+html[data-design="original"] .hero-img{width:96vw!important;max-width:none!important;display:block!important;margin-left:auto!important;margin-right:auto!important;transform:none!important}
+html[data-design="original"] .big-img{width:min(925px,92vw)!important;max-width:92vw!important}
+@media(max-width:700px){html[data-design="original"] .prod-hero h1{width:auto;max-width:100%!important}}

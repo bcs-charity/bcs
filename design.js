@@ -69,7 +69,7 @@
 // Fixed vw sizing clipped on real Chrome where Abril Fatface actually
 // loads (wider than headless fallback) / Windows display scaling shrinks
 // the CSS viewport. Measure rendered text and scale font to fit with
-// ~44px margins each side at desktop, whatever font/viewport is real.
+// 95% of viewport width (pure proportion, no px cap), whatever font/viewport is real.
 (function () {
   function fit() {
     var h = document.querySelector('.prod-hero h1');
@@ -78,7 +78,7 @@
       h.style.fontSize = ''; return;
     }
     h.style.fontSize = ''; // reset to CSS base before measuring
-    var target = Math.min(innerWidth - 88, 1832);
+    var target = innerWidth * 0.95;
     for (var i = 0; i < 4; i++) {
       var range = document.createRange();
       range.selectNodeContents(h);
