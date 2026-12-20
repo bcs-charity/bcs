@@ -228,3 +228,19 @@ document.addEventListener('DOMContentLoaded',function(){
   note.textContent='Thank you — your message has been received (simulated). In the live builder this creates a CRM contact note and emails the office; someone would call you back during opening hours, Monday, Wednesday and Thursday, 9am–3pm.';
   f.reset();});});
 });
+// Possible v18: wizard, impact, accessibility
+(function(){var w=document.querySelector('.px3-wizard');if(w){var ans={};function show(n){w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=+s.dataset.wstep!==n});}
+w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.classList.contains('px3-restart')){ans={};w.querySelector('.px3-result').hidden=true;b.hidden=true;show(1);return;}
+if(b.dataset.who){ans.who=b.dataset.who;if(ans.who==='child'){document.querySelector('[data-journey="child"]').click();return;}show(2);}
+else if(b.dataset.what){ans.what=b.dataset.what;show(3);}
+else if(b.dataset.when){ans.when=b.dataset.when;var r=w.querySelector('.px3-result');var msg;
+if(ans.when==='now')msg='Please call Samaritans <a href="tel:116123">116 123</a> or text SHOUT to <a href="sms:85258">85258</a> now, any time. Then <a href="#px-contact">ask us for support</a> and we will call back in office hours.';
+else if(ans.what==='group')msg='A drop-in group sounds right — just turn up, no booking. <button type="button" data-goto-tab="groups">See groups</button>';
+else if(ans.what==='listen')msg='Start gently: <a href="what-to-expect-1.html">listen to What to expect (6:10)</a>, then ask for support whenever you are ready.';
+else msg='One-to-one support sounds right. <a href="#px-contact" data-prefill="Seeking help for myself">Ask for support</a> — a trained volunteer will call you back Mon/Wed/Thu.';
+r.innerHTML='<strong>Your next step:</strong> '+msg;r.hidden=false;w.querySelector('.px3-restart').hidden=false;w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=true});}});}
+var imp=document.querySelector('.px3-impact');if(imp){var txt={'10':'£10 could help cover travel for a volunteer visitor.','25':'£25 could help run a drop-in group session.','50':'£50 could help train a new bereavement supporter.'};
+imp.addEventListener('click',function(e){var b=e.target.closest('[data-amount]');if(!b)return;imp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});imp.querySelector('p').textContent=txt[b.dataset.amount]+' Every gift keeps support free.';});}
+document.addEventListener('click',function(e){if(e.target.closest('[data-textsize]'))document.body.classList.toggle('px-bigtext');
+var c=e.target.closest('[data-contrast]');if(c){var on=document.body.classList.toggle('px-contrast');c.setAttribute('aria-pressed',on);}});})();

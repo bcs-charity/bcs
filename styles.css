@@ -685,3 +685,15 @@ html[data-design="possible"] .logo img{mix-blend-mode:multiply}
 .imp-wiz-q{font-size:1.35rem;font-weight:700;color:#123b2a;margin:.4rem 0 1rem}
 .imp-wiz-opts{display:flex;gap:.7rem;flex-wrap:wrap}.imp-wiz-opt{cursor:pointer}
 .imp-sim-note{background:#e7f6ec;border:1px solid #7fc79b;padding:1rem;border-radius:10px;color:#123b2a}
+/* Possible v18 flows */
+.px3-a11y{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}.px3-a11y button{border:2px solid #2c1a52;background:#fff;color:#2c1a52;border-radius:999px;padding:.45rem .9rem;font-weight:700;cursor:pointer}
+body.px-bigtext .possible-home{font-size:118%}body.px-contrast .possible-home{background:#fff;color:#000}body.px-contrast .possible-home h1,body.px-contrast .possible-home h2,body.px-contrast .possible-home h3{color:#000}body.px-contrast .px2-btn{background:#000;color:#fff}
+.px3-wizard{background:#fff;border:2px solid #e7ddf5;border-radius:20px;padding:1.2rem;margin:1.2rem 0;box-shadow:0 10px 30px rgba(44,26,82,.08)}
+.px3-step button,.px3-impact button{border:2px solid #2c1a52;background:#f6f1ff;color:#2c1a52;border-radius:999px;padding:.6rem 1.1rem;margin:.25rem;font-weight:700;cursor:pointer;min-height:44px}
+.px3-step button:hover,.px3-impact button[aria-pressed="true"]{background:#2c1a52;color:#fff}
+.px3-result{background:#eef7f1;border-radius:14px;padding:1rem;margin-top:1rem;color:#14351f}
+.px3-child{background:linear-gradient(180deg,#fff8ec,#fff);border:2px solid #f3dfba;border-radius:24px;padding:1.4rem;margin:1.2rem 0;font-size:1.08rem;line-height:1.65}
+.px3-feelings{display:flex;gap:.6rem;flex-wrap:wrap}.px3-feelings span{background:#fff;border:2px solid #f3dfba;border-radius:999px;padding:.5rem .9rem;font-weight:700}
+.px3-steps li{margin:.5rem 0;line-height:1.55}
+.px3-impact p{font-weight:600;color:#2c1a52}
+@media(max-width:700px){.px3-step button{width:100%;text-align:left}}
