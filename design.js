@@ -106,7 +106,7 @@ addEventListener('resize',sync);new MutationObserver(sync).observe(document.body
 
 // Possible: audience-journey nav; Improved: clearer sentence-case labels. Original untouched.
 (function(){function nav(){var n=document.querySelector('header nav');if(!n)return;if(!n.dataset.orig)n.dataset.orig=n.innerHTML;var d=document.documentElement.getAttribute('data-design');
-if(d==='possible'){n.innerHTML='<div class="navitem"><a href="bereavement-support-1.html">I need help</a></div><div class="navitem"><a href="children-and-young-people.html">Children</a></div><div class="navitem"><a href="visits-and-referrals.html">Refer someone</a></div><div class="navitem"><a href="join-our-team.html">Volunteer</a></div><div class="navitem"><a href="background.html">About us</a></div><div class="navitem"><a href="search.html">Search</a></div><div class="navitem"><a href="you-can-donate-here-1.html">Donate ❤️</a></div>';}
+if(d==='possible'){n.innerHTML='<div class="navitem"><a href="bereavement-support-1.html">I need help</a></div><div class="navitem"><a href="children-and-young-people.html">Children</a></div><div class="navitem"><a href="visits-and-referrals.html">Refer someone</a></div><div class="navitem"><a href="join-our-team.html">Volunteer</a></div><div class="navitem"><a href="background.html">About us</a></div><div class="navitem"><a href="search.html">Search</a></div><div class="navitem"><a href="you-can-donate-here-1.html">Donate</a></div>';}
 else{n.innerHTML=n.dataset.orig;if(d==='improved'){n.querySelectorAll('a').forEach(function(a){a.textContent=a.textContent.replace('GET HELP','Get help').replace('ABOUT US','About us').replace('GET INVOLVED','Get involved').replace('PODCAST & RESOURCES','Podcast & resources').replace('SEARCH ▶▶','Search').replace('HOME','Home');});}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
 new MutationObserver(nav).observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});})();
@@ -204,3 +204,7 @@ ready(function(){
    var li=document.createElement('li');var a=document.createElement('a');a.href=p[1];a.textContent=p[0];li.appendChild(a);sr.appendChild(li);});
   if(!sr.children.length)sr.innerHTML='<li>No matches — try “children”, “groups” or “Christmas”.</li>';});
 });})();
+
+// Cookie choice persists
+(function(){try{if(localStorage.getItem('bcs-cookie')){var c=document.getElementById('cookie');if(c)c.remove();return;}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cookie button');if(b){localStorage.setItem('bcs-cookie',b.textContent.trim().toLowerCase());}});}catch(e){}})();
