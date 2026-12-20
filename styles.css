@@ -680,3 +680,8 @@ html[data-design="possible"] .logo img{mix-blend-mode:multiply}
 .px2-status .px-dot{display:inline-block;width:10px;height:10px;margin-right:.5rem;vertical-align:baseline;box-shadow:none;background:#b45309}
 .px2-status .px-dot.open{background:#0f766e}
 .px2-panel{min-height:380px}
+/* Improved builder widgets */
+.imp-wizard{background:#fff;border:2px solid #bfe3cf;border-radius:14px;padding:1.4rem;margin:1rem 0}
+.imp-wiz-q{font-size:1.35rem;font-weight:700;color:#123b2a;margin:.4rem 0 1rem}
+.imp-wiz-opts{display:flex;gap:.7rem;flex-wrap:wrap}.imp-wiz-opt{cursor:pointer}
+.imp-sim-note{background:#e7f6ec;border:1px solid #7fc79b;padding:1rem;border-radius:10px;color:#123b2a}

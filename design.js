@@ -208,3 +208,23 @@ ready(function(){
 // Cookie choice persists
 (function(){try{if(localStorage.getItem('bcs-cookie')){var c=document.getElementById('cookie');if(c)c.remove();return;}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cookie button');if(b){localStorage.setItem('bcs-cookie',b.textContent.trim().toLowerCase());}});}catch(e){}})();
+// Improved builder widgets: Get Help wizard + simulated form (no real execution)
+document.addEventListener('DOMContentLoaded',function(){
+ var q=document.getElementById('wizQ'); if(q){
+  var opts=document.getElementById('wizOpts'),step=document.getElementById('wizStep'),back=document.getElementById('wizBack'),res=document.getElementById('wizResult'),restart=document.getElementById('wizRestart');
+  var path=[],steps=[
+   {q:'Who is the support for?',o:[['Me','me'],['A child or young person','child'],['Someone else','other']]},
+   {q:'What would help most?',o:[['Talk one-to-one','talk'],['Meet others in a group','group'],['Information first','info']]},
+   {q:'Where are you?',o:[['Harrow','harrow'],['Hillingdon','hillingdon'],['Nearby','nearby']]}];
+  function render(){var i=path.length;step.textContent=Math.min(i+1,3);back.hidden=i===0;restart.hidden=i===0;res.innerHTML='';
+   if(i>=3){q.textContent='Your next step';opts.innerHTML='';
+    var dest=path[0]==='child'?['children-and-young-people.html','Children’s services']:path[1]==='group'?['drop-in-support-groups.html','Find a drop-in group']:path[1]==='info'?['resources.html','Resources & information']:['bereavement-support-1.html','One-to-one support'];
+    res.innerHTML='<p>Based on your answers, start here:</p><p><a class="pbtn" href="'+dest[0]+'">'+dest[1]+'</a> <a class="pbtn ghost" href="tel:02084275720">Call 020 8427 5720</a></p><p class="small">Free and confidential, no time limit. Office open Monday, Wednesday and Thursday, 9am–3pm.</p>';return;}
+   q.textContent=steps[i].q;opts.innerHTML='';
+   steps[i].o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='pbtn imp-wiz-opt';b.textContent=o[0];b.onclick=function(){path.push(o[1]);render();};opts.appendChild(b);});}
+  back.onclick=function(){path.pop();render();};restart.onclick=function(){path=[];render();};render();}
+ document.querySelectorAll('.imp-sim-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+  var note=f.querySelector('.imp-sim-note');note.hidden=false;
+  note.textContent='Thank you — your message has been received (simulated). In the live builder this creates a CRM contact note and emails the office; someone would call you back during opening hours, Monday, Wednesday and Thursday, 9am–3pm.';
+  f.reset();});});
+});
