@@ -106,7 +106,7 @@ addEventListener('resize',sync);new MutationObserver(sync).observe(document.body
 
 // Possible: audience-journey nav; Improved: clearer sentence-case labels. Original untouched.
 (function(){function nav(){var n=document.querySelector('header nav');if(!n)return;if(!n.dataset.orig)n.dataset.orig=n.innerHTML;var d=document.documentElement.getAttribute('data-design');
-if(d==='possible'){n.innerHTML='<div class="navitem"><a href="bereavement-support-1.html">I need help</a></div><div class="navitem"><a href="children-and-young-people.html">Children</a></div><div class="navitem"><a href="visits-and-referrals.html">Refer someone</a></div><div class="navitem"><a href="join-our-team.html">Volunteer</a></div><div class="navitem"><a href="background.html">About us</a></div><div class="navitem"><a href="search.html">Search</a></div><div class="navitem"><a href="you-can-donate-here-1.html">Donate</a></div>';}
+if(d==='possible'){n.innerHTML='<div class="navitem"><a href="index.html?design=possible&tab=me#px-journey">I need help</a></div><div class="navitem"><a href="index.html?design=possible&tab=child#px-journey">Children</a></div><div class="navitem"><a href="index.html?design=possible&tab=refer#px-journey">Refer someone</a></div><div class="navitem"><a href="join-our-team.html">Volunteer</a></div><div class="navitem"><a href="background.html">About us</a></div><div class="navitem"><a href="search.html">Search</a></div><div class="navitem"><a href="you-can-donate-here-1.html">Donate</a></div>';}
 else{n.innerHTML=n.dataset.orig;if(d==='improved'){n.querySelectorAll('a').forEach(function(a){a.textContent=a.textContent.replace('GET HELP','Get help').replace('ABOUT US','About us').replace('GET INVOLVED','Get involved').replace('PODCAST & RESOURCES','Podcast & resources').replace('SEARCH ▶▶','Search').replace('HOME','Home');});}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
 new MutationObserver(nav).observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});})();
@@ -282,3 +282,36 @@ document.querySelectorAll('[data-journey]').forEach(function(t){t.addEventListen
 document.addEventListener('click',function(e){if(e.target.closest('[data-textsize]'))document.body.classList.toggle('px-bigtext');
 var c=e.target.closest('[data-contrast]');if(c){var on=document.body.classList.toggle('px-contrast');c.setAttribute('aria-pressed',on);}});
 });})();
+
+// Possible critique fixes v20
+window.BCS_HOURS={days:[1,3,4],open:9,close:15,label:'Monday, Wednesday and Thursday, 9am to 3pm',seasonalNote:'Seasonal hours override normal hours where shown; confirm before travelling.'};
+document.addEventListener('DOMContentLoaded',function(){
+ var design=document.documentElement.getAttribute('data-design');
+ // skip link
+ if(!document.querySelector('.skip-link')){var a=document.createElement('a');a.className='skip-link';a.href='#main';a.textContent='Skip to main content';document.body.insertBefore(a,document.body.firstChild);
+  var m=document.querySelector('.possible-home,.band,section');if(m&&!m.id)m.id='main';}
+ if(design!=='possible')return;
+ // static essential announcement (no rotation)
+ var r=document.getElementById('rotmsg');if(r)r.textContent='Free, confidential support · Office open '+BCS_HOURS.label+' · Call 020 8427 5720';
+ var q=document.getElementById('pxQuote');if(q)q.textContent='“I did not need advice, I needed someone to sit beside me.”';
+ // accessibility persist
+ try{if(localStorage.getItem('bcs-bigtext')==='1')document.body.classList.add('px-bigtext');
+ if(localStorage.getItem('bcs-contrast')==='1'){document.body.classList.add('px-contrast');var cb=document.querySelector('[data-contrast]');if(cb)cb.setAttribute('aria-pressed','true');}}catch(e){}
+ document.addEventListener('click',function(e){
+  if(e.target.closest('[data-textsize]'))setTimeout(function(){try{localStorage.setItem('bcs-bigtext',document.body.classList.contains('px-bigtext')?'1':'0')}catch(e){}},0);
+  if(e.target.closest('[data-contrast]'))setTimeout(function(){try{localStorage.setItem('bcs-contrast',document.body.classList.contains('px-contrast')?'1':'0')}catch(e){}},0);
+ });
+ // referral fields toggle + simulated submit
+ var who=document.getElementById('pxWho');
+ function syncRef(){var f=document.querySelector('.px-referral-fields');if(f)f.hidden=!(who&&who.value==='Referring someone');}
+ if(who){who.addEventListener('change',syncRef);syncRef();}
+ document.addEventListener('click',function(e){var p=e.target.closest('[data-prefill]');if(p)setTimeout(syncRef,50);});
+ var form=document.querySelector('.px2-form');
+ if(form)form.addEventListener('submit',function(e){e.preventDefault();
+  if(who&&who.value==='Referring someone'){var c=form.querySelector('[name=Consent]');if(c&&!c.checked){alert('Please confirm you have permission to share their details.');return;}}
+  var st=form.querySelector('.px-form-status');if(st){st.hidden=false;st.textContent='Thank you — this prototype has not sent anything. In the live service we would respond within two office days using your preferred contact method.';}
+ });
+ // search no-results helpful state
+ var si=document.getElementById('pxSearchInput'),sr=document.getElementById('pxSearchResults');
+ if(si&&sr)si.addEventListener('input',function(){setTimeout(function(){if(si.value.trim()&&sr.textContent.indexOf('No matches')>-1)sr.innerHTML='<li>No results for that search. Try <a href="children-and-young-people.html">children</a>, <a href="drop-in-support-groups.html">groups</a>, <a href="blog.html">Christmas</a>, or call <a href="tel:02084275720">020 8427 5720</a>.</li>';},0);});
+});
