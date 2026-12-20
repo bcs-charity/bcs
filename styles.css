@@ -343,3 +343,10 @@ html[data-design="original"] .prod-hero h1{width:max-content;max-width:none!impo
 html[data-design="original"] .hero-img{width:96vw!important;max-width:none!important;display:block!important;margin-left:auto!important;margin-right:auto!important;transform:none!important}
 html[data-design="original"] .big-img{width:min(925px,92vw)!important;max-width:92vw!important}
 @media(max-width:700px){html[data-design="original"] .prod-hero h1{width:auto;max-width:100%!important}}
+
+/* ===== v10 hero height/crop + vertical rhythm =====
+   Production hero is 3:2 natural ratio (~1218px tall at 1840 wide),
+   starting lower; twin rendered as ~3.1:1 banner starting ~98px early.
+   Explicit vw height so no cascade/object-fit layer can banner-crop it. */
+html[data-design="original"] .prod-hero{padding-top:calc(1.8rem + 37px)!important}
+html[data-design="original"] .hero-img{width:96vw!important;height:63.45vw!important;max-height:none!important;aspect-ratio:3/2!important;object-fit:cover!important;object-position:center!important}
