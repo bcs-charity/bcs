@@ -61,3 +61,5 @@
   setInterval(tick,4000);
   addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});
 })();
+// Rotating testimonial quote (production behaviour)
+(function(){var q=["“You will be listened to without judgement.”","“You do not need the right words. We are here to listen.”","“Support for as long as you need it.”","“I did not need advice, I needed someone to sit beside me.”","“Some days I just needed a gentle voice at the end of the phone.”"],i=0;setInterval(function(){var el=document.getElementById('bcQuote');if(!el)return;el.style.opacity='0';setTimeout(function(){i=(i+1)%q.length;el.textContent=q[i];el.style.opacity='1';},650);},5200);})();
