@@ -309,3 +309,19 @@ html[data-design="original"] .remembered-banner{aspect-ratio:auto}
 .bc-quote p{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.35;color:#2f6f33;font-weight:700;font-family:Georgia,serif;transition:opacity .6s}
 .bc-quote .bc-small{margin-top:10px;font-size:15px;color:#555;font-weight:400;font-family:Cabin,sans-serif}
 @media(max-width:900px){html[data-design="original"] header{height:100px}html[data-design="original"] .logo img{width:200px;height:82px}html[data-design="original"] .prod-hero h1{white-space:normal}}
+
+/* ===== ORIGINAL v7: measured production values =====
+   Prod CSS (scraped): headings Abril Fatface, letter-spacing:2px,
+   h2 colour rgb(0,163,104), font-size 32/38/44/48px at
+   base/768/1024/1280/1536 breakpoints, line-height:1.4.
+   Prod H1 is JS auto-fit (WideInset xxxlarge); browser-measured text
+   width ~1830px at 1920 viewport. Twin H1 text measured headless:
+   1958.5px at 151.68px font => 136.9px incl. 2px letter-spacing
+   gives ~1830px. Hero img measured headless locally at 1843px
+   (96vw) — the 1384px reading was stale-cache/screenshot scaling. */
+html[data-design="original"] .prod-hero h1{font-size:clamp(2.6rem,7.13vw,10rem);letter-spacing:2px;color:#00b472;line-height:1.1;white-space:nowrap}
+@media(max-width:700px){html[data-design="original"] .prod-hero h1{white-space:normal;font-size:2.7rem;letter-spacing:0}}
+html[data-design="original"] .hero-img{display:block;width:min(1843px,96vw)!important;max-width:1843px!important;margin-left:auto;margin-right:auto}
+html[data-design="original"] .huge{font-size:clamp(32px,2.5vw,48px);color:#00a368;letter-spacing:2px;line-height:1.4;font-family:'Abril Fatface',Georgia,serif}
+html[data-design="original"] .huge-sm{font-size:clamp(28px,2vw,38px);color:#00a368;letter-spacing:2px;line-height:1.4;font-family:'Abril Fatface',Georgia,serif}
+html[data-design="original"] .big-img{width:min(925px,94vw)!important;max-width:925px!important}
