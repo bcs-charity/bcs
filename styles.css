@@ -416,3 +416,14 @@ html[data-design="possible"] footer a{color:#ffd9a0}
 .pos-form input,.pos-form select,.pos-form textarea{padding:.8rem;border:1.5px solid #b9a8d9;border-radius:10px;font:inherit;font-weight:400}
 .pos-searchbox{display:flex;gap:.7rem;flex-wrap:wrap}
 @media(max-width:820px){.pos-hero,.pos-split{grid-template-columns:1fr}}
+
+/* v13 Improved: all production info restored, consolidated accordions */
+.imp-status{margin:1.2rem auto 0}
+.imp-panel{max-width:880px;margin:auto;text-align:left}
+.imp-panel>h2,.imp-panel>p{text-align:center}
+.imp-acc{border:1px solid #b9d8bf;border-radius:8px;background:#fff;margin:1rem 0;padding:.9rem 1.2rem;text-align:left}
+.imp-acc summary{cursor:pointer;font-weight:700;color:#0b5e3f;font-size:1.1rem;padding:.3rem 0}
+.imp-acc[open] summary{margin-bottom:.8rem}
+.imp-narrow{max-width:880px;margin:1rem auto}
+.imp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;max-width:980px;margin:auto}
+.imp-two .panel{max-width:none}
