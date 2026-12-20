@@ -16,6 +16,6 @@ Home, support, drop-in groups, training, volunteer, join our team, membership, d
 - Membership form files, My Last Wishes document/link, training registration forms.
 - Direct NowDonate campaign URL and Gift Aid configuration.
 - Group dates/times/venues and current conference/training dates.
-- Original logo/images (public scrape exposed placeholder image URLs only), brand assets, alt text.
+- Remaining original images/brand assets beyond logo, fundraiser and support photos now recovered from public wsimg assets.
 - Hidden/unlinked pages, analytics, SEO settings, redirects, privacy/cookie policies.
 - DNS/email records if domain migration is ever approved (not part of this twin).
