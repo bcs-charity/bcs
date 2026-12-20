@@ -205,9 +205,11 @@ ready(function(){
   if(!sr.children.length)sr.innerHTML='<li>No matches — try “children”, “groups” or “Christmas”.</li>';});
 });})();
 
-// Cookie choice persists
-(function(){try{if(localStorage.getItem('bcs-cookie')){var c=document.getElementById('cookie');if(c)c.remove();return;}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cookie button');if(b){localStorage.setItem('bcs-cookie',b.textContent.trim().toLowerCase());}});}catch(e){}})();
+// Cookie choice persists (script loads in <head>: wait for DOM)
+(function(){function init(){try{var c=document.getElementById('cookie');
+if(localStorage.getItem('bcs-cookie')){if(c)c.remove();return;}
+if(c)c.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b){try{localStorage.setItem('bcs-cookie',b.textContent.trim().toLowerCase());}catch(e){}c.remove();}});}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 // Improved builder widgets: Get Help wizard + simulated form (no real execution)
 document.addEventListener('DOMContentLoaded',function(){
  var q=document.getElementById('wizQ'); if(q){
@@ -228,19 +230,55 @@ document.addEventListener('DOMContentLoaded',function(){
   note.textContent='Thank you — your message has been received (simulated). In the live builder this creates a CRM contact note and emails the office; someone would call you back during opening hours, Monday, Wednesday and Thursday, 9am–3pm.';
   f.reset();});});
 });
-// Possible v18: wizard, impact, accessibility
-(function(){var w=document.querySelector('.px3-wizard');if(w){var ans={};function show(n){w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=+s.dataset.wstep!==n});}
-w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-if(b.classList.contains('px3-restart')){ans={};w.querySelector('.px3-result').hidden=true;b.hidden=true;show(1);return;}
-if(b.dataset.who){ans.who=b.dataset.who;if(ans.who==='child'){document.querySelector('[data-journey="child"]').click();return;}show(2);}
-else if(b.dataset.what){ans.what=b.dataset.what;show(3);}
-else if(b.dataset.when){ans.when=b.dataset.when;var r=w.querySelector('.px3-result');var msg;
-if(ans.when==='now')msg='Please call Samaritans <a href="tel:116123">116 123</a> or text SHOUT to <a href="sms:85258">85258</a> now, any time. Then <a href="#px-contact">ask us for support</a> and we will call back in office hours.';
-else if(ans.what==='group')msg='A drop-in group sounds right — just turn up, no booking. <button type="button" data-goto-tab="groups">See groups</button>';
-else if(ans.what==='listen')msg='Start gently: <a href="what-to-expect-1.html">listen to What to expect (6:10)</a>, then ask for support whenever you are ready.';
-else msg='One-to-one support sounds right. <a href="#px-contact" data-prefill="Seeking help for myself">Ask for support</a> — a trained volunteer will call you back Mon/Wed/Thu.';
-r.innerHTML='<strong>Your next step:</strong> '+msg;r.hidden=false;w.querySelector('.px3-restart').hidden=false;w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=true});}});}
-var imp=document.querySelector('.px3-impact');if(imp){var txt={'10':'£10 could help cover travel for a volunteer visitor.','25':'£25 could help run a drop-in group session.','50':'£50 could help train a new bereavement supporter.'};
-imp.addEventListener('click',function(e){var b=e.target.closest('[data-amount]');if(!b)return;imp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});imp.querySelector('p').textContent=txt[b.dataset.amount]+' Every gift keeps support free.';});}
+// Possible v18: wizard, impact, accessibility (DOM-ready: script is in <head>)
+(function(){function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
+ready(function(){
+var w=document.querySelector('.px3-wizard');
+if(w){var ans={},step=1;
+ function show(n){step=n;w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=+s.dataset.wstep!==n;});
+  var prog=w.querySelector('.px3-progress');if(prog)prog.textContent='Step '+n+' of 3';
+  w.querySelectorAll('.px3-step button').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+ function result(){var r=w.querySelector('.px3-result');var msg;
+  if(ans.who==='child')msg='Help for a child sounds right. <a href="#px-contact" data-prefill="Seeking help for a child">Ask for help for a child</a> or see <button type="button" data-goto-tab="child">children\u2019s support</button>.';
+  else if(ans.when==='now')msg='Please call Samaritans <a href="tel:116123">116 123</a> or text SHOUT to <a href="sms:85258">85258</a> now, any time. Then <a href="#px-contact" data-prefill="Seeking help for myself">ask us for support</a> and we will call back in office hours.';
+  else if(ans.what==='group')msg='A drop-in group sounds right \u2014 just turn up, no booking. <button type="button" data-goto-tab="groups">See groups</button>';
+  else if(ans.what==='listen')msg='Start gently: <a href="what-to-expect-1.html">listen to What to expect (6:10)</a>, then ask for support whenever you are ready.';
+  else if(ans.who==='someone else')msg='Thank you for looking out for them. <a href="#px-contact" data-prefill="Referring someone">Refer someone</a> with their permission, or give them our number: <a href="tel:02084275720">020 8427 5720</a>.';
+  else msg='One-to-one support sounds right. <a href="#px-contact" data-prefill="Seeking help for myself">Ask for support</a> \u2014 a trained volunteer will call you back Mon/Wed/Thu.';
+  r.innerHTML='<strong>Your next step:</strong> '+msg;r.hidden=false;
+  var prog=w.querySelector('.px3-progress');if(prog)prog.textContent='Your next step';
+  w.querySelector('.px3-restart').hidden=false;
+  w.querySelectorAll('.px3-step').forEach(function(s){s.hidden=true;});
+  bindDynamic(r);}
+ function bindDynamic(scope){scope.querySelectorAll('[data-goto-tab]').forEach(function(a){a.addEventListener('click',function(){
+   var t=document.querySelector('[data-journey="'+a.dataset.gotoTab+'"]');if(t)t.click();
+   var j=document.getElementById('px-journey');if(j)j.scrollIntoView({behavior:'smooth'});});});
+  scope.querySelectorAll('[data-prefill]').forEach(function(a){a.addEventListener('click',function(){
+   var sel=document.getElementById('pxWho');if(sel)sel.value=a.dataset.prefill;});});}
+ w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.hasAttribute('data-goto-tab'))return;
+  if(b.classList.contains('px3-restart')){ans={};w.querySelector('.px3-result').hidden=true;b.hidden=true;show(1);return;}
+  if(b.dataset.who){ans.who=b.dataset.who;b.setAttribute('aria-pressed','true');show(2);}
+  else if(b.dataset.what){ans.what=b.dataset.what;b.setAttribute('aria-pressed','true');show(3);}
+  else if(b.dataset.when){ans.when=b.dataset.when;b.setAttribute('aria-pressed','true');result();}});
+ show(1);}
+var imp=document.querySelector('.px3-impact');
+if(imp){var txt={'10':'\u00a310 could help cover travel for a volunteer visitor.','25':'\u00a325 could help run a drop-in group session.','50':'\u00a350 could help train a new bereavement supporter.'};
+ imp.addEventListener('click',function(e){var b=e.target.closest('[data-amount]');if(!b)return;
+  imp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  imp.querySelector('p').textContent=txt[b.dataset.amount]+' Every gift keeps support free.';});}
+// Feelings chips: gentle interactive response
+var feel=document.querySelector('.px3-feelings'),feelOut=document.getElementById('pxFeelingOut');
+if(feel&&feelOut){var msgs={sad:'Feeling sad is okay. Lots of children feel sad when someone dies. You can cry, cuddle someone, or just be quiet \u2014 whatever helps.',
+ cross:'Feeling cross is okay too. It does not make you a bad person. Stomping, scribbling, or telling a grown-up can help the cross feeling get smaller.',
+ muddled:'Feeling muddled is very normal. You can ask the same question lots of times \u2014 grown-ups do not mind.',
+ okay:'Feeling okay today is okay as well. It does not mean you have forgotten the person. Feelings can change, and that is normal.'};
+ feel.addEventListener('click',function(e){var b=e.target.closest('[data-feeling]');if(!b)return;
+  feel.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  feelOut.textContent=msgs[b.dataset.feeling];feelOut.hidden=false;});}
+// Tab open preselects form category
+var tabMap={me:'Seeking help for myself',child:'Seeking help for a child',refer:'Referring someone',involved:'Interested in volunteering'};
+document.querySelectorAll('[data-journey]').forEach(function(t){t.addEventListener('click',function(){
+ var v=tabMap[t.dataset.journey],sel=document.getElementById('pxWho');if(v&&sel)sel.value=v;});});
 document.addEventListener('click',function(e){if(e.target.closest('[data-textsize]'))document.body.classList.toggle('px-bigtext');
-var c=e.target.closest('[data-contrast]');if(c){var on=document.body.classList.toggle('px-contrast');c.setAttribute('aria-pressed',on);}});})();
+var c=e.target.closest('[data-contrast]');if(c){var on=document.body.classList.toggle('px-contrast');c.setAttribute('aria-pressed',on);}});
+});})();

@@ -697,3 +697,24 @@ body.px-bigtext .possible-home{font-size:118%}body.px-contrast .possible-home{ba
 .px3-steps li{margin:.5rem 0;line-height:1.55}
 .px3-impact p{font-weight:600;color:#2c1a52}
 @media(max-width:700px){.px3-step button{width:100%;text-align:left}}
+
+/* v19 PC review fixes */
+html[data-design="possible"]{scroll-padding-top:150px}
+html[data-design="possible"] section[id],html[data-design="possible"] .px2-main,html[data-design="possible"] .px2-contact{scroll-margin-top:150px}
+.px3-progress{font-size:.9rem;font-weight:700;color:#4a4266;margin:.2rem 0 .6rem;letter-spacing:.04em;text-transform:uppercase}
+.px3-step button[aria-pressed="true"]{background:#2c1a52;color:#fff}
+.px3-feelings button{background:#fff;border:2px solid #e8c98a;border-radius:999px;padding:.6rem 1.1rem;font-weight:700;font:inherit;cursor:pointer;min-height:48px;color:#4a2f00}
+.px3-feelings button:hover{border-color:#b45309}
+.px3-feelings button[aria-pressed="true"]{background:#fdf3e3;border-color:#b45309;box-shadow:0 4px 14px rgba(180,83,9,.18)}
+.px3-feeling-out{background:#fff;border:2px solid #f3dfba;border-radius:16px;padding:1rem 1.2rem;line-height:1.6}
+/* strengthen small muted text in Possible */
+html[data-design="possible"] .small,html[data-design="possible"] .px2-listen,html[data-design="possible"] .px2-stats li,html[data-design="possible"] .px2-quote span{color:#453d63;font-size:.95rem}
+html[data-design="possible"] footer{color:#e6dcfb}
+html[data-design="possible"] footer .footlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.2rem 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.22)}
+html[data-design="possible"] footer .footlinks a{font-size:.85rem;letter-spacing:.08em;font-weight:700;text-decoration:none}
+html[data-design="possible"] footer .footlinks a:hover{text-decoration:underline}
+html[data-design="possible"] footer p{margin:.35rem 0}
+/* balance contact: equal columns, quote fills left */
+.px2-contact{align-items:stretch}
+.px2-contact>div{display:flex;flex-direction:column}
+.px2-contact .px2-quote{margin-top:auto;padding-top:1.4rem}
