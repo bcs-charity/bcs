@@ -13,6 +13,8 @@
   }
   var current = initial();
   document.documentElement.setAttribute('data-design', current);
+  // ?design= is authoritative: sync storage so no stale variant can win later.
+  try { localStorage.setItem('bcs-design', current); } catch (e) {}
 
   function apply(d, push) {
     if (!valid(d)) return;
@@ -63,3 +65,35 @@
 })();
 // Rotating testimonial quote (production behaviour)
 (function(){var q=["“You will be listened to without judgement.”","“You do not need the right words. We are here to listen.”","“Support for as long as you need it.”","“I did not need advice, I needed someone to sit beside me.”","“Some days I just needed a gentle voice at the end of the phone.”"],i=0;setInterval(function(){var el=document.getElementById('bcQuote');if(!el)return;el.style.opacity='0';setTimeout(function(){i=(i+1)%q.length;el.textContent=q[i];el.style.opacity='1';},650);},5200);})();
+// Auto-fit hero H1 to viewport (mirrors production GoDaddy WideInset JS).
+// Fixed vw sizing clipped on real Chrome where Abril Fatface actually
+// loads (wider than headless fallback) / Windows display scaling shrinks
+// the CSS viewport. Measure rendered text and scale font to fit with
+// ~44px margins each side at desktop, whatever font/viewport is real.
+(function () {
+  function fit() {
+    var h = document.querySelector('.prod-hero h1');
+    if (!h) return;
+    if (document.documentElement.getAttribute('data-design') !== 'original' || innerWidth <= 700) {
+      h.style.fontSize = ''; return;
+    }
+    h.style.fontSize = ''; // reset to CSS base before measuring
+    var target = Math.min(innerWidth - 88, 1832);
+    for (var i = 0; i < 4; i++) {
+      var range = document.createRange();
+      range.selectNodeContents(h);
+      var w = range.getBoundingClientRect().width;
+      if (!w || Math.abs(w - target) < 2) break;
+      var fs = parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = (fs * target / w) + 'px';
+    }
+  }
+  function run() { fit(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  addEventListener('load', run);
+  addEventListener('resize', run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  // Re-fit when design variant is switched
+  new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-design'] });
+})();
