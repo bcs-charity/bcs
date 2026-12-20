@@ -237,3 +237,31 @@ html[data-design="original"] .pbtn{background:#1f7a5c;padding:10px 22px}
 html[data-design="original"] .wide-btn{max-width:640px}
 html[data-design="original"] h1,html[data-design="original"] h2,html[data-design="original"] h3{color:#159a6c}
 html[data-design="original"] .prod-hero h1{color:#0da678}
+
+/* ===== ORIGINAL v5: production scale/colour/panels ===== */
+html[data-design="original"] .prod-hero{padding-left:0;padding-right:0}
+html[data-design="original"] .hero-img{width:96vw;max-width:1843px;height:auto;aspect-ratio:1843/1217;object-fit:cover;margin:0 auto}
+html[data-design="original"] .huge{font-size:clamp(1.7rem,2.1vw,2.5rem);color:#5a8f3e}
+html[data-design="original"] .huge-sm{font-size:clamp(1.4rem,1.7vw,2rem);color:#5a8f3e}
+html[data-design="original"] h2,html[data-design="original"] h3{color:#5a8f3e}
+html[data-design="original"] .prod-hero h1{color:#00b36b}
+html[data-design="original"] .big-img{width:min(925px,94vw);aspect-ratio:925/520;object-fit:cover;object-position:center 38%}
+html[data-design="original"] .bridge-img{aspect-ratio:925/620;object-position:center}
+html[data-design="original"] .support-row{background:#f2f2f2;padding:1.6rem;max-width:1160px}
+html[data-design="original"] .support-row img{width:min(605px,100%);aspect-ratio:600/300;object-fit:cover}
+html[data-design="original"] header{height:150px;border-bottom:0;box-shadow:none;align-items:center;padding-top:.4rem}
+html[data-design="original"] .logo img{width:300px;height:122px;object-fit:contain;object-position:left center}
+html[data-design="original"] header.shrunk{height:92px}
+html[data-design="original"] header.shrunk .logo img{width:190px;height:78px}
+html[data-design="original"] .outline-box,html[data-design="original"] .stat-card,html[data-design="original"] .pale-box{border:1px solid #cfe3cf;border-radius:8px}
+html[data-design="original"] .panel,html[data-design="original"] .stat-card{font-family:'Open Sans',Cabin,sans-serif;font-size:14px;text-align:center}
+html[data-design="original"] .panel p{font-size:14px}
+html[data-design="original"] .line-icon{width:26px;height:26px;color:#6aa84f}
+html[data-design="original"] .other-support{text-align:center}
+html[data-design="original"] .other-support .times{list-style:none;padding:0;text-align:center}
+html[data-design="original"] .other-support .helplines a{color:#4e9a3d;font-weight:700}
+html[data-design="original"] .dropin-panel{max-width:870px}
+html[data-design="original"] .pbtn{background:#6aa84f;padding:9px 18px;font-size:14px}
+html[data-design="original"] .wide-btn{max-width:560px}
+html[data-design="original"] .reading strong{color:#4e9a3d;text-decoration:underline;font-size:15px}
+@media(max-width:900px){html[data-design="original"] header{height:96px}html[data-design="original"] .logo img{width:190px;height:78px}}
