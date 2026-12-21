@@ -793,3 +793,15 @@ html[data-design="possible"] body{font-size:17px;line-height:1.68}
 /* v23 original replacement hero framing */
 html[data-design="original"] .hero-img{object-position:72% 78%!important}
 .imp2-hero img{object-position:72% 70%}
+
+/* v25 mobile garble fix: px-bottombar is a <nav>, generic/Possible header-nav
+   rules were turning it into an absolute column panel over page content. */
+nav.px-bottombar{margin:0}
+@media(max-width:900px){
+ nav.px-bottombar{display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;background:rgba(44,26,82,.97)!important;border:0!important;border-radius:0!important;box-shadow:0 -6px 24px rgba(44,26,82,.25)!important;padding:.55rem .3rem calc(.55rem + env(safe-area-inset-bottom))!important;z-index:150}
+ nav.px-bottombar a,nav.px-bottombar button{width:auto!important;color:#fff!important;padding:.45rem .5rem!important;font-size:.85rem!important;justify-content:center!important}
+ html[data-design="possible"] nav.px-bottombar a.px-nav-donate{margin:0!important;background:none!important;box-shadow:none!important}
+ .px2-actions{flex-wrap:wrap;gap:.9rem 1.2rem}
+ .px2-stats{gap:1.1rem 1rem}
+ .px2-stats li{min-width:0}
+}

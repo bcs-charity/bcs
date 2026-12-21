@@ -24,9 +24,15 @@
     'border-radius:50%;border:1px solid #7a5b00;background:#f2b705;color:#231a00;font-size:12px;line-height:1;' +
     'cursor:pointer;vertical-align:middle;flex:none;z-index:5}.bcs-pencil:hover{background:#ffd23e}' +
     '.bcs-edited{outline:2px dashed #f2b705!important;outline-offset:2px}' +
-    '#bcs-toolbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;background:#1e3a5f;' +
-    'color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;' +
-    'justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.4 system-ui,sans-serif;max-width:96vw}' +
+    '#bcs-toolbar{position:fixed;right:14px;bottom:76px;z-index:99999;background:#1e3a5f;' +
+    'color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;' +
+    'justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.4 system-ui,sans-serif;max-width:min(420px,94vw)}' +
+    '#bcs-toolbar.bcs-collapsed{padding:0;background:none;box-shadow:none}' +
+    '#bcs-toolbar .bcs-pill{display:inline-flex;align-items:center;gap:7px;background:#1e3a5f;color:#fff!important;' +
+    'border-radius:999px;padding:11px 16px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-weight:700}' +
+    '#bcs-toolbar .bcs-dot{width:9px;height:9px;border-radius:50%;background:#f2b705;flex:none}' +
+    '#bcs-toolbar .bcs-dot.on{background:#35d07f}' +
+    '#bcs-toolbar .bcs-badge{background:#f2b705;color:#231a00;border-radius:999px;padding:1px 8px;font-size:12px}' +
     '#bcs-toolbar button{background:#fff;color:#1e3a5f;border:0;border-radius:9px;padding:8px 13px;font-weight:600;cursor:pointer}' +
     '#bcs-toolbar button:disabled{opacity:.45;cursor:default}' +
     '#bcs-toolbar .bcs-publish{background:#f2b705;color:#231a00}' +
@@ -59,8 +65,19 @@
   bar.id = 'bcs-toolbar'; bar.className = 'bcs-inline-ui';
   document.body.appendChild(bar);
 
+  var expanded = sessionStorage.getItem('bcs-toolbar-open') === '1';
   function renderBar(msg) {
     var info = tokenInfo(), n = draftCount();
+    bar.classList.toggle('bcs-collapsed', !expanded);
+    if (!expanded) {
+      bar.innerHTML = '<button class="bcs-pill" id="bcs-expand" aria-expanded="false" aria-label="Open edit menu">' +
+        '<span class="bcs-dot' + (info ? ' on' : '') + '"></span>✏️ Edit' +
+        (n ? '<span class="bcs-badge">' + n + '</span>' : '') + '</button>';
+      bar.querySelector('#bcs-expand').onclick = function () {
+        expanded = true; sessionStorage.setItem('bcs-toolbar-open', '1'); renderBar(msg);
+      };
+      return;
+    }
     bar.innerHTML = '<strong>✏️ Edit mode</strong>' +
       (info ? '<span>' + info.email + '</span>' : '<span id="bcs-signin"></span>') +
       '<span>' + (msg || (n ? n + ' unpublished change' + (n > 1 ? 's' : '') : 'Tap a pencil to edit')) + '</span>' +
@@ -68,12 +85,16 @@
       '<button id="bcs-undo"' + (sessionStorage.getItem('bcs-inline-prev') && info ? '' : ' disabled') + '>Undo publish</button>' +
       '<button id="bcs-discard"' + (n ? '' : ' disabled') + '>Discard</button>' +
       '<a href="' + base + 'admin/" style="color:#ffd23e;font-weight:600">Admin</a>' +
-      '<button id="bcs-exit">Exit</button>';
+      '<button id="bcs-exit">Exit</button>' +
+      '<button id="bcs-collapse" aria-expanded="true" aria-label="Collapse edit menu">▾</button>';
     if (!info) loadGis();
     bar.querySelector('#bcs-pub').onclick = publish;
     bar.querySelector('#bcs-undo').onclick = undo;
     bar.querySelector('#bcs-discard').onclick = function () {
       localStorage.removeItem('bcs-inline-draft'); location.reload();
+    };
+    bar.querySelector('#bcs-collapse').onclick = function () {
+      expanded = false; sessionStorage.removeItem('bcs-toolbar-open'); renderBar();
     };
     bar.querySelector('#bcs-exit').onclick = function () {
       localStorage.removeItem('bcs-edit-mode');
@@ -139,7 +160,7 @@
       else { o.t = v; el.textContent = v; }
       if (isLink) { o.href = modal.querySelector('#bcs-href').value.trim(); el.href = o.href; }
       var d = draft(); d[page] = d[page] || {}; d[page][key] = o; saveDraft(d);
-      el.classList.add('bcs-edited'); close(); renderBar('Saved as draft — Publish when ready');
+      el.classList.add('bcs-edited'); close(); expanded=true;renderBar('Saved as draft — Publish when ready');
     };
   }
 
