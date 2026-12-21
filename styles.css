@@ -789,3 +789,7 @@ html[data-design="possible"] body{font-size:17px;line-height:1.68}
  .px2-tabs button{flex:1 1 auto;padding:.7rem .8rem}
 }
 @media(prefers-reduced-motion:reduce){html[data-design="possible"] *,html[data-design="possible"] *::before,html[data-design="possible"] *::after{transition:none!important}}
+
+/* v23 original replacement hero framing */
+html[data-design="original"] .hero-img{object-position:72% 78%!important}
+.imp2-hero img{object-position:72% 70%}
