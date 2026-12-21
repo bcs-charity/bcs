@@ -6,7 +6,10 @@
    ID token server-side) or by GitHub itself when a personal token is used. */
 (function () {
   'use strict';
-  var cfg = window.BCS_CMS_CONFIG;
+  var cfg = window.BCS_CMS_CONFIG || {};
+  if (!cfg.brokerUrl) cfg.brokerUrl = 'https://bcs-cms.jlscott-uk.workers.dev';
+  if (!cfg.allowlist) cfg.allowlist = ['davescott121@gmail.com','jlscott.uk@gmail.com'];
+  cfg.repo = cfg.repo || 'frekland/bcs'; cfg.branch = cfg.branch || 'main'; cfg.contentPath = cfg.contentPath || 'content/site.json';
   var state = { user: null, idToken: null, live: null, draft: null, sha: null };
   var $ = function (id) { return document.getElementById(id); };
   function status(msg, ok) { var s = $('status'); s.textContent = msg; s.className = 'status ' + (ok ? 'ok' : 'bad'); }
@@ -103,7 +106,7 @@
         field('Text', 'seasonal.text', { area: true }) +
         field('Starts', 'seasonal.start', { type: 'date' }) +
         field('Ends', 'seasonal.end', { type: 'date' }) +
-        '<p class="note">Shown automatically between these dates, then hidden again.</p></fieldset>' +
+        '<p class="note" id="seasonalNote"></p></fieldset>' +
       '<fieldset><legend>Opening hours</legend>' +
         field('Hours', 'hours.label') + field('Note', 'hours.note') + '</fieldset>' +
       '<fieldset><legend>Contact details</legend>' +
@@ -166,7 +169,11 @@
 
   /* ---------- preview ---------- */
   var showingAfter = true;
+  function seasonalActive(c){ if(!c||!c.seasonal||!c.seasonal.enabled) return false; var t=new Date().toISOString().slice(0,10); return (!c.seasonal.start||t>=c.seasonal.start)&&(!c.seasonal.end||t<=c.seasonal.end); }
   function preview(after) {
+    var c = after ? state.draft : state.live;
+    var note = $('seasonalNote'); if (note) note.textContent = seasonalActive(c) ? 'Christmas/seasonal message is in its dates, so it overrides the announcement bar in the preview and on the live site.' : 'Outside its dates, so the announcement bar shows instead.';
+    var bar = $('previewNote'); if (bar) bar.textContent = seasonalActive(c) ? 'Preview: Christmas/seasonal message overriding announcement bar' : '';
     showingAfter = after;
     $('showAfter').className = after ? 'on' : '';
     $('showBefore').className = after ? '' : 'on';

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bereavement Care — Website editor</title>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--ink:#2c1a52;--amber:#b97a0c;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e}
@@ -86,9 +86,9 @@ details.advanced summary{font-weight:700;color:var(--ink);cursor:pointer;padding
       <button id="showAfter" class="on" type="button">After (your changes)</button>
       <button id="showBefore" type="button">Before (live now)</button>
       <span class="note">Changed areas are outlined in yellow.</span>
-    </div>
+    <span id="previewNote" class="note"></span></div>
     <iframe id="preview" title="Website preview" src="../index.html?design=possible"></iframe>
   </div>
 </main>
-<script src="admin.js"></script>
+<script src="admin.js?v=2"></script>
 </body></html>
