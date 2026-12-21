@@ -75,5 +75,12 @@
       "label": "Contact",
       "visible": true
     }
-  ]
+  ],
+  "inline": {
+    "index.html": {
+      "div:5/section:0/div:0/p:2": {
+        "h": "Compassionate support for grief — bereaved adults, children and young people, for as long as you need it. No fees. No time limit. [inline-edit test]"
+      }
+    }
+  }
 }
