@@ -51,7 +51,7 @@
       body: JSON.stringify({ idToken: token, path: path, content: content, message: message })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || ('Publish failed (' + r.status + ')'));
+        if (!r.ok) throw new Error((j.error || 'Publish failed') + ' [worker ' + r.status + ']');
         return j;
       });
     });
