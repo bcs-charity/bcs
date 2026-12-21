@@ -805,3 +805,12 @@ nav.px-bottombar{margin:0}
  .px2-stats{gap:1.1rem 1rem}
  .px2-stats li{min-width:0}
 }
+
+/* Live-site sync 21 Dec 2026: Original-only additions from current public site */
+html[data-design="improved"] .orig-only,html[data-design="possible"] .orig-only{display:none}
+.live-update .wrap{max-width:900px}
+.live-update h2,.live-content h2{margin:1.6rem 0 .6rem}
+.live-update p,.live-content p{line-height:1.65;margin:.55rem 0}
+.live-img{margin:1rem 0}.live-img img{max-width:100%;height:auto;border-radius:12px}
+.live-embed{background:#fff;border:1px solid #d8e6dc;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}
+html[data-design="original"] .announce a#rotmsg{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -60,7 +60,7 @@
     // Announcement bar: seasonal message wins while in its date range.
     var msg = document.getElementById('rotmsg');
     if (msg) {
-      if (inSeason(c.seasonal)) msg.textContent = c.seasonal.title + ' — ' + c.seasonal.text;
+      if (inSeason(c.seasonal)) msg.textContent = c.seasonal.text ? c.seasonal.title + ' — ' + c.seasonal.text : c.seasonal.title;
       else if (c.announcement && c.announcement.enabled) msg.textContent = c.announcement.text;
     }
     if (c.hours) { setText('[data-cms="hours-label"]', c.hours.label); setText('[data-cms="hours-note"]', c.hours.note); }

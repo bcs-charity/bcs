@@ -59,7 +59,7 @@
 })();
 // Announcement rotation with colour slides + sticky header shrink (production behaviour)
 (function(){
-  var msgs=[['Free, confidential bereavement support in Harrow and Hillingdon','#3db54a'],['Office open Monday, Wednesday and Thursday, 9am to 3pm','#ffbe00'],['Support for grieving children, young people and adults','#7ed3a6'],['Support for as long as you need it — no time limit','#a8d8ea']],i=0;
+  var msgs=[['🎄 Getting Through Christmas When Someone Is Missing. Listen here (8:17) ▶▶','#3db54a']],i=0;
   function tick(){var a=document.getElementById('announce'),m=document.getElementById('rotmsg');if(!a||!m)return;if(document.documentElement.getAttribute('data-design')!=='original')return;i=(i+1)%msgs.length;m.textContent=msgs[i][0];if(document.documentElement.getAttribute('data-design')==='original')a.style.background=msgs[i][1];}
   setInterval(tick,4000);
   addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});
