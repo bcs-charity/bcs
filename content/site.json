@@ -1,0 +1,79 @@
+{
+  "announcement": {
+    "text": "Free, confidential bereavement support in Harrow and Hillingdon",
+    "enabled": true
+  },
+  "seasonal": {
+    "title": "Grief at Christmas",
+    "text": "Christmas can be a hard time when someone you love has died. Our Christmas opening times and other support are on the homepage.",
+    "start": "2026-12-01",
+    "end": "2027-01-05",
+    "enabled": true
+  },
+  "hours": {
+    "label": "Monday, Wednesday and Thursday, 9am to 3pm",
+    "note": "Seasonal hours override normal hours where shown."
+  },
+  "contact": {
+    "phone": "020 8427 5720",
+    "email": "Admin@bereavementcareandsupport.co.uk",
+    "address": "The Lodge, 64 Pinner Road, Harrow HA1 4HZ"
+  },
+  "groups": [
+    {
+      "name": "Drop-in support group",
+      "when": "Call us for current dates and times",
+      "where": "The Lodge, Harrow",
+      "description": "A friendly, informal group for anyone who has been bereaved. Please call before travelling, as dates change over holidays."
+    }
+  ],
+  "events": [
+    {
+      "name": "Bereavement support training",
+      "when": "See the Training page for current course dates",
+      "where": "Harrow",
+      "description": "Training for people who support bereaved adults and children."
+    }
+  ],
+  "trustees": [],
+  "longText": {
+    "about": "Bereavement Care has supported people in Harrow and Hillingdon since 1981, offering free, confidential help to anyone who has been bereaved."
+  },
+  "sections": [
+    {
+      "id": "imp2-help",
+      "label": "How we can help",
+      "visible": true
+    },
+    {
+      "id": "imp2-xmas",
+      "label": "Christmas",
+      "visible": true
+    },
+    {
+      "id": "imp2-whatson",
+      "label": "Groups and events",
+      "visible": true
+    },
+    {
+      "id": "imp2-child",
+      "label": "Children and young people",
+      "visible": true
+    },
+    {
+      "id": "imp2-about",
+      "label": "About us",
+      "visible": true
+    },
+    {
+      "id": "imp2-join",
+      "label": "Join us",
+      "visible": true
+    },
+    {
+      "id": "imp2-contact",
+      "label": "Contact",
+      "visible": true
+    }
+  ]
+}

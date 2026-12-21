@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bereavement Care — Website editor</title>
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--ink:#2c1a52;--amber:#b97a0c;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#241b33}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header .who{margin-left:auto;font-size:14px}
+main{display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:0;height:calc(100vh - 58px)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#previewWrap{height:70vh}}
+#editor{overflow:auto;padding:18px;border-right:1px solid var(--line)}
+#previewWrap{display:flex;flex-direction:column}
+#previewBar{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+iframe{flex:1;border:0;width:100%}
+fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 16px;padding:14px}
+legend{font-weight:700;color:var(--ink);padding:0 6px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #cbbfa5;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:74px}
+button{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 16px;cursor:pointer;min-height:44px}
+button.primary{background:var(--ink);color:#fff}button.amber{background:#f2b705;border-color:#f2b705;color:#241b33}
+button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--ink);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border:1px dashed #cbbfa5;border-radius:10px;padding:10px;margin:10px 0}
+.note{font-size:13px;color:#5b4d75}.status{font-size:14px;margin:10px 0}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+details.advanced{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;background:#fff;margin-bottom:16px}
+details.advanced summary{font-weight:700;color:var(--ink);cursor:pointer;padding:10px 0}
+.secRow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.secRow span{flex:1}.secRow button{padding:4px 10px;min-height:36px}
+#gate{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+</style></head>
+<body>
+<header><h1>Bereavement Care — Website editor</h1><span class="who" id="who"></span></header>
+
+<div id="gate">
+  <h2>Sign in to edit the website</h2>
+  <p>Only the two authorised editors can make changes. Sign in with Google to continue.</p>
+  <div id="gsi"></div>
+  <p class="note" id="gateNote"></p>
+  <p class="status bad" id="gateError"></p>
+</div>
+
+<main id="app" hidden>
+  <div id="editor">
+    <p class="note">Edit the words below, check the preview on the right, then press <strong>Publish</strong>. Nothing changes on the live website until you publish, and every publish can be undone.</p>
+    <div id="form"></div>
+
+    <details class="advanced">
+      <summary>Advanced — pages and sections</summary>
+      <p class="note">For bigger changes. Everyday editing above is all you normally need.</p>
+      <fieldset><legend>Homepage sections</legend><div id="sections"></div></fieldset>
+      <fieldset><legend>Longer text</legend>
+        <label for="aboutText">About Bereavement Care (short version)</label>
+        <textarea id="aboutText"></textarea>
+      </fieldset>
+      <fieldset><legend>Add a new page</legend>
+        <label for="pageTitle">Page title</label><input id="pageTitle" placeholder="e.g. Coffee Morning">
+        <label for="pageBody">Page text (one paragraph per line)</label><textarea id="pageBody"></textarea>
+        <p class="row"><button id="addPage" type="button">Create page</button></p>
+        <p class="note">The new page is created from the standard template. Ask for it to be added to the menu if needed.</p>
+      </fieldset>
+    </details>
+
+    <fieldset><legend>Publishing</legend>
+      <div id="tokenBox">
+        <label for="ghToken">Your GitHub token (only needed until the secure publishing service is switched on)</label>
+        <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        <p class="note">Kept only in this browser tab, never saved to the website. Use a fine-grained token for the <em>bcs</em> repository only, Contents read/write.</p>
+      </div>
+      <p class="row">
+        <button class="amber" id="publish" type="button">Publish changes</button>
+        <button id="undo" type="button">Undo last publish</button>
+      </p>
+      <p class="status" id="status"></p>
+      <div id="history" class="note"></div>
+    </fieldset>
+  </div>
+
+  <div id="previewWrap">
+    <div id="previewBar">
+      <strong>Preview</strong>
+      <button id="showAfter" class="on" type="button">After (your changes)</button>
+      <button id="showBefore" type="button">Before (live now)</button>
+      <span class="note">Changed areas are outlined in yellow.</span>
+    </div>
+    <iframe id="preview" title="Website preview" src="../index.html?design=possible"></iframe>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body></html>
