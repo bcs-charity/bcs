@@ -5,8 +5,8 @@
      holds the GitHub token server-side). Until both are set, the admin runs
      in local preview mode and publishing needs a personal GitHub token. */
 window.BCS_CMS_CONFIG = {
-  googleClientId: '',
-  brokerUrl: '',
+  googleClientId: '117004760545-hpcplqb02eguic24j1v86sohhlvag5j5.apps.googleusercontent.com',
+  brokerUrl: 'https://bcs-cms.jlscott-uk.workers.dev',
   allowlist: ['davescott121@gmail.com', 'jlscott.uk@gmail.com'],
   repo: 'frekland/bcs',
   branch: 'main',
