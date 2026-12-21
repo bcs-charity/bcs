@@ -22,6 +22,40 @@
     try { return JSON.parse(unb64(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); }
     catch (e) { return null; }
   }
+  function validToken(t) {
+    if (!t) return null;
+    var c = decodeJwt(t);
+    if (!c || !c.email) return null;
+    if (c.exp && c.exp * 1000 < Date.now() + 30000) return null;
+    if (cfg.allowlist.indexOf(c.email.toLowerCase()) === -1) return null;
+    return c;
+  }
+  function currentIdToken() {
+    if (validToken(state.idToken)) return state.idToken;
+    var stored = null;
+    try { stored = sessionStorage.getItem('bcs-id-token'); } catch (e) {}
+    var claims = validToken(stored);
+    if (claims) { state.idToken = stored; state.user = claims.email; return stored; }
+    state.idToken = null;
+    try { sessionStorage.removeItem('bcs-id-token'); } catch (e) {}
+    return null;
+  }
+  function brokerPublish(path, content, message) {
+    var token = currentIdToken();
+    if (!token) return Promise.reject(new Error('Sign in with Google first (your sign-in may have expired).'));
+    var url = cfg.brokerUrl.replace(/\/+$/, '');
+    if (!/\/publish$/.test(url)) url += '/publish';
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ idToken: token, path: path, content: content, message: message })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('Publish failed (' + r.status + ')'));
+        return j;
+      });
+    });
+  }
   function onGoogle(resp) {
     var claims = decodeJwt(resp.credential);
     if (!claims || !claims.email) { $('gateError').textContent = 'Sign-in failed. Please try again.'; return; }
@@ -30,6 +64,7 @@
       return;
     }
     state.user = claims.email; state.idToken = resp.credential;
+    try { sessionStorage.setItem('bcs-id-token', resp.credential); } catch (e) {}
     enter();
   }
   function enter() {
@@ -39,6 +74,7 @@
     load();
   }
   window.addEventListener('load', function () {
+    if (currentIdToken()) { enter(); return; }
     if (cfg.googleClientId && window.google && google.accounts) {
       google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: onGoogle });
       google.accounts.id.renderButton($('gsi'), { theme: 'outline', size: 'large', text: 'signin_with' });
@@ -191,13 +227,7 @@
   /* ---------- publish / undo / history ---------- */
   function publishContent(content, message) {
     var body = JSON.stringify(content, null, 2) + '\n';
-    if (cfg.brokerUrl) {
-      if (!state.idToken) return Promise.reject(new Error('Sign in with Google first.'));
-      return fetch(cfg.brokerUrl, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken: state.idToken, path: cfg.contentPath, content: body, message: message })
-      }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Publish failed'); return j; }); });
-    }
+    if (cfg.brokerUrl) return brokerPublish(cfg.contentPath, body, message);
     var tok = $('ghToken').value.trim() || sessionStorage.getItem('bcs-gh-token');
     if (!tok) return Promise.reject(new Error('Paste your GitHub token first (or switch on the secure publishing service).'));
     sessionStorage.setItem('bcs-gh-token', tok);
@@ -254,10 +284,8 @@
       '<script src="content.js"><\/script></body></html>\n';
     var done = function () { status('Page created: ' + slug + '.html — live within a minute or two.', true); };
     if (cfg.brokerUrl) {
-      fetch(cfg.brokerUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken: state.idToken, path: slug + '.html', content: html, message: 'CMS new page: ' + title }) })
-        .then(function (r) { if (!r.ok) throw new Error('Create failed'); done(); })
-        .catch(function (e) { status(e.message, false); });
+      brokerPublish(slug + '.html', html, 'CMS new page: ' + title)
+        .then(done).catch(function (e) { status(e.message, false); });
     } else {
       var tok = $('ghToken').value.trim() || sessionStorage.getItem('bcs-gh-token');
       if (!tok) { status('Paste your GitHub token first.', false); return; }
