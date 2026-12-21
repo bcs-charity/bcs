@@ -3,92 +3,129 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bereavement Care — Website editor</title>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--ink:#2c1a52;--amber:#b97a0c;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#241b33}
-header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+:root{--ink:#2c1a52;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#241b33;font-size:17px}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header h1{font-size:20px;margin:0}header .who{margin-left:auto;font-size:14px}
-main{display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:0;height:calc(100vh - 58px)}
+button{font:inherit;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 18px;cursor:pointer;min-height:48px}
+button.primary{background:var(--ink);color:#fff}button.amber{background:#f2b705;border-color:#f2b705;color:#241b33}
+button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--ink);color:#fff}
+header button{min-height:40px;padding:6px 14px;border-color:#fff}
+#gate{max-width:560px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;text-align:center}
+#gate h2{font-size:28px;color:var(--ink);margin:0 0 10px}#gsi{display:flex;justify-content:center;margin:22px 0}
+.note{font-size:15px;color:#5b4d75}.status{font-size:16px;margin:10px 0;min-height:1.2em}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+#home{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+#greeting{font-size:32px;color:var(--ink);margin:6px 0 4px}
+.lead{font-size:18px;margin:0 0 24px}
+.card{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px;text-decoration:none;color:inherit}
+.card h3{margin:0 0 6px;font-size:22px;color:var(--ink)}.card p{margin:0;color:#5b4d75;font-size:16px;line-height:1.45}
+.card.hero{background:var(--ink);border-color:var(--ink);padding:28px}
+.card.hero h3{color:#fff;font-size:27px}.card.hero p{color:#e9e2f5;font-size:17px}
+.card.hero .go{display:inline-block;margin-top:16px;background:#f2b705;color:#241b33;font-weight:700;border-radius:999px;padding:12px 22px;font-size:18px}
+button.card{cursor:pointer}button.card:hover,a.card:hover{border-color:var(--ink)}
+.histRow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+main{display:grid;grid-template-columns:minmax(340px,520px) 1fr;height:calc(100vh - 62px)}
 @media(max-width:900px){main{grid-template-columns:1fr;height:auto}#previewWrap{height:70vh}}
 #editor{overflow:auto;padding:18px;border-right:1px solid var(--line)}
-#previewWrap{display:flex;flex-direction:column}
-#previewBar{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#previewWrap{display:flex;flex-direction:column}#previewBar{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 iframe{flex:1;border:0;width:100%}
 fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 16px;padding:14px}
 legend{font-weight:700;color:var(--ink);padding:0 6px}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-input,textarea,select{width:100%;padding:10px;border:1px solid #cbbfa5;border-radius:9px;font:inherit;background:#fff}
-textarea{min-height:74px}
-button{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 16px;cursor:pointer;min-height:44px}
-button.primary{background:var(--ink);color:#fff}button.amber{background:#f2b705;border-color:#f2b705;color:#241b33}
-button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--ink);color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid #cbbfa5;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:74px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .item{border:1px dashed #cbbfa5;border-radius:10px;padding:10px;margin:10px 0}
-.note{font-size:13px;color:#5b4d75}.status{font-size:14px;margin:10px 0}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
-details.advanced{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;background:#fff;margin-bottom:16px}
-details.advanced summary{font-weight:700;color:var(--ink);cursor:pointer;padding:10px 0}
 .secRow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .secRow span{flex:1}.secRow button{padding:4px 10px;min-height:36px}
-#gate{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.publishBar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:14px 0 4px}
+.publishBar .amber{font-size:18px;padding:12px 26px}
 </style></head>
 <body>
-<header><h1>Bereavement Care — Website editor</h1><span class="who" id="who"></span></header>
+<header><h1>Bereavement Care — Website editor</h1><span class="who" id="who"></span><button id="signOut" type="button" hidden>Sign out</button></header>
 
 <div id="gate">
-  <h2>Sign in to edit the website</h2>
-  <p>Only the two authorised editors can make changes. Sign in with Google to continue.</p>
+  <h2>Edit the website</h2>
+  <p>Sign in with Google to make changes.<br>Only Dave and Jon can sign in here.</p>
   <div id="gsi"></div>
   <p class="note" id="gateNote"></p>
   <p class="status bad" id="gateError"></p>
 </div>
 
-<main id="app" hidden>
-  <div id="editor">
-    <p class="note">Edit the words below, check the preview on the right, then press <strong>Publish</strong>. Nothing changes on the live website until you publish, and every publish can be undone.</p>
-    <div id="form"></div>
+<div id="app" hidden>
+  <section id="home">
+    <h2 id="greeting">Hello</h2>
+    <p class="lead">What would you like to do?</p>
 
-    <details class="advanced">
-      <summary>Advanced — pages and sections</summary>
-      <p class="note">For bigger changes. Everyday editing above is all you normally need.</p>
-      <fieldset><legend>Homepage sections</legend><div id="sections"></div></fieldset>
-      <fieldset><legend>Longer text</legend>
-        <label for="aboutText">About Bereavement Care (short version)</label>
-        <textarea id="aboutText"></textarea>
-      </fieldset>
-      <fieldset><legend>Add a new page</legend>
-        <label for="pageTitle">Page title</label><input id="pageTitle" placeholder="e.g. Coffee Morning">
-        <label for="pageBody">Page text (one paragraph per line)</label><textarea id="pageBody"></textarea>
-        <p class="row"><button id="addPage" type="button">Create page</button></p>
-        <p class="note">The new page is created from the standard template. Ask for it to be added to the menu if needed.</p>
-      </fieldset>
-    </details>
+    <a class="card hero" href="../index.html?edit=1">
+      <h3>✏️ Edit the website in place</h3>
+      <p>Browse the real pages as visitors see them. Tap a yellow pencil next to anything you want to change, type the new words, then press Publish.</p>
+      <span class="go">Start editing →</span>
+    </a>
 
-    <fieldset><legend>Publishing</legend>
-      <div id="tokenBox">
-        <label for="ghToken">Your GitHub token (only needed until the secure publishing service is switched on)</label>
-        <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
-        <p class="note">Kept only in this browser tab, never saved to the website. Use a fine-grained token for the <em>bcs</em> repository only, Contents read/write.</p>
+    <button class="card" id="goEveryday" type="button">
+      <h3>Everyday changes</h3>
+      <p>Announcement, Christmas information, opening hours, contact details, groups, events and trustees — in simple forms, with a preview.</p>
+    </button>
+
+    <div class="card">
+      <h3>Recent changes</h3>
+      <div id="history"><p class="note">Loading…</p></div>
+      <p class="row" style="margin-top:14px"><button id="undo" type="button">Undo the last change</button></p>
+      <p class="status" id="statusHome"></p>
+    </div>
+
+    <button class="card" id="goAdvanced" type="button">
+      <h3>Advanced</h3>
+      <p>Bigger changes: homepage sections, longer text, and adding a new page. You rarely need this.</p>
+    </button>
+  </section>
+
+  <main id="workspace" hidden>
+    <div id="editor">
+      <p class="row"><button id="backHome" type="button">← Back</button>
+      <button id="tabEveryday" class="on" type="button">Everyday changes</button>
+      <button id="tabAdvanced" type="button">Advanced</button></p>
+
+      <div id="everydayPane">
+        <p class="note">Change the words below and check the preview. Nothing changes on the live website until you press <strong>Publish changes</strong>, and every publish can be undone.</p>
+        <div id="form"></div>
       </div>
-      <p class="row">
-        <button class="amber" id="publish" type="button">Publish changes</button>
-        <button id="undo" type="button">Undo last publish</button>
-      </p>
-      <p class="status" id="status"></p>
-      <div id="history" class="note"></div>
-    </fieldset>
-  </div>
 
-  <div id="previewWrap">
-    <div id="previewBar">
-      <strong>Preview</strong>
-      <button id="showAfter" class="on" type="button">After (your changes)</button>
-      <button id="showBefore" type="button">Before (live now)</button>
-      <span class="note">Changed areas are outlined in yellow.</span>
-    <span id="previewNote" class="note"></span></div>
-    <iframe id="preview" title="Website preview" src="../index.html?design=possible"></iframe>
-  </div>
-</main>
-<script src="admin.js?v=2"></script>
-<p style="text-align:center"><a href="../index.html?edit=1">✏️ Edit the website in place (pencil icons on the real pages)</a></p></body></html>
+      <div id="advancedPane" hidden>
+        <p class="note">For bigger changes. Everyday editing is all you normally need.</p>
+        <fieldset><legend>Homepage sections</legend><div id="sections"></div></fieldset>
+        <fieldset><legend>Longer text</legend>
+          <label for="aboutText">About Bereavement Care (short version)</label>
+          <textarea id="aboutText"></textarea>
+        </fieldset>
+        <fieldset><legend>Add a new page</legend>
+          <label for="pageTitle">Page title</label><input id="pageTitle" placeholder="e.g. Coffee Morning">
+          <label for="pageBody">Page text (one paragraph per line)</label><textarea id="pageBody"></textarea>
+          <p class="row"><button id="addPage" type="button">Create page</button></p>
+          <p class="note">The new page uses the standard design. Ask Jon if it needs adding to the menu.</p>
+        </fieldset>
+      </div>
+
+      <div class="publishBar">
+        <p class="row"><button class="amber" id="publish" type="button">Publish changes</button></p>
+        <p class="status" id="status"></p>
+      </div>
+    </div>
+
+    <div id="previewWrap">
+      <div id="previewBar">
+        <strong>Preview</strong>
+        <button id="showAfter" class="on" type="button">After (your changes)</button>
+        <button id="showBefore" type="button">Before (live now)</button>
+        <span class="note">Changed areas are outlined in yellow.</span>
+        <span id="previewNote" class="note"></span>
+      </div>
+      <iframe id="preview" title="Website preview" src="../index.html?design=possible"></iframe>
+    </div>
+  </main>
+</div>
+<script src="admin.js?v=3"></script>
+</body></html>

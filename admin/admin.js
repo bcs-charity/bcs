@@ -12,7 +12,9 @@
   cfg.repo = cfg.repo || 'frekland/bcs'; cfg.branch = cfg.branch || 'main'; cfg.contentPath = cfg.contentPath || 'content/site.json';
   var state = { user: null, idToken: null, live: null, draft: null, sha: null };
   var $ = function (id) { return document.getElementById(id); };
-  function status(msg, ok) { var s = $('status'); s.textContent = msg; s.className = 'status ' + (ok ? 'ok' : 'bad'); }
+  function status(msg, ok) { ['status','statusHome'].forEach(function(id){ var s=$(id); if(s){ s.textContent=msg; s.className='status '+(ok?'ok':'bad'); } }); }
+  function showView(name){ ['home','workspace'].forEach(function(v){ var el=$(v); if(el) el.hidden = v!==name; }); window.scrollTo(0,0); if(name==='workspace') preview(true); }
+  function showTab(name){ var adv=name==='advanced'; $('everydayPane').hidden=adv; $('advancedPane').hidden=!adv; $('tabEveryday').className=adv?'':'on'; $('tabAdvanced').className=adv?'on':''; preview(true); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
   function unb64(str) { return decodeURIComponent(escape(atob(str.replace(/\n/g, '')))); }
@@ -51,7 +53,7 @@
       body: JSON.stringify({ idToken: token, path: path, content: content, message: message })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error((j.error || 'Publish failed') + ' [worker ' + r.status + ']');
+        if (!r.ok) throw new Error('Sorry, that did not publish. Please sign in again and try once more.');
         return j;
       });
     });
@@ -68,9 +70,11 @@
     enter();
   }
   function enter() {
-    $('gate').hidden = true; $('app').hidden = false;
-    $('who').textContent = state.user ? 'Signed in as ' + state.user : 'Local preview mode';
-    if (cfg.brokerUrl) $('tokenBox').hidden = true;
+    $('gate').hidden = true; $('app').hidden = false; $('signOut').hidden = false;
+    var first = state.user==='davescott121@gmail.com' ? 'Dave' : state.user==='jlscott.uk@gmail.com' ? 'Jon' : '';
+    $('who').textContent = state.user ? 'Signed in as ' + state.user : '';
+    if(first) $('greeting').textContent = 'Hello ' + first;
+    showView('home');
     load();
   }
   window.addEventListener('load', function () {
@@ -79,12 +83,7 @@
       google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: onGoogle });
       google.accounts.id.renderButton($('gsi'), { theme: 'outline', size: 'large', text: 'signin_with' });
     } else {
-      $('gateNote').innerHTML = 'Google sign-in is not switched on yet (needs a Google OAuth client ID — see cms-worker/README). ' +
-        'You can still look around and preview changes; publishing then needs your personal GitHub token below.';
-      var b = document.createElement('button');
-      b.textContent = 'Continue in local preview mode'; b.className = 'primary';
-      b.onclick = function () { state.user = null; enter(); };
-      $('gsi').appendChild(b);
+      $('gateNote').textContent = 'Sign-in is not available just now. Please try again in a few minutes.';
     }
   });
 
@@ -92,8 +91,6 @@
   function gh(path, opts) {
     opts = opts || {};
     var headers = { 'Accept': 'application/vnd.github+json' };
-    var tok = sessionStorage.getItem('bcs-gh-token');
-    if (tok) headers.Authorization = 'Bearer ' + tok;
     return fetch('https://api.github.com/repos/' + cfg.repo + path,
       { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || ('GitHub error ' + r.status)); return j; }); });
@@ -104,7 +101,7 @@
       state.live = JSON.parse(unb64(f.content));
       state.draft = JSON.parse(JSON.stringify(state.live));
       render(); preview(true); history();
-    }).catch(function (e) { status('Could not load current content: ' + e.message, false); });
+    }).catch(function (e) { status('Sorry, the current website words could not load. Please refresh the page.', false); });
   }
 
   /* ---------- form rendering ---------- */
@@ -227,14 +224,7 @@
   /* ---------- publish / undo / history ---------- */
   function publishContent(content, message) {
     var body = JSON.stringify(content, null, 2) + '\n';
-    if (cfg.brokerUrl) return brokerPublish(cfg.contentPath, body, message);
-    var tok = $('ghToken').value.trim() || sessionStorage.getItem('bcs-gh-token');
-    if (!tok) return Promise.reject(new Error('Paste your GitHub token first (or switch on the secure publishing service).'));
-    sessionStorage.setItem('bcs-gh-token', tok);
-    return gh('/contents/' + cfg.contentPath, {
-      method: 'PUT',
-      body: { message: message, content: b64(body), sha: state.sha, branch: cfg.branch }
-    });
+    return brokerPublish(cfg.contentPath, body, message);
   }
   $('publish').onclick = function () {
     status('Publishing…', true);
@@ -248,9 +238,11 @@
   };
   function history() {
     gh('/commits?path=' + cfg.contentPath + '&per_page=5').then(function (list) {
-      $('history').innerHTML = '<strong>Recent publishes</strong><br>' + list.map(function (c) {
-        return esc(new Date(c.commit.author.date).toLocaleString('en-GB')) + ' — ' + esc(c.commit.message);
-      }).join('<br>');
+      $('history').innerHTML = list.map(function (c) {
+        var m=c.commit.message, what=/undo/i.test(m)?'Last change undone':/inline/i.test(m)?'Edited on the page':'Changes published';
+        var who=/davescott/i.test(m)?' by Dave':/jlscott/i.test(m)?' by Jon':'';
+        return '<div class="histRow"><span>'+what+who+'</span><span class="note">'+esc(new Date(c.commit.author.date).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span></div>';
+      }).join('') || '<p class="note">No changes yet.</p>';
     }).catch(function () {});
   }
   $('undo').onclick = function () {
@@ -283,16 +275,13 @@
       '\n<p><a href="index.html">← Back to homepage</a></p></main>' +
       '<script src="content.js"><\/script></body></html>\n';
     var done = function () { status('Page created: ' + slug + '.html — live within a minute or two.', true); };
-    if (cfg.brokerUrl) {
-      brokerPublish(slug + '.html', html, 'CMS new page: ' + title)
-        .then(done).catch(function (e) { status(e.message, false); });
-    } else {
-      var tok = $('ghToken').value.trim() || sessionStorage.getItem('bcs-gh-token');
-      if (!tok) { status('Paste your GitHub token first.', false); return; }
-      sessionStorage.setItem('bcs-gh-token', tok);
-      gh('/contents/' + slug + '.html', { method: 'PUT',
-        body: { message: 'CMS new page: ' + title, content: b64(html), branch: cfg.branch } })
-        .then(done).catch(function (e) { status(e.message, false); });
-    }
+    brokerPublish(slug + '.html', html, 'CMS new page: ' + title)
+      .then(done).catch(function (e) { status(e.message, false); });
   };
+  $('goEveryday').onclick=function(){ showView('workspace'); showTab('everyday'); };
+  $('goAdvanced').onclick=function(){ showView('workspace'); showTab('advanced'); };
+  $('backHome').onclick=function(){ showView('home'); history(); };
+  $('tabEveryday').onclick=function(){ showTab('everyday'); };
+  $('tabAdvanced').onclick=function(){ showTab('advanced'); };
+  $('signOut').onclick=function(){ try{sessionStorage.removeItem('bcs-id-token');}catch(e){} location.reload(); };
 })();
