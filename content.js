@@ -11,6 +11,50 @@
     return today >= new Date(s.start + 'T00:00:00') && today <= new Date(s.end + 'T23:59:59');
   }
   function setText(sel, val) { document.querySelectorAll(sel).forEach(function (el) { if (val) el.textContent = val; }); }
+
+  // --- Inline editing: every text/image/link element is addressable ---
+  var INLINE_SEL='h1,h2,h3,h4,h5,h6,p,li,a,button,span,td,th,label,figcaption,blockquote,summary,dt,dd,img,input,textarea,select,option,div';
+  function directText(el){var t='';el.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.textContent;});return t.trim();}
+  function keyFor(el){
+    var parts=[],node=el;
+    while(node&&node!==document.body){var p=node.parentNode;if(!p)break;
+      var sibs=Array.prototype.filter.call(p.children,function(x){return !x.classList.contains('bcs-pencil');});var idx=sibs.indexOf(node);
+      parts.unshift(node.tagName.toLowerCase()+':'+idx);node=p;}
+    return parts.join('/');
+  }
+  function inlineCandidates(){
+    var all=Array.prototype.slice.call(document.querySelectorAll(INLINE_SEL));
+    var cands=all.filter(function(el){
+      if(el.closest('.bcs-inline-ui')||el.closest('script,style,noscript'))return false;
+      if(el.tagName==='IMG')return !!el.getAttribute('src');
+      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return el.type!=='hidden';
+      if(el.tagName==='DIV'){ // only leaf-ish divs with direct text and no block children
+        if(!directText(el))return false;
+        return !el.querySelector('p,h1,h2,h3,h4,h5,h6,ul,ol,table,section,article,form,div');
+      }
+      return directText(el).length>0;
+    });
+    // Dedupe parent/child with identical text: keep the more specific (link/button/heading), else parent.
+    return cands.filter(function(el){
+      return !cands.some(function(other){
+        if(other===el||!el.contains(other))return false;
+        if((el.textContent||'').trim()!==(other.textContent||'').trim())return false;
+        return /^(A|BUTTON|H1|H2|H3|H4|H5|H6)$/.test(other.tagName)||el.tagName==='SPAN'||el.tagName==='DIV';
+      });
+    });
+  }
+  function pageName(){var p=location.pathname.split('/').pop();return p||'index.html';}
+  function applyInline(c){
+    var map=c&&c.inline&&c.inline[pageName()];if(!map)return;
+    inlineCandidates().forEach(function(el){
+      var o=map[keyFor(el)];if(!o)return;
+      if(el.tagName==='IMG'){if(o.src)el.src=o.src;if(o.alt!=null)el.alt=o.alt;return;}
+      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){if(o.ph!=null)el.placeholder=o.ph;if(o.t!=null&&el.tagName==='TEXTAREA')el.value=o.t;return;}
+      if(o.h!=null)el.innerHTML=o.h;else if(o.t!=null)el.textContent=o.t;
+      if(el.tagName==='A'&&o.href)el.href=o.href;
+    });
+  }
+  window.BCS_INLINE={candidates:inlineCandidates,keyFor:keyFor,pageName:pageName,applyInline:applyInline,directText:directText};
   function apply(c, highlight) {
     if (!c) return;
     // Announcement bar: seasonal message wins while in its date range.
@@ -61,6 +105,7 @@
       var bar = document.getElementById('announce');
       if (bar) { bar.style.outline = '3px solid #f2b705'; }
     }
+    applyInline(c);
     window.BCS_CONTENT = c;
   }
   fetch(base + 'content/site.json', { cache: 'no-cache' })

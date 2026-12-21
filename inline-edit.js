@@ -1,0 +1,230 @@
+/* BCS inline editing: signed-in editors browse the real pages and tap a
+   pencil on any element to edit it in place. Visitors see nothing: this
+   script exits immediately unless edit mode was switched on (admin link
+   ?edit=1, remembered on this device). Publishing goes through the same
+   Cloudflare worker as the admin CMS; overrides live in content/site.json
+   under "inline" and are applied for everyone by content.js. */
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  if (params.get('edit') === '1') localStorage.setItem('bcs-edit-mode', '1');
+  if (params.get('edit') === '0') localStorage.removeItem('bcs-edit-mode');
+  if (localStorage.getItem('bcs-edit-mode') !== '1') return;
+
+  var cfg = window.BCS_CMS_CONFIG || {};
+  var CLIENT_ID = cfg.googleClientId || '117004760545-hpcplqb02eguic24j1v86sohhlvag5j5.apps.googleusercontent.com';
+  var BROKER = cfg.brokerUrl || 'https://bcs-cms.jlscott-uk.workers.dev';
+  var ALLOW = (cfg.allowlist || ['davescott121@gmail.com', 'jlscott.uk@gmail.com'])
+    .map(function (s) { return s.toLowerCase(); });
+  var base = document.currentScript ? document.currentScript.src.replace(/inline-edit\.js.*$/, '') : '';
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.bcs-pencil{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:5px;' +
+    'border-radius:50%;border:1px solid #7a5b00;background:#f2b705;color:#231a00;font-size:12px;line-height:1;' +
+    'cursor:pointer;vertical-align:middle;flex:none;z-index:5}.bcs-pencil:hover{background:#ffd23e}' +
+    '.bcs-edited{outline:2px dashed #f2b705!important;outline-offset:2px}' +
+    '#bcs-toolbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;background:#1e3a5f;' +
+    'color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;' +
+    'justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.4 system-ui,sans-serif;max-width:96vw}' +
+    '#bcs-toolbar button{background:#fff;color:#1e3a5f;border:0;border-radius:9px;padding:8px 13px;font-weight:600;cursor:pointer}' +
+    '#bcs-toolbar button:disabled{opacity:.45;cursor:default}' +
+    '#bcs-toolbar .bcs-publish{background:#f2b705;color:#231a00}' +
+    '#bcs-modal{position:fixed;inset:0;z-index:100000;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '#bcs-modal .box{background:#fff;color:#17233a;border-radius:16px;padding:20px;width:min(560px,96vw);font:15px/1.5 system-ui,sans-serif}' +
+    '#bcs-modal textarea,#bcs-modal input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #b9c4d6;border-radius:9px;font:inherit;margin:6px 0 12px}' +
+    '#bcs-modal .row{display:flex;gap:8px;justify-content:flex-end}' +
+    '#bcs-modal button{border:0;border-radius:9px;padding:9px 15px;font-weight:600;cursor:pointer;background:#e8eef7;color:#1e3a5f}' +
+    '#bcs-modal .save{background:#f2b705;color:#231a00}';
+  document.head.appendChild(css);
+
+  function token() { return sessionStorage.getItem('bcs-id-token') || ''; }
+  function tokenInfo() {
+    try {
+      var p = JSON.parse(atob(token().split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      if (p.exp * 1000 < Date.now()) return null;
+      if (ALLOW.indexOf((p.email || '').toLowerCase()) < 0) return null;
+      return p;
+    } catch (e) { return null; }
+  }
+  function draft() { try { return JSON.parse(localStorage.getItem('bcs-inline-draft') || '{}'); } catch (e) { return {}; } }
+  function saveDraft(d) { localStorage.setItem('bcs-inline-draft', JSON.stringify(d)); }
+  function draftCount() {
+    var d = draft(), n = 0;
+    Object.keys(d).forEach(function (p) { n += Object.keys(d[p]).length; });
+    return n;
+  }
+
+  var bar = document.createElement('div');
+  bar.id = 'bcs-toolbar'; bar.className = 'bcs-inline-ui';
+  document.body.appendChild(bar);
+
+  function renderBar(msg) {
+    var info = tokenInfo(), n = draftCount();
+    bar.innerHTML = '<strong>✏️ Edit mode</strong>' +
+      (info ? '<span>' + info.email + '</span>' : '<span id="bcs-signin"></span>') +
+      '<span>' + (msg || (n ? n + ' unpublished change' + (n > 1 ? 's' : '') : 'Tap a pencil to edit')) + '</span>' +
+      '<button class="bcs-publish" id="bcs-pub"' + (n && info ? '' : ' disabled') + '>Publish</button>' +
+      '<button id="bcs-undo"' + (sessionStorage.getItem('bcs-inline-prev') && info ? '' : ' disabled') + '>Undo publish</button>' +
+      '<button id="bcs-discard"' + (n ? '' : ' disabled') + '>Discard</button>' +
+      '<a href="' + base + 'admin/" style="color:#ffd23e;font-weight:600">Admin</a>' +
+      '<button id="bcs-exit">Exit</button>';
+    if (!info) loadGis();
+    bar.querySelector('#bcs-pub').onclick = publish;
+    bar.querySelector('#bcs-undo').onclick = undo;
+    bar.querySelector('#bcs-discard').onclick = function () {
+      localStorage.removeItem('bcs-inline-draft'); location.reload();
+    };
+    bar.querySelector('#bcs-exit').onclick = function () {
+      localStorage.removeItem('bcs-edit-mode');
+      location.href = location.pathname + location.hash;
+    };
+  }
+
+  function loadGis() {
+    function init() {
+      if (!window.google || !google.accounts) return;
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: function (resp) {
+          sessionStorage.setItem('bcs-id-token', resp.credential);
+          if (!tokenInfo()) { renderBar('That account is not an authorised editor'); return; }
+          renderBar('Signed in — tap a pencil to edit');
+        }
+      });
+      var slot = document.getElementById('bcs-signin');
+      if (slot) google.accounts.id.renderButton(slot, { theme: 'filled_blue', size: 'medium', text: 'signin_with' });
+    }
+    if (window.google && google.accounts) { init(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = init;
+    document.head.appendChild(s);
+  }
+
+  function openEditor(el) {
+    var page = window.BCS_INLINE.pageName(), key = window.BCS_INLINE.keyFor(el);
+    var isImg = el.tagName === 'IMG', isLink = el.tagName === 'A';
+    var isField = el.tagName === 'INPUT' || el.tagName === 'TEXTAREA';
+    var complex = !isImg && !isField && el.children.length > 0;
+    var modal = document.createElement('div');
+    modal.id = 'bcs-modal'; modal.className = 'bcs-inline-ui';
+    var mainVal = isImg ? el.getAttribute('src') : isField ? (el.placeholder || '') :
+      complex ? el.innerHTML.replace(/<button[^>]*bcs-pencil[\s\S]*?<\/button>/g,'') : el.textContent.replace(/✏️/g,'').trim();
+    modal.innerHTML = '<div class="box"><h3 style="margin:0 0 4px">Edit ' +
+      (isImg ? 'image' : isLink ? 'link' : isField ? 'field hint' : 'text') + '</h3>' +
+      '<p style="margin:0;color:#5a6a85">' + page + (complex ? ' · contains formatting/links, edit carefully' : '') + '</p>' +
+      '<label>' + (isImg ? 'Image address (URL)' : isField ? 'Hint text shown in the box' : 'Text') +
+      '<textarea id="bcs-val" rows="4"></textarea></label>' +
+      (isImg ? '<label>Image description (alt text)<input id="bcs-alt"></label>' : '') +
+      (isLink ? '<label>Link address<input id="bcs-href"></label>' : '') +
+      '<div class="row"><button id="bcs-cancel">Cancel</button>' +
+      '<button id="bcs-reset">Reset to original</button>' +
+      '<button class="save" id="bcs-save">Save change</button></div></div>';
+    document.body.appendChild(modal);
+    modal.querySelector('#bcs-val').value = mainVal;
+    if (isImg) modal.querySelector('#bcs-alt').value = el.alt || '';
+    if (isLink) modal.querySelector('#bcs-href').value = el.getAttribute('href') || '';
+    modal.querySelector('#bcs-val').focus();
+    function close() { modal.remove(); }
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    modal.querySelector('#bcs-cancel').onclick = close;
+    modal.querySelector('#bcs-reset').onclick = function () {
+      var d = draft(); if (d[page]) delete d[page][key]; saveDraft(d); close(); location.reload();
+    };
+    modal.querySelector('#bcs-save').onclick = function () {
+      var v = modal.querySelector('#bcs-val').value, o = {};
+      if (isImg) { o.src = v.trim(); o.alt = modal.querySelector('#bcs-alt').value; el.src = o.src; el.alt = o.alt; }
+      else if (isField) { o.ph = v; el.placeholder = v; }
+      else if (complex) { o.h = v; el.innerHTML = v; }
+      else { o.t = v; el.textContent = v; }
+      if (isLink) { o.href = modal.querySelector('#bcs-href').value.trim(); el.href = o.href; }
+      var d = draft(); d[page] = d[page] || {}; d[page][key] = o; saveDraft(d);
+      el.classList.add('bcs-edited'); close(); renderBar('Saved as draft — Publish when ready');
+    };
+  }
+
+  function addPencils() {
+    if (!window.BCS_INLINE) return 0;
+    var page = window.BCS_INLINE.pageName(), d = draft();
+    var cands = window.BCS_INLINE.candidates(), n = 0;
+    cands.forEach(function (el) {
+      if (el.querySelector(':scope > .bcs-pencil') || (el.nextElementSibling&&el.nextElementSibling.classList.contains('bcs-pencil'))) return;
+      n++;
+      if (d[page] && d[page][window.BCS_INLINE.keyFor(el)]) el.classList.add('bcs-edited');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bcs-pencil bcs-inline-ui'; b.textContent = '✏️';
+      b.title = 'Edit this'; b.setAttribute('aria-label', 'Edit this element');
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openEditor(el); });
+      if (el.tagName === 'IMG' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'OPTION') {
+        el.insertAdjacentElement('afterend', b);
+      } else el.appendChild(b);
+    });
+    return n;
+  }
+
+  function postPublish(content, message) {
+    return fetch(BROKER + '/publish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+      body: JSON.stringify({ path: 'content/site.json', content: content, message: message })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('Publish failed (' + r.status + ')'));
+        return j;
+      });
+    });
+  }
+
+  function publish() {
+    renderBar('Publishing…');
+    fetch(base + 'content/site.json', { cache: 'no-cache' })
+      .then(function (r) { return r.text(); })
+      .then(function (prevText) {
+        var site = JSON.parse(prevText), d = draft();
+        site.inline = site.inline || {};
+        Object.keys(d).forEach(function (p) {
+          site.inline[p] = site.inline[p] || {};
+          Object.keys(d[p]).forEach(function (k) { site.inline[p][k] = d[p][k]; });
+        });
+        return postPublish(JSON.stringify(site, null, 2) + '\n', 'Inline edit publish')
+          .then(function () {
+            sessionStorage.setItem('bcs-inline-prev', prevText);
+            localStorage.removeItem('bcs-inline-draft');
+            renderBar('Published ✓ — live in about a minute');
+          });
+      })
+      .catch(function (e) { renderBar('⚠ ' + e.message); });
+  }
+
+  function undo() {
+    var prev = sessionStorage.getItem('bcs-inline-prev');
+    if (!prev) return;
+    renderBar('Undoing…');
+    postPublish(prev, 'Inline edit undo')
+      .then(function () {
+        sessionStorage.removeItem('bcs-inline-prev');
+        renderBar('Undone ✓ — reloading');
+        setTimeout(function () { location.reload(); }, 1500);
+      })
+      .catch(function (e) { renderBar('⚠ ' + e.message); });
+  }
+
+  function start() {
+    var n = addPencils();
+    // Re-apply draft so unpublished edits show in place (preview).
+    var d = draft();
+    if (window.BCS_INLINE && d[window.BCS_INLINE.pageName()]) {
+      window.BCS_INLINE.applyInline({ inline: d });
+      addPencils();
+    }
+    renderBar(tokenInfo() ? undefined : 'Sign in to publish — pencils work for preview');
+    window.BCS_INLINE_COUNT = n;
+    // Design variant switches / dynamic sections: keep pencils topped up.
+    var t;
+    new MutationObserver(function () {
+      clearTimeout(t); t = setTimeout(addPencils, 400);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 600); });
+  else setTimeout(start, 600);
+})();
