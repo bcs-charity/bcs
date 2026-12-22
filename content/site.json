@@ -41,38 +41,13 @@
   },
   "sections": [
     {
-      "id": "imp2-help",
-      "label": "How we can help",
+      "id": "px-journey",
+      "label": "Start where you are (Possible)",
       "visible": true
     },
     {
-      "id": "imp2-xmas",
-      "label": "Christmas",
-      "visible": true
-    },
-    {
-      "id": "imp2-whatson",
-      "label": "Groups and events",
-      "visible": true
-    },
-    {
-      "id": "imp2-child",
-      "label": "Children and young people",
-      "visible": true
-    },
-    {
-      "id": "imp2-about",
-      "label": "About us",
-      "visible": true
-    },
-    {
-      "id": "imp2-join",
-      "label": "Join us",
-      "visible": true
-    },
-    {
-      "id": "imp2-contact",
-      "label": "Contact",
+      "id": "px-contact",
+      "label": "Ask for support (Possible)",
       "visible": true
     }
   ]

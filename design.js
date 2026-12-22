@@ -1,11 +1,12 @@
 // BCS twin design switcher: Original (faithful to live production) is the default.
 // Variants are CSS themes over the same pages/content. Choice persists in
-// localStorage and can be shared via ?design=original|improved|calm
+// localStorage and can be shared via ?design=original|possible.
+// Retired variants (improved, calm) map to Possible so old links never break.
 (function () {
-  var DESIGNS = ['original', 'improved', 'possible'];
-  var LABELS = { original: 'Original', improved: 'Improved (123 Reg)', possible: 'Possible' };
+  var DESIGNS = ['original', 'possible'];
+  var LABELS = { original: 'Original', possible: 'Possible' };
   function valid(d) { return DESIGNS.indexOf(d) !== -1; }
-  function norm(d){ return d==='calm' ? 'possible' : d; }
+  function norm(d){ return (d==='calm'||d==='improved') ? 'possible' : d; }
   function initial() {
     var q = norm(new URLSearchParams(location.search).get('design'));
     if (valid(q)) return q;
@@ -57,15 +58,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
-// Announcement rotation with colour slides + sticky header shrink (production behaviour)
-(function(){
-  var msgs=[['🎄 Getting Through Christmas When Someone Is Missing. Listen here (8:17) ▶▶','#3db54a']],i=0;
-  function tick(){var a=document.getElementById('announce'),m=document.getElementById('rotmsg');if(!a||!m)return;if(document.documentElement.getAttribute('data-design')!=='original')return;i=(i+1)%msgs.length;m.textContent=msgs[i][0];if(document.documentElement.getAttribute('data-design')==='original')a.style.background=msgs[i][1];}
-  setInterval(tick,4000);
-  addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});
-})();
-// Rotating testimonial quote (production behaviour)
-(function(){var q=["“You will be listened to without judgement.”","“You do not need the right words. We are here to listen.”","“Support for as long as you need it.”","“I did not need advice, I needed someone to sit beside me.”","“Some days I just needed a gentle voice at the end of the phone.”"],i=0;setInterval(function(){var el=document.getElementById('bcQuote');if(!el||document.documentElement.getAttribute('data-design')!=='original')return;el.style.opacity='0';setTimeout(function(){i=(i+1)%q.length;el.textContent=q[i];el.style.opacity='1';},650);},5200);})();
+// Announcement: seasonal message is static (no rotation of essential information).
+(function(){addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});})();
 // Auto-fit hero H1 to viewport (mirrors production GoDaddy WideInset JS).
 // Fixed vw sizing clipped on real Chrome where Abril Fatface actually
 // loads (wider than headless fallback) / Windows display scaling shrinks
@@ -104,10 +98,10 @@
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
 addEventListener('resize',sync);new MutationObserver(sync).observe(document.body||document.documentElement,{childList:true,subtree:true});})();
 
-// Possible: audience-journey nav; Improved: clearer sentence-case labels. Original untouched.
+// Possible: audience-journey nav. Original untouched (production nav).
 (function(){function nav(){var n=document.querySelector('header nav');if(!n)return;if(!n.dataset.orig)n.dataset.orig=n.innerHTML;var d=document.documentElement.getAttribute('data-design');
 if(d==='possible'){var tab=new URLSearchParams(location.search).get('tab'),page=location.pathname.split('/').pop()||'index.html';function cur(k){return (page==='index.html'&&((tab||'me')===k))||page===k?' aria-current="page"':'';}n.innerHTML='<div class="navitem"><a href="index.html?design=possible&tab=me#px-journey"'+cur('me')+'>I need help</a></div><div class="navitem"><a href="index.html?design=possible&tab=child#px-journey"'+cur('child')+'>Children</a></div><div class="navitem"><a href="index.html?design=possible&tab=refer#px-journey"'+cur('refer')+'>Refer someone</a></div><div class="navitem"><a href="join-our-team.html"'+cur('join-our-team.html')+'>Volunteer</a></div><div class="navitem"><a href="background.html"'+cur('background.html')+'>About us</a></div><div class="navitem"><a class="px-nav-search" href="search.html"'+cur('search.html')+'>Search</a></div><div class="navitem"><a class="px-nav-donate" href="you-can-donate-here-1.html"'+cur('you-can-donate-here-1.html')+'>Donate</a></div>';}
-else{n.innerHTML=n.dataset.orig;if(d==='improved'){n.querySelectorAll('a').forEach(function(a){a.textContent=a.textContent.replace('GET HELP','Get help').replace('ABOUT US','About us').replace('GET INVOLVED','Get involved').replace('PODCAST & RESOURCES','Podcast & resources').replace('SEARCH ▶▶','Search').replace('HOME','Home');});}}}
+else{n.innerHTML=n.dataset.orig;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
 new MutationObserver(nav).observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});})();
 // Possible group finder filter
@@ -153,17 +147,7 @@ ready(function(){
  document.querySelectorAll('[data-close-search]').forEach(function(b){b.addEventListener('click',closeSearch);});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();
    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});
- // podcast player UI (links to real listening page; progress is illustrative)
- var play=document.getElementById('pxPlay'),bar=document.getElementById('pxBar'),tm=document.getElementById('pxTime'),playing=false,sec=0,timer=null;
- if(play)play.addEventListener('click',function(){playing=!playing;play.textContent=playing?'⏸':'▶';
-   play.setAttribute('aria-label',playing?'Pause podcast introduction':'Play podcast introduction');
-   if(playing){timer=setInterval(function(){sec=Math.min(sec+1,189);if(bar)bar.style.width=(sec/189*100)+'%';
-     if(tm)tm.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+' · Introduction (3:09)';
-     if(sec>=189){clearInterval(timer);playing=false;play.textContent='▶';}},1000);}
-   else clearInterval(timer);});
- // rotating quote
- var quotes=["“I did not need advice, I needed someone to sit beside me.”","“You will be listened to without judgement.”","“Some days I just needed a gentle voice at the end of the phone.”","“Support for as long as you need it.”"],qi=0;
- setInterval(function(){var q=document.getElementById('pxQuote');if(!q)return;qi=(qi+1)%quotes.length;q.textContent=quotes[qi];},5200);
+ // Listening links go to the real recordings; no simulated player.
 });
 })();
 // Possible v16: deep-link tabs, prefill, live status next opening + urgent,
@@ -187,20 +171,23 @@ ready(function(){
    var label=next?(next.toDateString()===n.toDateString()?'today at 9am':days[next.getDay()]+' at 9am'):'Monday at 9am';
    st.textContent='Our office is closed now. We next open '+label+' (Mon/Wed/Thu 9am–3pm) — leave a message and we will call you back.';
    if(urg)urg.hidden=false;}}
+ // Christmas period: point at seasonal opening times instead of normal hours
+ var nowD=new Date(),md=(nowD.getMonth()+1)*100+nowD.getDate();
+ if(st&&(md>=1221||md<=104)){st.innerHTML='Christmas period: our opening times change — see <a href="#px-journey" data-goto-tab="christmas">Christmas opening times &amp; helplines</a>. Leave a message on 020 8427 5720 and we will call you back.';}
  // Christmas date-aware: open details in Dec/early Jan
  var cd=document.getElementById('pxChristmasDetails');if(cd){var m=new Date().getMonth();if(m===11||m===0)cd.open=true;}
  // group counts
  var arts=[].slice.call(document.querySelectorAll('#groupList article'));
  function counts(){['all','harrow','hillingdon','children'].forEach(function(k){var el=document.querySelector('[data-count-for="'+k+'"]');
    if(el)el.textContent='('+(k==='all'?arts.length:arts.filter(function(a){return a.dataset.area.indexOf(k)>-1;}).length)+')';});
-  var gc=document.getElementById('groupCount');if(gc)gc.textContent=arts.filter(function(a){return a.style.display!=='none';}).length+' group(s) shown';}
+  var gc=document.getElementById('groupCount');if(gc){var shown=arts.filter(function(a){return a.style.display!=='none';}).length;gc.textContent=shown?shown+' group(s) shown':'No groups match that search — try “Harrow”, “Hillingdon” or call 020 8427 5720.';}}
  counts();document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){setTimeout(counts,0);});});
  var gi=document.getElementById('groupFilter');if(gi)gi.addEventListener('input',function(){setTimeout(counts,0);});
  // live search
- var pages=[['Children & young people','children-and-young-people.html','children child young'],['Christmas blog','blog.html','christmas grief'],['Training','training.html','training course volunteer'],['Volunteer / join our team','join-our-team.html','volunteer join team'],['Donate','you-can-donate-here-1.html','donate giving'],['Drop-in groups','drop-in-support-groups.html','groups drop harrow hillingdon'],['What to expect','what-to-expect-1.html','help expect listen'],['FAQs','faqs.html','questions help'],['Referrals','visits-and-referrals.html','refer referral child'],['Understanding grief','understanding-grief.html','grief stages'],['Podcast & resources','resources.html','remembered podcast listen'],['Contact us','contact-us-1.html','contact phone email']];
+ var pages=[['I need help — start here','index.html?design=possible&tab=me#px-journey','help lost someone grief talk'],['Children & young people','children-and-young-people.html','children child young school parent'],['Children’s visitors','childrens-visitors-1.html','children visitors home school'],['Drop-in groups','drop-in-support-groups.html','groups drop harrow hillingdon meet'],['Christmas support','index.html?design=possible&tab=christmas#px-journey','christmas seasonal helplines opening times'],['Christmas blog','blog.html','christmas grief blog'],['What to expect','what-to-expect-1.html','help expect listen first call'],['One-to-one support','bereavement-support-1.html','talk one to one visitor support'],['How we can help you','how-we-can-help-you.html','help support services remembered podcasts'],['FAQs','faqs.html','questions help free confidential'],['Visits & referrals','visits-and-referrals.html','refer referral professional gp school consent'],['Understanding grief','understanding-grief.html','grief stages feelings'],['About bereavement','about-bereavement.html','about grief'],['Feeling so up and down','feeling-so-up-and-down.html','feelings mood up down'],['Grief is universal','grief-is-universal.html','grief universal culture faith'],['The stages of grief','the-stages-of-grief-1.html','stages grief'],['Resources','resources.html','remembered podcast listen links guides'],['Video library','video-library-1.html','video watch listen'],['News & future events','news.html','news events future training course'],['Newsletters','newsletters.html','newsletter archive'],['Blog','blog.html','blog articles'],['Training','training.html','training course volunteer register'],['Volunteer / join our team','join-our-team.html','volunteer join team roles'],['Bereavement supporters','bereavement-supporters.html','volunteer supporter visitor'],['Donate','you-can-donate-here-1.html','donate giving gift support free'],['Our donors','our-donors.html','donors supporters corporate'],['About us','about-us-1.html','about charity history'],['Background','background.html','background history founded 1981'],['Trustees','trustees.html','trustees board'],['Our employees','our-employees-1.html','employees staff team'],['Membership','membership.html','membership join forms'],['Testimonials','testimonials-1.html','testimonials stories feedback'],['Annual report','annual-report.html','annual report accounts'],['Safeguarding policies','safeguarding-policies.html','safeguarding policy children safety'],['Policies, GDPR & API','policies-gdpr-and-api.html','policies gdpr privacy data'],['Downloads & GDPR','downloads-gdpr.html','downloads constitution leaflet forms'],['Privacy policy','privacy-policy.html','privacy cookies data'],['Advanced personal info','advanced-personal-info.html','wishes end of life checklist'],['Bereavement Care book','bereavement-care-book-1.html','book'],['Bereavement feedback','bereavement-feedback-1.html','feedback form'],['Contact us','contact-us-1.html','contact phone email address lodge'],['Search','search.html','search find']];
  var si=document.getElementById('pxSearchInput'),sr=document.getElementById('pxSearchResults');
  if(si&&sr)si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();sr.innerHTML='';
-  if(q.length<2)return;pages.filter(function(p){return (p[0]+' '+p[2]).toLowerCase().indexOf(q)>-1;}).forEach(function(p){
+  if(q.length<2)return;pages.filter(function(p){var hay=(p[0]+' '+p[2]).toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});}).slice(0,8).forEach(function(p){
    var li=document.createElement('li');var a=document.createElement('a');a.href=p[1];a.textContent=p[0];li.appendChild(a);sr.appendChild(li);});
   if(!sr.children.length)sr.innerHTML='<li>No matches — try “children”, “groups” or “Christmas”.</li>';});
 });})();
@@ -210,26 +197,6 @@ ready(function(){
 if(localStorage.getItem('bcs-cookie')){if(c)c.remove();return;}
 if(c)c.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b){try{localStorage.setItem('bcs-cookie',b.textContent.trim().toLowerCase());}catch(e){}c.remove();}});}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
-// Improved builder widgets: Get Help wizard + simulated form (no real execution)
-document.addEventListener('DOMContentLoaded',function(){
- var q=document.getElementById('wizQ'); if(q){
-  var opts=document.getElementById('wizOpts'),step=document.getElementById('wizStep'),back=document.getElementById('wizBack'),res=document.getElementById('wizResult'),restart=document.getElementById('wizRestart');
-  var path=[],steps=[
-   {q:'Who is the support for?',o:[['Me','me'],['A child or young person','child'],['Someone else','other']]},
-   {q:'What would help most?',o:[['Talk one-to-one','talk'],['Meet others in a group','group'],['Information first','info']]},
-   {q:'Where are you?',o:[['Harrow','harrow'],['Hillingdon','hillingdon'],['Nearby','nearby']]}];
-  function render(){var i=path.length;step.textContent=Math.min(i+1,3);back.hidden=i===0;restart.hidden=i===0;res.innerHTML='';
-   if(i>=3){q.textContent='Your next step';opts.innerHTML='';
-    var dest=path[0]==='child'?['children-and-young-people.html','Children’s services']:path[1]==='group'?['drop-in-support-groups.html','Find a drop-in group']:path[1]==='info'?['resources.html','Resources & information']:['bereavement-support-1.html','One-to-one support'];
-    res.innerHTML='<p>Based on your answers, start here:</p><p><a class="pbtn" href="'+dest[0]+'">'+dest[1]+'</a> <a class="pbtn ghost" href="tel:02084275720">Call 020 8427 5720</a></p><p class="small">Free and confidential, no time limit. Office open Monday, Wednesday and Thursday, 9am–3pm.</p>';return;}
-   q.textContent=steps[i].q;opts.innerHTML='';
-   steps[i].o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='pbtn imp-wiz-opt';b.textContent=o[0];b.onclick=function(){path.push(o[1]);render();};opts.appendChild(b);});}
-  back.onclick=function(){path.pop();render();};restart.onclick=function(){path=[];render();};render();}
- document.querySelectorAll('.imp-sim-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
-  var note=f.querySelector('.imp-sim-note');note.hidden=false;
-  note.textContent='Thank you — your message has been received (simulated). In the live builder this creates a CRM contact note and emails the office; someone would call you back during opening hours, Monday, Wednesday and Thursday, 9am–3pm.';
-  f.reset();});});
-});
 // Possible v18: wizard, impact, accessibility (DOM-ready: script is in <head>)
 (function(){function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
 ready(function(){
@@ -241,8 +208,8 @@ if(w){var ans={},step=1;
  function result(){var r=w.querySelector('.px3-result');var msg;
   if(ans.who==='child')msg='Help for a child sounds right. <a href="#px-contact" data-prefill="Seeking help for a child">Ask for help for a child</a> or see <button type="button" data-goto-tab="child">children\u2019s support</button>.';
   else if(ans.when==='now')msg='Please call Samaritans <a href="tel:116123">116 123</a> or text SHOUT to <a href="sms:85258">85258</a> now, any time. Then <a href="#px-contact" data-prefill="Seeking help for myself">ask us for support</a> and we will call back in office hours.';
-  else if(ans.what==='group')msg='A drop-in group sounds right \u2014 just turn up, no booking. <button type="button" data-goto-tab="groups">See groups</button>';
-  else if(ans.what==='listen')msg='Start gently: <a href="what-to-expect-1.html">listen to What to expect (6:10)</a>, then ask for support whenever you are ready.';
+  else if(ans.what==='group')msg='A drop-in group sounds right \u2014 no booking needed, but please call 020 8427 5720 first to confirm the next session, as dates change over holidays. <button type="button" data-goto-tab="groups">See groups</button>';
+  else if(ans.what==='listen')msg='Start gently: <a href="what-to-expect-1.html">listen to What to expect (5:24)</a>, then ask for support whenever you are ready.';
   else if(ans.who==='someone else')msg='Thank you for looking out for them. <a href="#px-contact" data-prefill="Referring someone">Refer someone</a> with their permission, or give them our number: <a href="tel:02084275720">020 8427 5720</a>.';
   else msg='One-to-one support sounds right. <a href="#px-contact" data-prefill="Seeking help for myself">Ask for support</a> \u2014 a trained volunteer will call you back Mon/Wed/Thu.';
   r.innerHTML='<strong>Your next step:</strong> '+msg;r.hidden=false;
@@ -291,9 +258,10 @@ document.addEventListener('DOMContentLoaded',function(){
  if(!document.querySelector('.skip-link')){var a=document.createElement('a');a.className='skip-link';a.href='#main';a.textContent='Skip to main content';document.body.insertBefore(a,document.body.firstChild);
   var m=document.querySelector('.possible-home,.band,section');if(m&&!m.id)m.id='main';}
  if(design==='original')return;
- // static essential announcement (no rotation) — Possible + Improved
- var r=document.getElementById('rotmsg');if(r)r.textContent='Free, confidential support · Office open '+BCS_HOURS.label+' · Call 020 8427 5720';
- var q=document.getElementById('pxQuote');if(q)q.textContent='“I did not need advice, I needed someone to sit beside me.”';
+ // Static essential announcement in Possible (no rotation). In the Christmas
+ // season the seasonal listening message stays; content.js applies site.json.
+ var r=document.getElementById('rotmsg'),mm=new Date().getMonth();
+ if(r&&mm!==11&&mm!==0)r.textContent='Free, confidential support · Office open '+BCS_HOURS.label+' · Call 020 8427 5720';
  // accessibility persist
  try{if(localStorage.getItem('bcs-bigtext')==='1')document.body.classList.add('px-bigtext');
  if(localStorage.getItem('bcs-contrast')==='1'){document.body.classList.add('px-contrast');var cb=document.querySelector('[data-contrast]');if(cb)cb.setAttribute('aria-pressed','true');}}catch(e){}
@@ -316,26 +284,24 @@ document.addEventListener('DOMContentLoaded',function(){
  if(si&&sr)si.addEventListener('input',function(){setTimeout(function(){if(si.value.trim()&&sr.textContent.indexOf('No matches')>-1)sr.innerHTML='<li>No results for that search. Try <a href="children-and-young-people.html">children</a>, <a href="drop-in-support-groups.html">groups</a>, <a href="blog.html">Christmas</a>, or call <a href="tel:02084275720">020 8427 5720</a>.</li>';},0);});
 });
 
-// Improved v21: builder-achievable translations of Possible v20
+
+// Possible v26: tab arrow-key navigation; search overlay returns focus.
 document.addEventListener('DOMContentLoaded',function(){
- var design=document.documentElement.getAttribute('data-design');
- // accessibility basics persist (custom HTML buttons, builder-achievable)
- try{if(localStorage.getItem('bcs-bigtext')==='1')document.body.classList.add('imp-bigtext');
- if(localStorage.getItem('bcs-contrast')==='1')document.body.classList.add('imp-contrast');}catch(e){}
- document.querySelectorAll('[data-imp-textsize]').forEach(function(b){b.setAttribute('aria-pressed',document.body.classList.contains('imp-bigtext'));
-  b.addEventListener('click',function(){var on=document.body.classList.toggle('imp-bigtext');b.setAttribute('aria-pressed',on);try{localStorage.setItem('bcs-bigtext',on?'1':'0')}catch(e){}});});
- document.querySelectorAll('[data-imp-contrast]').forEach(function(b){b.setAttribute('aria-pressed',document.body.classList.contains('imp-contrast'));
-  b.addEventListener('click',function(){var on=document.body.classList.toggle('imp-contrast');b.setAttribute('aria-pressed',on);try{localStorage.setItem('bcs-contrast',on?'1':'0')}catch(e){}});});
- // referral fields + prefill
- var who=document.getElementById('impWho');
- function sync(){var f=document.querySelector('.imp-referral-fields');if(f)f.hidden=!(who&&who.value==='Referring someone');}
- if(who){who.addEventListener('change',sync);sync();}
- document.querySelectorAll('[data-imp-prefill]').forEach(function(a){a.addEventListener('click',function(){if(who){who.value=a.dataset.impPrefill;sync();}});});
- // consent + contact validation on simulated form (capture before generic handler)
- document.querySelectorAll('.imp-sim-form').forEach(function(f){f.addEventListener('submit',function(e){
-  var em=f.querySelector('[name=Email]'),ph=f.querySelector('[name=Phone]');
-  if(em&&ph&&!em.value.trim()&&!ph.value.trim()){e.preventDefault();e.stopImmediatePropagation();alert('Please give an email or a phone number so we can reply.');return;}
-  if(who&&who.value==='Referring someone'){var c=f.querySelector('[name=Consent]');
-   if(c&&!c.checked){e.preventDefault();e.stopImmediatePropagation();alert('Please confirm you have permission to share their details.');return;}}
- },true);});
+ var tabs=[].slice.call(document.querySelectorAll('[data-journey]'));
+ tabs.forEach(function(t,i){t.addEventListener('keydown',function(e){
+   var n=null;
+   if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+   if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+   if(e.key==='Home')n=tabs[0];
+   if(e.key==='End')n=tabs[tabs.length-1];
+   if(n){e.preventDefault();n.focus();n.click();}
+ });});
+ var lastFocus=null,ov=document.getElementById('pxSearch');
+ document.addEventListener('click',function(e){
+   if(e.target.closest('[data-open-search]'))lastFocus=e.target.closest('[data-open-search]');
+   if(e.target.closest('[data-close-search]')&&lastFocus)lastFocus.focus();
+ });
+ document.addEventListener('keydown',function(e){
+   if(e.key==='Escape'&&ov&&!ov.hidden&&lastFocus)lastFocus.focus();
+ });
 });

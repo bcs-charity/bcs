@@ -5,4 +5,4 @@ Hosted on Vercel (bcs-smoky-seven.vercel.app). Production, DNS and 123 Reg untou
 Limits: form destinations, NowDonate/Gift Aid, documents, dates/venues, hidden pages/analytics need 123 Reg login or owner confirmation.
 
 ## Design switcher
-Default is Original (faithful to live production). Floating Design control switches Original / Improved / Calm modern live over same content; choice persists and can be shared with ?design=improved or ?design=calm.
+Default is Original (faithful to live production, synced 22 Dec 2026). Floating Design control switches Original / Possible over the same content; choice persists and can be shared with ?design=possible. Retired ?design=improved links map to Possible.
