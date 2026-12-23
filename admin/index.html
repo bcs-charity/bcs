@@ -185,7 +185,8 @@ img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
             <option value="homeDonate">Homepage Donate picture</option>
           </select>
           <label for="mediaPick">Choose a picture</label><select id="mediaPick"><option value="">Loading pictures…</option></select>
-          <img class="mediaPreview" id="mediaPreview" alt="">
+          <img class="mediaPreview" id="mediaPreview" alt="" hidden>
+          <p class="note" id="mediaPreviewNote" role="status"></p>
           <label for="mediaAlt">Picture description (for screen readers)</label><input id="mediaAlt">
           <p class="row"><button id="mediaApply" type="button">Use this picture</button>
           <button id="mediaClear" type="button">Back to the original picture</button></p>
@@ -278,5 +279,5 @@ img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
   <button id="modalCancel" type="button">Cancel</button>
   <button id="modalOk" class="amber" type="button">Yes, go ahead</button></p>
 </div></div>
-<script src="admin.js?v=5"></script>
+<script src="admin.js?v=6"></script>
 </body></html>

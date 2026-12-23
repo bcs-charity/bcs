@@ -53,6 +53,51 @@
   function unb64(str) { return decodeURIComponent(escape(atob(str.replace(/\n/g, '')))); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
+  /* Pictures just published: the commit lands at once, but the live
+     website (GitHub Pages) can take a minute or so to serve the new
+     file, so pointing the preview straight at its published address
+     shows a broken image until then. Keep the local copy we uploaded
+     in the preview instead, and poll the published address (cache-
+     busted, so a cached "not found" cannot stick) until it loads.
+     Only the preview copy is substituted: state.live/state.draft, the
+     autosaved draft and anything published keep the real path, never
+     the picture data. */
+  var pendingPictures = {}; // published path -> { dataUrl, alt }
+  function previewContent(content) {
+    if (!content || !Object.keys(pendingPictures).length) return content;
+    var copy = clone(content);
+    Object.keys(copy.media || {}).forEach(function (slot) {
+      var m = copy.media[slot];
+      if (m && pendingPictures[m.src]) m.src = pendingPictures[m.src].dataUrl;
+    });
+    return copy;
+  }
+  function watchPublishedPicture(path) {
+    var tries = 0;
+    (function attempt() {
+      if (!pendingPictures[path]) return;
+      var probe = new Image();
+      probe.onload = function () {
+        delete pendingPictures[path];
+        syncMediaPreview();
+        preview(showingAfter);
+        uploadStatus('Published — the new picture is now on the live website.', true);
+        status('New picture is live. Undo the last change reverses it.', true);
+      };
+      probe.onerror = function () {
+        tries++;
+        if (tries >= 60) { // ~5 minutes; preview keeps the local copy
+          uploadStatus('Published. It is taking longer than usual to appear ' +
+            'on the live website — the preview still shows your picture, so ' +
+            'please check the live site again in a few minutes.', true);
+          return;
+        }
+        setTimeout(attempt, 5000);
+      };
+      probe.src = '../' + path + '?bcs-publish-check=' + Date.now();
+    })();
+  }
+
   /* ---------- confirmation modal (plain English, no surprises) ---------- */
   var modalResolve = null;
   function confirmBox(title, bodyHtml, okLabel) {
@@ -228,9 +273,10 @@
   }
 
   /* ---------- load + autosaved draft ---------- */
-  function gh(path) {
+  function gh(path, fresh) {
     return fetch('https://api.github.com/repos/' + cfg.repo + path,
-      { headers: { 'Accept': 'application/vnd.github+json' } })
+      { headers: { 'Accept': 'application/vnd.github+json' },
+        cache: fresh ? 'no-store' : 'default' })
       .then(function (r) {
         return r.json().then(function (j) {
           if (!r.ok) throw new Error(j.message || ('GitHub error ' + r.status));
@@ -255,7 +301,7 @@
     }, 300);
   }
   function changed() { autosave(); preview(true); }
-  function load() {
+  function load(expectSha) {
     gh('/contents/' + cfg.contentPath + '?ref=' + cfg.branch)
       .then(function (f) { return { sha: f.sha, content: JSON.parse(unb64(f.content)) }; })
       .catch(function () {
@@ -281,7 +327,7 @@
         $('draftBanner').hidden = true;
       }
       ensureShape(state.draft); ensureShape(state.live);
-      render(); renderAdvanced(); preview(true); history(); updateDraftState();
+      render(); renderAdvanced(); preview(true); history(expectSha); updateDraftState();
     }).catch(function () {
       status('Sorry, the current website words could not load. Please refresh the page.', false);
     });
@@ -534,25 +580,59 @@
     $('formButton').value = f.button || '';
   }
   var mediaLoaded = false;
-  function loadMediaList() {
+  function loadMediaList(selectPath) {
     if (mediaLoaded) return;
     mediaLoaded = true;
-    gh('/git/trees/' + cfg.branch + '?recursive=1').then(function (t) {
+    gh('/git/trees/' + cfg.branch + '?recursive=1', true).then(function (t) {
       var imgs = (t.tree || []).filter(function (x) {
         return /^assets\/img\/.*\.(jpg|jpeg|png|webp)$/i.test(x.path);
       }).map(function (x) { return x.path; });
       $('mediaPick').innerHTML = imgs.map(function (p) {
         return '<option value="../' + esc(p) + '">' + esc(p.replace('assets/img/', '')) + '</option>';
       }).join('');
+      if (selectPath) $('mediaPick').value = '../' + selectPath;
       syncMediaPreview();
     }).catch(function () {
       $('mediaPick').innerHTML = '<option value="">Pictures could not load — try refreshing</option>';
     });
   }
+  var mediaPreviewRetry = null;
   function syncMediaPreview() {
     var v = $('mediaPick').value;
-    $('mediaPreview').src = v || '';
-    $('mediaPreview').alt = v ? 'Preview of ' + v.split('/').pop() : '';
+    var img = $('mediaPreview'), note = $('mediaPreviewNote');
+    clearTimeout(mediaPreviewRetry);
+    if (note) note.textContent = '';
+    img.onload = img.onerror = null;
+    if (!v) { img.removeAttribute('src'); img.alt = ''; img.hidden = true; return; }
+    img.hidden = false;
+    img.alt = 'Preview of ' + v.split('/').pop();
+    var path = v.replace(/^\.\.\//, '');
+    if (pendingPictures[path]) {
+      img.src = pendingPictures[path].dataUrl;
+      if (note) note.textContent =
+        'Publishing — this picture will appear on the live website shortly.';
+      return;
+    }
+    // A picture committed moments ago (e.g. via a pencil) may not be
+    // served by the live site yet: hide the broken icon, say so, and
+    // retry cache-busted for about a minute.
+    var tries = 0;
+    img.onerror = function () {
+      if ($('mediaPick').value !== v) return;
+      img.hidden = true;
+      if (note) note.textContent = tries < 12
+        ? 'Publishing — this picture will appear shortly…'
+        : 'This picture could not load yet. Please try again in a minute.';
+      if (tries++ < 12) mediaPreviewRetry = setTimeout(function () {
+        if ($('mediaPick').value === v)
+          img.src = v + '?bcs-publish-check=' + Date.now();
+      }, 5000);
+    };
+    img.onload = function () {
+      img.hidden = false;
+      if (note && $('mediaPick').value === v) note.textContent = '';
+    };
+    img.src = v;
   }
 
   /* ---------- help guides ---------- */
@@ -653,15 +733,19 @@
     if (note) note.textContent = seasonalActive(c)
       ? 'Seasonal message is in its dates, so it overrides the announcement bar in the preview and on the live site.'
       : 'Outside its dates, so the announcement bar shows instead.';
-    $('previewNote').textContent = seasonalActive(c)
+    $('previewNote').textContent = (seasonalActive(c)
       ? 'Preview: seasonal message overriding announcement bar. Changed areas outlined in yellow.'
-      : 'Changed areas are outlined in yellow.';
+      : 'Changed areas are outlined in yellow.') +
+      (Object.keys(pendingPictures).length
+        ? ' Publishing: the new picture will appear on the live website shortly — the preview already shows it.'
+        : '');
     $('showAfter').className = after ? 'on' : '';
     $('showBefore').className = after ? '' : 'on';
     var frame = $('preview');
     var send = function () {
       if (frame.contentWindow) frame.contentWindow.postMessage(
-        { type: 'bcs-cms-preview', content: after ? state.draft : state.live }, '*');
+        { type: 'bcs-cms-preview',
+          content: previewContent(after ? state.draft : state.live) }, '*');
     };
     if (frame.dataset.src !== previewSrc()) {
       frame.dataset.src = previewSrc();
@@ -712,12 +796,12 @@
         if (!yes) return;
         status('Publishing…', true);
         publishContent(state.draft, 'CMS publish by ' + (state.user || 'editor'))
-          .then(function () {
+          .then(function (j) {
             state.live = clone(state.draft);
             try { localStorage.removeItem('bcs-cms-draft'); } catch (e) {}
             $('draftBanner').hidden = true;
             status('Published. The live website updates within a minute or two.', true);
-            updateDraftState(); history();
+            updateDraftState(); history(j && j.commit);
           })
           .catch(function (e) { status(e.message, false); });
       });
@@ -738,11 +822,16 @@
   $('discardDraft').onclick = discardDraft;
   $('discardDraftHome').onclick = discardDraft;
   $('resumeDraft').onclick = function () { showView('workspace'); showTab('everyday'); };
-  function history() {
-    gh('/commits?path=' + cfg.contentPath + '&per_page=10').then(function (list) {
+  function history(expectSha, attempt) {
+    attempt = attempt || 0;
+    gh('/commits?path=' + cfg.contentPath + '&per_page=10', true).then(function (list) {
+      // GitHub's commit list can lag a publish by a few seconds; keep
+      // asking (briefly) rather than showing a stale Recent changes.
+      var fresh = !expectSha || list.some(function (c) { return c.sha === expectSha; });
       var row = function (c, withRestore) {
         var m = c.commit.message;
         var what = /undo/i.test(m) ? 'Last change undone'
+          : /picture upload/i.test(m) ? 'Picture published'
           : /inline/i.test(m) ? 'Edited on the page' : 'Changes published';
         var who = /davescott/i.test(m) ? ' by Dave' : /jlscott/i.test(m) ? ' by Jon' : '';
         var when = new Date(c.commit.author.date).toLocaleString('en-GB',
@@ -752,8 +841,14 @@
           (withRestore ? '<button type="button" data-restore="' + c.sha +
             '">Load into draft…</button>' : '') + '</div>';
       };
-      $('history').innerHTML = list.slice(0, 5).map(function (c) { return row(c, false); }).join('') ||
-        '<p class="note">No changes yet.</p>';
+      var publishing = fresh ? ''
+        : '<div class="histRow"><span>Publishing… ' +
+          '<span class="note">this list will update in a few seconds</span></span></div>';
+      $('history').innerHTML = publishing +
+        (list.slice(0, 5).map(function (c) { return row(c, false); }).join('') ||
+        '<p class="note">No changes yet.</p>');
+      if (!fresh && attempt < 10)
+        setTimeout(function () { history(expectSha, attempt + 1); }, 4000);
       $('historyAdvanced').innerHTML = list.map(function (c) { return row(c, true); }).join('') ||
         '<p class="note">No earlier versions yet.</p>';
       document.querySelectorAll('[data-restore]').forEach(function (b) {
@@ -789,9 +884,9 @@
         }).then(function (f) {
           var prev = JSON.parse(unb64(f.content));
           return publishContent(prev, 'CMS undo by ' + (state.user || 'editor'));
-        }).then(function () {
+        }).then(function (j) {
           status('Undone. The previous version is live again shortly.', true);
-          load();
+          load(j && j.commit);
         }).catch(function (e) { status(e.message, false); });
       });
   };
@@ -900,8 +995,9 @@
       $('uploadAlt').focus(); return;
     }
     var slot = $('mediaSlot').value;
+    var prepared = uploadPrepared;
     confirmBox('Upload and publish this picture?',
-      '<img src="' + uploadPrepared.dataUrl + '" alt="" ' +
+      '<img src="' + prepared.dataUrl + '" alt="" ' +
       'style="max-width:100%;border-radius:12px">' +
       '<p>It will become the <strong>' + esc(slotLabel()) + '</strong>, ' +
       'described as “' + esc(alt) + '”, and visitors will see it within ' +
@@ -912,7 +1008,7 @@
         uploadStatus('Uploading…', true);
         brokerUploadPicture({
           alt: alt, filename: uploadFileName,
-          dataBase64: uploadPrepared.dataBase64,
+          dataBase64: prepared.dataBase64,
           target: { type: 'media', slot: slot }
         }).then(function (j) {
           // The worker committed picture + reference against the live
@@ -922,10 +1018,17 @@
           state.draft.media = state.draft.media || {};
           state.live.media[slot] = { src: j.path, alt: j.alt };
           state.draft.media[slot] = { src: j.path, alt: j.alt };
-          mediaLoaded = false; loadMediaList();
-          autosave(); preview(true); history(); updateDraftState();
-          uploadStatus('Published. The new picture is live within a minute or two.', true);
+          // Until the live site serves the new file, the preview keeps
+          // showing the copy just uploaded (see pendingPictures).
+          if (j.path && prepared.dataUrl)
+            pendingPictures[j.path] = { dataUrl: prepared.dataUrl, alt: j.alt };
+          mediaLoaded = false; loadMediaList(j.path);
+          autosave(); preview(true); history(j.commit); updateDraftState();
+          uploadStatus('Published — publishing now. The preview shows your ' +
+            'new picture; it will appear on the live website within a ' +
+            'minute or two.', true);
           status('New picture published. Undo the last change reverses it.', true);
+          if (j.path) watchPublishedPicture(j.path);
         }).catch(function (e) { uploadStatus(e.message, false); });
       });
   };

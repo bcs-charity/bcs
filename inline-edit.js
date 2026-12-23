@@ -215,7 +215,15 @@
               var d = draft();
               if (d[page]) { delete d[page][key]; saveDraft(d); }
               published = true;
-              el.src = j.path; el.alt = j.alt;
+              el.alt = j.alt;
+              // Keep local copy until Pages serves new file (avoid broken image)
+              el.src = prepared.dataUrl;
+              (function poll(n){
+                var probe=new Image();
+                probe.onload=function(){ el.src=j.path; renderBar('Picture published ✓ — now live'); };
+                probe.onerror=function(){ if(n<60) setTimeout(function(){poll(n+1);},5000); };
+                probe.src=j.path+(j.path.indexOf('?')<0?'?':'&')+'bcs-publish-check='+Date.now();
+              })(0);
               close(); expanded = true;
               renderBar('Picture published ✓ — live in about a minute');
             });

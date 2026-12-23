@@ -69,3 +69,7 @@ html[data-design="original"] [data-map-embed] button{border-color:#2e7d32;color:
 .bcs-player-video iframe{aspect-ratio:16/9;min-height:0;border-radius:0}
 html[data-design="possible"] .bcs-video-facade,html[data-design="possible"] .bcs-player-video iframe{border-radius:16px}
 .bcs-player-note{display:none!important}
+
+/* v4: home contact form per-field error highlight (was status-only) */
+html[data-design="original"] form.contact [aria-invalid="true"]{border-bottom-color:#b3261e!important;outline:2px solid rgba(179,38,30,.35);outline-offset:0}
+html[data-design="original"] form.contact .sim-error{color:#b3261e;font-weight:600;font-size:15px;margin:-16px 0 16px}

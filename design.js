@@ -59,7 +59,7 @@
   else build();
 })();
 // Announcement: seasonal message is static (no rotation of essential information).
-(function(){addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>80);},{passive:true});})();
+(function(){addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>40);},{passive:true});})();
 // Auto-fit hero H1 to viewport (mirrors production GoDaddy WideInset JS).
 // Fixed vw sizing clipped on real Chrome where Abril Fatface actually
 // loads (wider than headless fallback) / Windows display scaling shrinks
@@ -362,27 +362,111 @@ ready(function(){
   if(cookie){cookie.setAttribute('role','region');cookie.setAttribute('aria-label','Cookie choices');}
   var logo=document.querySelector('header a.logo');
   if(logo)logo.setAttribute('aria-label','Bereavement Care home');
-  // Burger: expanded state, controls, Escape to close.
+  // Nav model (deep parity D2/D3): parents are click/tap/Enter/Space
+  // toggles and never navigate; hover opens nothing; outside click and
+  // Escape close; burger opens the full-screen mobile menu (Original)
+  // with inline submenus and scroll-lock (CSS). Delegated, so it
+  // survives the Possible/Original nav innerHTML swap; setup re-runs
+  // on nav mutations to restore chevrons/aria after a swap.
   var burger=document.querySelector('.burger');
-  function syncBurger(){if(burger)burger.setAttribute('aria-expanded',document.body.classList.contains('open')?'true':'false');}
-  if(burger&&nav){burger.setAttribute('aria-controls',nav.id);syncBurger();
-    burger.addEventListener('click',function(){setTimeout(syncBurger,0);});
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&document.body.classList.contains('open')){
-        document.body.classList.remove('open');syncBurger();burger.focus();}});}
-  // Dropdown parents: announce submenu + expanded state (CSS opens on
-  // hover/focus-within); MORE is a placeholder link, stop it jumping.
-  document.querySelectorAll('.navitem').forEach(function(item){
-    var link=item.querySelector(':scope > a'),drop=item.querySelector(':scope > .dropdown');
-    if(!link||!drop)return;
-    link.setAttribute('aria-haspopup','true');link.setAttribute('aria-expanded','false');
-    function set(v){link.setAttribute('aria-expanded',v?'true':'false');}
-    item.addEventListener('mouseenter',function(){set(true);});
-    item.addEventListener('mouseleave',function(){set(false);});
-    item.addEventListener('focusin',function(){set(true);});
-    item.addEventListener('focusout',function(e){if(!item.contains(e.relatedTarget))set(false);});
-    if(link.getAttribute('href')==='#')link.addEventListener('click',function(e){e.preventDefault();});
+  function isOriginal(){return document.documentElement.getAttribute('data-design')==='original';}
+  function closeMenus(except){
+    document.querySelectorAll('.navitem.open').forEach(function(item){
+      if(item===except)return;
+      item.classList.remove('open');
+      var l=item.querySelector(':scope > a');
+      if(l)l.setAttribute('aria-expanded','false');
+    });
+  }
+  function syncBurger(){
+    if(!burger)return;
+    var open=document.body.classList.contains('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Menu');
+    burger.textContent=open?'\u00d7':'\u2630';
+  }
+  function closeMobile(refocus){
+    if(!document.body.classList.contains('open'))return;
+    document.body.classList.remove('open');closeMenus();syncBurger();
+    if(refocus&&burger)burger.focus();
+  }
+  function setupNav(){
+    if(nav){if(!nav.id)nav.id='site-nav';nav.setAttribute('aria-label','Main');}
+    if(burger){burger.removeAttribute('onclick');if(nav)burger.setAttribute('aria-controls',nav.id);syncBurger();}
+    document.querySelectorAll('.navitem').forEach(function(item){
+      var link=item.querySelector(':scope > a'),drop=item.querySelector(':scope > .dropdown');
+      if(!link||!drop)return;
+      link.setAttribute('aria-haspopup','true');
+      link.setAttribute('aria-expanded',item.classList.contains('open')?'true':'false');
+      if(!link.querySelector(':scope > .chev')){
+        var t=link.lastChild;
+        if(t&&t.nodeType===3&&/\u2304\s*$/.test(t.textContent)){
+          t.textContent=t.textContent.replace(/\s*\u2304\s*$/,'');
+          var chev=document.createElement('span');
+          chev.className='chev';chev.setAttribute('aria-hidden','true');chev.textContent='\u2304';
+          link.appendChild(chev);
+        }
+      }
+    });
+    if(nav&&isOriginal()&&!nav.querySelector('.bc-nav-phone')){
+      var ph=document.createElement('div');ph.className='bc-nav-phone';
+      ph.innerHTML='<a href="tel:02084275720">020 8427 5720</a>';
+      nav.appendChild(ph);
+    }
+  }
+  setupNav();
+  if(nav)new MutationObserver(function(){setupNav();}).observe(nav,{childList:true});
+  new MutationObserver(function(){closeMenus();if(!isOriginal())closeMobile(false);setupNav();})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});
+  document.addEventListener('click',function(e){
+    if(burger&&e.target.closest&&e.target.closest('.burger')===burger){
+      var opening=!document.body.classList.contains('open');
+      document.body.classList.toggle('open');syncBurger();
+      if(opening&&nav&&innerWidth<=1023){
+        var first=nav.querySelector('.navitem > a');
+        if(first)first.focus();
+      }else if(!opening){closeMenus();}
+      return;
+    }
+    if(!isOriginal())return;
+    var parent=e.target.closest&&e.target.closest('.navitem > a');
+    if(parent&&parent.parentElement.querySelector(':scope > .dropdown')){
+      e.preventDefault();
+      var item=parent.parentElement,was=item.classList.contains('open');
+      closeMenus(item);
+      item.classList.toggle('open',!was);
+      parent.setAttribute('aria-expanded',!was?'true':'false');
+      return;
+    }
+    if(!(e.target.closest&&e.target.closest('.navitem')))closeMenus();
   });
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '&&isOriginal()){
+      var parent=e.target.closest&&e.target.closest('.navitem > a');
+      if(parent&&parent.parentElement.querySelector(':scope > .dropdown')){
+        e.preventDefault();parent.click();return;
+      }
+    }
+    if(e.key!=='Escape')return;
+    var open=document.querySelector('.navitem.open');
+    if(open){
+      var l=open.querySelector(':scope > a');
+      closeMenus();
+      if(document.body.classList.contains('open')){if(l)l.focus();}
+      else if(l)l.focus();
+      return;
+    }
+    closeMobile(true);
+  });
+  document.addEventListener('focusout',function(e){
+    var item=e.target.closest&&e.target.closest('.navitem.open');
+    if(item&&!item.contains(e.relatedTarget)){
+      item.classList.remove('open');
+      var l=item.querySelector(':scope > a');
+      if(l)l.setAttribute('aria-expanded','false');
+    }
+  });
+  addEventListener('resize',function(){if(innerWidth>1023)closeMobile(false);});
   // Heading order (full-site axe pass 23 Dec 2026): templates inherited
   // from the builder skip levels (h1 -> h4) on ~20 pages, Possible
   // subpages show two visible H1s, and one page's H1 is hidden in

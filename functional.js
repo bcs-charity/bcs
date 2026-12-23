@@ -23,6 +23,141 @@
     });
   }
 
+
+  /* ---- Scoped styles for wizard / player / form fixes (parity slice B).
+     Injected here so functional.css/styles.css stay untouched. ---- */
+  function injectStyles() {
+    if (document.getElementById('bcs-functional-b')) return;
+    var css = [
+      '.bcs-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
+      /* Wizards */
+      '.bcs-wiz{border:1px solid #d3dcd0;border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(23,63,39,.12);background:#fff;text-align:left}',
+      '.bcs-wiz-meta{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:14px}',
+      '.bcs-wiz-meta .bcs-wiz-kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2e7d32}',
+      '.bcs-wiz-track{height:8px;background:#f4f6f1;border:1px solid #d3dcd0;border-radius:999px;overflow:hidden;margin-bottom:18px}',
+      '.bcs-wiz-bar{height:100%;background:#2f7a4d;transition:width .25s ease}',
+      '.bcs-wiz h3{margin:0 0 6px}',
+      '.bcs-wiz-choice{display:block;width:100%;box-sizing:border-box;min-height:72px;text-align:left;background:#f4f6f1;border:1.5px solid #b9c8b4;border-radius:14px;padding:16px;margin:0 0 12px;font:inherit;color:#1b1b1b;cursor:pointer}',
+      '.bcs-wiz-choice strong{display:block;font-size:19px;margin:0 0 2px}',
+      '.bcs-wiz-choice span{display:block}',
+      '.bcs-wiz-choice:hover{background:#eef4ec;border-color:#2e7d32}',
+      '.bcs-wiz-choice:focus-visible{outline:3px solid #14512a;outline-offset:2px}',
+      '.bcs-wiz-choice[aria-current="true"]{border:2.5px solid #2e7d32;background:#e6f2e4}',
+      '.bcs-wiz-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}',
+      '.bcs-wiz-nav button{min-height:48px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:2px solid #2e7d32;background:#fff;color:#14512a}',
+      '.bcs-wiz-nav button:hover{background:#eef4ec}',
+      '.bcs-wiz-nav button:focus-visible{outline:3px solid #14512a;outline-offset:2px}',
+      '.bcs-wiz-note{margin:14px 0 0;color:#444;font-size:15px}',
+      '.bcs-wiz-outcome h3{margin-top:0}',
+      '.bcs-wiz-cta{display:inline-block;background:#2e7d32;color:#fff!important;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;margin:8px 10px 8px 0;min-height:24px}',
+      '.bcs-wiz-cta:hover{background:#14512a}',
+      '.bcs-wiz-cta:focus-visible{outline:3px solid #14512a;outline-offset:2px}',
+      'html[data-design="possible"] .bcs-wiz{border-radius:22px}',
+      'html[data-design="possible"] .bcs-wiz-choice{border-radius:16px}',
+      /* Players: reserve final audio height so loading causes no shift;
+         podcast iframe stays within its button column; video title visible. */
+      '.bcs-player-audio{min-height:220px}',
+      '.bcs-player-audio iframe{height:220px;aspect-ratio:auto;width:100%}',
+      '@media(max-width:700px){.bcs-player-audio{min-height:200px}.bcs-player-audio iframe{height:200px}}',
+      '.bcs-player-podcast{max-width:100%}',
+      '.bcs-player-podcast iframe{width:100%}',
+      '.bcs-video-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font:700 18px/1.35 Arial,sans-serif;text-align:left;pointer-events:none}',
+      '.bcs-video-facade-title{left:0;right:0;bottom:0;padding:34px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:left;font-size:18px;pointer-events:none}',
+      /* Form validation on every simulated form (home + contact unified),
+         not only forms inside .sim-form-box. */
+      '[data-sim-form] [aria-invalid="true"]{border-color:#b3261e!important;outline:2px solid rgba(179,38,30,.35)}',
+      '[data-sim-form] fieldset[aria-invalid="true"]{outline:2px solid rgba(179,38,30,.35);border-color:#b3261e}',
+      '[data-sim-form] .sim-error{color:#b3261e;font-weight:600;margin:.3rem 0 .6rem}',
+      '[data-sim-form] .sim-cancel{min-height:52px;padding:.8rem 1.4rem;margin:1.1rem 0 0 .6rem;font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:2px solid #2e7d32;background:#fff;color:#14512a}',
+      '[data-sim-form] .sim-cancel:hover{background:#eef4ec}',
+      '[data-sim-form] .sim-cancel:focus-visible{outline:3px solid #14512a;outline-offset:2px}',
+      '@media(max-width:700px){[data-sim-form] .sim-cancel{width:100%;margin-left:0}}',
+      /* Group map fills its container like the chips/list above it. */
+      '[data-group-map] [data-map-embed]{max-width:100%}',
+      '[data-group-map] [data-map-embed] iframe{height:440px}'
+    ].join('\n');
+    var st = document.createElement('style');
+    st.id = 'bcs-functional-b'; st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  /* ---- 3-step wizards (get-help + join): one step visible, real routes,
+     nothing sent. Markup carries every step/outcome, so without JS the
+     choices and outcome links are still readable stacked. ---- */
+  function initWizards() {
+    document.querySelectorAll('[data-wizard]').forEach(function (root) {
+      var steps = [1, 2, 3].map(function (n) { return root.querySelector('[data-wiz-step="' + n + '"]'); });
+      if (steps.indexOf(null) > -1) return;
+      var label = root.querySelector('[data-wiz-step-label]');
+      var bar = root.querySelector('[data-wiz-bar]');
+      var track = root.querySelector('[data-wiz-track]');
+      var back = root.querySelector('[data-wiz-back]');
+      var again = root.querySelector('[data-wiz-again]');
+      var live = document.createElement('p');
+      live.className = 'bcs-sr-only'; live.setAttribute('aria-live', 'polite');
+      root.appendChild(live);
+      var chosen = {}; var current = 1;
+      function choiceLabel(btn) {
+        return btn.getAttribute('data-wiz-label') ||
+          ((btn.querySelector('strong') || btn).textContent || '').trim();
+      }
+      function pickOutcome() {
+        var keys = [chosen[1] + '-' + chosen[2], chosen[2], chosen[1], 'default'];
+        var outs = root.querySelectorAll('[data-wiz-outcome]');
+        var picked = null;
+        keys.forEach(function (k) {
+          if (picked) return;
+          outs.forEach(function (o) {
+            if (!picked && o.getAttribute('data-wiz-outcome').split(/\s+/).indexOf(k) > -1) picked = o;
+          });
+        });
+        outs.forEach(function (o) { o.hidden = o !== picked; });
+        root.querySelectorAll('[data-wiz-echo]').forEach(function (e) {
+          var n = e.getAttribute('data-wiz-echo');
+          if (chosen[n + '-label']) e.textContent = chosen[n + '-label'];
+        });
+      }
+      function show(n, focus) {
+        current = n;
+        steps.forEach(function (st, i) { st.hidden = i + 1 !== n; });
+        if (label) label.textContent = 'Step ' + n + ' of 3';
+        if (bar) bar.style.width = (n / 3 * 100) + '%';
+        if (track) track.setAttribute('aria-valuenow', String(n));
+        if (back) back.hidden = n === 1;
+        if (n === 2) {
+          var groups = root.querySelectorAll('[data-wiz-group]');
+          var has = false;
+          groups.forEach(function (g) { if (g.getAttribute('data-wiz-group') === chosen[1]) has = true; });
+          if (has) groups.forEach(function (g) { g.hidden = g.getAttribute('data-wiz-group') !== chosen[1]; });
+        }
+        if (n === 3) pickOutcome();
+        var h = steps[n - 1].querySelector('h3,h2');
+        live.textContent = 'Step ' + n + ' of 3' + (h ? ': ' + h.textContent.trim() : '');
+        if (focus && h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+      }
+      root.querySelectorAll('[data-wiz-choice]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var stepEl = btn.closest('[data-wiz-step]');
+          var n = Number(stepEl.getAttribute('data-wiz-step'));
+          chosen[n] = btn.getAttribute('data-wiz-choice');
+          chosen[n + '-label'] = choiceLabel(btn);
+          stepEl.querySelectorAll('[data-wiz-choice]').forEach(function (b) {
+            if (b === btn) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+          });
+          show(Math.min(n + 1, 3), true);
+        });
+      });
+      if (back) back.addEventListener('click', function () { show(Math.max(current - 1, 1), true); });
+      if (again) again.addEventListener('click', function () {
+        chosen = {};
+        root.querySelectorAll('[aria-current="true"]').forEach(function (b) { b.removeAttribute('aria-current'); });
+        show(1, true);
+      });
+      root.classList.add('bcs-wiz-live');
+      show(1, false);
+    });
+  }
+
   /* ---- Simulated forms ---- */
   /* Single place defining each form's mode/destination. Real routing
      later is a config change here plus a destination Dave owns
@@ -46,25 +181,44 @@
     if (!err) {
       err = document.createElement('p');
       err.className = 'sim-error'; err.id = id + '-err'; err.setAttribute('role', 'alert');
-      input.insertAdjacentElement('afterend', err);
+      var fs = input.type === 'radio' && input.closest('fieldset');
+      var wrapLabel = input.closest('label');
+      if (fs) { fs.appendChild(err); fs.setAttribute('aria-invalid', 'true'); }
+      else if (wrapLabel) wrapLabel.insertAdjacentElement('afterend', err);
+      else input.insertAdjacentElement('afterend', err);
     }
     err.textContent = msg;
     input.setAttribute('aria-describedby', err.id);
   }
   function clearError(input) {
     input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    var fs = input.type === 'radio' && input.closest('fieldset');
+    if (fs) fs.removeAttribute('aria-invalid');
     var err = input.id && document.getElementById(input.id + '-err');
     if (err) err.remove();
+    if (input.type === 'radio') {
+      var form = input.closest('form');
+      var groupErr = form && form.querySelector('[data-radio-err="' + input.name + '"]');
+      if (groupErr) groupErr.remove();
+    }
+  }
+  function labelText(form, input) {
+    var lab = (input.id && form.querySelector('label[for="' + input.id + '"]')) || input.closest('label');
+    var t = lab ? lab.textContent : (input.name || 'This field');
+    return t.replace(/\*/g, '').replace(/\s+/g, ' ').trim() || input.name || 'This field';
   }
   function validate(form) {
     var firstBad = null;
+    var seenRadio = {};
     form.querySelectorAll('input,textarea,select').forEach(function (input) {
       if (input.type === 'hidden' || input.disabled) return;
+      if (input.type === 'radio' && seenRadio[input.name]) return;
       clearError(input);
       var v = (input.value || '').trim();
-      var label = (form.querySelector('label[for="' + input.id + '"]') || {}).textContent || input.name || 'This field';
-      label = label.replace(/\*/g, '').trim();
+      var label = labelText(form, input);
       if (input.type === 'radio') {
+        seenRadio[input.name] = true;
         if (input.required && !form.querySelector(
             'input[type="radio"][name="' + input.name + '"]:checked')) {
           if (!form.querySelector('[data-radio-err="' + input.name + '"]')) {
@@ -126,13 +280,21 @@
         status.hidden = false;
         status.setAttribute('tabindex', '-1');
         status.focus();
-        form.querySelectorAll('input,textarea').forEach(function (i) {
-          if (i.type !== 'checkbox') i.value = ''; else i.checked = false;
-        });
+        form.reset();
       });
       form.querySelectorAll('input,textarea,select').forEach(function (input) {
         input.addEventListener('input', function () { clearError(input); });
         input.addEventListener('change', function () { clearError(input); });
+      });
+      form.querySelectorAll('[data-sim-cancel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          form.reset();
+          form.querySelectorAll('input,textarea,select').forEach(clearError);
+          var st = form.querySelector('.sim-status');
+          if (st) { st.hidden = true; st.innerHTML = ''; }
+          var first = form.querySelector('input,textarea,select');
+          if (first) first.focus();
+        });
       });
     });
   }
@@ -156,8 +318,10 @@
       var kind = a.getAttribute('data-player') || 'audio';
       var isVideo = a.getAttribute('data-kind') === 'video';
       var title = a.getAttribute('data-title') || a.textContent.trim();
+      var isPodcast = !isVideo && /podcast/i.test(title);
       var box = document.createElement('div');
-      box.className = 'bcs-player bcs-player-' + kind + (isVideo ? ' bcs-player-video' : '');
+      box.className = 'bcs-player bcs-player-' + kind +
+        (isVideo ? ' bcs-player-video' : isPodcast ? ' bcs-player-podcast' : ' bcs-player-audio');
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-label', 'Play video: ' + title);
@@ -174,6 +338,12 @@
           cap.className = 'bcs-video-facade-title';
           cap.textContent = title;
           btn.appendChild(cap);
+        }
+        if (poster) {
+          var caption = document.createElement('span');
+          caption.className = 'bcs-video-caption';
+          caption.textContent = title;
+          btn.appendChild(caption);
         }
         var play = document.createElement('span');
         play.className = 'bcs-video-play';
@@ -203,6 +373,10 @@
         frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
         frame.setAttribute('allowfullscreen', '');
         if (btn.style.aspectRatio) frame.style.aspectRatio = btn.style.aspectRatio;
+        if (isPodcast && btn.offsetWidth) {
+          box.style.width = btn.offsetWidth + 'px';
+          box.style.maxWidth = '100%';
+        }
         box.classList.add('bcs-player-loaded');
         box.replaceChild(frame, btn);
       });
@@ -212,17 +386,16 @@
   /* ---- Map embed (click-to-load, fallback link kept) ---- */
   function initMaps() {
     document.querySelectorAll('[data-map-embed]').forEach(function (box) {
-      var src = box.getAttribute('data-map-src');
-      var title = box.getAttribute('data-map-title') || 'Map';
-      if (!src || box.querySelector('button,iframe')) return;
+      if (!box.getAttribute('data-map-src') || box.querySelector('button,iframe')) return;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'bcs-map-btn';
-      btn.textContent = 'Show map: ' + title.replace(/^Map:\s*/, '');
+      var title0 = box.getAttribute('data-map-title') || 'Map';
+      btn.textContent = 'Show map: ' + title0.replace(/^Map:\s*/, '');
       box.appendChild(btn);
       btn.addEventListener('click', function () {
         var frame = document.createElement('iframe');
-        frame.src = src;
-        frame.title = title;
+        frame.src = box.getAttribute('data-map-src');
+        frame.title = box.getAttribute('data-map-title') || 'Map';
         frame.loading = 'lazy';
         frame.setAttribute('allowfullscreen', '');
         box.insertBefore(frame, btn);
@@ -322,24 +495,77 @@
     });
   }
 
-  /* ---- Group map day filter ---- */
+  /* ---- Group map day filter: chips filter the list, the click-to-load
+     embed query, and a multi-venue Google Maps link. No map loads until
+     the visitor taps Show map (privacy, deliberate). ---- */
   function initGroupMap() {
     var root = document.querySelector('[data-group-map]');
     if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-days]'));
+    var embed = root.querySelector('[data-map-embed]');
+    var allLink = root.querySelector('[data-map-all-link]');
+    function venueOf(li) {
+      return {
+        name: ((li.querySelector('h3') || {}).textContent || '').replace(/^\s*\d+\s*/, '').trim(),
+        query: li.getAttribute('data-map-query') || ((li.querySelector('h3') || {}).textContent || '').trim()
+      };
+    }
+    function embedSrc(venues) {
+      if (venues.length === 1) {
+        return 'https://www.google.com/maps?q=' + encodeURIComponent(venues[0].query) + '&output=embed';
+      }
+      var rest = venues.slice(1).map(function (v) { return encodeURIComponent(v.query); }).join('+to:');
+      return 'https://www.google.com/maps?saddr=' + encodeURIComponent(venues[0].query) +
+        '&daddr=' + rest + '&output=embed';
+    }
+    function mapsLink(venues) {
+      if (venues.length === 1) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(venues[0].query);
+      }
+      var mid = venues.slice(1, -1).map(function (v) { return encodeURIComponent(v.query); }).join('%7C');
+      return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(venues[0].query) +
+        '&destination=' + encodeURIComponent(venues[venues.length - 1].query) +
+        (mid ? '&waypoints=' + mid : '');
+    }
+    function apply(day, dayName) {
+      var venues = [];
+      items.forEach(function (li) {
+        var show = day === 'all' || li.getAttribute('data-days').split(' ').indexOf(day) > -1;
+        li.hidden = !show;
+        if (show) venues.push(venueOf(li));
+      });
+      if (!venues.length) return;
+      var what = day === 'all' ? 'all ' + venues.length + ' drop-in venues'
+        : dayName + ' groups (' + venues.length + (venues.length === 1 ? ' venue' : ' venues') + ')';
+      if (embed) {
+        embed.setAttribute('data-map-src', embedSrc(venues));
+        embed.setAttribute('data-map-title', 'Map: ' + what);
+        var frame = embed.querySelector('iframe');
+        var btn = embed.querySelector('button');
+        if (frame) { if (frame.src !== embedSrc(venues)) frame.src = embedSrc(venues); frame.title = 'Map: ' + what; }
+        if (btn) btn.textContent = 'Show map: ' + what;
+      }
+      if (allLink) {
+        allLink.href = mapsLink(venues);
+        allLink.textContent = venues.length === 1
+          ? 'Open ' + venues[0].name + ' in Google Maps'
+          : 'Open ' + (day === 'all' ? 'all ' + venues.length : 'these ' + venues.length) + ' venues in Google Maps';
+      }
+    }
     root.querySelectorAll('[data-map-day]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         root.querySelectorAll('[data-map-day]').forEach(function (b) {
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
-        var day = btn.getAttribute('data-map-day');
-        root.querySelectorAll('[data-days]').forEach(function (li) {
-          li.hidden = day !== 'all' && li.getAttribute('data-days').split(' ').indexOf(day) === -1;
-        });
+        apply(btn.getAttribute('data-map-day'), btn.textContent.trim());
       });
     });
+    apply('all', 'All days');
   }
 
   ready(function () {
+    injectStyles();
+    initWizards();
     rewriteLinks();
     initForms();
     initPlayers();
