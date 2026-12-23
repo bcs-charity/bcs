@@ -1,3 +1,6 @@
+# Temporary trial protection (23 Dec 2026): twin is noindex while it is
+# shown privately. Crawlers must still fetch pages to SEE the noindex
+# meta tag, so nothing is disallowed here. Remove noindex + restore
+# sitemap only if the site moves to the main domain for real.
 User-agent: *
-Disallow: /admin/
-Sitemap: https://frekland.github.io/bcs/sitemap.xml
+Allow: /

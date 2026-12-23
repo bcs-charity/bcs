@@ -55,3 +55,17 @@ html[data-design="original"] .bcs-player-note a{color:#555}
 html[data-design="original"] .sim-form-box button[type="submit"]{background:#2e7d32;color:#fff;border:0;box-shadow:none;border-radius:999px;text-transform:none;letter-spacing:.04em;padding:14px 28px;font-family:'Droid Sans',Arial,sans-serif}
 html[data-design="original"] .sim-form-box input,html[data-design="original"] .sim-form-box textarea,html[data-design="original"] .sim-form-box select{background:#f6f6f6;border:0;border-bottom:2px solid #d5d5d5;border-radius:0;font-family:'Droid Sans',Arial,sans-serif}
 html[data-design="original"] [data-map-embed] button{border-color:#2e7d32;color:#2e7d32;border-radius:999px}
+
+/* v3 (23 Dec 2026): video poster facades like live Drive/Vimeo embeds;
+   visible Drive fallback wording removed sitewide (players confirmed working) */
+.bcs-player-video{max-width:100%;margin:.8rem 0 1.2rem}
+.bcs-video-facade{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden;border-radius:0}
+.bcs-video-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bcs-video-facade-plain{background:#173f35}
+.bcs-video-facade-title{position:absolute;left:0;right:0;bottom:18%;padding:0 24px;color:#fff;font:700 20px/1.35 Arial,sans-serif;text-align:center}
+.bcs-video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s}
+.bcs-video-facade:hover .bcs-video-play,.bcs-video-facade:focus-visible .bcs-video-play{background:#2e7d32;transform:translate(-50%,-50%) scale(1.06)}
+.bcs-video-facade:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.bcs-player-video iframe{aspect-ratio:16/9;min-height:0;border-radius:0}
+html[data-design="possible"] .bcs-video-facade,html[data-design="possible"] .bcs-player-video iframe{border-radius:16px}
+.bcs-player-note{display:none!important}
