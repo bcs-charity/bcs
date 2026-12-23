@@ -383,20 +383,76 @@ ready(function(){
     item.addEventListener('focusout',function(e){if(!item.contains(e.relatedTarget))set(false);});
     if(link.getAttribute('href')==='#')link.addEventListener('click',function(e){e.preventDefault();});
   });
-  // Possible subpages show a pagehero H1 plus the Original content H1:
-  // keep the first visible H1, demote later visible H1s to level 2.
-  function demoteH1(){
-    var seen=false;
-    document.querySelectorAll('h1').forEach(function(h){
+  // Heading order (full-site axe pass 23 Dec 2026): templates inherited
+  // from the builder skip levels (h1 -> h4) on ~20 pages, Possible
+  // subpages show two visible H1s, and one page's H1 is hidden in
+  // Original. Normalise the VISIBLE heading sequence with aria-level
+  // only (no visual change, no markup restructure, pencil keys intact):
+  // first visible heading is level 1, later H1s become level 2, and no
+  // heading is more than one level deeper than its predecessor.
+  // Headings already carrying aria-level in markup keep that as their
+  // intended level. Recomputed on design switch and when content.js
+  // renders lists, so both designs stay correct.
+  function fixHeadings(){
+    var prev=0;
+    document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function(h){
       var vis=h.offsetParent!==null||getComputedStyle(h).position==='fixed';
-      if(!vis){h.removeAttribute('aria-level');return;}
-      if(seen)h.setAttribute('aria-level','2');
-      else{h.removeAttribute('aria-level');seen=true;}
+      if(!vis)return;
+      var intended=parseInt(h.getAttribute('data-aria-level')||
+        h.getAttribute('aria-level')||h.tagName.slice(1),10);
+      if(!h.hasAttribute('data-aria-level'))
+        h.setAttribute('data-aria-level',String(intended));
+      var level=prev===0?1:Math.min(intended,prev+1);
+      if(level===1&&prev!==0)level=2;
+      if(level===parseInt(h.tagName.slice(1),10))h.removeAttribute('aria-level');
+      else h.setAttribute('aria-level',String(level));
+      prev=level;
     });
   }
-  demoteH1();
-  new MutationObserver(function(){setTimeout(demoteH1,0);})
+  fixHeadings();
+  var headingTimer=null;
+  function queueHeadings(){clearTimeout(headingTimer);
+    headingTimer=setTimeout(fixHeadings,50);}
+  new MutationObserver(queueHeadings)
     .observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});
+  new MutationObserver(queueHeadings)
+    .observe(document.body,{childList:true,subtree:true});
+  // New-tab warnings: every target="_blank" link (PDFs, NowDonate,
+  // Facebook, partner sites) announces "(opens in new tab)" to screen
+  // readers. Runtime-appended as the link's last child so CMS pencil
+  // keys and editor text are unaffected (content.js ignores the note);
+  // links already labelled, and image-only links whose alt is the name,
+  // still get the note as part of their accessible name.
+  function markNewTabLinks(root){
+    (root||document).querySelectorAll('a[target="_blank"]').forEach(function(a){
+      if(a.querySelector(':scope > .bcs-newtab-note'))return;
+      if(/opens in (a )?new tab/i.test(a.textContent))return;
+      var note=document.createElement('span');
+      note.className='bcs-sr-only bcs-newtab-note';
+      note.textContent=' (opens in new tab)';
+      a.appendChild(note);
+      if(!a.getAttribute('rel'))a.setAttribute('rel','noopener');
+    });
+  }
+  markNewTabLinks(document);
+  // Rescan (debounced) on DOM changes: content.js can replace a link's
+  // text (seasonal announcement), which would wipe the note, and it
+  // renders download links dynamically.
+  var newTabTimer=null;
+  new MutationObserver(function(){
+    clearTimeout(newTabTimer);
+    newTabTimer=setTimeout(function(){markNewTabLinks(document);},50);
+  }).observe(document.body,{childList:true,subtree:true});
+  // Required-fields legend: forms mark required fields with * in the
+  // label; say what that means, once per form, before the first field.
+  document.querySelectorAll('form').forEach(function(form){
+    if(!form.querySelector('[required]'))return;
+    if(form.querySelector('.required-legend'))return;
+    var legend=document.createElement('p');
+    legend.className='required-legend';
+    legend.textContent='Fields marked with * are required.';
+    form.insertBefore(legend,form.firstChild);
+  });
   // Search overlay (aria-modal): trap Tab inside, return focus on close.
   var ov=document.getElementById('pxSearch'),opener=null;
   if(ov){

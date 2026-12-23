@@ -15,6 +15,11 @@
   // --- Inline editing: every text/image/link element is addressable ---
   var INLINE_SEL='h1,h2,h3,h4,h5,h6,p,li,a,button,span,td,th,label,figcaption,blockquote,summary,dt,dd,img,input,textarea,select,option,div';
   function directText(el){var t='';el.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.textContent;});return t.trim();}
+  // Runtime-inserted accessibility/UI elements are transparent to pencil
+  // keys: inserting them must never shift an existing override's key.
+  function keyIgnored(x){return x.classList.contains('bcs-pencil')||
+    x.classList.contains('bcs-newtab-note')||x.classList.contains('skip-link')||
+    x.classList.contains('design-switcher')||x.classList.contains('required-legend');}
   function keyFor(el){
     var parts=[],node=el;
     while(node&&node!==document.body){var p=node.parentNode;if(!p)break;
@@ -22,10 +27,10 @@
       // keys are computed as if its children were still body children, so
       // pencil-edit keys from before the wrapper still match.
       if(node.tagName==='MAIN'){node=p;continue;}
-      var sibs=Array.prototype.filter.call(p.children,function(x){return !x.classList.contains('bcs-pencil');});var idx=sibs.indexOf(node);
+      var sibs=Array.prototype.filter.call(p.children,function(x){return !keyIgnored(x);});var idx=sibs.indexOf(node);
       if(p===document.body){var m=sibs.filter(function(x){return x.tagName==='MAIN';})[0];
         if(m&&idx>sibs.indexOf(m))idx+=m.children.length-1;}
-      else if(p.tagName==='MAIN'){var bs=Array.prototype.filter.call(document.body.children,function(x){return !x.classList.contains('bcs-pencil');});idx+=bs.indexOf(p);}
+      else if(p.tagName==='MAIN'){var bs=Array.prototype.filter.call(document.body.children,function(x){return !keyIgnored(x);});idx+=bs.indexOf(p);}
       parts.unshift(node.tagName.toLowerCase()+':'+idx);node=p;}
     return parts.join('/');
   }
@@ -33,6 +38,8 @@
     var all=Array.prototype.slice.call(document.querySelectorAll(INLINE_SEL));
     var cands=all.filter(function(el){
       if(el.closest('.bcs-inline-ui')||el.closest('script,style,noscript'))return false;
+      if(el.classList.contains('bcs-newtab-note')||el.classList.contains('required-legend')||
+         el.classList.contains('skip-link'))return false;
       if(el.tagName==='IMG')return !!el.getAttribute('src');
       if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return el.type!=='hidden';
       if(el.tagName==='DIV'){ // only leaf-ish divs with direct text and no block children

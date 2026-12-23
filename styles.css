@@ -1240,3 +1240,21 @@ html[data-design="original"] .other-support .helplines a{display:inline-block;pa
 input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:#2f7d32;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Accessibility leftovers 23 Dec 2026 (full-site axe pass, both designs):
+   inline green links #00a86b/#008756 measured 2.85-4.23:1 on the cream/
+   grey bands; markup now uses #00754e (5.3:1). Possible .pbtn white on
+   #3d8b40 was 4.22:1 -> #2f7d32 (5.12:1, same as the leaflet button).
+   Original green band: white heading was 2.02:1 and #4d4d4d text
+   4.16:1 on #00d084; dark text (8.49:1) keeps the brand band, matching
+   the announcement bar and cookie panel which already use dark text. */
+.pbtn{background:#2f7d32}
+html[data-design="original"] .band.greenband h1,
+html[data-design="original"] .band.greenband h2,
+html[data-design="original"] .band.greenband p,
+html[data-design="original"] .band.greenband li{color:#1b1b1b}
+html[data-design="original"] .band.greenband a:not(.btn):not(.pbtn){color:#1b1b1b;text-decoration:underline}
+/* Screen-reader-only text (new-tab warnings added by design.js) and the
+   required-fields legend inserted before forms that use *. */
+.bcs-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.required-legend{font-size:15px;margin:0 0 10px}
