@@ -155,13 +155,17 @@
       box.className = 'bcs-player bcs-player-' + kind;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'bcs-player-btn';
-      btn.innerHTML = '<span aria-hidden="true">▶</span> Play here: ' +
-        title.replace(/[<>&"]/g, '');
+      var orig = design() === 'original';
+      btn.innerHTML = orig
+        ? '🔊 ' + title.replace(/[<>&"]/g, '')
+        : '<span aria-hidden="true">▶</span> Play here: ' + title.replace(/[<>&"]/g, '');
       btn.setAttribute('aria-label', 'Play here: ' + title);
       var note = document.createElement('p');
       note.className = 'bcs-player-note';
-      note.innerHTML = 'Plays in this page. If it does not load, ' +
-        '<a href="' + a.href + '" target="_blank" rel="noopener">open it in Google Drive instead</a>.';
+      note.innerHTML = orig
+        ? '<a href="' + a.href + '" target="_blank" rel="noopener">Open in Google Drive</a>'
+        : 'Plays in this page. If it does not load, ' +
+          '<a href="' + a.href + '" target="_blank" rel="noopener">open it in Google Drive instead</a>';
       box.appendChild(btn); box.appendChild(note);
       a.insertAdjacentElement('afterend', box);
       a.hidden = true;

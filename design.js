@@ -67,6 +67,7 @@
 // 95% of viewport width (pure proportion, no px cap), whatever font/viewport is real.
 (function () {
   function fit() {
+    return; // v29: live hero is two-column with fixed 48px heading; no auto-fit.
     var h = document.querySelector('.prod-hero h1');
     if (!h) return;
     if (document.documentElement.getAttribute('data-design') !== 'original' || innerWidth <= 700) {
@@ -305,3 +306,37 @@ document.addEventListener('DOMContentLoaded',function(){
    if(e.key==='Escape'&&ov&&!ov.hidden&&lastFocus)lastFocus.focus();
  });
 });
+
+// Original: live open/closed status. Root cause of the 23 Dec bug: the
+// Original status panel was static HTML saying 'currently closed' and no
+// script ever updated it (only Possible had status logic). Hours are
+// Europe/London Mon/Wed/Thu 9am-3pm, with the published Christmas
+// 2026/27 overrides. Wording matches live exactly.
+(function(){
+  var XMAS={'2026-12-21':[10,15],'2026-12-22':null,'2026-12-23':[9,15],'2026-12-24':[11,15],
+    '2026-12-25':null,'2026-12-26':null,'2026-12-27':null,'2026-12-28':null,'2026-12-29':null,
+    '2026-12-30':[9,15],'2026-12-31':[11,15],'2027-01-01':null,'2027-01-02':null,'2027-01-03':null};
+  function londonParts(now){
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(now);
+    var o={};parts.forEach(function(p){o[p.type]=p.value;});return o;
+  }
+  function isOpen(now){
+    var o=londonParts(now||new Date());
+    var key=o.year+'-'+o.month+'-'+o.day;
+    var mins=parseInt(o.hour,10)*60+parseInt(o.minute,10);
+    var range;
+    if(Object.prototype.hasOwnProperty.call(XMAS,key)) range=XMAS[key];
+    else if(['Mon','Wed','Thu'].indexOf(o.weekday)>-1) range=[9,15];
+    else range=null;
+    return !!range&&mins>=range[0]*60&&mins<range[1]*60;
+  }
+  window.BCS_IS_OPEN=isOpen;
+  function apply(){
+    var el=document.querySelector('.bc-status .small-text');
+    if(!el)return;
+    if(isOpen()) el.innerHTML='<strong>We are open now.</strong> Call <a href="tel:02084275720">020 8427 5720</a>. If we cannot answer, leave a message and someone will call you back.';
+    else el.innerHTML='<strong>We are currently closed.</strong> The office is open Monday, Wednesday and Thursday, 9am to 3pm. Call <a href="tel:02084275720">020 8427 5720</a>. Leave a message and someone will call you back.';
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+})();

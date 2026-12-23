@@ -47,3 +47,11 @@ html[data-design="possible"] [data-map-embed] button{border-color:#2c1a52;color:
 .sim-form-box legend{font-weight:700;padding:0 .4rem}
 
 [hidden]{display:none!important}
+
+/* v2: Original players/forms match live pills, not neon */
+html[data-design="original"] .bcs-player-btn{background:#e6eedd;color:#333;border:1.5px solid #9db8a4;box-shadow:none;border-radius:999px;font-family:Arial,sans-serif;font-size:16px;padding:13px 22px;text-decoration:underline;text-underline-offset:3px}
+html[data-design="original"] .bcs-player-note{font-size:13px;color:#555}
+html[data-design="original"] .bcs-player-note a{color:#555}
+html[data-design="original"] .sim-form-box button[type="submit"]{background:#2e7d32;color:#fff;border:0;box-shadow:none;border-radius:999px;text-transform:none;letter-spacing:.04em;padding:14px 28px;font-family:'Droid Sans',Arial,sans-serif}
+html[data-design="original"] .sim-form-box input,html[data-design="original"] .sim-form-box textarea,html[data-design="original"] .sim-form-box select{background:#f6f6f6;border:0;border-bottom:2px solid #d5d5d5;border-radius:0;font-family:'Droid Sans',Arial,sans-serif}
+html[data-design="original"] [data-map-embed] button{border-color:#2e7d32;color:#2e7d32;border-radius:999px}
