@@ -167,7 +167,12 @@
       "url": "assets/docs/17-2026-safeguarding-adults-updated-2026-pdf.pdf"
     }
   ],
-  "media": {},
+  "media": {
+    "homeHero": {
+      "src": "assets/img/uploads/20261223-test-upload-ba8e60ff7939.jpg",
+      "alt": "Test upload picture, sun over green hills"
+    }
+  },
   "navOrder": [],
   "footerOrder": []
 }
