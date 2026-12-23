@@ -10,11 +10,13 @@ export default {
   async fetch(req, env) {
     // Custom-domain readiness: reflect only known editor origins. This is
     // CORS only; real security is the Google token + allowlist below.
-    // NOTE: editing this file does not redeploy the Worker; at cutover,
-    // redeploy it and add the custom domain to the Google OAuth origins.
+    // NOTE: editing this file does not redeploy the Worker. The trial
+    // subdomain origin was added 23 Dec 2026; Google OAuth origins must
+    // also list it for CMS sign-in there.
     const knownOrigins = ['https://frekland.github.io',
       'https://bereavementcareandsupport.co.uk',
-      'https://www.bereavementcareandsupport.co.uk'];
+      'https://www.bereavementcareandsupport.co.uk',
+      'https://new.bereavementcareandsupport.co.uk'];
     const reqOrigin = req.headers.get('Origin') || '';
     const cors = {
       'Access-Control-Allow-Origin': knownOrigins.includes(reqOrigin)
