@@ -1,7 +1,7 @@
 /* BCS CMS publish broker (Cloudflare Worker, free tier).
    Verifies the editor's Google ID token server-side, checks the allowlist,
    then commits to GitHub with a token that never reaches the browser.
-   Secrets (wrangler secret put): GITHUB_TOKEN (fine-grained, frekland/bcs
+   Secrets (wrangler secret put): GITHUB_TOKEN (fine-grained, bcs-charity/bcs
    only, Contents read/write). Vars: GOOGLE_CLIENT_ID, ALLOWLIST (comma
    separated), REPO, ALLOWED_ORIGIN. */
 const ALLOWED_PATHS = [/^content\/site\.json$/, /^[a-z0-9-]+\.html$/];
@@ -14,6 +14,7 @@ export default {
     // subdomain origin was added 23 Dec 2026; Google OAuth origins must
     // also list it for CMS sign-in there.
     const knownOrigins = ['https://frekland.github.io',
+      'https://bcs-charity.github.io',
       'https://bereavementcareandsupport.co.uk',
       'https://www.bereavementcareandsupport.co.uk',
       'https://new.bereavementcareandsupport.co.uk'];
@@ -57,7 +58,7 @@ export default {
     if (!allow.includes((info.email || '').toLowerCase()))
       return json({ error: 'Not authorised' }, 403);
 
-    const repo = String(env.REPO || 'frekland/bcs').trim().replace(/^\/+|\/+$/g, '');
+    const repo = String(env.REPO || 'bcs-charity/bcs').trim().replace(/^\/+|\/+$/g, '');
     const ghToken = String(env.GITHUB_TOKEN || '').trim();
     if (!ghToken) return json({ error: 'Worker is missing its GITHUB_TOKEN secret' }, 500);
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo))

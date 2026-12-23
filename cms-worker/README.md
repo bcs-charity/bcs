@@ -12,17 +12,21 @@ site itself, because GitHub Pages cannot hold secrets or verify sign-ins.
    "Bereavement Care website editor", your email as contact. No scopes
    beyond the defaults (openid, email, profile).
 3. Credentials → Create credentials → OAuth client ID → Web application.
-4. Authorised JavaScript origin: `https://frekland.github.io`
-   (add the real domain origin later if the site moves).
+4. Authorised JavaScript origins: `https://frekland.github.io`,
+   `https://new.bereavementcareandsupport.co.uk` and
+   `https://bcs-charity.github.io` (add the real domain origin later
+   if the site moves).
 5. Copy the client ID into `admin/config.js` → `googleClientId`.
 
 ## 2. Publish broker (Cloudflare Worker, free)
-1. Create a fine-grained GitHub token: only repository `frekland/bcs`,
+1. Create a fine-grained GitHub token: only repository `bcs-charity/bcs` (resource owner:
+   the `bcs-charity` organisation),
    Contents: Read and write, nothing else. Expiry 1 year (diary the renewal).
 2. Deploy `worker.js` as a Cloudflare Worker (dashboard paste or wrangler).
 3. Set vars: `GOOGLE_CLIENT_ID` (same as above),
    `ALLOWLIST=davescott121@gmail.com,jlscott.uk@gmail.com`,
-   `REPO=frekland/bcs`, `ALLOWED_ORIGIN=https://frekland.github.io`.
+   `REPO=bcs-charity/bcs`,
+   `ALLOWED_ORIGIN=https://new.bereavementcareandsupport.co.uk`.
 4. Set secret: `GITHUB_TOKEN` = the token from step 1.
 5. Put the worker URL into `admin/config.js` → `brokerUrl`, push, done.
 

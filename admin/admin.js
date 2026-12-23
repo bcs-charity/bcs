@@ -8,7 +8,7 @@
   var cfg = window.BCS_CMS_CONFIG || {};
   if (!cfg.brokerUrl) cfg.brokerUrl = 'https://bcs-cms.jlscott-uk.workers.dev';
   if (!cfg.allowlist) cfg.allowlist = ['davescott121@gmail.com', 'jlscott.uk@gmail.com'];
-  cfg.repo = cfg.repo || 'frekland/bcs'; cfg.branch = cfg.branch || 'main';
+  cfg.repo = cfg.repo || 'bcs-charity/bcs'; cfg.branch = cfg.branch || 'main';
   cfg.contentPath = cfg.contentPath || 'content/site.json';
   var state = { user: null, idToken: null, live: null, draft: null, sha: null };
   var $ = function (id) { return document.getElementById(id); };
