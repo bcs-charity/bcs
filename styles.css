@@ -11,7 +11,7 @@ nav a{color:#1b5e20;text-decoration:none;font-weight:700;font-size:.86rem;letter
 .dropdown{display:none;position:absolute;top:100%;left:0;background:#fff;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:.6rem 0}
 .dropdown a{display:block;padding:.45rem 1.1rem;font-weight:600;text-transform:none}
 .dropdown a:hover{background:#e2f2e6}
-.navitem:hover .dropdown{display:block}
+.navitem:hover .dropdown,.navitem:focus-within .dropdown{display:block}
 .gethelp{background:#3d8b40;color:#fff!important;padding:.7rem 1.2rem;border-radius:999px}
 .burger{display:none;background:none;border:0;font-size:1.8rem;color:#0b5e3f}
 .hero{position:relative;min-height:78vh;display:flex;align-items:center;background-size:cover;background-position:center}
@@ -867,6 +867,9 @@ html[data-design="original"] .navitem{padding:6px 0}
 html[data-design="original"] nav a{color:#1b1b1b;font-size:18px;font-weight:700;letter-spacing:1.13px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 html[data-design="original"] nav a.active{border-bottom:2px solid #00b472;padding-bottom:3px}
 html[data-design="original"] .dropdown{top:calc(100% + 14px);left:-16px;min-width:290px;padding:10px 0;border:1px solid #eee;border-radius:4px;box-shadow:0 14px 36px rgba(0,0,0,.16);max-height:82vh;overflow:auto;z-index:70}
+/* hover bridge: dropdown sits 14px below the nav item (live parity); without this the mouse crosses dead space and :hover drops before reaching the menu */
+html[data-design="original"] .navitem:hover::after,html[data-design="original"] .navitem:focus-within::after{content:'';position:absolute;top:100%;left:-16px;width:320px;height:15px}
+html[data-design="original"] .navitem[data-nav="more"]:hover::after,html[data-design="original"] .navitem[data-nav="more"]:focus-within::after{left:auto;right:-16px}
 html[data-design="original"] .dropdown a{display:block;padding:9px 24px;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;color:#1b1b1b}
 html[data-design="original"] .dropdown a:hover{background:#f2f7f2;color:#1b6b4a}
 html[data-design="original"] .navitem[data-nav="more"] .dropdown{left:auto;right:-16px}
