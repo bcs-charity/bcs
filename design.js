@@ -39,7 +39,7 @@
   function build() {
     var bar = document.createElement('div');
     bar.className = 'design-switcher';
-    bar.setAttribute('role', 'group');
+    bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Choose a design');
     var label = document.createElement('span');
     label.textContent = 'Design:';

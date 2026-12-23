@@ -18,7 +18,14 @@
   function keyFor(el){
     var parts=[],node=el;
     while(node&&node!==document.body){var p=node.parentNode;if(!p)break;
+      // <main> (added 23 Dec 2026 for the landmark) is transparent here:
+      // keys are computed as if its children were still body children, so
+      // pencil-edit keys from before the wrapper still match.
+      if(node.tagName==='MAIN'){node=p;continue;}
       var sibs=Array.prototype.filter.call(p.children,function(x){return !x.classList.contains('bcs-pencil');});var idx=sibs.indexOf(node);
+      if(p===document.body){var m=sibs.filter(function(x){return x.tagName==='MAIN';})[0];
+        if(m&&idx>sibs.indexOf(m))idx+=m.children.length-1;}
+      else if(p.tagName==='MAIN'){var bs=Array.prototype.filter.call(document.body.children,function(x){return !x.classList.contains('bcs-pencil');});idx+=bs.indexOf(p);}
       parts.unshift(node.tagName.toLowerCase()+':'+idx);node=p;}
     return parts.join('/');
   }
