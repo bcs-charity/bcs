@@ -340,3 +340,79 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
 })();
+
+// Accessibility enhancements 23 Dec 2026: skip-link focus, burger and
+// dropdown aria state, duplicate-H1 demotion, landmark labels, search
+// overlay focus trap. Runtime only; no markup restructuring, so CMS
+// inline-edit structural keys are unchanged.
+(function(){
+function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
+ready(function(){
+  // Skip link: move keyboard focus, not just scroll.
+  var skip=document.querySelector('.skip-link');
+  var main=document.getElementById('main')||document.querySelector('.possible-home,.band,section');
+  if(main){if(!main.id)main.id='main';main.setAttribute('tabindex','-1');}
+  if(skip&&main)skip.addEventListener('click',function(){setTimeout(function(){main.focus({preventScroll:true});},0);});
+  // Landmark labels where several navs/regions compete.
+  var nav=document.querySelector('header nav');
+  if(nav){if(!nav.id)nav.id='site-nav';nav.setAttribute('aria-label','Main');}
+  var ann=document.getElementById('announce');
+  if(ann){ann.setAttribute('role','region');ann.setAttribute('aria-label','Announcements');}
+  var cookie=document.getElementById('cookie');
+  if(cookie){cookie.setAttribute('role','region');cookie.setAttribute('aria-label','Cookie choices');}
+  var logo=document.querySelector('header a.logo');
+  if(logo)logo.setAttribute('aria-label','Bereavement Care home');
+  // Burger: expanded state, controls, Escape to close.
+  var burger=document.querySelector('.burger');
+  function syncBurger(){if(burger)burger.setAttribute('aria-expanded',document.body.classList.contains('open')?'true':'false');}
+  if(burger&&nav){burger.setAttribute('aria-controls',nav.id);syncBurger();
+    burger.addEventListener('click',function(){setTimeout(syncBurger,0);});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&document.body.classList.contains('open')){
+        document.body.classList.remove('open');syncBurger();burger.focus();}});}
+  // Dropdown parents: announce submenu + expanded state (CSS opens on
+  // hover/focus-within); MORE is a placeholder link, stop it jumping.
+  document.querySelectorAll('.navitem').forEach(function(item){
+    var link=item.querySelector(':scope > a'),drop=item.querySelector(':scope > .dropdown');
+    if(!link||!drop)return;
+    link.setAttribute('aria-haspopup','true');link.setAttribute('aria-expanded','false');
+    function set(v){link.setAttribute('aria-expanded',v?'true':'false');}
+    item.addEventListener('mouseenter',function(){set(true);});
+    item.addEventListener('mouseleave',function(){set(false);});
+    item.addEventListener('focusin',function(){set(true);});
+    item.addEventListener('focusout',function(e){if(!item.contains(e.relatedTarget))set(false);});
+    if(link.getAttribute('href')==='#')link.addEventListener('click',function(e){e.preventDefault();});
+  });
+  // Possible subpages show a pagehero H1 plus the Original content H1:
+  // keep the first visible H1, demote later visible H1s to level 2.
+  function demoteH1(){
+    var seen=false;
+    document.querySelectorAll('h1').forEach(function(h){
+      var vis=h.offsetParent!==null||getComputedStyle(h).position==='fixed';
+      if(!vis){h.removeAttribute('aria-level');return;}
+      if(seen)h.setAttribute('aria-level','2');
+      else{h.removeAttribute('aria-level');seen=true;}
+    });
+  }
+  demoteH1();
+  new MutationObserver(function(){setTimeout(demoteH1,0);})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-design']});
+  // Search overlay (aria-modal): trap Tab inside, return focus on close.
+  var ov=document.getElementById('pxSearch'),opener=null;
+  if(ov){
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('[data-open-search]');
+      if(b)opener=b;},true);
+    ov.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){ov.hidden=true;if(opener)opener.focus();return;}
+      if(e.key!=='Tab')return;
+      var f=[].slice.call(ov.querySelectorAll('a[href],button,input,select,textarea,[tabindex]'))
+        .filter(function(el){return !el.disabled&&el.offsetParent!==null;});
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
+  }
+});
+})();

@@ -1201,3 +1201,42 @@ html[data-design="original"] .bcup h2{font-family:Arial,sans-serif;font-size:32p
 .bc-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:32px 0}
 .bc-img-grid img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
 @media(max-width:820px){.bc-img-grid{grid-template-columns:1fr;gap:20px}}
+
+/* ===== Accessibility fixes 23 Dec 2026 (audit: contrast, focus, targets) =====
+   Original brand greens darkened only where axe measured a WCAG AA
+   contrast failure: large headings #00a86b/#00b472 were 2.7-2.85:1
+   (need 3:1), helpline links #4e9a3d on sage were 2.93:1 (need 4.5:1).
+   #00875a = 4.55:1 on white / 4.21:1 on #f6f6f6; #35702a = 5.04:1 on sage. */
+html[data-design="original"] .prod-hero h1,
+html[data-design="original"] .pagehero h1,
+html[data-design="original"] .band h1,
+html[data-design="original"] .band h2{color:#00875a}
+html[data-design="original"] .band.greenband h1,
+html[data-design="original"] .band.greenband h2{color:#fff}
+html[data-design="original"] .band.blackband h1,
+html[data-design="original"] .band.blackband h2{color:#f7f7f7}
+html[data-design="original"] .other-support a,html[data-design="original"] .other-support .helplines a{color:#35702a}
+/* Visible keyboard focus everywhere (was browser default only, and
+   absent on some Possible/Original controls). Dark outline + amber
+   halo stays visible on white, yellow, green and purple surfaces. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #1b1b1b;outline-offset:2px;box-shadow:0 0 0 6px #ffd23e}
+.skip-link:focus-visible{left:1rem;top:1rem;z-index:9999;font-weight:700}
+/* Cookie title / Need-support card title: heading semantics fixed in
+   markup (p / h2) without changing how they look. */
+.cookie .cookie-title{margin:.2rem 0;font-size:1em;font-weight:700}
+html[data-design="original"] .cookie .cookie-title{font-size:20px;font-weight:400;margin:0 0 10px}
+.card .card-title{font-size:1.17em;margin:1em 0}
+html[data-design="original"] .band .card .card-title{font-size:1.17em;text-align:left;color:inherit}
+/* Minimum target sizes: 44px for standalone controls, >=24px height
+   for nav/footer/announcement links (inline text links unchanged). */
+.burger{min-width:44px;min-height:44px}
+.design-switcher button{min-height:44px}
+html[data-design="possible"] .announce a{display:inline-block;padding-top:3px;padding-bottom:3px}
+html[data-design="original"] nav a{display:inline-block;padding-top:4px;padding-bottom:4px}
+footer .footlinks a,footer .px-foot-extra a{display:inline-block;padding-top:4px;padding-bottom:4px}
+html[data-design="original"] .other-support .helplines a{display:inline-block;padding-top:3px;padding-bottom:3px}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:#2f7d32;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
