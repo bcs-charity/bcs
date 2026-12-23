@@ -107,9 +107,77 @@
       body: JSON.stringify({ idToken: token, path: path, content: content, message: message })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error('Sorry, that did not publish. Please sign in again and try once more.');
+        if (!r.ok) throw new Error(j.error ||
+          'Sorry, that did not publish. Please sign in again and try once more.');
         return j;
       });
+    });
+  }
+  function brokerUploadPicture(payload) {
+    var token = currentIdToken();
+    if (!token) return Promise.reject(new Error('Sign in with Google first (your sign-in may have expired).'));
+    var url = cfg.brokerUrl.replace(/\/+$/, '').replace(/\/publish$/, '');
+    return fetch(url + '/upload-picture', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error ||
+          'Sorry, that picture did not upload. Please sign in again and try once more.');
+        return j;
+      });
+    });
+  }
+  /* Shrink + re-encode a chosen picture in the browser before upload:
+     max 1600px, JPEG unless it has transparency (then PNG). Re-encoding
+     also strips EXIF/GPS metadata from phone photos. The worker still
+     re-validates type (magic bytes), size and dimensions server-side;
+     this step is for speed, privacy and sensible file sizes. */
+  function preparePicture(file) {
+    if (!file) return Promise.reject(new Error('Choose a picture first.'));
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type))
+      return Promise.reject(new Error('That file is not a JPEG, PNG or WebP picture.'));
+    if (file.size > 25 * 1024 * 1024)
+      return Promise.reject(new Error('That picture file is very large. Please choose a smaller one.'));
+    var url = URL.createObjectURL(file);
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * scale));
+          var h = Math.max(1, Math.round(img.naturalHeight * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var hasAlpha = false;
+          if (file.type === 'image/png') {
+            var data = ctx.getImageData(0, 0, w, h).data;
+            for (var i = 3; i < data.length; i += 16)
+              if (data[i] < 250) { hasAlpha = true; break; }
+          }
+          var type = hasAlpha ? 'image/png' : 'image/jpeg';
+          canvas.toBlob(function (blob) {
+            URL.revokeObjectURL(url);
+            if (!blob) { reject(new Error('That picture could not be read.')); return; }
+            var reader = new FileReader();
+            reader.onload = function () {
+              resolve({ dataBase64: String(reader.result).split(',')[1],
+                dataUrl: String(reader.result), width: w, height: h,
+                bytes: blob.size });
+            };
+            reader.onerror = function () { reject(new Error('That picture could not be read.')); };
+            reader.readAsDataURL(blob);
+          }, type, 0.87);
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('That picture could not be read. Please try another.'));
+      };
+      img.src = url;
     });
   }
   function onGoogle(resp) {
@@ -503,9 +571,9 @@
       'Edit the group’s when/where words, or Add group for a new one.',
       'Preview, then Publish changes. If dates are uncertain, say “call to confirm” rather than guessing.']],
     ['Change a photo', [
-      'Easiest: Edit the website in place, tap the pencil on the photo, and choose a new picture address with a description.',
-      'For the homepage main, Listen or Donate picture: Advanced → Change a picture, pick from pictures already on the website, describe it, tap Use this picture.',
-      'Preview on phone and desktop, then Publish.']],
+      'Easiest: Edit the website in place, tap the pencil on the photo, then either upload a new picture from your phone or computer (describe it, check the preview, tap Upload and publish) or type a picture address that is already on the website.',
+      'For the homepage main, Listen or Donate picture: Advanced → Change a picture. Pick from pictures already on the website and tap Use this picture, or upload a new one there.',
+      'Uploaded pictures are shrunk for the website and location information hidden in phone photos is removed. Preview on phone and desktop before publishing; Undo the last change reverses a published picture.']],
     ['Turn the seasonal (Christmas) message on or off', [
       'Tap Everyday changes and find Christmas / seasonal information.',
       'Tick or untick “Show during its dates”, and check the start and end dates.',
@@ -760,8 +828,12 @@
   $('mediaApply').onclick = function () {
     var v = $('mediaPick').value;
     if (!v) { status('Choose a picture first.', false); return; }
+    if ($('mediaAlt').value.trim().length < 3) {
+      status('Please describe the picture first, for people who cannot see it.', false);
+      $('mediaAlt').focus(); return;
+    }
     state.draft.media[$('mediaSlot').value] = {
-      src: v.replace(/^\.\.\//, ''), alt: $('mediaAlt').value
+      src: v.replace(/^\.\.\//, ''), alt: $('mediaAlt').value.trim()
     };
     changed();
     status('Picture set in your draft. Check the preview, then Publish.', true);
@@ -770,6 +842,92 @@
     delete state.draft.media[$('mediaSlot').value];
     changed();
     status('Back to the original picture in your draft.', true);
+  };
+
+  /* ---------- upload a new picture (Advanced) ---------- */
+  var uploadPrepared = null, uploadFileName = '';
+  function uploadStatus(msg, ok) {
+    var s = $('uploadStatus');
+    s.textContent = msg; s.className = 'status ' + (ok ? 'ok' : 'bad');
+  }
+  function slotLabel() {
+    var sel = $('mediaSlot');
+    return sel.options[sel.selectedIndex].textContent;
+  }
+  $('uploadFile').addEventListener('change', function () {
+    var file = $('uploadFile').files[0];
+    uploadPrepared = null;
+    $('uploadPreview').hidden = true;
+    if (!file) return;
+    uploadFileName = file.name;
+    uploadStatus('Preparing picture…', true);
+    preparePicture(file).then(function (p) {
+      uploadPrepared = p;
+      var img = $('uploadPreview');
+      img.src = p.dataUrl;
+      img.alt = 'Preview of the new picture';
+      img.hidden = false;
+      uploadStatus('Ready: ' + p.width + ' × ' + p.height + ' pixels, ' +
+        Math.max(1, Math.round(p.bytes / 1024)) + ' KB. ' +
+        'Describe it, preview it on the homepage, then upload.', true);
+      if (!$('uploadAlt').value) $('uploadAlt').focus();
+    }).catch(function (e) { uploadStatus(e.message, false); });
+  });
+  $('uploadPreviewBtn').onclick = function () {
+    if (!uploadPrepared) { uploadStatus('Choose a picture first.', false); return; }
+    // Preview in context without touching the saved draft: post a clone
+    // whose picture slot points at the prepared image data.
+    var cloneDraft = clone(state.draft);
+    cloneDraft.media = cloneDraft.media || {};
+    cloneDraft.media[$('mediaSlot').value] = {
+      src: uploadPrepared.dataUrl, alt: $('uploadAlt').value.trim()
+    };
+    $('previewPage').value = 'index.html';
+    preview(true);
+    var frame = $('preview');
+    setTimeout(function () {
+      if (frame.contentWindow) frame.contentWindow.postMessage(
+        { type: 'bcs-cms-preview', content: cloneDraft }, '*');
+    }, 350);
+    uploadStatus('Showing the new picture in the homepage preview. ' +
+      'Nothing is live yet.', true);
+  };
+  $('uploadPublish').onclick = function () {
+    if (!uploadPrepared) { uploadStatus('Choose a picture first.', false); return; }
+    var alt = $('uploadAlt').value.trim();
+    if (alt.length < 3) {
+      uploadStatus('Please describe the picture first, for people who cannot see it.', false);
+      $('uploadAlt').focus(); return;
+    }
+    var slot = $('mediaSlot').value;
+    confirmBox('Upload and publish this picture?',
+      '<img src="' + uploadPrepared.dataUrl + '" alt="" ' +
+      'style="max-width:100%;border-radius:12px">' +
+      '<p>It will become the <strong>' + esc(slotLabel()) + '</strong>, ' +
+      'described as “' + esc(alt) + '”, and visitors will see it within ' +
+      'a minute or two. Other unpublished changes stay unpublished. ' +
+      'You can reverse this with “Undo the last change”.</p>',
+      'Upload and publish').then(function (yes) {
+        if (!yes) return;
+        uploadStatus('Uploading…', true);
+        brokerUploadPicture({
+          alt: alt, filename: uploadFileName,
+          dataBase64: uploadPrepared.dataBase64,
+          target: { type: 'media', slot: slot }
+        }).then(function (j) {
+          // The worker committed picture + reference against the live
+          // words; mirror that slot in live and draft so no phantom
+          // unpublished change appears, keeping other draft edits.
+          state.live.media = state.live.media || {};
+          state.draft.media = state.draft.media || {};
+          state.live.media[slot] = { src: j.path, alt: j.alt };
+          state.draft.media[slot] = { src: j.path, alt: j.alt };
+          mediaLoaded = false; loadMediaList();
+          autosave(); preview(true); history(); updateDraftState();
+          uploadStatus('Published. The new picture is live within a minute or two.', true);
+          status('New picture published. Undo the last change reverses it.', true);
+        }).catch(function (e) { uploadStatus(e.message, false); });
+      });
   };
   $('exportBackup').onclick = function () {
     var blob = new Blob([JSON.stringify(state.draft, null, 2) + '\n'],

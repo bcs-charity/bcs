@@ -138,25 +138,98 @@
       '<p style="margin:0;color:#5a6a85">On the “' + document.title.replace(/\s*\|.*$/, '') + '” page.' +
       (complex ? ' This part contains links or formatting — if it looks like code, press Cancel and ask Jon.' : '') +
       ' Your change is saved as a draft first; nothing goes live until you press Publish.</p>' +
-      (isImg ? '<img class="preview" id="bcs-preview" alt="Preview of the new picture">' : '') +
-      '<label>' + (isImg ? 'Picture address' : isField ? 'Hint words shown in the box' : 'Words') +
+      (isImg ? '<img class="preview" id="bcs-preview" alt="Preview of the new picture">' +
+        '<label>Upload a new picture from this phone or computer' +
+        '<input type="file" id="bcs-file" accept="image/jpeg,image/png,image/webp"></label>' +
+        '<p style="margin:0 0 8px;color:#5a6a85">The picture is shrunk for the website ' +
+        'and location information hidden in phone photos is removed. You will see it ' +
+        'in place on the page before anything goes live.</p>' : '') +
+      '<label>' + (isImg ? 'Or picture address (already on the website)' : isField ? 'Hint words shown in the box' : 'Words') +
       '<textarea id="bcs-val" rows="4"></textarea></label>' +
-      (isImg ? '<label>Picture description (for people who cannot see it)<input id="bcs-alt"></label>' : '') +
+      (isImg ? '<label>Picture description (for people who cannot see it) *<input id="bcs-alt"></label>' +
+        '<p style="margin:0 0 8px;color:#5a6a85">Fields marked with * are required.</p>' : '') +
       (isLink ? '<label>Where the link goes<input id="bcs-href"></label>' : '') +
+      '<p id="bcs-upload-status" role="status" style="margin:0 0 8px"></p>' +
       '<div class="row"><button id="bcs-cancel">Cancel</button>' +
       '<button id="bcs-reset">Reset to original</button>' +
+      (isImg ? '<button class="save" id="bcs-upload" disabled>Upload and publish picture</button>' : '') +
       '<button class="save" id="bcs-save">Save change</button></div></div>';
     document.body.appendChild(modal);
     modal.querySelector('#bcs-val').value = mainVal;
+    var prepared = null, preparedName = '', published = false;
+    var origSrc = isImg ? el.getAttribute('src') : null, origAlt = isImg ? el.alt : null;
     if (isImg) {
       modal.querySelector('#bcs-alt').value = el.alt || '';
       var prev = modal.querySelector('#bcs-preview');
       prev.src = mainVal;
       modal.querySelector('#bcs-val').addEventListener('input', function () { prev.src = this.value.trim(); });
+      var upStatus = function (msg) {
+        modal.querySelector('#bcs-upload-status').textContent = msg;
+      };
+      modal.querySelector('#bcs-file').addEventListener('change', function () {
+        var file = this.files[0];
+        prepared = null;
+        modal.querySelector('#bcs-upload').disabled = true;
+        if (!file) return;
+        preparedName = file.name;
+        upStatus('Preparing picture…');
+        preparePicture(file).then(function (p) {
+          prepared = p;
+          prev.src = p.dataUrl;
+          // Preview in place on the real page; Cancel restores it.
+          el.src = p.dataUrl;
+          modal.querySelector('#bcs-upload').disabled = false;
+          upStatus('Previewing in place on the page (' + p.width + ' × ' +
+            p.height + '). Describe it, then Upload and publish. ' +
+            'Nothing is live yet.');
+          if (!modal.querySelector('#bcs-alt').value.trim())
+            modal.querySelector('#bcs-alt').focus();
+        }).catch(function (e) { upStatus(e.message); });
+      });
+      modal.querySelector('#bcs-upload').onclick = function () {
+        if (!prepared) return;
+        var alt = modal.querySelector('#bcs-alt').value.trim();
+        if (alt.length < 3) {
+          upStatus('Please describe the picture first, for people who cannot see it.');
+          modal.querySelector('#bcs-alt').focus(); return;
+        }
+        if (!tokenInfo()) {
+          upStatus('Sign in with Google first (in the Edit menu), then try again.');
+          return;
+        }
+        if (!window.confirm('Upload and publish this picture? Visitors ' +
+            'will see it within a minute or two, and Undo publish reverses it.'))
+          return;
+        upStatus('Uploading…');
+        // Remember the pre-upload words so Undo publish works exactly
+        // as it does for pencil publishes.
+        fetch(base + 'content/site.json', { cache: 'no-cache' })
+          .then(function (r) { return r.text(); })
+          .then(function (prevText) {
+            return postUpload({
+              alt: alt, filename: preparedName,
+              dataBase64: prepared.dataBase64,
+              target: { type: 'inline', page: page, key: key }
+            }).then(function (j) {
+              sessionStorage.setItem('bcs-inline-prev', prevText);
+              var d = draft();
+              if (d[page]) { delete d[page][key]; saveDraft(d); }
+              published = true;
+              el.src = j.path; el.alt = j.alt;
+              close(); expanded = true;
+              renderBar('Picture published ✓ — live in about a minute');
+            });
+          })
+          .catch(function (e) { upStatus('⚠ ' + e.message); });
+      };
     }
     if (isLink) modal.querySelector('#bcs-href').value = el.getAttribute('href') || '';
     modal.querySelector('#bcs-val').focus();
-    function close() { modal.remove(); }
+    function close() {
+      // Cancelling an unpublished upload preview restores the picture.
+      if (isImg && prepared && !published) { el.src = origSrc; el.alt = origAlt; }
+      modal.remove();
+    }
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     modal.querySelector('#bcs-cancel').onclick = close;
     modal.querySelector('#bcs-reset').onclick = function () {
@@ -165,6 +238,11 @@
     };
     modal.querySelector('#bcs-save').onclick = function () {
       var v = modal.querySelector('#bcs-val').value, o = {};
+      if (isImg && modal.querySelector('#bcs-alt').value.trim().length < 3) {
+        modal.querySelector('#bcs-upload-status').textContent =
+          'Please describe the picture first, for people who cannot see it.';
+        modal.querySelector('#bcs-alt').focus(); return;
+      }
       if (isImg) { o.src = v.trim(); o.alt = modal.querySelector('#bcs-alt').value; el.src = o.src; el.alt = o.alt; }
       else if (isField) { o.ph = v; el.placeholder = v; }
       else if (complex) { o.h = v; el.innerHTML = v; }
@@ -192,6 +270,66 @@
       } else el.appendChild(b);
     });
     return n;
+  }
+
+  /* Shrink + re-encode before upload (max 1600px; JPEG unless the PNG
+     has transparency). Strips EXIF/GPS metadata. The worker re-validates
+     magic bytes, size and dimensions server-side regardless. */
+  function preparePicture(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type))
+      return Promise.reject(new Error('That file is not a JPEG, PNG or WebP picture.'));
+    if (file.size > 25 * 1024 * 1024)
+      return Promise.reject(new Error('That picture file is very large. Please choose a smaller one.'));
+    var url = URL.createObjectURL(file);
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * scale));
+          var h = Math.max(1, Math.round(img.naturalHeight * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var hasAlpha = false;
+          if (file.type === 'image/png') {
+            var data = ctx.getImageData(0, 0, w, h).data;
+            for (var i = 3; i < data.length; i += 16)
+              if (data[i] < 250) { hasAlpha = true; break; }
+          }
+          canvas.toBlob(function (blob) {
+            URL.revokeObjectURL(url);
+            if (!blob) { reject(new Error('That picture could not be read.')); return; }
+            var reader = new FileReader();
+            reader.onload = function () {
+              resolve({ dataBase64: String(reader.result).split(',')[1],
+                dataUrl: String(reader.result), width: w, height: h });
+            };
+            reader.onerror = function () { reject(new Error('That picture could not be read.')); };
+            reader.readAsDataURL(blob);
+          }, hasAlpha ? 'image/png' : 'image/jpeg', 0.87);
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('That picture could not be read. Please try another.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function postUpload(payload) {
+    return fetch(BROKER + '/upload-picture', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('Upload failed (' + r.status + ')'));
+        return j;
+      });
+    });
   }
 
   function postPublish(content, message) {

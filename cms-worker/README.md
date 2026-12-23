@@ -41,5 +41,69 @@ full history come free.
   jlscott.uk@gmail.com. Enforced server-side in the worker; the admin
   page check is only a UI gate.
 - No passwords, no user database, no shared secrets in the repo.
-- Until the worker is live, publishing requires a personal fine-grained
-  GitHub token kept only in the browser tab (sessionStorage).
+- The GitHub token lives only as the Worker secret `GITHUB_TOKEN`,
+  scoped to this one repository, Contents read/write, nothing else.
+  Redeploying the Worker must preserve bindings/secrets
+  (`keep_bindings`) and never read the secret value back.
+- Every request re-verifies the Google ID token with Google
+  (signature/expiry via tokeninfo) and pins audience, issuer, expiry
+  and verified email before the allowlist check. CORS origin
+  reflection is not a security control and is not relied on.
+- Writes are fenced: `content/site.json`, creation of a new top-level
+  page (existing pages cannot be overwritten through the broker), and
+  picture upload below. Nothing else in the repo is reachable, even
+  with a valid editor sign-in.
+- Known limits, accepted for a two-editor charity site: no rate
+  limiting beyond Cloudflare/Google/GitHub platform limits (an attacker
+  still needs a valid allowlisted Google sign-in first); a compromised
+  editor Google account can publish content/pictures until removed
+  from the allowlist — every publish is a named commit, so it is
+  visible and undoable; tokeninfo is a network call to Google per
+  publish (fine at this scale).
+
+## Picture upload (`POST /upload-picture`, added 23 Dec 2026)
+
+Used by Advanced → Change a picture (homepage slots) and by the pencil
+editor on any picture. The editor previews the picture in context
+first; nothing is live until they confirm.
+
+- Same authentication and allowlist as publishing. Signed-out and
+  non-allowlist requests are rejected before any GitHub call.
+- Alt text is required (3–300 characters) and stored with the
+  reference; the UI enforces it too, but the worker is the authority.
+- Type is decided by magic bytes, never by filename or claimed MIME
+  type. Only JPEG, PNG and WebP are accepted, with structural checks
+  (JPEG end marker, PNG IHDR/IEND, WebP RIFF size/chunk). SVG is
+  refused (it can carry script); GIF/AVIF are refused (not needed).
+  The stored extension comes from the detected type.
+- Size cap 5 MiB decoded (rejected on encoded length before decoding
+  where possible); dimension caps 6000px per side and 24 megapixels,
+  parsed from the image header, against decompression-bomb images.
+- The stored name is server-generated:
+  `assets/img/uploads/YYYYMMDD-<slug>-<12 hex>.<ext>`. The client
+  filename only hints the slug (basename, `[a-z0-9-]` only); no path
+  traversal or overwrite of an existing file is possible.
+- The target is validated: one of the three homepage media slots, or
+  an inline override for a top-level page with a structural key
+  matching `tag:index(/tag:index)*`. The client cannot choose the
+  stored path or write arbitrary site.json content — the worker reads
+  the current `content/site.json` from the current head, sets only
+  that one reference, and commits picture + reference as ONE atomic
+  commit (Git Data API: blobs → tree → commit → non-force ref update).
+  A concurrent publish makes the ref update fail with a safe 409
+  instead of being overwritten.
+- Undo: CMS "Undo the last change" (or pencil Undo publish) restores
+  the previous site.json, removing the reference. The uploaded file
+  remains in the repo/history as an orphan; it is not linked from the
+  site. Periodic tidy-up of orphans is a Jon job, not Dave's.
+- The browser shrinks pictures to max 1600px and re-encodes them
+  before upload, which strips EXIF/GPS metadata from phone photos.
+  That is a privacy/size convenience only — a hand-crafted request
+  bypassing the browser still faces every server-side check above,
+  but could retain EXIF in a ≤5 MiB JPEG; editors are trusted for
+  content, and this is documented rather than hidden.
+- Tests: `node --test cms-worker/worker.test.mjs` (15 tests, mocked
+  Google/GitHub: signed-out, non-allowlist, wrong audience, missing
+  alt, renamed executable/SVG/GIF, oversize, absurd dimensions,
+  traversal targets/names, atomic commit shape, concurrent-publish
+  409, publish fencing, existing-page overwrite refusal).

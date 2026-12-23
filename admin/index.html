@@ -177,7 +177,7 @@ img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
         </fieldset>
 
         <fieldset><legend>Change a picture</legend>
-          <p class="why">Replace a main picture with one already on the website, and describe it for people who cannot see it.</p>
+          <p class="why">Replace a main picture with one already on the website, or upload a new one below. Always describe it for people who cannot see it.</p>
           <label for="mediaSlot">Where the picture appears</label>
           <select id="mediaSlot">
             <option value="homeHero">Homepage main picture</option>
@@ -189,6 +189,17 @@ img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
           <label for="mediaAlt">Picture description (for screen readers)</label><input id="mediaAlt">
           <p class="row"><button id="mediaApply" type="button">Use this picture</button>
           <button id="mediaClear" type="button">Back to the original picture</button></p>
+          <h4>Or upload a new picture</h4>
+          <p class="why">Choose a photo from this phone or computer for the place selected above. It is shrunk to a sensible size for the website (which also removes location information hidden in phone photos), you preview it first, and it only goes live when you confirm. Undo the last change reverses it.</p>
+          <label for="uploadFile">New picture (JPEG, PNG or WebP)</label>
+          <input id="uploadFile" type="file" accept="image/jpeg,image/png,image/webp">
+          <img class="mediaPreview" id="uploadPreview" alt="" hidden>
+          <label for="uploadAlt">Describe the new picture (for people who cannot see it) *</label>
+          <input id="uploadAlt" placeholder="e.g. Volunteers chatting at the coffee morning">
+          <p class="note">Fields marked with * are required.</p>
+          <p class="row"><button id="uploadPreviewBtn" type="button">Preview it on the homepage</button>
+          <button id="uploadPublish" class="amber" type="button">Upload and publish this picture…</button></p>
+          <p class="status" id="uploadStatus" role="status"></p>
         </fieldset>
 
         <fieldset><legend>Menu &amp; footer order</legend>
@@ -267,5 +278,5 @@ img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
   <button id="modalCancel" type="button">Cancel</button>
   <button id="modalOk" class="amber" type="button">Yes, go ahead</button></p>
 </div></div>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body></html>
