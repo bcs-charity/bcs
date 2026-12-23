@@ -21,18 +21,72 @@
   },
   "groups": [
     {
-      "name": "Drop-in support group",
-      "when": "Call us for current dates and times",
-      "where": "The Lodge, Harrow",
-      "description": "A friendly, informal group for anyone who has been bereaved. Please call before travelling, as dates change over holidays."
+      "name": "Mill Hill drop-in group",
+      "when": "2nd Monday 6.30–8.00pm; last Friday 1.30–3.00pm; Men's group last Friday 3.30–5.00pm",
+      "where": "Hartley Hall, Mill Hill NW7 2JA · 07773 618712",
+      "description": "Please call before travelling, as dates change over holidays."
+    },
+    {
+      "name": "Northwood drop-in group",
+      "when": "3rd Tuesday 10.00am–12.00 noon",
+      "where": "Holy Trinity, Northwood HA6 2RP · 01923 822990",
+      "description": "Please call before travelling, as dates change over holidays."
+    },
+    {
+      "name": "Hillingdon drop-in group",
+      "when": "1st Monday 10.00–11.30am",
+      "where": "Park Baptist Church, Hillingdon UB10 9LS · 07503 772428",
+      "description": "Please call before travelling, as dates change over holidays."
+    },
+    {
+      "name": "Ickenham drop-in group",
+      "when": "3rd Monday 2.00–3.30pm",
+      "where": "St Giles, Ickenham UB10 8LE · 01895 622971",
+      "description": "Please call before travelling, as dates change over holidays."
+    },
+    {
+      "name": "Uxbridge Footprints group",
+      "when": "Every Monday 10.30–11.30am",
+      "where": "St Margaret's, Uxbridge UB8 1AB · 01895 258766",
+      "description": "Please call before travelling, as dates change over holidays."
+    },
+    {
+      "name": "Wealdstone drop-in group",
+      "when": "Every Thursday 10.30am–12.00 noon",
+      "where": "Holy Trinity, Wealdstone HA3 5QX · 020 8863 6131",
+      "description": "Please call before travelling, as dates change over holidays."
     }
   ],
   "events": [
     {
-      "name": "Bereavement support training",
-      "when": "See the Training page for current course dates",
-      "where": "Harrow",
-      "description": "Training for people who support bereaved adults and children."
+      "name": "Carol Singing",
+      "when": "Wednesday 16 December 2026, 4.00–6.00pm",
+      "where": "Harrow on the Hill Station",
+      "description": "All welcome — just turn up."
+    },
+    {
+      "name": "Initial Bereavement Training Course",
+      "when": "Tuesdays 12 and 19 January 2027, 10.00am–3.30pm",
+      "where": "The Lodge, Harrow",
+      "description": "£100 (£65 for Bereavement Care members). Bookings: 020 8427 5720."
+    },
+    {
+      "name": "Fish n Chips Supper Quiz",
+      "when": "Sunday 21 February 2027, 6.30pm for 7.00pm",
+      "where": "Mosaic Synagogue, Stanmore Hill",
+      "description": "Tickets £32."
+    },
+    {
+      "name": "An Evening with Scott Mitchell",
+      "when": "Sunday 14 March 2027, 7.00pm for 7.30pm",
+      "where": "Harrow District Masonic Centre",
+      "description": "Tickets £25."
+    },
+    {
+      "name": "Bridge Lunch",
+      "when": "Thursday 8 April 2027, 10.00am–4.00pm",
+      "where": "Grims Dyke Golf Club",
+      "description": "Tickets £25 per player."
     }
   ],
   "trustees": [],
@@ -50,5 +104,70 @@
       "label": "Ask for support (Possible)",
       "visible": true
     }
-  ]
+  ],
+  "training": [
+    {
+      "name": "Initial Bereavement Training Course",
+      "when": "Tuesdays 12 and 19 January 2027, 10.00am to 3.30pm",
+      "where": "The Lodge, 64 Pinner Road, Harrow HA1 4HZ",
+      "description": "For anyone interested in offering support to bereaved adults and children. Bookings: 020 8427 5720."
+    }
+  ],
+  "seo": {},
+  "forms": {
+    "contact": {
+      "heading": "Contact us for free, confidential support",
+      "intro": "Once you share your contact details, someone will call you back, listen to your concerns in confidence and explain how we may be able to help.",
+      "button": "Send"
+    },
+    "feedback": {
+      "heading": "Please help us improve our support",
+      "intro": "Tell us what helped, and what we could do better.",
+      "button": "Send feedback"
+    },
+    "training": {
+      "heading": "Register for training",
+      "intro": "Tell us which course you are interested in and how to contact you.",
+      "button": "Register interest"
+    },
+    "referral": {
+      "heading": "Refer someone for support",
+      "intro": "Please only share details with the person's permission (parent or carer permission for a child).",
+      "button": "Send referral"
+    },
+    "volunteer": {
+      "heading": "Volunteer with us",
+      "intro": "Tell us a little about yourself and the kind of volunteering you are interested in.",
+      "button": "Send enquiry"
+    }
+  },
+  "downloads": [
+    {
+      "label": "Our leaflet (PDF)",
+      "url": "assets/docs/bc-leaflet-pdf.pdf"
+    },
+    {
+      "label": "Individual Membership Form 2025 (Word)",
+      "url": "assets/docs/individual-membership-form-2025-issue-1.docx"
+    },
+    {
+      "label": "Corporate Membership Form 2025 (Word)",
+      "url": "assets/docs/corporate-membership-form-2025-issue-1.docx"
+    },
+    {
+      "label": "Bereavement Care Constitution 2024 (PDF)",
+      "url": "assets/docs/01-2024-bereavement-care-constitution-pdf.pdf"
+    },
+    {
+      "label": "Safeguarding Children Policy 2025 (PDF)",
+      "url": "assets/docs/18-2025-safeguarding-children-policy-pdf.pdf"
+    },
+    {
+      "label": "Safeguarding Adults Policy 2026 (PDF)",
+      "url": "assets/docs/17-2026-safeguarding-adults-updated-2026-pdf.pdf"
+    }
+  ],
+  "media": {},
+  "navOrder": [],
+  "footerOrder": []
 }

@@ -1,0 +1,49 @@
+/* BCS functional layer: simulated forms, players, map (23 Dec 2026) */
+.sim-form-box{max-width:640px;margin:1.2rem 0;text-align:left}
+.sim-form-box label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.sim-form-box input,.sim-form-box textarea,.sim-form-box select{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid #9aa79d;border-radius:8px;font:inherit;background:#fff;min-height:48px}
+.sim-form-box textarea{min-height:110px}
+.sim-form-box .sim-check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.sim-form-box .sim-check input{width:24px;height:24px;min-height:24px;flex:none;margin-top:.15rem}
+.sim-form-box button[type="submit"]{margin-top:1.1rem;min-height:52px;padding:.8rem 1.6rem;font:inherit;font-weight:700;cursor:pointer}
+.sim-demo-note{background:#fff7e0;border:1.5px solid #d9a400;border-radius:10px;padding:.8rem 1rem;margin:1rem 0;line-height:1.45}
+.sim-error{color:#b3261e;font-weight:600;margin:.3rem 0 0}
+.sim-form-box [aria-invalid="true"]{border-color:#b3261e;outline:2px solid rgba(179,38,30,.35)}
+.sim-status{background:#e8f7ee;border:2px solid #1c7c3c;border-radius:12px;padding:1rem 1.2rem;margin-top:1.2rem;line-height:1.5}
+.sim-status:focus{outline:3px solid #1c7c3c;outline-offset:2px}
+html[data-design="original"] .sim-form-box button[type="submit"]{background:#00e68c;color:#000;border:0;box-shadow:5px 5px 0 #123b2a;text-transform:uppercase;letter-spacing:.05em}
+html[data-design="possible"] .sim-form-box button[type="submit"]{background:#2c1a52;color:#fff;border:0;border-radius:999px}
+html[data-design="possible"] .sim-form-box input,html[data-design="possible"] .sim-form-box textarea,html[data-design="possible"] .sim-form-box select{border-color:#cbbfa5;border-radius:12px}
+
+.bcs-player{margin:.8rem 0 1.2rem;max-width:760px}
+.bcs-player-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:52px;padding:.75rem 1.3rem;font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:2px solid #123b2a;background:#00e68c;color:#000;box-shadow:4px 4px 0 #123b2a;text-align:left}
+html[data-design="possible"] .bcs-player-btn{background:#2c1a52;color:#fff;border-color:#2c1a52;box-shadow:none}
+.bcs-player-btn:disabled{opacity:.6;cursor:wait}
+.bcs-player iframe{width:100%;border:0;border-radius:12px;background:#111;display:block}
+.bcs-player iframe{aspect-ratio:16/9;min-height:220px}
+.bcs-player-audio iframe{height:180px;background:#f4f4f4}
+.bcs-player-doc iframe{height:520px;background:#fff}
+.bcs-player-note{font-size:.92rem;margin:.45rem 0 0}
+.podcast-list{list-style:none;padding:0;margin:1rem 0}
+.podcast-list li{border-top:1px solid #ddd;padding:1rem 0}
+.podcast-list h3{margin:0 0 .2rem}
+.podcast-list .dur{font-weight:600}
+
+[data-map-embed]{margin:1rem 0;max-width:760px}
+[data-map-embed] iframe{width:100%;height:380px;border:0;border-radius:12px;display:block}
+[data-map-embed] button{min-height:52px;padding:.75rem 1.3rem;font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:2px solid #123b2a;background:#fff;color:#123b2a}
+html[data-design="possible"] [data-map-embed] button{border-color:#2c1a52;color:#2c1a52}
+
+.doc-list{list-style:none;padding:0}
+.doc-list li{margin:.55rem 0}
+.doc-list a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){
+ .bcs-player-btn{width:100%;justify-content:center}
+ .bcs-player-audio iframe{height:200px}
+ .sim-form-box button[type="submit"]{width:100%}
+}
+
+.sim-form-box fieldset{border:1px solid #d8d8d8;border-radius:12px;margin:1rem 0;padding:1rem}
+.sim-form-box legend{font-weight:700;padding:0 .4rem}
+
+[hidden]{display:none!important}

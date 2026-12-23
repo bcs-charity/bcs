@@ -73,7 +73,7 @@
     }
     if (c.longText) setText('[data-cms="about"]', c.longText.about);
     // Groups / events / trustees lists (only where a container exists).
-    [['groups', 'group'], ['events', 'event'], ['trustees', 'trustee']].forEach(function (pair) {
+    [['groups', 'group'], ['events', 'event'], ['trustees', 'trustee'], ['training', 'training']].forEach(function (pair) {
       document.querySelectorAll('[data-cms-list="' + pair[0] + '"]').forEach(function (box) {
         var items = c[pair[0]] || [];
         if (!items.length) return;
@@ -98,6 +98,56 @@
         if (parent && sec.parentNode === parent) parent.appendChild(sec);
       });
     }
+
+    // Page title / description (Advanced: search-engine wording).
+    var seo = c.seo && c.seo[pageName()];
+    if (seo) {
+      if (seo.title) document.title = seo.title;
+      var md = document.querySelector('meta[name="description"]');
+      if (!md) { md = document.createElement('meta'); md.name = 'description'; document.head.appendChild(md); }
+      if (seo.description) md.content = seo.description;
+    }
+    // Form wording (headings/intros/buttons only; forms stay simulated).
+    if (c.forms) Object.keys(c.forms).forEach(function (key) {
+      var f = c.forms[key] || {};
+      document.querySelectorAll('[data-cms-form="' + key + '"]').forEach(function (box) {
+        var h = box.querySelector('[data-cms-form-heading]');
+        var intro = box.querySelector('[data-cms-form-intro]');
+        var btn = box.querySelector('button[type="submit"]');
+        if (h && f.heading) h.textContent = f.heading;
+        if (intro && f.intro) intro.textContent = f.intro;
+        if (btn && f.button) btn.textContent = f.button;
+      });
+    });
+    // Downloads list (Advanced: links & downloads manager).
+    if (Array.isArray(c.downloads)) document.querySelectorAll('[data-cms-downloads]').forEach(function (box) {
+      if (!c.downloads.length) return;
+      box.innerHTML = '<ul class="doc-list">' + c.downloads.map(function (d) {
+        return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.label) + '</a></li>';
+      }).join('') + '</ul>';
+    });
+    // Picture slots (Advanced: picture replacement with alt text).
+    if (c.media) Object.keys(c.media).forEach(function (slot) {
+      var m = c.media[slot] || {};
+      document.querySelectorAll('[data-cms-img="' + slot + '"]').forEach(function (img) {
+        if (m.src) img.src = m.src;
+        if (m.alt != null) img.alt = m.alt;
+      });
+    });
+    // Menu / footer order (Advanced): reorder by visible label.
+    [['navOrder', 'header nav'], ['footerOrder', 'footer .footlinks']].forEach(function (pair) {
+      var order = c[pair[0]];
+      if (!Array.isArray(order) || !order.length) return;
+      var box = document.querySelector(pair[1]);
+      if (!box) return;
+      var items = Array.prototype.slice.call(box.children);
+      order.forEach(function (label) {
+        var hit = items.filter(function (el) {
+          return (el.textContent || '').trim().toLowerCase().indexOf(String(label).toLowerCase()) === 0;
+        })[0];
+        if (hit) box.appendChild(hit);
+      });
+    });
     if (highlight) {
       document.querySelectorAll('[data-cms]').forEach(function (el) {
         el.style.outline = '3px solid #f2b705'; el.style.outlineOffset = '2px';

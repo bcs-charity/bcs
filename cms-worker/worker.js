@@ -8,8 +8,17 @@ const ALLOWED_PATHS = [/^content\/site\.json$/, /^[a-z0-9-]+\.html$/];
 
 export default {
   async fetch(req, env) {
+    // Custom-domain readiness: reflect only known editor origins. This is
+    // CORS only; real security is the Google token + allowlist below.
+    // NOTE: editing this file does not redeploy the Worker; at cutover,
+    // redeploy it and add the custom domain to the Google OAuth origins.
+    const knownOrigins = ['https://frekland.github.io',
+      'https://bereavementcareandsupport.co.uk',
+      'https://www.bereavementcareandsupport.co.uk'];
+    const reqOrigin = req.headers.get('Origin') || '';
     const cors = {
-      'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN || 'https://frekland.github.io',
+      'Access-Control-Allow-Origin': knownOrigins.includes(reqOrigin)
+        ? reqOrigin : (env.ALLOWED_ORIGIN || 'https://frekland.github.io'),
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     };

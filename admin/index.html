@@ -3,17 +3,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Bereavement Care — Website editor</title>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--ink:#2c1a52;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#241b33;font-size:17px}
+:root{--ink:#2c1a52;--cream:#fdf8ef;--line:#e5d9c3;--ok:#1c7c3c;--bad:#b3261e;--amber:#f2b705}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#241b33;font-size:17px;line-height:1.45}
 header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header h1{font-size:20px;margin:0}header .who{margin-left:auto;font-size:14px}
 button{font:inherit;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 18px;cursor:pointer;min-height:48px}
-button.primary{background:var(--ink);color:#fff}button.amber{background:#f2b705;border-color:#f2b705;color:#241b33}
+button.primary{background:var(--ink);color:#fff}button.amber{background:var(--amber);border-color:var(--amber);color:#241b33}
 button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--ink);color:#fff}
+button.danger{border-color:var(--bad);color:var(--bad)}
 header button{min-height:40px;padding:6px 14px;border-color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
 #gate{max-width:560px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;text-align:center}
 #gate h2{font-size:28px;color:var(--ink);margin:0 0 10px}#gsi{display:flex;justify-content:center;margin:22px 0}
 .note{font-size:15px;color:#5b4d75}.status{font-size:16px;margin:10px 0;min-height:1.2em}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
@@ -21,27 +23,51 @@ header button{min-height:40px;padding:6px 14px;border-color:#fff}
 #greeting{font-size:32px;color:var(--ink);margin:6px 0 4px}
 .lead{font-size:18px;margin:0 0 24px}
 .card{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px;text-decoration:none;color:inherit}
-.card h3{margin:0 0 6px;font-size:22px;color:var(--ink)}.card p{margin:0;color:#5b4d75;font-size:16px;line-height:1.45}
+.card h3{margin:0 0 6px;font-size:22px;color:var(--ink)}.card p{margin:0;color:#5b4d75;font-size:16px}
 .card.hero{background:var(--ink);border-color:var(--ink);padding:28px}
 .card.hero h3{color:#fff;font-size:27px}.card.hero p{color:#e9e2f5;font-size:17px}
-.card.hero .go{display:inline-block;margin-top:16px;background:#f2b705;color:#241b33;font-weight:700;border-radius:999px;padding:12px 22px;font-size:18px}
+.card.hero .go{display:inline-block;margin-top:16px;background:var(--amber);color:#241b33;font-weight:700;border-radius:999px;padding:12px 22px;font-size:18px}
 button.card{cursor:pointer}button.card:hover,a.card:hover{border-color:var(--ink)}
-.histRow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
-main{display:grid;grid-template-columns:minmax(340px,520px) 1fr;height:calc(100vh - 62px)}
-@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#previewWrap{height:70vh}}
+.banner{background:#fff7e0;border:2px solid #d9a400;border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.banner strong{color:#6b4e00}
+.histRow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.histRow button{min-height:44px;padding:6px 14px}
+main{display:grid;grid-template-columns:minmax(340px,540px) 1fr;height:calc(100vh - 62px)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#previewWrap{height:75vh}}
 #editor{overflow:auto;padding:18px;border-right:1px solid var(--line)}
-#previewWrap{display:flex;flex-direction:column}#previewBar{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-iframe{flex:1;border:0;width:100%}
-fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 16px;padding:14px}
-legend{font-weight:700;color:var(--ink);padding:0 6px}
-label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #cbbfa5;border-radius:9px;font:inherit;background:#fff}
-textarea{min-height:74px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item{border:1px dashed #cbbfa5;border-radius:10px;padding:10px;margin:10px 0}
-.secRow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.secRow span{flex:1}.secRow button{padding:4px 10px;min-height:36px}
-.publishBar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:14px 0 4px}
+#previewWrap{display:flex;flex-direction:column;background:#e9e2f5}
+#previewBar{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#previewBar button{min-height:44px;padding:6px 13px}
+#previewBar select{width:auto;padding:9px;border:1.5px solid #cbbfa5;border-radius:9px;font:inherit}
+#previewScroll{flex:1;overflow:auto;display:flex;justify-content:center}
+iframe{border:0;width:100%;height:100%;background:#fff}
+iframe.phone{width:390px;max-width:100%;flex:none;box-shadow:0 0 0 2px #cbbfa5}
+fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 16px;padding:16px}
+legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:18px}
+fieldset .why{color:#5b4d75;font-size:15px;margin:2px 0 8px}
+label{display:block;font-size:15px;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #cbbfa5;border-radius:9px;font:inherit;background:#fff;min-height:48px}
+textarea{min-height:80px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border:1px dashed #cbbfa5;border-radius:10px;padding:12px;margin:10px 0}
+.secRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.secRow span{flex:1}.secRow button{padding:6px 12px;min-height:44px}
+.publishBar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:14px 0 6px}
 .publishBar .amber{font-size:18px;padding:12px 26px}
+#draftState{font-weight:700}
+details.help{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+details.help summary{font-weight:700;color:var(--ink);cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.help ol,details.help ul{margin:8px 0;padding-left:22px}
+.pageList{list-style:none;padding:0;margin:10px 0 0}
+.pageList li{margin:4px 0}
+.pageList a{display:flex;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600}
+.pageList a:hover{border-color:var(--ink)}
+#modal{position:fixed;inset:0;background:rgba(20,12,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal .box{background:#fff;border-radius:18px;padding:24px;width:min(560px,96vw);max-height:88vh;overflow:auto}
+#modal h3{margin:0 0 8px;color:var(--ink);font-size:23px}
+#modal ul{padding-left:20px}
+.dangerZone{border:2px solid var(--bad)}
+.dangerZone legend{color:var(--bad)}
+img.mediaPreview{max-width:100%;border-radius:12px;margin-top:10px}
 </style></head>
 <body>
 <header><h1>Bereavement Care — Website editor</h1><span class="who" id="who"></span><button id="signOut" type="button" hidden>Sign out</button></header>
@@ -51,7 +77,8 @@ textarea{min-height:74px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:ce
   <p>Sign in with Google to make changes.<br>Only Dave and Jon can sign in here.</p>
   <div id="gsi"></div>
   <p class="note" id="gateNote"></p>
-  <p class="status bad" id="gateError"></p>
+  <p class="status bad" id="gateError" role="alert"></p>
+  <p class="note">Nothing on the website changes until you press Publish, and every publish can be undone.</p>
 </div>
 
 <div id="app" hidden>
@@ -59,27 +86,48 @@ textarea{min-height:74px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:ce
     <h2 id="greeting">Hello</h2>
     <p class="lead">What would you like to do?</p>
 
-    <a class="card hero" href="../index.html?edit=1">
+    <div class="banner" id="draftBanner" hidden>
+      <strong>You have unpublished changes saved on this device.</strong>
+      <p id="draftBannerText" style="margin:6px 0"></p>
+      <p class="row"><button id="resumeDraft" class="amber" type="button">Continue those changes</button>
+      <button id="discardDraftHome" type="button">Throw them away</button></p>
+    </div>
+
+    <a class="card hero" href="../index.html?edit=1&amp;design=original">
       <h3>✏️ Edit the website in place</h3>
       <p>Browse the real pages as visitors see them. Tap a yellow pencil next to anything you want to change, type the new words, then press Publish.</p>
       <span class="go">Start editing →</span>
     </a>
 
+    <div class="card">
+      <h3>Find a page to edit</h3>
+      <p>Type part of a page name, then tap the page. It opens with pencils ready.</p>
+      <label for="pageSearch">Page name</label>
+      <input id="pageSearch" type="search" placeholder="e.g. training, groups, contact" autocomplete="off">
+      <ul class="pageList" id="pageList"></ul>
+      <div id="recentPages"></div>
+    </div>
+
     <button class="card" id="goEveryday" type="button">
       <h3>Everyday changes</h3>
-      <p>Announcement, Christmas information, opening hours, contact details, groups, events and trustees — in simple forms, with a preview.</p>
+      <p>Announcement, Christmas information, opening hours, contact details, groups, events, training and trustees — in simple forms, with a preview.</p>
+    </button>
+
+    <button class="card" id="goHelp" type="button">
+      <h3>How do I…? Help guides</h3>
+      <p>Short step-by-step guides for common jobs: opening times, adding an event, updating a group, changing a photo, the seasonal message, and fixing a phone number everywhere.</p>
     </button>
 
     <div class="card">
       <h3>Recent changes</h3>
       <div id="history"><p class="note">Loading…</p></div>
       <p class="row" style="margin-top:14px"><button id="undo" type="button">Undo the last change</button></p>
-      <p class="status" id="statusHome"></p>
+      <p class="status" id="statusHome" role="status"></p>
     </div>
 
     <button class="card" id="goAdvanced" type="button">
       <h3>Advanced</h3>
-      <p>Bigger changes: homepage sections, longer text, and adding a new page. You rarely need this.</p>
+      <p>Powerful options, still in plain English: page titles for Google, form wording, downloads, pictures, menu order, backup, restore, and adding a new page. You rarely need this.</p>
     </button>
   </section>
 
@@ -87,45 +135,137 @@ textarea{min-height:74px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:ce
     <div id="editor">
       <p class="row"><button id="backHome" type="button">← Back</button>
       <button id="tabEveryday" class="on" type="button">Everyday changes</button>
-      <button id="tabAdvanced" type="button">Advanced</button></p>
+      <button id="tabAdvanced" type="button">Advanced</button>
+      <button id="tabHelp" type="button">Help</button></p>
 
       <div id="everydayPane">
-        <p class="note">Change the words below and check the preview. Nothing changes on the live website until you press <strong>Publish changes</strong>, and every publish can be undone.</p>
+        <p class="note">Change the words below and check the preview. Your changes save automatically on this device as you type. Nothing changes on the live website until you press <strong>Publish changes</strong>, and every publish can be undone.</p>
         <div id="form"></div>
       </div>
 
       <div id="advancedPane" hidden>
-        <p class="note">For bigger changes. Everyday editing is all you normally need.</p>
-        <fieldset><legend>Homepage sections</legend><div id="sections"></div></fieldset>
+        <p class="note">Every option here explains itself, previews before you publish, and only takes effect when you press Publish. If you change your mind, Discard draft puts everything back.</p>
+
+        <fieldset><legend>Page title &amp; description (for Google)</legend>
+          <p class="why">The title and short description Google may show under the page name in search results.</p>
+          <label for="seoPage">Page</label><select id="seoPage"></select>
+          <label for="seoTitle">Page title</label><input id="seoTitle" placeholder="e.g. Training | Bereavement Care">
+          <label for="seoDesc">Description (one or two sentences)</label><textarea id="seoDesc"></textarea>
+          <p class="note" id="seoPreview"></p>
+        </fieldset>
+
+        <fieldset><legend>Form wording</legend>
+          <p class="why">Change the heading, introduction and button words on a form. Forms on this demonstration website do not send anything; switching on real sending is a separate decision with Jon.</p>
+          <label for="formKey">Form</label>
+          <select id="formKey">
+            <option value="contact">Contact form</option>
+            <option value="feedback">Feedback form</option>
+            <option value="training">Training registration</option>
+            <option value="referral">Referral form</option>
+            <option value="volunteer">Volunteer enquiry</option>
+          </select>
+          <label for="formHeading">Heading</label><input id="formHeading">
+          <label for="formIntro">Introduction</label><textarea id="formIntro"></textarea>
+          <label for="formButton">Button words</label><input id="formButton">
+          <p class="note">Where it goes: <strong>demonstration only — nothing is sent.</strong></p>
+        </fieldset>
+
+        <fieldset><legend>Downloads list</legend>
+          <p class="why">The list of documents on the Downloads page. Add a label people will understand and the document's web address.</p>
+          <div id="downloadsEditor"></div>
+          <p class="row"><button id="addDownload" type="button">Add a download</button></p>
+        </fieldset>
+
+        <fieldset><legend>Change a picture</legend>
+          <p class="why">Replace a main picture with one already on the website, and describe it for people who cannot see it.</p>
+          <label for="mediaSlot">Where the picture appears</label>
+          <select id="mediaSlot">
+            <option value="homeHero">Homepage main picture</option>
+            <option value="homeListen">Homepage “Listen” picture</option>
+            <option value="homeDonate">Homepage Donate picture</option>
+          </select>
+          <label for="mediaPick">Choose a picture</label><select id="mediaPick"><option value="">Loading pictures…</option></select>
+          <img class="mediaPreview" id="mediaPreview" alt="">
+          <label for="mediaAlt">Picture description (for screen readers)</label><input id="mediaAlt">
+          <p class="row"><button id="mediaApply" type="button">Use this picture</button>
+          <button id="mediaClear" type="button">Back to the original picture</button></p>
+        </fieldset>
+
+        <fieldset><legend>Menu &amp; footer order</legend>
+          <p class="why">Move items up or down. The preview shows the new order before you publish.</p>
+          <h4>Top menu</h4><div id="navOrder"></div>
+          <h4>Footer links</h4><div id="footerOrder"></div>
+        </fieldset>
+
+        <fieldset><legend>Homepage sections (Possible design)</legend>
+          <p class="why">Show, hide or reorder the big sections of the Possible homepage.</p>
+          <div id="sections"></div>
+        </fieldset>
+
         <fieldset><legend>Longer text</legend>
+          <p class="why">The short “About Bereavement Care” text used where the site summarises the charity.</p>
           <label for="aboutText">About Bereavement Care (short version)</label>
           <textarea id="aboutText"></textarea>
         </fieldset>
+
         <fieldset><legend>Add a new page</legend>
+          <p class="why">Creates a new page in the standard design. It will not appear in the menu until Jon adds it — ask him, or link to it from another page with a pencil.</p>
           <label for="pageTitle">Page title</label><input id="pageTitle" placeholder="e.g. Coffee Morning">
+          <label for="pageDesc">Description for Google (one sentence)</label><input id="pageDesc">
           <label for="pageBody">Page text (one paragraph per line)</label><textarea id="pageBody"></textarea>
-          <p class="row"><button id="addPage" type="button">Create page</button></p>
-          <p class="note">The new page uses the standard design. Ask Jon if it needs adding to the menu.</p>
+          <p class="note" id="pageSlugNote"></p>
+          <p class="row"><button id="addPage" type="button">Create page…</button></p>
+        </fieldset>
+
+        <fieldset><legend>Backup &amp; restore</legend>
+          <p class="why">Download a copy of all the editable words, or load an earlier copy back into your draft to preview before publishing.</p>
+          <p class="row"><button id="exportBackup" type="button">Download a backup</button></p>
+          <label for="importBackup">Load a backup file into your draft</label>
+          <input id="importBackup" type="file" accept="application/json,.json">
+          <h4>Earlier versions</h4>
+          <div id="historyAdvanced"><p class="note">Loading…</p></div>
+        </fieldset>
+
+        <fieldset class="dangerZone"><legend>Careful — bigger resets</legend>
+          <p class="why">These only change your draft. Nothing happens live until you publish, and publishing can be undone.</p>
+          <p class="row"><button class="danger" id="clearInline" type="button">Remove all pencil edits…</button></p>
+          <p class="row"><button class="danger" id="resetSeasonal" type="button">Switch off announcement &amp; seasonal message…</button></p>
+          <p class="row"><button class="danger" id="resetSections" type="button">Reset homepage sections…</button></p>
         </fieldset>
       </div>
 
+      <div id="helpPane" hidden></div>
+
       <div class="publishBar">
-        <p class="row"><button class="amber" id="publish" type="button">Publish changes</button></p>
-        <p class="status" id="status"></p>
+        <p id="draftState" role="status">No unpublished changes.</p>
+        <p class="row"><button class="amber" id="publish" type="button">Publish changes</button>
+        <button id="discardDraft" type="button">Discard draft</button></p>
+        <p class="status" id="status" role="status"></p>
       </div>
     </div>
 
     <div id="previewWrap">
       <div id="previewBar">
         <strong>Preview</strong>
+        <select id="previewPage" aria-label="Preview page"></select>
+        <button id="designOriginal" class="on" type="button">Original</button>
+        <button id="designPossible" type="button">Possible</button>
+        <button id="widthPhone" type="button">Phone</button>
+        <button id="widthDesktop" class="on" type="button">Desktop</button>
         <button id="showAfter" class="on" type="button">After (your changes)</button>
         <button id="showBefore" type="button">Before (live now)</button>
-        <span class="note">Changed areas are outlined in yellow.</span>
-        <span id="previewNote" class="note"></span>
+        <span class="note" id="previewNote">Changed areas are outlined in yellow.</span>
       </div>
-      <iframe id="preview" title="Website preview" src="../index.html?design=possible"></iframe>
+      <div id="previewScroll"><iframe id="preview" title="Website preview" src="../index.html?design=original"></iframe></div>
     </div>
   </main>
 </div>
-<script src="admin.js?v=3"></script>
+
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h3 id="modalTitle"></h3><div id="modalBody"></div>
+  <p class="row" style="justify-content:flex-end;margin-top:18px">
+  <button id="modalCancel" type="button">Cancel</button>
+  <button id="modalOk" class="amber" type="button">Yes, go ahead</button></p>
+</div></div>
+<script src="admin.js?v=4"></script>
 </body></html>

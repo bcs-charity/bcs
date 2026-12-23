@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin/
+Sitemap: https://frekland.github.io/bcs/sitemap.xml

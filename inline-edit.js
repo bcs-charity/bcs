@@ -20,8 +20,8 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.bcs-pencil{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:5px;' +
-    'border-radius:50%;border:1px solid #7a5b00;background:#f2b705;color:#231a00;font-size:12px;line-height:1;' +
+    '.bcs-pencil{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:5px;' +
+    'border-radius:50%;border:1px solid #7a5b00;background:#f2b705;color:#231a00;font-size:16px;line-height:1;' +
     'cursor:pointer;vertical-align:middle;flex:none;z-index:5}.bcs-pencil:hover{background:#ffd23e}' +
     '.bcs-edited{outline:2px dashed #f2b705!important;outline-offset:2px}' +
     '#bcs-toolbar{position:fixed;right:14px;bottom:76px;z-index:99999;background:#1e3a5f;' +
@@ -32,15 +32,16 @@
     'border-radius:999px;padding:11px 16px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-weight:700}' +
     '#bcs-toolbar .bcs-dot{width:9px;height:9px;border-radius:50%;background:#f2b705;flex:none}' +
     '#bcs-toolbar .bcs-dot.on{background:#35d07f}' +
-    '#bcs-toolbar .bcs-badge{background:#f2b705;color:#231a00;border-radius:999px;padding:1px 8px;font-size:12px}' +
-    '#bcs-toolbar button{background:#fff;color:#1e3a5f;border:0;border-radius:9px;padding:8px 13px;font-weight:600;cursor:pointer}' +
+    '#bcs-toolbar .bcs-badge{background:#f2b705;color:#231a00;border-radius:999px;padding:1px 8px;font-size:16px}' +
+    '#bcs-toolbar button{background:#fff;color:#1e3a5f;border:0;border-radius:9px;padding:10px 15px;min-height:44px;font-weight:600;cursor:pointer}' +
     '#bcs-toolbar button:disabled{opacity:.45;cursor:default}' +
     '#bcs-toolbar .bcs-publish{background:#f2b705;color:#231a00}' +
     '#bcs-modal{position:fixed;inset:0;z-index:100000;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
     '#bcs-modal .box{background:#fff;color:#17233a;border-radius:16px;padding:20px;width:min(560px,96vw);font:15px/1.5 system-ui,sans-serif}' +
     '#bcs-modal textarea,#bcs-modal input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #b9c4d6;border-radius:9px;font:inherit;margin:6px 0 12px}' +
     '#bcs-modal .row{display:flex;gap:8px;justify-content:flex-end}' +
-    '#bcs-modal button{border:0;border-radius:9px;padding:9px 15px;font-weight:600;cursor:pointer;background:#e8eef7;color:#1e3a5f}' +
+    '#bcs-modal button{border:0;border-radius:9px;padding:12px 18px;min-height:48px;font-weight:600;cursor:pointer;background:#e8eef7;color:#1e3a5f}' +
+    '#bcs-modal img.preview{max-width:100%;border-radius:12px;margin:4px 0 12px}' +
     '#bcs-modal .save{background:#f2b705;color:#231a00}';
   document.head.appendChild(css);
 
@@ -91,6 +92,7 @@
     bar.querySelector('#bcs-pub').onclick = publish;
     bar.querySelector('#bcs-undo').onclick = undo;
     bar.querySelector('#bcs-discard').onclick = function () {
+      if (!window.confirm('Throw away your unpublished pencil changes? The live website will not change.')) return;
       localStorage.removeItem('bcs-inline-draft'); location.reload();
     };
     bar.querySelector('#bcs-collapse').onclick = function () {
@@ -131,25 +133,34 @@
     modal.id = 'bcs-modal'; modal.className = 'bcs-inline-ui';
     var mainVal = isImg ? el.getAttribute('src') : isField ? (el.placeholder || '') :
       complex ? el.innerHTML.replace(/<button[^>]*bcs-pencil[\s\S]*?<\/button>/g,'') : el.textContent.replace(/✏️/g,'').trim();
-    modal.innerHTML = '<div class="box"><h3 style="margin:0 0 4px">Edit ' +
-      (isImg ? 'image' : isLink ? 'link' : isField ? 'field hint' : 'text') + '</h3>' +
-      '<p style="margin:0;color:#5a6a85">' + page + (complex ? ' · contains formatting/links, edit carefully' : '') + '</p>' +
-      '<label>' + (isImg ? 'Image address (URL)' : isField ? 'Hint text shown in the box' : 'Text') +
+    modal.innerHTML = '<div class="box"><h3 style="margin:0 0 4px">Change this ' +
+      (isImg ? 'picture' : isLink ? 'link' : isField ? 'hint' : 'text') + '</h3>' +
+      '<p style="margin:0;color:#5a6a85">On the “' + document.title.replace(/\s*\|.*$/, '') + '” page.' +
+      (complex ? ' This part contains links or formatting — if it looks like code, press Cancel and ask Jon.' : '') +
+      ' Your change is saved as a draft first; nothing goes live until you press Publish.</p>' +
+      (isImg ? '<img class="preview" id="bcs-preview" alt="Preview of the new picture">' : '') +
+      '<label>' + (isImg ? 'Picture address' : isField ? 'Hint words shown in the box' : 'Words') +
       '<textarea id="bcs-val" rows="4"></textarea></label>' +
-      (isImg ? '<label>Image description (alt text)<input id="bcs-alt"></label>' : '') +
-      (isLink ? '<label>Link address<input id="bcs-href"></label>' : '') +
+      (isImg ? '<label>Picture description (for people who cannot see it)<input id="bcs-alt"></label>' : '') +
+      (isLink ? '<label>Where the link goes<input id="bcs-href"></label>' : '') +
       '<div class="row"><button id="bcs-cancel">Cancel</button>' +
       '<button id="bcs-reset">Reset to original</button>' +
       '<button class="save" id="bcs-save">Save change</button></div></div>';
     document.body.appendChild(modal);
     modal.querySelector('#bcs-val').value = mainVal;
-    if (isImg) modal.querySelector('#bcs-alt').value = el.alt || '';
+    if (isImg) {
+      modal.querySelector('#bcs-alt').value = el.alt || '';
+      var prev = modal.querySelector('#bcs-preview');
+      prev.src = mainVal;
+      modal.querySelector('#bcs-val').addEventListener('input', function () { prev.src = this.value.trim(); });
+    }
     if (isLink) modal.querySelector('#bcs-href').value = el.getAttribute('href') || '';
     modal.querySelector('#bcs-val').focus();
     function close() { modal.remove(); }
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     modal.querySelector('#bcs-cancel').onclick = close;
     modal.querySelector('#bcs-reset').onclick = function () {
+      if (!window.confirm('Put this back to the original? Your draft change to it will be removed.')) return;
       var d = draft(); if (d[page]) delete d[page][key]; saveDraft(d); close(); location.reload();
     };
     modal.querySelector('#bcs-save').onclick = function () {
@@ -160,7 +171,7 @@
       else { o.t = v; el.textContent = v; }
       if (isLink) { o.href = modal.querySelector('#bcs-href').value.trim(); el.href = o.href; }
       var d = draft(); d[page] = d[page] || {}; d[page][key] = o; saveDraft(d);
-      el.classList.add('bcs-edited'); close(); expanded=true;renderBar('Saved as draft — Publish when ready');
+      el.classList.add('bcs-edited'); close(); expanded=true;renderBar('Saved as draft — nothing live yet. Publish when ready');
     };
   }
 
@@ -197,6 +208,10 @@
   }
 
   function publish() {
+    var d0 = draft(), pages = Object.keys(d0), n = draftCount();
+    if (!window.confirm('Publish ' + n + ' change' + (n > 1 ? 's' : '') +
+      ' on ' + pages.length + ' page' + (pages.length > 1 ? 's' : '') +
+      '? Visitors will see them within a minute or two, and you can undo afterwards.')) return;
     renderBar('Publishing…');
     fetch(base + 'content/site.json', { cache: 'no-cache' })
       .then(function (r) { return r.text(); })
@@ -220,6 +235,7 @@
   function undo() {
     var prev = sessionStorage.getItem('bcs-inline-prev');
     if (!prev) return;
+    if (!window.confirm('Undo your last publish? The website words go back to how they were before it.')) return;
     renderBar('Undoing…');
     postPublish(prev, 'Inline edit undo')
       .then(function () {
