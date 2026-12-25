@@ -13,7 +13,7 @@
 :root{--cream:#faf5ec;--paper:#fffdf8;--ink:#24352b;--muted:#5d6f63;--green:#14532d;--green2:#00875a;--sage:#dcebe0;--sage2:#eef5ef;--plum:#5b3a5e;--gold:#9a6414;--rose:#f6e3dd;--line:#e3dccb;--danger:#9b2c2c;--radius:18px;--shadow:0 10px 30px rgba(36,53,43,.10);--fs:17px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;font-family:system-ui,"Noto Sans","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Tamil","Noto Nastaliq Urdu","Noto Sans Arabic",,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:var(--fs);line-height:1.55}
+body{margin:0;font-family:system-ui,"Noto Sans","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Tamil","Noto Nastaliq Urdu","Noto Sans Arabic",-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:var(--fs);line-height:1.55}
 body.big{--fs:20px}body.easy{--fs:20px;line-height:1.9;letter-spacing:.01em}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:var(--green);margin:.2em 0 .45em}
 h1{font-size:2.15rem}h2{font-size:1.55rem}h3{font-size:1.15rem}
@@ -108,6 +108,29 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:
 .flame{font-size:4rem;display:inline-block;filter:drop-shadow(0 0 18px #f2c14e);animation:flicker 1.6s ease-in-out infinite alternate}
 @keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
 @media print{.poster{border:0;box-shadow:none;page-break-inside:avoid}body{font-size:14pt}}
+
+/* Script clash/clipping audit 25 Dec: per-language line-height, padding, overflow */
+h1,h2,h3{font-family:Georgia,"Noto Serif","Noto Serif Gujarati","Noto Serif Gurmukhi","Noto Serif Tamil","Noto Nastaliq Urdu","Noto Naskh Arabic","Times New Roman",serif;overflow-wrap:break-word}
+.btn,.chip,.pillbtn,nav.main a,.bottomnav a{height:auto;overflow:visible;text-align:center;line-height:1.4}
+.card,.door,.sheet .box{overflow:visible}
+html[lang="ur"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2.15}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{font-family:"Noto Nastaliq Urdu",serif;line-height:2.05;padding-block:.18em}
+html[lang="ur"] h1{font-size:1.85rem}html[lang="ur"] .btn,html[lang="ur"] .chip,html[lang="ur"] .pillbtn,html[lang="ur"] nav.main a{line-height:2;padding-block:10px}
+html[lang="ur"] .bottomnav a{line-height:1.9;padding-block:6px;font-size:.66rem}
+html[lang="ar"] body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.9}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"Noto Naskh Arabic",serif;line-height:1.65;padding-block:.12em}
+html[lang="ar"] .btn,html[lang="ar"] .chip,html[lang="ar"] .pillbtn,html[lang="ar"] nav.main a,html[lang="ar"] .bottomnav a{line-height:1.7;padding-block:9px}
+html[lang="gu"] body{font-family:"Noto Sans Gujarati",system-ui,sans-serif;line-height:1.8}
+html[lang="pa"] body{font-family:"Noto Sans Gurmukhi",system-ui,sans-serif;line-height:1.8}
+html[lang="ta"] body{font-family:"Noto Sans Tamil",system-ui,sans-serif;line-height:1.8}
+html[lang="gu"] h1,html[lang="gu"] h2,html[lang="gu"] h3,html[lang="pa"] h1,html[lang="pa"] h2,html[lang="pa"] h3,html[lang="ta"] h1,html[lang="ta"] h2,html[lang="ta"] h3{line-height:1.5;padding-block:.1em;overflow-wrap:anywhere}
+html[lang="ta"] h1{font-size:1.8rem}
+html[lang="gu"] .btn,html[lang="pa"] .btn,html[lang="ta"] .btn,html[lang="gu"] .chip,html[lang="pa"] .chip,html[lang="ta"] .chip,html[lang="gu"] .pillbtn,html[lang="pa"] .pillbtn,html[lang="ta"] .pillbtn,html[lang="gu"] nav.main a,html[lang="pa"] nav.main a,html[lang="ta"] nav.main a{line-height:1.6;padding-block:10px}
+html[lang="gu"] .bottomnav a,html[lang="pa"] .bottomnav a,html[lang="ta"] .bottomnav a{line-height:1.55;padding-block:5px;font-size:.66rem;overflow-wrap:anywhere}
+html[lang="ro"] h1,html[lang="ro"] h2,html[lang="ro"] h3,html[lang="pl"] h1,html[lang="pl"] h2,html[lang="pl"] h3{line-height:1.3;padding-block:.08em}
+html[lang="ro"] body,html[lang="pl"] body{line-height:1.65}
+html:not([lang="en"]) .eyebrow{letter-spacing:0}
+@media(max-width:640px){html[lang="ur"] h1{font-size:1.55rem}html[lang="ta"] h1{font-size:1.5rem}html[lang="ar"] h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
