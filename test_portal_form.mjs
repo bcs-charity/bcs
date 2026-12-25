@@ -1,7 +1,7 @@
 // Portal callback form: structured choices must arrive in English for the office,
 // free text stays original with an office translate link, preferred language prominent.
 import {spawn} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
-const root=process.env.HOME+'/workspace/bcs-possible2';
+const root=fs.existsSync(process.cwd()+'/languages.html')?process.cwd():process.env.HOME+'/workspace/bcs-possible2';
 const server=http.createServer((req,res)=>{const f=path.join(root,decodeURIComponent(req.url.split('#')[0].split('?')[0]));fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':'application/octet-stream'});res.end(d)}})});
 await new Promise(r=>server.listen(8947,r));
 const CH=process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell';
@@ -22,24 +22,24 @@ for(const lang of Object.keys(EN)){
     f.elements.name.value='Test Person';f.elements.phone.value='07000000000';
     f.elements.help.selectedIndex=2;f.elements.time.selectedIndex=0;
     f.elements.safe.selectedIndex=1;f.elements.who.selectedIndex=1;
-    f.elements.interpreter.checked=true;f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
+f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     const url=buildCallbackMailto(new FormData(f));
     const u=new URL(url);
     return {subject:u.searchParams.get('subject'),body:u.searchParams.get('body'),
-      langValue:f.elements.language.value,overflow:document.documentElement.scrollWidth>391,
+      langValue:f.elements.language.value,noCheckbox:!f.elements.interpreter,pageText:document.body.innerText,overflow:document.documentElement.scrollWidth>391,
       selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value)};})()`);
   const checks={
     langValueEnglish:out.langValue===EN[lang],
-    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&out.subject.includes('INTERPRETER REQUESTED (not promised)'),
+    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&!out.subject.toLowerCase().includes('interpreter'),
     bodyHeadline:out.body.startsWith('*** PREFERRED LANGUAGE: '+EN[lang]),
     helpEnglish:out.body.includes('Help wanted: A visiting volunteer'),
     timeEnglish:out.body.includes('Best time to call: Morning'),
     safeEnglish:out.body.includes('Safe to leave a message: No'),
     whoEnglish:out.body.includes('Who has died (category): Spouse or partner'),
-    interpEnglish:out.body.includes('Interpreter requested: Yes (requested, not promised)'),
+    noTranslators:out.body.includes('Our support service is in English. We do not have translators.')&&!out.body.toLowerCase().includes('interpreter requested'),
     freeOriginal:out.body.includes('FREE TEXT ORIGINAL '+lang)&&out.body.includes('not translated'),
     translateLink:out.body.includes('https://translate.google.com/?sl='+lang+'&tl=en'),
-    noOverflow:!out.overflow};
+    noOverflow:!out.overflow,noCheckbox:out.noCheckbox};
   const bad=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
   console.log(lang,bad.length?'FAIL '+bad.join(','):'ok',out.selects.join(' '));
   if(bad.length){fail++;console.log(out.subject);console.log(out.body)}
