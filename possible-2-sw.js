@@ -1,6 +1,6 @@
 /* Possible 2 offline cache. Registered with scope ./possible-2.html only;
    Original/Possible are outside this scope and are never handled here. */
-const VERSION = "p2-v2";
+const VERSION = "p2-v3";
 const CORE_CACHE = `bcs-possible2-core-${VERSION}`;
 const RUNTIME_CACHE = `bcs-possible2-runtime-${VERSION}`;
 const CORE = [
@@ -8,6 +8,9 @@ const CORE = [
   "./possible-2.webmanifest",
   "./possible-2-icon.svg",
   "./assets/audio-p2-data.js",
+  "./assets/p2-images-data.js",
+  "./assets/bcs-logo.svg",
+  "./assets/bcs-mark.svg",
   "./assets/img/logo.png",
   "./assets/img/possible-hero.webp",
   "./assets/img/possible-group.webp",
@@ -51,6 +54,8 @@ function isPossible2(url) {
      url.pathname.endsWith("/possible-2.webmanifest") ||
      url.pathname.endsWith("/possible-2-icon.svg") ||
      url.pathname.includes("/assets/audio-p2-data.js") ||
+     url.pathname.includes("/assets/p2-images-data.js") ||
+     url.pathname.includes("/assets/bcs-logo.svg") ||
      url.pathname.includes("/assets/img/"));
 }
 

@@ -57,7 +57,7 @@ async function cleanup(env) {
 const LUNA_TASKS = {
   proposition: { maxTokens: 500, prompt: (t) => `Dummy/sanitised trustee message: "${t}". Return JSON only: {"action":string,"day":string|null,"new_time":string|null,"needs_confirmation":[string],"publish":false}. Do not invent venue/date.` },
   search_intent: { maxTokens: 500, prompt: (t) => `Dummy plain-need search: "${t}". Return JSON only: {"intents":[string],"language":string,"route":string,"urgency":"not-crisis-assumed","caveat":string}.` },
-  ask_draft: { maxTokens: 700, prompt: (t) => `Draft Ask BCS reply max 90 words using ONLY approved dummy content: [A] BCS drop-in Tue 10:30 Harrow, Gujarati host, free, no wait. [B] Callback aim 2 working days, interpreter can be booked. [C] Not crisis/counselling; Samaritans 116123. Dummy question: "${t}". Return JSON only: {"draft":string,"citations":[string],"human_approve_required":true}.` },
+  ask_draft: { maxTokens: 700, prompt: (t) => `Draft Ask BCS reply max 90 words using ONLY approved real BCS content checked 23 Dec 2026: [A] BCS drop-ins are free and just turn up; Wealdstone Thursdays 10.30-12, Holy Trinity High Street HA3 5QX. [B] Office Mon/Wed/Thu 9-3, 020 8427 5720, The Lodge 64 Pinner Rd Harrow HA1 4HZ, charity 1157002. [C] Not crisis/counselling; Samaritans 116123. Dummy question: "${t}". Return JSON only: {"draft":string,"citations":[string],"human_approve_required":true}.` },
   translation_check: { maxTokens: 700, prompt: (t) => `Check this dummy translation draft: "${t}". Return JSON only: {"verdict":string,"issues":[string],"human_check_required":true}.` },
   feedback_themes: { maxTokens: 600, prompt: (t) => `Summarise dummy feedback comments: "${t}". Return JSON only: {"themes":[{"theme":string,"count":number}],"suggested_next_checks":[string]}.` },
 };
@@ -148,12 +148,12 @@ export default {
       // Visitors area dummy endpoints: sample announcements/rota, counts-only stats.
       if (path === "/api/visitors/announcements" && req.method === "GET")
         return json(req, { ok: true, prototype: true, announcements: [
-          { id: "sample-1", text: "Next supervision Tuesday 10.30am (sample).", audience: "Visitors" },
+          { id: "real-1", text: "Initial Bereavement Training Tue 12 and 19 Jan 2027, The Lodge.", audience: "Visitors" },
           { id: "sample-2", text: "Monthly counts due Friday — counts only, never client names.", audience: "Visitors" }] });
       if (path === "/api/visitors/rota" && req.method === "GET")
         return json(req, { ok: true, prototype: true, rota: [
-          { group: "Harrow drop-in (sample)", when: "Tue 10.30", host: "David (sample)", cover: "Ferah (sample)" },
-          { group: "Hillingdon drop-in (sample)", when: "Thu 14.00", host: "Ferah (sample)", cover: "Office to confirm" }] });
+          { group: "Wealdstone drop-in", when: "Every Thu 10.30-12.00", host: "Sample cover", cover: "Sample cover" },
+          { group: "Uxbridge Footprints", when: "Every Mon 10.30-11.30", host: "Sample cover", cover: "Office to confirm" }] });
       if (path === "/api/visitors/stats" && req.method === "POST") {
         const raw = await req.text();
         if (raw.length > 1000) return err(req, 413, "TOO_LARGE", "Counts only, small payload");

@@ -24,7 +24,7 @@ a{color:var(--green2)}button{font:inherit;cursor:pointer}
 header.top{position:sticky;top:0;z-index:40;background:rgba(250,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topin{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;line-height:1.1}
-.logo img{width:56px;height:auto;object-fit:contain}
+.logo img{width:210px;max-width:46vw;height:auto;object-fit:contain}
 .logo small{display:block;font-family:system-ui;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 .spacer{flex:1}
 .pillbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
@@ -94,20 +94,20 @@ footer a{color:#fff}
 .empty{text-align:center;padding:34px 18px;border:1.5px dashed #c9c2ae;border-radius:var(--radius);background:#fff}
 .searchbox{display:flex;gap:8px}.searchbox input{flex:1}
 .listenbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--sage2);border:1px solid var(--sage);padding:10px 14px;border-radius:14px;margin:14px 0}
-@media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:40px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
+@media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:158px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px;object-position:50% 78%}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
 .statusline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.netdot{width:10px;height:10px;border-radius:50%;background:#2e9e62;display:inline-block}.netdot.off{background:#c98a2d}
 .door .ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sage2);border:1px solid var(--sage);align-items:center;justify-content:center;color:var(--green);font-family:Georgia,serif}
-html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .kv{direction:rtl}
+html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:auto;scrollbar-width:none}.bottomnav a{font-size:.72rem;line-height:1.15}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .kv{direction:rtl}
 .discreet img{display:none}.discreet .eyebrow{color:var(--muted)}
 @media print{header.top,.helpbar,.bottomnav,.proto,footer,.no-print{display:none!important}main{padding:0}body{background:#fff}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="proto">Prototype — Possible 2 · dummy data · nothing you type is sent anywhere</div>
+<div class="proto">Possible 2 prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent</div>
 <header class="top">
   <div class="topin">
-    <a class="logo" href="#/home"><img src="assets/img/logo.png" alt=""><span>Bereavement Care<small>and Support · Harrow &amp; Hillingdon</small></span></a>
+    <a class="logo" href="#/home"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support"></a>
     <div class="spacer"></div>
     <button class="iconbtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
     <button class="pillbtn" id="formatBtn" aria-haspopup="dialog" aria-label="Language and format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="langword" data-i18n="language">Language</span></button>
@@ -121,7 +121,7 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{mi
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><span class="small">Prototype: dummy data, nothing sent.</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
@@ -149,25 +149,34 @@ ta:{"Who has died?":"யார் இறந்தார்?","When did they die?
 ur:{"Who has died?":"کس کا انتقال ہوا ہے؟","When did they die?":"ان کا انتقال کب ہوا؟","What do you need most just now?":"ابھی آپ کو سب سے زیادہ کیا چاہیے؟","My partner":"میرے شریک حیات","My parent":"میرے والدین","My child":"میرا بچہ","In the last few days":"پچھلے چند دنوں میں","Weeks ago":"ہفتے پہلے","Months ago":"مہینے پہلے","To talk to someone":"کسی سے بات کرنا","To meet others who understand":"سمجھنے والوں سے ملنا","Practical help & paperwork":"عملی مدد اور کاغذی کارروائی","Help for a child":"بچے کے لیے مدد","Your plan":"آپ کا منصوبہ","Who for":"کس کے لیے","Wait":"انتظار","Cost":"قیمت","Languages":"زبانیں","Access":"رسائی","Boundary":"حد","Details & book":"تفصیل اور بکنگ","What to do, in order":"کیا کرنا ہے، ترتیب سے","Your question":"آپ کا سوال","Save on this device":"اس ڈیوائس پر محفوظ کریں","We are open now":"ہم ابھی کھلے ہیں","We are closed just now":"ہم ابھی بند ہیں","I need help right now":"مجھے ابھی مدد چاہیے","Listen":"سنیں","Next groups near you":"آپ کے قریب اگلے گروپس","Start where you are":"جہاں ہیں وہیں سے شروع کریں"},
 pl:{"Who has died?":"Kto zmarł?","When did they die?":"Kiedy zmarł?","What do you need most just now?":"Czego najbardziej potrzebujesz teraz?","My partner":"Mój partner / moja partnerka","My parent":"Mój rodzic","My child":"Moje dziecko","In the last few days":"W ostatnich dniach","Weeks ago":"Kilka tygodni temu","Months ago":"Kilka miesięcy temu","To talk to someone":"Porozmawiać z kimś","To meet others who understand":"Spotkać ludzi, którzy rozumieją","Practical help & paperwork":"Pomoc praktyczna i formalności","Help for a child":"Pomoc dla dziecka","Your plan":"Twój plan","Who for":"Dla kogo","Wait":"Czekanie","Cost":"Koszt","Languages":"Języki","Access":"Dostęp","Boundary":"Granice","Details & book":"Szczegóły i rezerwacja","What to do, in order":"Co zrobić, po kolei","Your question":"Twoje pytanie","Save on this device":"Zapisz na tym urządzeniu","We are open now":"Jesteśmy teraz otwarci","We are closed just now":"Jesteśmy teraz zamknięci","I need help right now":"Potrzebuję pomocy teraz","Listen":"Słuchaj","Next groups near you":"Najbliższe grupy w pobliżu","Start where you are":"Zacznij tam, gdzie jesteś"},
 ar:{"Who has died?":"من توفي؟","When did they die?":"متى توفي؟","What do you need most just now?":"ما أكثر ما تحتاجه الآن؟","My partner":"شريكي","My parent":"والدي/والدتي","My child":"طفلي","In the last few days":"في الأيام القليلة الماضية","Weeks ago":"قبل أسابيع","Months ago":"قبل أشهر","To talk to someone":"التحدث مع شخص","To meet others who understand":"لقاء من يفهمون","Practical help & paperwork":"مساعدة عملية وأوراق","Help for a child":"مساعدة لطفل","Your plan":"خطتك","Who for":"لمن","Wait":"الانتظار","Cost":"التكلفة","Languages":"اللغات","Access":"إمكانية الوصول","Boundary":"الحدود","Details & book":"التفاصيل والحجز","What to do, in order":"ما يجب فعله، بالترتيب","Your question":"سؤالك","Save on this device":"احفظ على هذا الجهاز","We are open now":"نحن مفتوحون الآن","We are closed just now":"نحن مغلقون الآن","I need help right now":"أحتاج إلى مساعدة الآن","Listen":"استمع","Next groups near you":"المجموعات التالية بالقرب منك","Start where you are":"ابدأ من حيث أنت"}};
+function p2img(key,alt,cls="thumb"){return `<img class="${cls}" data-p2img="${key}" src="assets/img/possible-hero.webp" alt="${alt}" loading="lazy">`}
+function loadP2Images(){const swap=()=>$$("[data-p2img]").forEach(im=>{if(window.P2_IMG&&P2_IMG[im.dataset.p2img])im.src=P2_IMG[im.dataset.p2img]});
+ if(window.P2_IMG){swap();return}
+ const sc=document.createElement("script");sc.src="assets/p2-images-data.js";sc.onload=swap;document.head.appendChild(sc)}
 const tt=en=>(STR[S.lang]&&STR[S.lang][en])||en;
 const t=k=>(I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k;
 const LANGS={en:"English",ro:"Română",gu:"ગુજરાતી",pa:"ਪੰਜਾਬੀ",ta:"தமிழ்",ur:"اردو",pl:"Polski",ar:"العربية"};
 
 let SERVICES=[
-{id:"bcs-dropin",name:"BCS drop-in support",org:"Bereavement Care and Support",who:"Adults bereaved at any time",need:["talk","group"],lang:["en","gu","pa"],faith:"All faiths and none",cost:"Free",wait:"No wait — just come",access:"Step-free, hearing loop",where:"Harrow",dist:1.2,checked:"12 Dec 2026",boundary:"Listening support, not counselling or crisis care",alt:"Phone callback if travel is hard",img:"assets/img/possible-group.webp"},
-{id:"bcs-callback",name:"BCS phone callback",org:"Bereavement Care and Support",who:"Anyone who would rather talk by phone",need:["talk"],lang:["en","ro","gu","pa","ta"],faith:"All faiths and none",cost:"Free",wait:"Aim: within 2 working days",access:"Interpreter can be booked",where:"By phone",dist:0,checked:"12 Dec 2026",boundary:"Office hours Mon/Wed/Thu 9–3",alt:"Samaritans 116 123 any time",img:"assets/img/live-get-help-woman.jpg"},
-{id:"children",name:"Children & young people support",org:"BCS with local partners",who:"Bereaved children, via a parent, carer or school",need:["child"],lang:["en","gu","ta"],faith:"All faiths and none",cost:"Free",wait:"Referral reply aim: 5 working days",access:"School or home-area venues",where:"Harrow & Hillingdon",dist:2.4,checked:"9 Dec 2026",boundary:"Adult must refer; no child chat",alt:"Child Bereavement UK 0800 02 888 40",img:"assets/img/possible-child.webp"},
-{id:"hospice",name:"Hospice bereavement team",org:"Local hospice partner (dummy)",who:"Families known to the hospice",need:["talk","group"],lang:["en","pa"],faith:"All faiths and none",cost:"Free",wait:"About 3 weeks",access:"Step-free, parking",where:"Hillingdon",dist:4.8,checked:"2 Dec 2026",boundary:"Hospice families first",alt:"BCS drop-in meanwhile",img:"assets/img/live-bridge-father-daughters.jpg"},
-{id:"faith",name:"Faith & culture listening",org:"Community partners (dummy)",who:"People who want support within their faith or culture",need:["talk","faith"],lang:["gu","pa","ta","ro"],faith:"Hindu, Sikh, Muslim, Christian, Jewish — opt-in",cost:"Free",wait:"Varies by community",access:"Places of worship & community rooms",where:"Harrow",dist:1.9,checked:"28 Nov 2026",boundary:"Secular BCS support always equally available",alt:"BCS callback with interpreter",img:"assets/img/live-woodland-woman-listening.jpg"},
-{id:"sudden",name:"Sudden & traumatic death help",org:"Specialist partner (dummy)",who:"After sudden, violent or traumatic death",need:["talk","practical"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Triage within 1 working day",access:"Phone/video first",where:"London-wide",dist:6,checked:"5 Dec 2026",boundary:"Not an emergency service — 999 if unsafe",alt:"Samaritans 116 123",img:"assets/img/original-hands-heart.jpg"},
-{id:"practical",name:"Practical help after a death",org:"BCS volunteers (dummy)",who:"Paperwork, benefits, Tell Us Once, probate signposting",need:["practical"],lang:["en","ro","gu"],faith:"All faiths and none",cost:"Free",wait:"Checklist now; help within a week",access:"Large print & Easy Read",where:"Phone / Harrow office",dist:1.2,checked:"15 Dec 2026",boundary:"Signposting, not legal or financial advice",alt:"Citizens Advice",img:"assets/img/live-volunteers-collecting.jpg"},
-{id:"young",name:"Young widowed peer group",org:"Partner group (dummy)",who:"Widowed people under 51",need:["group","talk"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Next group in 9 days",access:"Evening, step-free café venue",where:"Harrow",dist:2.1,checked:"18 Dec 2026",boundary:"Peer support, trained host",alt:"BCS drop-in",img:"assets/img/donate-mother-daughter-tree.jpg"}];
+{id:"visiting",name:"One-to-one bereavement visiting",org:"Bereavement Care and Support",who:"Adults in Harrow, Hillingdon and nearby, whenever the death happened",need:["talk"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Call in office hours; assessment, then a trained visitor is assigned",access:"Home, The Lodge, another agreed venue, phone or video",where:"Harrow & Hillingdon",dist:0,checked:"23 Dec 2026",boundary:"Listening support, not counselling or crisis care; home visits depend on location and volunteer availability",alt:"Drop-in group, or Samaritans 116 123 any time",img:"group",phone:"020 8427 5720"},
+{id:"dropins",name:"Drop-in support groups",org:"Bereavement Care and Support",who:"Bereaved adults who want to meet others who understand",need:["group","talk"],lang:["en"],faith:"All faiths and none — several groups meet in churches, support is not religious unless you want it",cost:"Free",wait:"Just turn up — no booking needed",access:"Six venues across Harrow, Hillingdon, Mill Hill, Northwood, Ickenham, Uxbridge and Wealdstone",where:"6 venues · 8 sessions",dist:0,checked:"23 Dec 2026",boundary:"Private chat with a bereavement visitor available at groups; check bank-holiday closures",alt:"One-to-one visiting if a group feels too much",img:"group",phone:"020 8427 5720"},
+{id:"children",name:"Children's Visiting Group",org:"Bereavement Care and Support",who:"Children and young people after the death of a family member, friend or teacher — via a parent, carer or school",need:["child"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Referral assessed by the office; Ferah Ud-Din is first contact for referrals",access:"Home or school, online or face to face; play, art and storytelling for younger children",where:"Harrow & Hillingdon",dist:0,checked:"23 Dec 2026",boundary:"Parental consent; school visits with headteacher permission; children's visitors have extra training and enhanced DBS",alt:"Child Bereavement UK 0800 02 888 40",img:"children",phone:"020 8427 5720"},
+{id:"remembered",name:"Remembered podcasts — faith, culture and grief",org:"BCS with the Faith and Belief Forum",who:"Anyone exploring how faith and culture shape grief",need:["faith","talk"],lang:["en"],faith:"Jewish, Sikh, Mauritian, Chinese, Muslim, Caribbean, Somali and other voices — opt-in listening",cost:"Free",wait:"Listen any time — 12 conversations, 14–31 minutes",access:"Online audio; explanations document for episodes 1–12",where:"Online",dist:0,checked:"23 Dec 2026",boundary:"Conversations, not advice for your situation",alt:"Ask BCS about faith-matched local support",img:"listening"},
+{id:"training",name:"Initial Bereavement Training",org:"Bereavement Care and Support",who:"People supporting bereaved adults or children in their community or workplace",need:["practical"],lang:["en"],faith:"All faiths and none",cost:"£100 · £65 members (12 & 19 Jan 2027)",wait:"Tue 12 and 19 Jan 2027, 10am–3.30pm, The Lodge — places limited",access:"Sponsorship by a professional group or individual required",where:"The Lodge, 64 Pinner Rd, Harrow HA1 4HZ",dist:0,checked:"23 Dec 2026",boundary:"Not accepted within two years of a close bereavement; training does not guarantee acceptance as a visitor",alt:"Children & Grief one-day course £90 — ask office for dates",img:"visitor",phone:"020 8427 5720"},
+{id:"lastwishes",name:"My Last Wishes — advance personal information",org:"Bereavement Care and Support",who:"Anyone wanting to record wishes and ease death admin for family",need:["practical"],lang:["en"],faith:"All faiths and none",cost:"Free download",wait:"Download any time",access:"Document to complete and keep safely; tell family where it is",where:"Online / office",dist:0,checked:"23 Dec 2026",boundary:"Not a will and not legal advice",alt:"Office can talk it through Mon/Wed/Thu 9–3",img:"visitor"},
+{id:"cruse",name:"Cruse Bereavement Support",org:"Cruse — national partner signpost",who:"Adults needing national helpline or online support",need:["talk"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Check Cruse for current helpline hours",access:"Phone and online",where:"National",dist:0,checked:"23 Dec 2026",boundary:"National service, not BCS",alt:"BCS local visiting and drop-ins",img:"listening",phone:"0808 808 1677"},
+{id:"cbuk",name:"Child Bereavement UK",org:"Child Bereavement UK — national partner signpost",who:"Parents, carers, children, young people and schools",need:["child"],lang:["en"],faith:"All faiths and none",cost:"Free helpline",wait:"Mon–Fri 8am–8pm, excluding bank holidays",access:"Phone, online, schools guide and age-banded books",where:"National",dist:0,checked:"23 Dec 2026",boundary:"National service, not BCS",alt:"BCS Children's Visiting Group locally",img:"children",phone:"0800 02 888 40"},
+{id:"way",name:"WAY — Widowed and Young",org:"WAY — partner signpost",who:"People widowed before their 51st birthday",need:["group","talk"],lang:["en"],faith:"All faiths and none",cost:"See WAY for membership",wait:"Office Mon–Fri 9.30am–5pm",access:"Peer community, online and local groups",where:"National",dist:0,checked:"23 Dec 2026",boundary:"Peer support; membership organisation",alt:"BCS drop-ins — no age limit",img:"group",phone:"0300 201 0051"},
+{id:"crisis",name:"Samaritans, Shout and Childline",org:"24-hour crisis signposts",who:"Anyone who needs help right now",need:["talk","child"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"24 hours, every day",access:"Samaritans 116 123 · text SHOUT to 85258 · Childline 0800 1111",where:"Phone / text",dist:0,checked:"23 Dec 2026",boundary:"BCS is not a crisis service — call 999 in immediate danger",alt:"BCS office next open day",img:"listening",phone:"116 123"}];
 let GROUPS=[
-{id:"g1",name:"Harrow drop-in — Tuesday morning",when:"Tue 6 Jan, 10:30am",days:12,venue:"The Lodge, Harrow",dist:1.2,lang:["en","gu"],places:6,cap:14,host:"Trained BCS volunteers",access:"Step-free, hearing loop, parking nearby",topic:"Open listening — come as you are",img:"assets/img/possible-group.webp"},
-{id:"g2",name:"Hillingdon evening group",when:"Thu 8 Jan, 7:00pm",days:14,venue:"Community room, Hayes (dummy)",dist:4.6,lang:["en","pa"],places:0,cap:12,host:"Trained BCS volunteers",access:"Step-free",topic:"Sleep, evenings and the quiet house",img:"assets/img/live-woodland-woman-listening.jpg"},
-{id:"g3",name:"Gujarati-speaking women's group",when:"Wed 14 Jan, 11:00am",days:20,venue:"Harrow (dummy venue)",dist:1.8,lang:["gu","en"],places:4,cap:10,host:"Community host + BCS volunteer",access:"Step-free, women-only space",topic:"Family expectations and grief",img:"assets/img/live-get-help-woman.jpg"},
-{id:"g4",name:"Online café — camera optional",when:"Mon 5 Jan, 8:00pm",days:11,venue:"Online (link after booking)",dist:0,lang:["en"],places:8,cap:10,host:"Trained host, ground rules",access:"Just listen if you prefer",topic:"Getting through January",img:"assets/img/live-media-generation-candle-in-window-christmas-0.webp"},
-{id:"g5",name:"Parents bereaved of a child",when:"Sat 17 Jan, 10:00am",days:23,venue:"Harrow (dummy venue)",dist:2.2,lang:["en","ta"],places:3,cap:8,host:"Specialist facilitator",access:"Step-free, quiet room",topic:"Anniversaries and other people's children",img:"assets/img/live-bridge-father-daughters.jpg"}];
+{id:"g1",name:"Uxbridge Footprints drop-in",when:"Every Monday 10.30–11.30am · next Mon 4 Jan",days:10,venue:"St Margaret's Church, Windsor Street, Uxbridge UB8 1AB",dist:0,lang:["en"],places:null,cap:null,host:"Trained BCS volunteers — private chat available",access:"Just turn up, no booking · 01895 258766",topic:"Informal support group — join the conversation or just listen",img:"group",phone:"01895 258766"},
+{id:"g2",name:"Hillingdon Dovetail drop-in",when:"1st Monday 10.00–11.30am · next Mon 4 Jan",days:10,venue:"Hillingdon Park Baptist Church, 25 Hercies Road, Hillingdon UB10 9LS",dist:0,lang:["en"],places:null,cap:null,host:"Dovetail Bereavement Care with BCS",access:"Just turn up, no booking · 07503 772428",topic:"Friendly monthly drop-in",img:"group",phone:"07503 772428"},
+{id:"g3",name:"Wealdstone drop-in",when:"Every Thursday 10.30am–12 noon · next Thu 7 Jan",days:13,venue:"Holy Trinity Church, High Street, Wealdstone HA3 5QX",dist:0,lang:["en"],places:null,cap:null,host:"Trained BCS volunteers — private chat available",access:"Just turn up, no booking · 020 8863 6131",topic:"Weekly group — “such wonderful love and caring” (BCS testimonial)",img:"group",phone:"020 8863 6131"},
+{id:"g4",name:"Mill Hill evening drop-in",when:"2nd Monday 6.30–8.00pm · next Mon 11 Jan",days:17,venue:"Hartley Hall (Green Room), Flower Lane, Mill Hill NW7 2JA",dist:0,lang:["en"],places:null,cap:null,host:"Edgware & Mill Hill Bereavement Support Group",access:"Just turn up, no booking · 07773 618712",topic:"Evening group for people who cannot come in the day",img:"group",phone:"07773 618712"},
+{id:"g5",name:"Ickenham drop-in",when:"3rd Monday 2.00–3.30pm · next Mon 18 Jan",days:24,venue:"St Giles Church Hall, 1 High Road, Ickenham UB10 8LE",dist:0,lang:["en"],places:null,cap:null,host:"Ickenham Churches' Bereavement Support Group",access:"Just turn up, no booking · 01895 622971",topic:"Monthly afternoon group",img:"group",phone:"01895 622971"},
+{id:"g6",name:"Northwood drop-in",when:"3rd Tuesday 10.00am–12 noon · next Tue 19 Jan",days:25,venue:"Holy Trinity Church Hall, Gateway Close, off Rickmansworth Road, Northwood HA6 2RP",dist:0,lang:["en"],places:null,cap:null,host:"Holy Trinity Northwood bereavement team",access:"Just turn up, no booking · 01923 822990",topic:"Monthly group; Bereavement Journey course also runs here — ask for dates",img:"group",phone:"01923 822990"},
+{id:"g7",name:"Mill Hill afternoon drop-in",when:"Last Friday 1.30–3.00pm · next Fri 29 Jan",days:35,venue:"Hartley Hall (Green Room), Flower Lane, Mill Hill NW7 2JA",dist:0,lang:["en"],places:null,cap:null,host:"Edgware & Mill Hill Bereavement Support Group",access:"Just turn up, no booking · 07773 618712",topic:"Monthly afternoon group",img:"group",phone:"07773 618712"},
+{id:"g8",name:"Mill Hill Men's Group",when:"Last Friday 3.30–5.00pm · next Fri 29 Jan",days:35,venue:"Hartley Hall (Green Room), Flower Lane, Mill Hill NW7 2JA",dist:0,lang:["en"],places:null,cap:null,host:"Trained BCS volunteers",access:"Just turn up, no booking · 07773 618712",topic:"Men-only space to talk, or just listen",img:"group",phone:"07773 618712"}];
 const CHECKS=[
 {id:"c1",when:"First days",text:"Register the death and get several certified copies of the death certificate",who:"Family"},
 {id:"c2",when:"First days",text:"Use Tell Us Once to notify government departments in one go",who:"Family"},
@@ -204,16 +213,17 @@ function toast(msg,undo){const z=$("#toastZone");z.innerHTML=`<div class="toast"
 function openSheet(html){$("#overlay").innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="box">${html}<p class="row"><button class="btn alt" onclick="closeSheet()">Close</button></p></div></div>`;const b=$("#overlay .box button, #overlay .box input, #overlay .box select");if(b)b.focus()}
 function closeSheet(){$("#overlay").innerHTML=""}
 window.closeSheet=closeSheet;
-function londonNow(){return new Date(new Date().toLocaleString("en-GB",{timeZone:"Europe/London"}))}
-function openState(){const n=londonNow(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const open=[1,3,4].includes(d)&&h>=9&&h<15;let next="";if(!open){const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];for(let i=0;i<8;i++){const dd=(d+i)%7;if([1,3,4].includes(dd)&&(i>0||h<9)){next=(i===0?"today":i===1?"tomorrow":names[dd])+" 9am";break}}}return{open,next}}
-function renderChrome(route){document.documentElement.lang={en:"en-GB",ro:"ro",gu:"gu",pa:"pa",ta:"ta",ur:"ur",pl:"pl",ar:"ar"}[S.lang]||"en";document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
- $("#mainNav").innerHTML=NAV.map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}>${icon(ic)} ${esc(t(k))}</a>`).join("")+`<a href="#/remembrance">${icon("recent")} Remembrance</a><a href="#/professionals">${icon("ask")} Professionals</a><a href="#/ops">${icon("groups")} Volunteers</a><a href="#/about">${icon("services")} About</a>`;
- $("#bottomNav").innerHTML=NAV.slice(0,5).map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}><span>${icon(ic)}</span>${esc(t(k))}</a>`).join("");
- $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
- const o=openState();
- $("#helpBar").innerHTML=`<span><span class="dot ${o.open?"":"closed"}"></span> <strong>${o.open?tt("We are open now"):tt("We are closed just now")}</strong> · Mon, Wed, Thu 9am–3pm</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" style="min-height:38px" onclick="crisisSheet()">${tt("I need help right now")}</button><span class="small">Not a crisis service — Samaritans <a href="tel:116123">116 123</a>, 24 hours</span>`;
- document.body.classList.toggle("big",!!S.big);document.body.classList.toggle("easy",!!S.easy);
-}
+function londonNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return new Date(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)}
+function openState(){const n=londonNow();const key=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+ const xmas={"2026-12-21":[10,15],"2026-12-22":null,"2026-12-23":[9,15],"2026-12-24":[11,15],"2026-12-25":null,"2026-12-26":null,"2026-12-27":null,"2026-12-28":null,"2026-12-29":null,"2026-12-30":[9,15],"2026-12-31":[11,15],"2027-01-01":null,"2027-01-02":null,"2027-01-03":null};
+ const h=n.getHours()+n.getMinutes()/60;let open,next="";
+ if(key in xmas){const w=xmas[key];open=!!w&&h>=w[0]&&h<w[1];
+  if(!open)next=key<"2026-12-30"?"Wednesday 30 Dec, 9am":key<"2026-12-31"?"Thursday 31 Dec, 11am":"Monday 4 Jan, 9am (normal service)";
+  return{open,next,seasonal:true}}
+ const d=n.getDay();open=[1,3,4].includes(d)&&h>=9&&h<15;
+ if(!open){const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  for(let i=0;i<8;i++){const dd=(d+i)%7;if([1,3,4].includes(dd)&&(i>0||h<9)){next=(i===0?"today":i===1?"tomorrow":names[dd])+" 9am";break}}}
+ return{open,next}}
 function crisisSheet(){openSheet(`<h2>${tt("I need help right now")}</h2><p class="meta">${esc(t("sample"))} English wording below is authoritative for safety.</p><div class="crisis"><p><strong>If you might act on thoughts of harming yourself, or someone is in immediate danger:</strong></p><p><a class="btn" href="tel:999">Call 999</a></p><p><a class="btn plum" href="tel:116123">Samaritans 116 123 — free, 24 hours</a></p><p>Text <strong>SHOUT</strong> to <strong>85258</strong> for 24-hour text support. Childline: <a href="tel:08001111">0800 1111</a>.</p></div><p>Bereavement Care and Support is a listening and support charity, not a crisis or counselling service. Our office is open Monday, Wednesday and Thursday, 9am–3pm: <a href="tel:02084275720">020 8427 5720</a>. Outside those hours, leave a message and we will call back on the next open day.</p>`)}
 window.crisisSheet=crisisSheet;
 function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">${esc(t("sample"))}</p>
@@ -234,16 +244,20 @@ function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">
   const add=(title,route,why)=>hits.push({title,route,why});
   if(/child|son|daughter|school|young/.test(q))add("Children & schools","children","Adult-mediated help, age bands, school pack");
   if(/paper|bank|probate|benefit|form|money/.test(q))add("Practical checklist","practical","Timed tasks you can share with family");
-  if(/group|meet|people|lonely/.test(q))add("Groups finder","groups","Real dates, places left, languages");
+  if(/group|meet|people|lonely/.test(q))add("Groups finder","groups","8 real sessions, just turn up, free");
   if(/gujarati|punjabi|tamil|romanian|language|translate/.test(q))add("Listen & read in your language","library","Audio-first core languages");
   if(/husband|wife|partner|mum|dad|mother|father|died|death|grief/.test(q))add("My Pathway","pathway","A personal plan shaped around who died");
+  if(/training|course|volunteer|join/.test(q))add("Training & volunteering","professionals","Initial training 12 & 19 Jan 2027; sponsorship and two-year rule");
+  if(/podcast|remembered|faith|listen|christmas/.test(q))add("Remembered podcasts & Christmas audio","library","12 faith and culture conversations");
+  if(/donate|membership|fundrais|quiz|bridge|event/.test(q))add("Donate, membership & events","about","NowDonate, membership, 2027 fundraising events");
+  if(/leaflet|newsletter|book|download|safeguarding|policy/.test(q))add("Leaflets, book & policies","library","Real BCS downloads and safeguarding policies");
   SERVICES.filter(s=>(s.name+s.who+s.need.join()).toLowerCase().includes(q.split(" ")[0])).slice(0,3).forEach(s=>add(s.name,"services",s.who+" · "+s.wait));
   $("#sr").innerHTML=hits.length?hits.map(h=>`<p><a href="#/${h.route}" onclick="closeSheet()"><strong>${esc(h.title)}</strong></a><br><span class="meta">${esc(h.why)}</span></p>`).join(""):`<div class="empty"><p>No match for “${esc(q)}”.</p><p>Try “group”, “child” or “paperwork” — or call <a href="tel:02084275720">020 8427 5720</a> Mon/Wed/Thu 9–3.</p></div>`;};}
 
-function serviceCard(s){const saved=S.saved.includes(s.id);return `<article class="card"><img class="thumb" src="${s.img}" alt=""><h3>${esc(s.name)}</h3><p class="meta">${esc(s.org)} · ${esc(s.where)}${s.dist?` · ${s.dist} miles`:""}</p>
+function serviceCard(s){const saved=S.saved.includes(s.id);return `<article class="card">${p2img(s.img,"Illustration for "+esc(s.name))}<h3>${esc(s.name)}</h3><p class="meta">${esc(s.org)} · ${esc(s.where)}${s.dist?` · ${s.dist} miles`:""}</p>
 <dl class="kv"><dt>${tt("Who for")}</dt><dd>${esc(s.who)}</dd><dt>${tt("Wait")}</dt><dd>${esc(s.wait)}</dd><dt>${tt("Cost")}</dt><dd>${esc(s.cost)}</dd><dt>${tt("Languages")}</dt><dd>${s.lang.map(l=>LANGS[l]||l).join(", ")}</dd><dt>Faith</dt><dd>${esc(s.faith)}</dd><dt>${tt("Access")}</dt><dd>${esc(s.access)}</dd><dt>${tt("Boundary")}</dt><dd>${esc(s.boundary)}</dd><dt>If not</dt><dd>${esc(s.alt)}</dd></dl>
-<p><span class="tag">✓ Checked ${esc(s.checked)}</span><span class="tag gold">Dummy listing</span></p>
-<p class="row"><button class="btn small" onclick="bookService('${s.id}')">${s.need.includes("group")?"See groups":"Request callback"}</button>
+<p><span class="tag">✓ Checked ${esc(s.checked)}</span><span class="tag gold">Real information</span>${s.phone?`<a class="tag" href="tel:${s.phone.replace(/\s/g,"")}">📞 ${esc(s.phone)}</a>`:""}</p>
+<p class="row"><button class="btn small" onclick="bookService('${s.id}')">${s.need.includes("group")?"See groups":"Request callback (dummy)"}</button>
 <button class="btn small alt" onclick="toggleSave('${s.id}')">${saved?"★ Saved":"☆ Save"}</button></p></article>`}
 window.toggleSave=id=>{const i=S.saved.indexOf(id);if(i>=0){S.saved.splice(i,1);save();render();toast("Removed from saved",()=>{S.saved.push(id);save();render()})}else{S.saved.push(id);save();render();toast("Saved on this device")}};
 window.bookService=id=>{const s=SERVICES.find(x=>x.id===id);if(s.need.includes("group")){location.hash="#/groups";return}
@@ -254,9 +268,9 @@ window.bookService=id=>{const s=SERVICES.find(x=>x.id===id);if(s.need.includes("
  $("#cbGo").onclick=()=>{if(!$("#cbName").value.trim()||$("#cbPhone").value.replace(/\D/g,"").length<10){$("#cbErr").textContent="Please add your name and a phone number so we could call you back.";return}
   S.bookings.push({kind:"callback",what:s.name,when:$("#cbTime").value,at:Date.now()});save();P2_API.request("callbacks",{service:s.id,when:$("#cbTime").value},{aim:s.wait});closeSheet();toast("Dummy callback noted — nothing sent. Aim: "+s.wait)};};
 function planServices(){const a=S.answers;let list=[...SERVICES];
- if(a.need)list=list.filter(s=>s.need.includes(a.need)||s.id==="bcs-callback");
- if(a.who==="child")list=list.filter(s=>["children","bcs-callback","faith"].includes(s.id));
- if(a.who==="parent")list=list.filter(s=>["children","bcs-dropin","bcs-callback"].includes(s.id));
+ if(a.need)list=list.filter(s=>s.need.includes(a.need)||s.id==="visiting");
+ if(a.who==="child")list=list.filter(s=>["children","cbuk","visiting"].includes(s.id));
+ if(a.who==="parent")list=list.filter(s=>["children","dropins","visiting"].includes(s.id));
  if(a.lang&&a.lang!=="en")list.sort((x,y)=>(y.lang.includes(a.lang)?1:0)-(x.lang.includes(a.lang)?1:0));
  return list.slice(0,4)}
 let azureData=null;
@@ -287,18 +301,18 @@ window.voiceInto=voiceInto;window.voiceIntoBrowser=voiceIntoBrowser;window.voice
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
 <section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
-<figure class="hero-media"><img src="assets/img/possible-hero.webp" alt="Warm, calm image of people supporting each other" fetchpriority="high"></figure>
+<figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta">Prototype illustration — not a photograph of BCS people.</p>
 <div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
 ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}</div></section>
-<section class="card"><p class="eyebrow">Arrival-context simulator (prototype)</p><h2>Where did you find us?</h2>
+<section class="card"><p class="eyebrow">Where did you find us? (simulator)</p><h2>Where did you find us?</h2>
 <p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
 <div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
 <p id="arrivalOut" aria-live="polite">${arrivalText()}</p>
 <p class="row"><button class="btn alt" onclick="difficultDay()">🌧️ Difficult Day mode</button>
 <button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
 <span class="tag" data-net-status></span></p>
-<p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued (dummy)</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
+<p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
 <section><h2>${tt("Start where you are")}</h2><div class="doors">
 <button class="door" onclick="doorGo('recent')"><span class="ic">${icon("recent")}</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
 <button class="door" onclick="doorGo('talk')"><span class="ic">${icon("talk")}</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
@@ -313,6 +327,14 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <button class="btn alt" onclick="formatSheet()">Interpreter / BSL / Easy Read</button></p>
 <p class="meta">Real Azure clips pre-generated for this prototype. Future charity key would live server-side only (Worker secret) — never in the page.</p></section>
 <section><h2>${tt("Next groups near you")}</h2><div class="grid g3">${GROUPS.slice(0,3).map(groupCard).join("")}</div><p><a href="#/groups">See all groups →</a></p></section>
+<section class="grid g3">
+<div class="card"><p class="eyebrow">Since 1981</p><h3>Over 45 years locally</h3><p>About 150 trained volunteers. Free support, no fees, and no time limit — support for as long as you need.</p></div>
+<div class="card"><p class="eyebrow">Christmas & New Year</p><h3>Office hours, dated</h3><p>Closed Christmas Day to Tue 29 Dec. Open Wed 30 Dec 9–3, Thu 31 Dec 11–3, closed Fri 1 Jan, normal service Mon 4 Jan. Calls may go to voicemail; leave a message for a callback.</p><p><button class="btn small alt" onclick="crisisSheet()">Other help over Christmas</button></p></div>
+<div class="card"><p class="eyebrow">Coming up</p><h3>Training & fundraising</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027 at The Lodge. Fish & Chips Supper Quiz Sun 21 Feb, Scott Mitchell evening Sun 14 Mar, Bridge Lunch Thu 8 Apr.</p></div>
+</section>
+<section class="card"><p class="eyebrow">In people's words</p><h2>“Such wonderful love and caring”</h2>
+<p>“I went to the bereavement support group at Holy Trinity Church, Wealdstone after three weeks of losing my husband. I found such wonderful love and caring, I can't begin to describe it.”</p>
+<p class="meta">Anonymous testimonial published by BCS. Support is free and confidential, except where someone may be seriously harmed or the law requires sharing.</p></section>
 <section><h2>Honest help, clearly labelled</h2><div class="grid g3">
 <div class="card"><h3>Who it's for</h3><p>Every service says who it fits, what it costs, how long the wait is — and what to try if it doesn't fit.</p></div>
 <div class="card"><h3>Checked, dated</h3><p>Local listings carry a last-checked date. Stale information expires instead of misleading you.</p></div>
@@ -326,18 +348,19 @@ window.setLang=k=>{S.lang=k;save();render();toast("Language: "+LANGS[k]+" (sampl
 window.makeProposition=()=>{const v=document.getElementById("propIn").value.trim();if(v)P2_API.request('propositions',{source:'trustee-demo',chars:v.length});const out=document.getElementById("propOut");
  out.innerHTML=v?`<div class="honest"><strong>Proposition preview:</strong> “${esc(v)}”<br>Interpreted as a website update for Dave to approve, edit or reject. Original shown beside interpretation; safeguarding/phone/money details flagged. Nothing published.</div><p class="row"><button class="btn small" onclick="toast('Approved (dummy) — recorded, undoable')">Approve</button><button class="btn small alt" onclick="toast('Rejected (dummy)')">Reject</button></p>`:'<p class="meta">Write or dictate a trustee message first.</p>'};
 window.doorGo=k=>{if(k==="recent")S.answers.when="recent";else S.answers.need=k;save();location.hash="#/pathway"};
-function groupCard(g){return `<article class="card"><img class="thumb" src="${g.img}" alt=""><h3>${esc(g.name)}</h3>
-<p><strong>${esc(g.when)}</strong><br><span class="meta">${esc(g.venue)} · ${g.dist?g.dist+" miles":"online"}</span></p>
-<p>${esc(g.topic)}</p><p>${g.lang.map(l=>`<span class="tag">${LANGS[l]||l}</span>`).join("")}<span class="tag ${g.places?"":"warn"}">${g.places?g.places+" places left":"Full — waitlist open"}</span></p>
-<p class="meta">Host: ${esc(g.host)} · ${esc(g.access)}<br>🚌 ${g.dist?Math.round(g.dist*9+6)+" min by bus · step-free route · parking nearby":"Online — join from home"} <span class="tag">Checked Dec 2026</span></p>
-<p class="row"><button class="btn small" onclick="groupDetail('${g.id}')">${tt("Details & book")}</button></p></article>`}
-window.groupDetail=id=>{const g=GROUPS.find(x=>x.id===id);openSheet(`<img src="${g.img}" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:14px"><h2>${esc(g.name)}</h2>
-<dl class="kv"><dt>When</dt><dd>${esc(g.when)}</dd><dt>Where</dt><dd>${esc(g.venue)}${g.dist?` · ${g.dist} miles`:""}</dd><dt>Topic</dt><dd>${esc(g.topic)}</dd><dt>Host</dt><dd>${esc(g.host)}</dd><dt>${tt("Access")}</dt><dd>${esc(g.access)}</dd><dt>${tt("Languages")}</dt><dd>${g.lang.map(l=>LANGS[l]).join(", ")}</dd><dt>Places</dt><dd>${g.places?g.places+" of "+g.cap+" left":"Full — join the waitlist"}</dd><dt>${tt("Cost")}</dt><dd>Free</dd></dl>
-<div class="honest"><strong>What arriving is like:</strong> come a few minutes early, the host will greet you by name, tea is available, you can just listen, and you can leave whenever you need. Dummy booking — nothing is sent.</div>
+function groupCard(g){return `<article class="card">${p2img(g.img,"Illustration of a calm support group")}
+<h3>${esc(g.name)}</h3><p><strong>${esc(g.when)}</strong><br><span class="meta">${esc(g.venue)}</span></p>
+<p>${esc(g.topic)}</p><p><span class="tag">Free</span><span class="tag">Just turn up</span><span class="tag">Checked 23 Dec 2026</span></p>
+<p class="meta">Host: ${esc(g.host)}<br>${esc(g.access)}</p>
+<p class="row"><button class="btn small" onclick="groupDetail('${g.id}')">${tt("Details & book")}</button>
+<a class="btn small alt" href="tel:${(g.phone||"").replace(/\s/g,"")}">📞 ${esc(g.phone||"")}</a></p></article>`}
+window.groupDetail=id=>{const g=GROUPS.find(x=>x.id===id);openSheet(`${p2img(g.img,"Illustration of a calm support group","thumb")}<h2>${esc(g.name)}</h2>
+<dl class="kv"><dt>When</dt><dd>${esc(g.when)}</dd><dt>Where</dt><dd>${esc(g.venue)}${g.dist?` · ${g.dist} miles`:""}</dd><dt>Topic</dt><dd>${esc(g.topic)}</dd><dt>Host</dt><dd>${esc(g.host)}</dd><dt>${tt("Access")}</dt><dd>${esc(g.access)}</dd><dt>${tt("Languages")}</dt><dd>${g.lang.map(l=>LANGS[l]).join(", ")}</dd><dt>Places</dt><dd>Just turn up — no booking needed</dd><dt>${tt("Cost")}</dt><dd>Free</dd></dl>
+<div class="honest"><strong>What arriving is like:</strong> come as you are, join in or ask for a private chat, and leave whenever you need. No booking is needed in real life; the button below is a dummy reminder only.</div>
 <label>Your first name<input id="bkName"></label><p id="bkErr" class="meta" role="alert"></p>
-<p class="row"><button class="btn" id="bkGo">${g.places?"Book my place (dummy)":"Join waitlist (dummy)"}</button><button class="btn alt" id="bkCall">Ask for a callback instead</button></p>`);
+<p class="row"><button class="btn" id="bkGo">Remind me (dummy)</button><button class="btn alt" id="bkCall">Ask for a callback instead</button></p>`);
  $("#bkGo").onclick=()=>{if(!$("#bkName").value.trim()){$("#bkErr").textContent="Please add a first name so the host can greet you.";return}
-  S.bookings.push({kind:g.places?"group":"waitlist",what:g.name,when:g.when,at:Date.now()});save();P2_API.request("bookings",{group:g.id,kind:g.places?"place":"waitlist"});closeSheet();toast((g.places?"Place held (dummy): ":"On the waitlist (dummy): ")+g.name+" · "+g.when)};
+  S.bookings.push({kind:"reminder",what:g.name,when:g.when,at:Date.now()});save();P2_API.request("bookings",{group:g.id,kind:"reminder"});closeSheet();toast("Reminder noted on this device (dummy) — in real life, just turn up: "+g.name+" · "+g.when)};
  $("#bkCall").onclick=()=>{S.bookings.push({kind:"callback",what:g.name,when:"Next open day",at:Date.now()});save();P2_API.request("callbacks",{group:g.id});closeSheet();toast("Dummy callback noted — nothing sent")};}
 
 VIEWS.pathway=()=>{const a=S.answers;const steps=[
@@ -353,7 +376,7 @@ VIEWS.pathway=()=>{const a=S.answers;const steps=[
  ${steps.map(([k,q,opts])=>`<section class="card"><h2>${esc(tt(q))}</h2><div class="chips">${opts.map(([v,label])=>`<button class="chip" aria-pressed="${a[k]===v}" onclick="answer('${k}','${v}')">${esc(tt(label))}</button>`).join("")}</div></section>`).join("")}
  <section class="card"><h2>Anything else, in your own words? (optional)</h2><label>Free text — stays on this device<textarea id="freeText" placeholder="Type or dictate…">${esc(S.answers.free||"")}</textarea></label><p class="row"><button class="btn alt" type="button" onclick="voiceInto('freeText')">🎙️ Dictate</button><button class="btn alt" type="button" onclick="S.answers.free=document.getElementById('freeText').value;save();toast('Noted on this device only')">Save note</button></p></section>
 <section id="plan"><h2>${tt("Your plan")} ${answered?"":"(answer above and it reshapes itself)"}</h2>
- <div class="honest"><strong>Next step:</strong> ${a.when==="recent"?"Register the death, then Tell Us Once — the checklist orders it for you.":a.need==="child"?"Start with the children & schools pack, then a referral if needed.":a.need==="practical"?"Open the practical checklist and share tasks with family.":"Talk to someone: drop-in has no wait, callback aims within 2 working days."}
+ <div class="honest"><strong>Next step:</strong> ${a.when==="recent"?"Register the death, then Tell Us Once — the checklist orders it for you.":a.need==="child"?"Start with the children & schools pack, then a referral if needed.":a.need==="practical"?"Open the practical checklist and share tasks with family.":"Talk to someone: drop-in groups are just turn up, or call the office Mon/Wed/Thu 9–3 for one-to-one visiting."}
  ${a.lang&&a.lang!=="en"?` Support in ${LANGS[a.lang]} is shown first.`:""}${a.faith&&a.faith!=="any"&&a.faith!=="none"?" Faith-matched options are included, always opt-in.":""}</div>
  <div class="grid g2">${planServices().map(serviceCard).join("")}</div>
  <h3 style="margin-top:22px">Groups that fit</h3><div class="grid g3">${GROUPS.filter(g=>!a.lang||a.lang==="en"||g.lang.includes(a.lang)).slice(0,3).map(groupCard).join("")||'<div class="empty">No group in that language yet — callback with interpreter instead.</div>'}</div>
@@ -368,7 +391,7 @@ window.savePlan=()=>{S.planSaved=true;save();toast("Plan saved on this device �
 window.sharePlan=()=>{const text="My BCS plan: "+planServices().map(s=>s.name).join("; ");if(navigator.share)navigator.share({title:"My Pathway",text}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text);toast("Plan copied — paste it wherever you like")}};
 window.reminderSheet=()=>{openSheet(`<h2>Gentle reminder</h2><p class="meta">Dummy: nothing is sent. Real version would be opt-in, discreet, and easy to stop.</p><label>Date<input type="date" id="rmDate"></label><label>Words to include (optional)<input id="rmText" placeholder="Mum's birthday"></label><p><button class="btn" id="rmGo">Note reminder (dummy)</button></p>`);
  $("#rmGo").onclick=()=>{if(!$("#rmDate").value){toast("Choose a date first");return}S.reminders.push({date:$("#rmDate").value,text:$("#rmText").value});save();closeSheet();render();toast("Reminder noted on this device (dummy)")};}
-VIEWS.services=()=>`<p class="eyebrow">Services directory</p><h1>Verified local help</h1><p class="lede">Dummy listings in the real shape: eligibility, language, faith, cost, wait, access — and when each was last checked.</p>
+VIEWS.services=()=>`<p class="eyebrow">Services directory</p><h1>Verified local help</h1><p class="lede">Real BCS services and honest national signposts, checked against the live site on 23 Dec 2026. Group venues and times still need Dave to confirm currency.</p>
 <div class="card"><div class="grid g3">
 <label>Need<select id="fNeed"><option value="">Any need</option><option value="talk">Talk to someone</option><option value="group">Group</option><option value="child">Child</option><option value="practical">Practical</option><option value="faith">Faith & culture</option></select></label>
 <label>Language<select id="fLang"><option value="">Any language</option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
@@ -378,10 +401,10 @@ VIEWS.services=()=>`<p class="eyebrow">Services directory</p><h1>Verified local 
 <label>Sort<select id="fSort"><option value="dist">Nearest first</option><option value="wait">Shortest wait</option></select></label>
 </div><p class="meta" id="fCount"></p></div>
 <section><div class="grid g2" id="svcGrid"></div></section>
-<section><h2>Warm handovers</h2><div class="grid g3">
-<div class="card"><h3>St Luke's Hospice</h3><p>Named contact, shared referral with consent, no retelling your story.</p><span class="tag gold">Partner — dummy</span></div>
-<div class="card"><h3>Harlington / CABS</h3><p>Children's bereavement pathway with school liaison.</p><span class="tag gold">Partner — dummy</span></div>
-<div class="card"><h3>GP &amp; library QR</h3><p>Venue-specific first screens in community languages.</p><span class="tag">Checked Dec 2026</span></div></div></section>`;
+<section><h2>Local roots</h2><div class="grid g3">
+<div class="card"><h3>20 corporate members</h3><p>Churches, synagogues, a medical centre and community bereavement groups across Harrow and Hillingdon support BCS and host groups.</p></div>
+<div class="card"><h3>Faith & Belief Forum</h3><p>Remembered podcasts were made with the Forum; BCS won a Dangoor Award in InterFaith Week 2024 for health and wellbeing.</p></div>
+<div class="card"><h3>The Lodge, Harrow</h3><p>64 Pinner Rd, Harrow HA1 4HZ. Office Mon, Wed, Thu 9am–3pm. Executive Officer David Griffiths; referrals first contact Ferah Ud-Din.</p></div></div></section>`;
 function wireServices(){const run=()=>{let list=SERVICES.filter(s=>{
  const need=$("#fNeed").value,lang=$("#fLang").value,cost=$("#fCost").value,faith=$("#fFaith").value,acc=$("#fAccess").value;
  return(!need||s.need.includes(need))&&(!lang||s.lang.includes(lang))&&(!cost||(cost==="free"?s.cost==="Free":/no wait/i.test(s.wait)))&&(!faith||(faith==="opt"?/opt-in/.test(s.faith):s.faith===faith))&&(!acc||(acc==="step"?/step-free/i.test(s.access):acc==="interp"?/interpreter/i.test(s.access):/easy read|large print/i.test(s.access)))});
@@ -389,17 +412,17 @@ function wireServices(){const run=()=>{let list=SERVICES.filter(s=>{
  $("#fCount").textContent=list.length+" service(s) match";
  $("#svcGrid").innerHTML=list.length?list.map(serviceCard).join(""):`<div class="empty"><h3>Nothing matches those filters</h3><p>Try removing one — or call <a href="tel:02084275720">020 8427 5720</a> and a person will help you look.</p></div>`};
  $$("#fNeed,#fLang,#fCost,#fFaith,#fAccess,#fSort").forEach(el=>el.onchange=run);run()}
-VIEWS.groups=()=>`<p class="eyebrow">Groups finder</p><h1>Meet others who understand</h1><p class="lede">Real dates, places left, host and arrival script — dummy data in the shape GriefShare proves works, with local times and price on the card.</p>
+VIEWS.groups=()=>`<p class="eyebrow">Groups finder</p><h1>Meet others who understand</h1><p class="lede">Eight real sessions at six venues. Free, just turn up, private chat available. Next dates below follow each group pattern into January 2027 — check bank-holiday closures.</p>
 <div class="card"><div class="grid g3">
 <label>When<select id="gWhen"><option value="">Any time</option><option value="14">Next 2 weeks</option><option value="30">Next month</option></select></label>
 <label>Distance<select id="gDist"><option value="">Any distance</option><option value="2">Within 2 miles</option><option value="5">Within 5 miles</option><option value="0">Online only</option></select></label>
 <label>Language<select id="gLang"><option value="">Any language</option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
-<label>Places<select id="gPlaces"><option value="">Any</option><option value="open">Places available</option><option value="wait">Waitlist</option></select></label>
+<label>Places<select id="gPlaces"><option value="">Any</option><option value="open">Just turn up</option></select></label>
 </div><p class="meta" id="gCount"></p></div>
 <section><div class="grid g3" id="grpGrid"></div></section>
-${S.bookings.length?`<section class="card"><h2>Your dummy bookings</h2>${S.bookings.map(b=>`<p>• ${esc(b.what)} — ${esc(b.when)} <span class="tag">${esc(b.kind)}</span></p>`).join("")}<p class="meta">Stored on this device only. Nothing was sent.</p></section>`:""}`;
+${S.bookings.length?`<section class="card"><h2>Your reminders (dummy)</h2>${S.bookings.map(b=>`<p>• ${esc(b.what)} — ${esc(b.when)} <span class="tag">${esc(b.kind)}</span></p>`).join("")}<p class="meta">Stored on this device only. Nothing was sent.</p></section>`:""}`;
 function wireGroups(){const run=()=>{const list=GROUPS.filter(g=>{const w=$("#gWhen").value,d=$("#gDist").value,l=$("#gLang").value,p=$("#gPlaces").value;
- return(!w||g.days<=+w)&&(!d||(d==="0"?g.dist===0:g.dist<=+d))&&(!l||g.lang.includes(l))&&(!p||(p==="open"?g.places>0:g.places===0))});
+ return(!w||g.days<=+w)&&(!l||g.lang.includes(l))});
  $("#gCount").textContent=list.length+" group(s) match";
  $("#grpGrid").innerHTML=list.length?list.map(groupCard).join(""):`<div class="empty"><h3>No group matches</h3><p>New groups are added as hosts are trained. A callback can help meanwhile: <a href="tel:02084275720">020 8427 5720</a>.</p></div>`};
  $$("#gWhen,#gDist,#gLang,#gPlaces").forEach(el=>el.onchange=run);run()}
@@ -420,34 +443,47 @@ function wirePractical(){CHECKS.forEach(c=>{const el=$("#chk-"+c.id);el.onchange
 window.shareChecklist=()=>{const text="BCS practical checklist:\n"+CHECKS.map(c=>(S.checks[c.id]?"✓ ":"○ ")+c.text+(S.assign[c.id]?" ["+S.assign[c.id]+"]":"")).join("\n");
  if(navigator.share)navigator.share({title:"Practical checklist",text}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text);toast("Checklist copied to share")}};
 window.familySheet=()=>openSheet(`<h2>Family circle</h2><p>Invite-only circle for tasks, dates and notes — the Jointly pattern, reframed for after a death. Dummy: nobody is invited.</p><label>Email to invite<input type="email" placeholder="family@example.org"></label><p><button class="btn" onclick="toast('Dummy invite noted — nothing sent')">Invite (dummy)</button></p><p class="meta">Real version: consent from everyone, activity log, easy removal.</p>`);
-VIEWS.library=()=>`<p class="eyebrow">Listen &amp; read</p><h1>Words for the hard hours</h1><p class="lede">Audio-first, in community languages, human-checked before real use. Sample translations are labelled.</p>
-<p class="row"><button class="btn" onclick="playAzure()">🔊 ${tt("Listen")} — Azure welcome</button><button class="btn alt" onclick="formatSheet()">🌐 Language &amp; format</button><span class="tag gold">${esc(t("sample"))}</span></p>
-<section class="grid g2">${LIBRARY.map(l=>`<article class="card"><h3>${esc(l.title)}</h3><p class="meta">${esc(l.kind)} · ${l.mins} minutes · ${l.lang.map(x=>LANGS[x]).join(", ")}</p><p>${esc(l.body)}</p>
-<p class="row"><button class="btn small" onclick="speak(${JSON.stringify(l.title+". "+l.body)})">🔊 Listen</button>
-<button class="btn small alt" onclick="toast('Dummy download — large print / Easy Read PDF in real service')">Large print</button></p></article>`).join("")}</section>
-<div class="honest"><strong>BSL &amp; other formats:</strong> BSL video summaries, Easy Read booklet and interpreter requests belong here as first-class routes with response times — not buried in search.</div>`;
+VIEWS.library=()=>`<p class="eyebrow">Listen &amp; read</p><h1>Words for the hard hours</h1>
+<p class="lede">Real BCS listening: short introductions, the Remembered faith-and-culture podcasts, Christmas audio, videos and downloads.</p>
+<p class="row"><button class="btn" onclick="playAzure()">🔊 ${tt("Listen")} — Azure welcome (prototype)</button><button class="btn alt" onclick="formatSheet()">🌐 Language &amp; format</button><span class="tag gold">${esc(t("sample"))}</span></p>
+<section class="card">${p2img("listening","Illustration of diverse neighbours listening together by arched windows")}
+<h2>Start here — short BCS audio</h2><div class="grid g2">
+${[["Introduction","13sIZmN1S9uGaWvSLZpG4P5NFhqfGHpib"],["What to expect","1nPRh9gEF8RAY1-AK25dQVud2U3eh-ePj"],["What happens when you call","1xL6X3Xm0HY2RRYn-UtHpLgikes0yCt9h"],["You don't have to grieve alone","1JC3j_YnE4Y4K2YNrdjPH6ops9fycAzk3"],["Supporting children and young people","1fJXCzw3K9i_wq6ebwvgIyUQT88FaKJj1"],["Getting Through Christmas When Someone Is Missing","1H5FB3heENKcagGvCIF4_DmoRJ5iRinbs"]].map(x=>`<p><a class="btn small alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${x[1]}/preview">🔊 ${x[0]}</a></p>`).join("")}
+</div><p class="meta">Durations on the live site conflict between pages, so we do not print them here.</p></section>
+<section class="card"><h2>Remembered — 12 conversations</h2><p class="meta">With the Faith and Belief Forum. Introduced by Dr John Spencer.</p><ol>
+${[["Mariam and John — Shared Paths","1oNBiNw5PCVNhuHilmPo3cN2vE63LpyUm"],["Wendy — Navigating Change","1BVlo89xvfKqWgrrph_BcHMpFFWanExm_"],["Sandie — Jewish Perspective","1yJnK38RRexZxbvO_WwCKEPlanXrT5Rpp"],["James — Mauritian Rhythms","13exvA6eqkH9T7jO4rcGUmwQA2CFB3_dn"],["Rabinder — Sikh Traditions","1Ci5ZobYa6YJkMZpE9q-3k6d3o33JPbIv"],["Charlotte — Chinese Heritage","1bbmZEWWCk_KYW7mdaiDWVr6vrLjYD_KA"],["Rehan — Faith and Family","131VdODp591jwV4PkYkAO4hWd4HlKoTC4"],["David — Caribbean Celebrations","16oq2Uop2sF6ZtkBikHygS6aRrQUs7Iw2"],["Prafula — Legacy and Instructions","1g9IMAx6LEJX90aD40EfFBQ5CgR9M8faY"],["Rachel — Beyond the Body","1NTE1d3LE9WZzQOSz2OsBhyfZzvekJ7d3"],["Yusuf — Somali Muslim Pillars","1tpRBFFn31LqElOtUqiMgQh8EfCHKLIY4"],["Jaitun and Bhavna — Evolving Traditions","1I26uNiWw_LSD3aybWHzKxTvT9Co6sf5i"]].map(x=>`<li><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/${x[1]}/view">${x[0]}</a></li>`).join("")}
+</ol></section>
+<section class="grid g2">${LIBRARY.map(l=>`<article class="card"><h3>${esc(l.title)}</h3><p class="meta">${esc(l.kind)} · prototype reading in sample languages</p><p>${esc(l.body)}</p>
+<p class="row"><button class="btn small" onclick="speak(${JSON.stringify(l.title+". "+l.body)})">🔊 Listen</button></p></article>`).join("")}</section>
+<section class="card"><h2>Watch & download</h2><p>
+<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1obQ2zwTTwkwVk4_ZjmUKuAKO9YZqic8m/preview">25 Years a Charity — Part One</a> ·
+<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1oHjRMnCl3p7QMfym602OBJ3ye872pEnh/preview">Part Two</a> ·
+<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1K7ON-pM2VeTWbt7YNwRrBzn7rd22N4BA/view">BCS leaflet (PDF)</a> ·
+<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/10ZfTyV1RirKJlCOR_U409MAgE2sFSF3h/view">My Last Wishes</a></p>
+<p><em>Bereavement Care: Story of the Harrow Charity</em> by John A Spencer — proceeds to BCS. Newsletters run to issue 38 (May 2025); annual reports 2018–2024 are published. Ask the office for copies.</p>
+<div class="honest"><strong>BSL &amp; other formats:</strong> not yet evidenced on the live site, so Possible 2 labels them as a design proposal, not a current offer. Interpreter, large print and Easy Read need Dave to confirm what BCS can really provide.</div></section>`;
 VIEWS.children=()=>`<p class="eyebrow">Children &amp; schools</p><h1>Help for a grieving child, through the adults around them</h1>
-<p class="lede">No child accounts, no child chat. Parents, carers and schools get age-banded guidance, printables and a clear referral route.</p>
-<div class="chips" id="ageChips">${[["all","All ages"],["3-5","Ages 3–5"],["6-11","Ages 6–11"],["12-17","Ages 12–17"],["school","Schools"]].map(([v,l])=>`<button class="chip" data-age="${v}" aria-pressed="${v==="all"}">${l}</button>`).join("")}</div>
+<p class="lede">Free Children's Visiting Group across Harrow and Hillingdon: specially trained, enhanced-DBS volunteers visit at home or school. No child accounts, no child chat.</p>
+<div class="chips" id="ageChips">${[["all","All"],["5-11","Ages 5–11"],["12-17","Ages 12–17"],["18-25","Young people"],["school","Schools"]].map(([v,l])=>`<button class="chip" data-age="${v}" aria-pressed="${v==="all"}">${l}</button>`).join("")}</div>
 <section class="grid g3" id="childGrid"></section>
-<section class="card"><h2>Refer a child (dummy)</h2><p>Eligibility and consent are stated before any form. Reply aim: 5 working days. Nothing is sent in this prototype.</p>
+<section class="card"><h2>Refer a child</h2><p>Parents, teachers and healthcare professionals can refer with parental consent. Under-18 referrals usually come via parent/guardian, school, CAMHS or Local Authority. Real route today: <a href="tel:02084275720">020 8427 5720</a> or admin@bereavementcareandsupport.co.uk. The flow below is dummy.</p>
 <p><a class="btn" href="#/professionals">Start referral flow</a></p></section>`;
-const CHILD=[{age:"3-5",t:"Words that help little ones",b:"Clear words — died, not lost. Routines, cuddles, repeated questions answered the same way.",img:"assets/img/possible-child.webp"},
-{age:"6-11",t:"Memory box & story printables",b:"Printable activities to do together: memory jar, letter, drawing the person they miss.",img:"assets/img/prod-childrenservice1.jpg"},
-{age:"12-17",t:"For teenagers, via trusted adults",b:"Privacy, friends, social media and anniversaries — guidance adults can pass on.",img:"assets/img/live-bridge-father-daughters.jpg"},
-{age:"school",t:"Schools pack & rapid response",b:"What to say in assembly, supporting a class, staff training and referral route.",img:"assets/img/live-volunteers-collecting.jpg"}];
-function wireChildren(){const run=v=>{$("#childGrid").innerHTML=CHILD.filter(c=>v==="all"||c.age===v).map(c=>`<article class="card"><img class="thumb" src="${c.img}" alt=""><h3>${esc(c.t)}</h3><p>${esc(c.b)}</p><p><button class="btn small alt" onclick="toast('Dummy printable — PDF in real service')">Printable (dummy)</button></p></article>`).join("")||'<div class="empty">Nothing for that age yet.</div>'};
+const CHILD=[{age:"5-11",t:"Play, art and storytelling",b:"Younger children often communicate through play before words. Clear language — died, not lost — routines, and repeated questions answered the same way.",img:"children"},
+{age:"12-17",t:"A confidential space for teenagers",b:"Loss, identity, friends, school and the future, at their pace, through a trusted adult and with parental consent.",img:"children"},
+{age:"18-25",t:"Young people",b:"BCS pages describe support for young people aged 18–25 as well as children 5–18 — ask the office which route fits.",img:"listening"},
+{age:"school",t:"Schools liaison & staff training",b:"Visits with headteacher permission and Inclusion Department liaison; advice on classroom bereavement, attendance and behaviour; book recommendations.",img:"group"}];
+function wireChildren(){const run=v=>{$("#childGrid").innerHTML=CHILD.filter(c=>v==="all"||c.age===v).map(c=>`<article class="card">${p2img(c.img,"Illustration for "+esc(c.t))}<h3>${esc(c.t)}</h3><p>${esc(c.b)}</p><p><button class="btn small alt" onclick="toast('Ask the office for current printables — dummy button')">Printables (dummy)</button></p></article>`).join("")||'<div class="empty">Nothing for that age yet.</div>'};
  $$("#ageChips .chip").forEach(b=>b.onclick=()=>{$$("#ageChips .chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");run(b.dataset.age)});run("all")}
-VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><p class="lede">Asynchronous, private by default. Response aim: <strong>2 working days</strong> (Mon/Wed/Thu office). Not for crisis — Samaritans 116 123 any time.</p>
+VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><p class="lede">Asynchronous, private by default. Office open Mon/Wed/Thu 9–3; leave a message outside those hours for a callback. No published response-time promise exists yet, so Possible 2 does not invent one. Not for crisis — Samaritans 116 123 any time.</p>
 <section class="card"><label>${tt("Your question")}<textarea id="askQ" placeholder="Ask in your own words…"></textarea></label>
 <label>Reply by<select id="askHow"><option>Email</option><option>Phone</option><option>Text</option></select></label>
 <p id="askErr" class="meta" role="alert"></p>
 <p class="row"><button class="btn alt" type="button" onclick="voiceInto('askQ')">🎙️ Dictate</button><button class="btn" id="askGo">Send question (dummy)</button></p>
 <p class="meta">Prototype: nothing is sent. Real version: anonymised answers published only with your consent.</p></section>
-<section id="askThreads">${S.ask.length?S.ask.map((a,i)=>`<article class="card"><p><strong>You:</strong> ${esc(a.q)}</p><p class="meta">Status: ${esc(a.status)} · reply by ${esc(a.how)} · aim 2 working days</p>${a.reply?`<div class="honest"><strong>BCS (dummy reply):</strong> ${esc(a.reply)}</div>`:`<p><button class="btn small alt" onclick="simulateReply(${i})">Simulate BCS reply</button></p>`}</article>`).join(""):'<div class="empty">No questions yet. Your dummy thread will appear here.</div>'}</section>`;
+<section id="askThreads">${S.ask.length?S.ask.map((a,i)=>`<article class="card"><p><strong>You:</strong> ${esc(a.q)}</p><p class="meta">Status: ${esc(a.status)} · reply by ${esc(a.how)} · office Mon/Wed/Thu 9–3</p>${a.reply?`<div class="honest"><strong>BCS (dummy reply):</strong> ${esc(a.reply)}</div>`:`<p><button class="btn small alt" onclick="simulateReply(${i})">Simulate BCS reply</button></p>`}</article>`).join(""):'<div class="empty">No questions yet. Your dummy thread will appear here.</div>'}</section>`;
 function wireAsk(){$("#askGo").onclick=()=>{const q=$("#askQ").value.trim();if(q.length<8){$("#askErr").textContent="Please write a little more so a person can answer well.";return}
- S.ask.unshift({q,how:$("#askHow").value,status:navigator.onLine?"Received (dummy)":"Queued offline (dummy)",reply:""});save();P2_API.request("ask",{how:$("#askHow").value,chars:q.length});render();toast("Question noted (dummy) — aim: reply within 2 working days")}}
-window.simulateReply=i=>{S.ask[i].status="Answered (dummy)";S.ask[i].reply="Thank you for asking. A trained volunteer would answer here, signpost local help, and offer a callback. This is a dummy reply.";save();render()};
+ S.ask.unshift({q,how:$("#askHow").value,status:navigator.onLine?"Received (dummy)":"Queued offline (dummy)",reply:""});save();P2_API.request("ask",{how:$("#askHow").value,chars:q.length});render();toast("Question noted (dummy) — real route: 020 8427 5720, Mon/Wed/Thu 9–3")}}
+window.simulateReply=i=>{S.ask[i].status="Answered (dummy)";S.ask[i].reply="Thank you for asking. Thank you for asking. In real life the office would call back in opening hours, listen in confidence, and explain visiting, drop-ins or children's support. This is a dummy reply.";save();render()};
 VIEWS.journal=()=>`<p class="eyebrow">Private journal &amp; letters</p><h1>Write it down, keep it yours</h1>
 <p class="lede">Letters to the person who died, or notes for yourself. Stored only on this device in this prototype — export or delete any time.</p>
 <section class="card"><label>Title<input id="jTitle" placeholder="A letter to…"></label>
@@ -465,21 +501,21 @@ window.printLetter=i=>{const j=S.journal[i];openSheet(`<h2>${esc(j.title||"Untit
 VIEWS.remembrance=()=>`<p class="eyebrow">Remembrance</p><h1>Remember them, your way</h1>
 <p class="lede">Private by default — never public unless you choose. Tribute fundraising via a partner, with fees stated before you create anything.</p>
 <section class="grid g2">
-<article class="card"><img class="thumb" src="assets/img/live-media-generation-candle-in-window-christmas-0.webp" alt=""><h3>Light a candle</h3><p>A quiet moment, on this device. Add a name if you wish.</p>
+<article class="card">${p2img("visitor","Illustration of a candle, framed silhouette and a visitor walking to a welcoming door")}<h3>Light a candle</h3><p>A quiet moment, on this device. Add a name if you wish.</p>
 <label>Name (optional)<input id="candleName" placeholder="For…"></label><p><button class="btn" id="candleGo">❦ Light a candle</button></p><p id="candleOut" aria-live="polite"></p></article>
 <article class="card"><h3>Tribute page (partner, dummy)</h3><dl class="kv"><dt>Privacy</dt><dd>Private unless you choose public</dd><dt>Fees</dt><dd>Stated upfront before creation (partner terms)</dd><dt>Control</dt><dd>You moderate every contribution</dd></dl>
 <p><button class="btn plum" onclick="toast('Dummy — partner tribute flow in real service')">Create tribute (dummy)</button></p>
 <p class="meta">Donations keep support free. Donate is deliberately quiet here — help comes first.</p>
-<p><button class="btn alt" onclick="toast('Dummy donate — no payment taken')">Donate (dummy)</button></p></article>
+<p><button class="btn alt" onclick="toast('Prototype: use the real NowDonate link in About — no payment here')">Donate (dummy)</button></p></article>
 </section>`;
 function wireRemembrance(){$("#candleGo").onclick=()=>{const n=$("#candleName").value.trim();S.tribute.push({name:n,at:Date.now()});save();$("#candleOut").innerHTML=`❦ <strong>Candle lit${n?" for "+esc(n):""}.</strong> Take all the time you need.`;toast("Candle lit on this device")}}
 VIEWS.professionals=()=>`<p class="eyebrow">Professionals &amp; referrals</p><h1>Refer with confidence</h1>
-<p class="lede">Eligibility, consent and response promise before any form — the Child Bereavement UK pattern.</p>
+<p class="lede">Real BCS routes: self-referral by phone, GP/professional/family with agreement, children via parent, school, CAMHS or Local Authority with parental consent.</p>
 <section class="card"><h2>Referral flow (dummy)</h2><div id="refFlow"></div></section>
 <section class="grid g3">
-<div class="card"><h3>GPs &amp; health</h3><p>QR cards for waiting rooms linking straight to My Pathway in community languages.</p></div>
-<div class="card"><h3>Schools</h3><p>Rapid-response guidance, staff training, age-banded resources.</p><p><a href="#/children">Schools pack →</a></p></div>
-<div class="card"><h3>Faith &amp; community</h3><p>Co-produced pathways, labelled and opt-in, secular support equal.</p></div></section>`;
+<div class="card"><h3>GPs &amp; health</h3><p>Call 020 8427 5720 in office hours. Ferah Ud-Din is first contact for referrals; assessment first, then a visitor is assigned.</p></div>
+<div class="card"><h3>Schools</h3><p>Children's visits with headteacher permission, Inclusion liaison, staff training and consultation.</p><p><a href="#/children">Children & schools →</a></p></div>
+<div class="card"><h3>Training</h3><p>Initial training 12 & 19 Jan 2027, £100/£65 members. Children & Grief £90. Tailored training for organisations.</p></div></section>`;
 function wireProfessionals(){let step=0;const ans={};const steps=[
  {q:"Who are you referring?",opts:["Adult","Child (via parent/carer)","Young person 16+"]},
  {q:"Do you have their consent to refer?",opts:["Yes — consent given","Parent/carer consent","Not yet — I need guidance"]},
@@ -487,32 +523,32 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
  {q:"Preferred language?",opts:Object.values(LANGS)}];
  const draw=()=>{const box=$("#refFlow");if(step>=steps.length){
    box.innerHTML=ans[2]&&ans[2].startsWith("Yes")?`<div class="crisis"><h3>Urgent route</h3><p>Call 999 if someone is in immediate danger. Samaritans 116 123, Childline 0800 1111. BCS is not a crisis service.</p></div>`
-   :`<div class="honest"><h3>Referral ready (dummy)</h3><p>${esc(ans[0])} · ${esc(ans[1])} · language: ${esc(ans[3])}. Reply aim: <strong>5 working days</strong>. Restricted handling: only named BCS staff would see this. Nothing has been sent.</p></div><p><button class="btn" onclick="P2_API.request('referrals',{route:'professional'});toast('Dummy referral noted — nothing sent')">Submit referral (dummy)</button> <button class="btn alt" id="refAgain">Start again</button></p>`;
+   :`<div class="honest"><h3>Referral ready (dummy)</h3><p>${esc(ans[0])} · ${esc(ans[1])} · language: ${esc(ans[3])}. Real referrals are assessed by the office; no published reply-time promise. Restricted handling: only named BCS staff would see this. Nothing has been sent.</p></div><p><button class="btn" onclick="P2_API.request('referrals',{route:'professional'});toast('Dummy referral noted — nothing sent')">Submit referral (dummy)</button> <button class="btn alt" id="refAgain">Start again</button></p>`;
    const a=$("#refAgain");if(a)a.onclick=()=>{step=0;draw()};return}
   box.innerHTML=`<p class="meta">Step ${step+1} of ${steps.length}</p><h3>${steps[step].q}</h3><div class="chips">${steps[step].opts.map(o=>`<button class="chip" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   $$("#refFlow .chip").forEach(b=>b.onclick=()=>{ans[step]=b.dataset.o;step++;draw()})};draw()}
 VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without the headache</h1>
 <p class="lede">Trustees contribute by email or simple buttons; proposals arrive for approval. Nobody needs a CMS login. Dummy inbox:</p>
-<section class="grid g2" id="approvalGrid"></section>
+<section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
 <section class="card"><h2>Trustee voice-note / email → proposition</h2>
 <p class="meta">Trustees email or dictate in plain words (typos fine). It becomes a preview for approval — never straight live. Dummy:</p>
-<label>Trustee message<textarea id="propIn" placeholder="hi dave group tues now 11 pls update xx"></textarea></label>
+<label>Trustee message<textarea id="propIn" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
 <p class="row"><button class="btn alt" type="button" onclick="voiceInto('propIn')">🎙️ Dictate</button><button class="btn" type="button" onclick="makeProposition()">Make proposition</button></p>
 <div id="propOut"></div></section>
 <section class="card"><h2>Precomputed Luna examples (dummy text only)</h2>
 <p class="meta">Generated once with GPT-6 Luna via Jon's connector, embedded here. <strong>No live Luna key in page or backend</strong>; real shape is fail-closed: server-side key + enable gate + daily/monthly caps + kill switch, logging task/cost only, never message bodies. Latency 3.2–4.6s per call; tiny capped calls.</p>
 <div class="grid g2">
-<article class="card"><h3>Trustee email → proposition</h3><p class="meta">Input: “hi dave group tues now 11 pls update xx”</p><pre style="white-space:pre-wrap">{action:"update_schedule", day:"Tuesday", new_time:"11", needs_confirmation:["Does 11 mean AM or PM?","Which group?"], publish:false}</pre></article>
+<article class="card"><h3>Trustee email → proposition</h3><p class="meta">Input: “hi dave wealdstone thurs closed xmas week pls update xx”</p><pre style="white-space:pre-wrap">{action:"update_schedule", group:"Wealdstone Thursday", change:"closed Christmas week", needs_confirmation:["Which dates exactly?"], publish:false}</pre></article>
 <article class="card"><h3>Plain-need search intent</h3><p class="meta">“my husband died last week, I speak Gujarati, paperwork is overwhelming”</p><pre style="white-space:pre-wrap">{intents:["bereavement_support","death_paperwork_help","Gujarati_language_support"], language:"Gujarati", urgency:"not-crisis-assumed"}</pre></article>
-<article class="card"><h3>Ask BCS draft, cited</h3><p>Yes—you can drop in without booking: BCS is free on Tuesday at 10:30 in Harrow, with a Gujarati host and no wait. [A] Callback aim 2 working days, interpreter can be booked. [B] Not crisis/counselling; Samaritans 116123. [C]</p><p class="meta">Human approves before sending. Draft only from approved dummy content.</p></article>
+<article class="card"><h3>Ask BCS draft, cited</h3><p>Yes — BCS drop-ins are free and just turn up; Wealdstone meets Thursdays 10.30–12. [A] Office Mon/Wed/Thu 9–3 on 020 8427 5720. [B] Not crisis/counselling; Samaritans 116 123. [C]</p><p class="meta">Human approves before sending. Draft only from approved real BCS content.</p></article>
 <article class="card"><h3>Translation draft check</h3><pre style="white-space:pre-wrap">{verdict:"needs_revision", issues:["treceți/singur agreement; use singur(ă) or rephrase","prin durere = through pain; consider prin perioada de doliu"], human_check_required:true}</pre></article>
-<article class="card"><h3>Feedback themes</h3><pre style="white-space:pre-wrap">{themes:[{theme:"Group timing / evening availability",count:2},{theme:"Appreciation for Gujarati host",count:1},{theme:"Website text too small",count:1},{theme:"Parking unclear",count:1}]}</pre></article>
+<article class="card"><h3>Feedback themes</h3><pre style="white-space:pre-wrap">{themes:[{theme:"Group timing / evening availability",count:2},{theme:"Appreciation for private chat at groups",count:1},{theme:"Website text too small",count:1},{theme:"Parking unclear",count:1}]}</pre></article>
 </div></section>
 <section class="card"><h2>Noob mode glimpse</h2><p>Four enormous buttons for helpers. Changes go to approval, never straight live.</p>
 <div class="doors">${["Change a group time","Add an event","Homepage notice","Change a photo"].map(x=>`<button class="door" onclick="toast('Dummy: ${x} would open one question per screen')"><h3>${x}</h3></button>`).join("")}</div></section>`;
-const PROPOSALS=[{id:"p1",from:"Margaret (trustee, by email)",what:"Move Tuesday drop-in to 11am from February",preview:"Group card, finder and homepage would update together."},
-{id:"p2",from:"Shared calendar",what:"Add: Memorial service, 14 March, 3pm",preview:"Events list + reminder opt-in. Expires automatically after the date."},
-{id:"p3",from:"Drive document",what:"Updated safeguarding policy PDF",preview:"Downloads page link swaps to the new version; old version archived."}];
+const PROPOSALS=[{id:"p1",from:"Office calendar",what:"Initial Bereavement Training, Tue 12 & 19 Jan 2027, The Lodge",preview:"Events, training service and Visitors training update together; expires after 19 Jan."},
+{id:"p2",from:"Fundraising committee",what:"Fish & Chips Supper Quiz, Sun 21 Feb 2027, Mosaic Synagogue, £32",preview:"Events list with booking contact; poster attached."},
+{id:"p3",from:"Trustee email (sample)",what:"Check Wealdstone Thursday group Christmas closure wording",preview:"Group card and finder would show the closure until it expires."}];
 function wireOps(){const draw=()=>{$("#approvalGrid").innerHTML=PROPOSALS.map(p=>{const st=S.approvals[p.id];return `<article class="card"><p class="meta">From: ${esc(p.from)}</p><h3>${esc(p.what)}</h3><p>${esc(p.preview)}</p>
 <p>${st?`<span class="tag ${st==="approved"?"":"warn"}">${st}</span>`:`<button class="btn small" data-ap="${p.id}">Approve</button> <button class="btn small alt" data-rj="${p.id}">Reject</button> <button class="btn small alt" data-ed="${p.id}">Edit preview</button>`}</p></article>`}).join("")};
  draw();
@@ -521,17 +557,21 @@ function wireOps(){const draw=()=>{$("#approvalGrid").innerHTML=PROPOSALS.map(p=
   if(rj){S.approvals[rj]="rejected";save();draw();toast("Rejected (dummy)",()=>{delete S.approvals[rj];save();draw()})}
   if(ed)toast("Dummy editor — plain-English preview before approval")},{once:false})}
 VIEWS.about=()=>`<p class="eyebrow">About, trust &amp; safeguarding</p><h1>A small charity, known locally</h1>
-<section class="hero"><div><p class="lede">Bereavement Care and Support offers free, confidential support across Harrow and Hillingdon — drop-ins, groups, listening and signposting, in the languages our neighbours speak.</p>
-<dl class="kv"><dt>Seasonal</dt><dd>Christmas/New Year hours published in advance and dated (dummy in prototype)</dd><dt>Office</dt><dd>Mon, Wed, Thu 9am–3pm · <a href="tel:02084275720">020 8427 5720</a></dd>
-<dt>${tt("Boundary")}</dt><dd>Listening support — not counselling, medical or crisis care</dd>
-<dt>Crisis</dt><dd>999 · Samaritans 116 123 · text SHOUT to 85258</dd>
-<dt>Privacy</dt><dd>Anonymous first; accounts only for sync, booking, reminders</dd>
-<dt>Safeguarding</dt><dd>Named lead, restricted referral handling, consent before referral</dd></dl></div>
-<img src="assets/img/live-volunteers-collecting.jpg" alt="BCS volunteers"></section>
+<section class="hero"><div><p class="lede">Bereavement Care offers free, confidential support across Harrow and Hillingdon and nearby — one-to-one visiting, drop-in groups, children's visiting and training, since 1981.</p>
+<dl class="kv"><dt>Charity</dt><dd>Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ</dd>
+<dt>Office</dt><dd>Mon, Wed, Thu 9am–3pm · <a href="tel:02084275720">020 8427 5720</a> · admin@bereavementcareandsupport.co.uk</dd>
+<dt>Christmas</dt><dd>Closed 25–29 Dec; open Wed 30 Dec 9–3 and Thu 31 Dec 11–3; closed 1 Jan; normal service Mon 4 Jan</dd>
+<dt>People</dt><dd>Chair Gopal Bhachu · Head of Training Bobbi Riesel · Safeguarding Lead Richard Segalov · Executive Officer David Griffiths · Referrals Ferah Ud-Din</dd>
+<dt>${tt("Boundary")}</dt><dd>Listening support — not counselling, medical or crisis care. No time limit; visits usually about an hour, by agreement</dd>
+<dt>Confidentiality</dt><dd>Strictly confidential except to keep someone safe or where the law requires sharing. Enhanced DBS for children's visitors</dd></dl></div>
+${p2img("visitor","Illustration of a bereavement visitor walking to a welcoming door","")}</section>
 <section class="grid g3">
+<div class="card"><h3>Volunteer</h3><p>About 150 volunteers. Visitors, children's visitors, admin, drivers, designers, trainers and fundraisers. Sponsorship and full training; no close bereavement in the last two years for visitor training.</p></div>
+<div class="card"><h3>Donate & membership</h3><p>BCS is self-funded. <a target="_blank" rel="noopener" href="https://www.nowdonate.com/checkout/u12844vs15tb47g9uvxr">Donate via NowDonate</a>, Easy Fundraising, cheque or BACS via the office, or a legacy. Individual and corporate membership bring newsletters, training discounts and an AGM vote.</p></div>
+<div class="card"><h3>Events</h3><p>Supper Quiz 21 Feb 2027 (£32), Scott Mitchell evening 14 Mar (£25), Bridge Lunch 8 Apr (£25/player). Annual conference and fundraising committee every 6–8 weeks.</p></div>
 <div class="card"><h3>What we will never do</h3><p>No AI grief bots, no open forums, no child chat, no selling data, no public-by-default memorials.</p></div>
-<div class="card"><h3>Accessibility</h3><p>BSL, Easy Read, large print, interpreters and audio as first-class routes with response times.</p><p><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></p></div>
-<div class="card"><h3>This prototype</h3><p>Possible 2: dummy data, on-device state, nothing sent. Offline copy and a mock backend contract are built in; the recommended real backend is a charity-owned Cloudflare Worker + D1/R2/Queues, not Vercel. See <code>docs/possible-2-backend.md</code> in the repo.</p><p class="row"><button class="btn small alt" onclick="demoBackendError()">Try dummy backend error</button><button class="btn small alt" onclick="syncNow()">Sync queued</button></p><p class="meta" data-net-status></p></div></section>`;
+<div class="card"><h3>Accessibility</h3><p>Audio, large text and language choices here are prototype proposals. BSL, Easy Read and interpreter provision need Dave to confirm before they are promised.</p><p><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></p></div>
+<div class="card"><h3>This prototype</h3><p>Real BCS information checked 23 Dec 2026; bookings, forms and accounts are dummy and nothing typed is sent. Illustrations are prototype artwork, not BCS photographs. Backend is a dummy-data Cloudflare Worker.</p><p class="row"><button class="btn small alt" onclick="demoBackendError()">Try dummy backend error</button><button class="btn small alt" onclick="syncNow()">Sync queued</button></p><p class="meta" data-net-status></p></div></section>`;
 
 /* Mock backend contract (prototype): no network calls are made.
    Real shape: POST /api/bookings, POST /api/callbacks, POST /api/ask,
@@ -567,8 +607,8 @@ const P2_API={
  async loadDirectory(){
   try{const [a,b]=await Promise.all([fetch(this.base+"/api/services"),fetch(this.base+"/api/groups")]);
    const sa=await a.json(),gb=await b.json();
-   if(sa.ok&&sa.services.length)SERVICES=sa.services;
-   if(gb.ok&&gb.groups.length)GROUPS=gb.groups;
+   if(sa.ok&&sa.services.length){const ph=Object.fromEntries(SERVICES.map(x=>[x.id,x.phone]));SERVICES=sa.services.map(x=>({...x,phone:x.phone||ph[x.id]}))}
+   if(gb.ok&&gb.groups.length){const ph=Object.fromEntries(GROUPS.map(x=>[x.id,x.phone]));GROUPS=gb.groups.map(x=>({...x,phone:x.phone||ph[x.id]}))}
    if(sa.ok||gb.ok){S.lastSync=Date.now();save()}
   }catch(e){/* local seed fallback stays */}
  }
@@ -589,8 +629,36 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  }).catch(()=>{pwaReady=false;updateNetStatus()});
  navigator.serviceWorker.ready.then(()=>{pwaReady=true;updateNetStatus()}).catch(()=>{});
 }
-function route(){const h=(location.hash||"#/home").replace("#/","");return VIEWS[h]?h:"home"}
-function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();
+
+function renderChrome(r){const nav=[["home","home"],["pathway","pathway"],["services","services"],["groups","groups"],["practical","practical"],["library","library"],["children","children"],["ask","ask"],["journal","journal"]];
+ $("#mainNav").innerHTML=NAV.map(([k,,ic])=>`<a href="#/${k}" class="${r===k?"on":""}" ${r===k?'aria-current="page"':""}>${icon(ic)}${esc(t(k))}</a>`).join("");
+ $("#bottomNav").innerHTML=[["home","home"],["pathway","pathway"],["groups","groups"],["library","library"],["ask","ask"]].map(([k,ic])=>`<a href="#/${k}" class="${r===k?"on":""}">${icon(ic)}${esc(t(k))}</a>`).join("");
+ const o=openState();
+ $("#helpBar").innerHTML=`<strong>${o.open?tt("We are open now"):tt("We are closed just now")}</strong><span>Office Mon/Wed/Thu 9am–3pm${o.open?"":" · next open "+esc(o.next)}</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" onclick="crisisSheet()">${tt("I need help right now")}</button>`;
+ document.documentElement.lang=S.lang;document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
+ document.body.classList.toggle("big",!!S.big);document.body.classList.toggle("easy",!!S.easy);document.body.classList.toggle("discreet",!!S.discreet);
+ $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));}
+VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S.visitorRole;
+ if(!role)return `<p class="eyebrow">Visitors · prototype</p><h1>For trained BCS visitors</h1>
+ <section class="hero"><div><p class="lede">Pretend sign-in only. Real visitor guidance, sample rota and counts-only stats — no client names, ever, in this prototype.</p>
+ <div class="grid g2">${["Visitor","Supervisor","Office","Trustee (read-only)","Admin"].map(x=>`<button class="btn alt" onclick="S.visitorRole='${x}';save();render()">${x}</button>`).join("")}</div>
+ <p class="meta">Real sign-in recommendation: magic-link email for named visitors, office-managed leaver removal, no shared passwords.</p></div>${p2img("visitor","Illustration of a visitor walking to a welcoming door","")}</section>`;
+ const tabs=[["worried","Worried"],["home","Home"],["handbook","Handbook"],["groups","Groups"],["training","Training"],["resources","Leaflets"],["stats","Stats"]];
+ const body={
+ home:`<section class="grid g3" data-guide><div class="card"><h3>Announcement</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027, The Lodge. Christmas office hours apply.</p></div>
+ <div class="card"><h3>Next groups</h3><p>Uxbridge Mon 10.30 · Wealdstone Thu 10.30 · Mill Hill, Ickenham, Northwood monthly. Just turn up.</p></div>
+ <div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
+ worried:`<section class="card" data-guide><h2>Worried about someone?</h2><ol><li>Immediate danger: 999.</li><li>Same day: office 020 8427 5720 (Mon/Wed/Thu 9–3) or your supervisor.</li><li>Safeguarding Lead Richard Segalov; Head of Training Bobbi Riesel. Direct numbers after real sign-in only.</li><li>Confidentiality breaks only to keep someone safe or where law requires.</li></ol></section>`,
+ handbook:`<section class="card" data-guide><h2>Handbook essentials</h2><p>Steady listening, usually about an hour, home or agreed venue, no time limit. Not counselling, medical, legal or rescue. Children's visitors: extra training, enhanced DBS, parental consent, school permission.</p><p class="row"><button class="btn small alt" onclick="window.print()">Print</button><button class="btn small alt" onclick="formatSheet()">Language & format</button><a class="btn small alt" href="#/library">Listen & read</a></p><p class="meta">Supervision: sample monthly pattern — reminders would use the same pattern as group reminders. Lone-working check-in is voluntary and sample only; no location tracking, no monitoring.</p></section>`,
+ groups:`<section class="card"><h2>Real groups, sample cover</h2><table><tr><th>Group</th><th>When</th><th>Phone</th></tr>${GROUPS.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.when)}</td><td>${esc(g.phone||"")}</td></tr>`).join("")}</table><p class="meta">Cover names are sample; venues/times checked 23 Dec 2026.</p></section>`,
+ training:`<section class="grid g2"><div class="card"><h3>Initial training</h3><p>12 & 19 Jan 2027, £100/£65 members, sponsorship, two-year rule.</p></div><div class="card"><h3>Children & Grief</h3><p>One day £90; ask office for dates.</p></div><div class="card"><h3>Remembered podcasts</h3><p>12 Faith and Belief Forum conversations.</p><p><a href="#/library">Listen →</a></p></div></section>`,
+ resources:`<section class="card"><h2>Leaflets & policies</h2><p><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1K7ON-pM2VeTWbt7YNwRrBzn7rd22N4BA/view">BCS leaflet PDF</a> · Safeguarding Children 18.2025 · Safeguarding Adults 17.2026 · <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/10ZfTyV1RirKJlCOR_U409MAgE2sFSF3h/view">My Last Wishes</a></p><p class="meta">Expenses/mileage process is sample until Dave confirms.</p></section>`,
+ stats:`<section class="card"><h2>Counts only — never client names</h2><p>Dummy monthly counts are saved on this device in the standalone draft; backend accepts counts only, no personal-data fields.</p><p><button class="btn small" onclick="toast('Dummy counts noted — trustee ops would see counts only, never names')">Send dummy counts</button></p></section>`}[sub]||"";
+ return `<p class="eyebrow">Visitors · ${esc(role)} · prototype</p><h1>Visitors area</h1>
+ <p><input type="search" aria-label="Search visitor guidance" placeholder="Search guidance — safeguarding, supervision, leaflets…" oninput="const q=this.value.toLowerCase();$$('[data-guide]').forEach(el=>el.hidden=q&&!el.textContent.toLowerCase().includes(q))"></p><nav class="row" aria-label="Visitors">${tabs.map(([k,l])=>`<a class="chip ${sub===k?"on":""}" href="#/visitors/${k}">${l}</a>`).join("")}
+ <button class="chip" onclick="S.visitorRole=null;save();render()">Sign out (pretend)</button></nav>${body}`};
+function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"home"}
+function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps}[r]||(()=>{}))();
  document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
