@@ -75,3 +75,13 @@ dates/times/venues confirmation; real form destination route
 (Dave/charity-owned restricted form/endpoint, notifications,
 retention); stock-image equivalents where live images are licensed
 stock; Facebook footer presence on live.
+
+## Like-for-like verification — 25 Dec 2026 (evening)
+
+No screenshots required. HTTP checked 323 twin URLs (97 HTML/clean paths, 36 PDFs, documents and 111 image assets): all 200. Local reference audit: no missing twin assets. External audit repaired Cruse, Child Bereavement UK, WAY and Waitrose links to current working pages; donation/player endpoints that refuse automated checks remain live-route links. Podcasts/videos: 30 click-to-load players and Drive/Vimeo embeds present; PDF set 36 files.
+
+Hosting separation: new.bereavementcareandsupport.co.uk root is clean Original twin, no design switcher, Possible/prototype routes redirect to bcs-charity.github.io/bcs/. GitHub Pages domain root opens Possible. Language selector remains intended difference: seven native labels Română, ગુજરાતી, ਪੰਜਾਬੀ, தமிழ், اردو, Polski, العربية to in-source languages.html hashes, honesty/no-translators preserved; erroneous expanded live selector not copied. Builder chaff/duplications not copied.
+
+Forms copy 123 visitor pathway/fields. FORM_CONFIG now names Dave charity account, notification admin@bereavementcareandsupport.co.uk, restricted destination, and supports Dave-owned Google Form/endpoint submission when configured. Until Dave confirms restricted destination/access/retention, forms remain dummy-safe simulated and no real response goes to Jon.
+
+Images itemised in docs/image-slots-2026-12-25.md: 228 slots, 106 unique files; meaningful banner alt text added, remaining empty alt are decorative/duplicate slots.

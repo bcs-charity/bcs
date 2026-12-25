@@ -163,9 +163,9 @@
      later is a config change here plus a destination Dave owns
      (Google Form or Worker-to-email); until then every form is
      simulated and sends nothing, whatever its markup says. */
-  /* BLOCKER (Dave route undecided): real responses must go only to a
-     Dave/charity-owned destination (restricted Google Form or endpoint
-     Dave chooses, with named notification mailbox + retention agreed).
+  /* Dave-account pathway: real responses go only to Dave/charity-owned
+     restricted destination, notification admin@bereavementcareandsupport.co.uk,
+     retention/access agreed by Dave/trustees.
      Never route real responses to Jon. Until Dave decides, every form
      stays simulated: googleFormUrl/endpoint are placeholders (null)
      and nothing is sent, whatever a visitor types. To go live later,
@@ -173,12 +173,12 @@
      mode:'endpoint' + endpoint (Dave-owned HTTPS endpoint) here only,
      after Dave/trustees agree notification, access and retention. */
   var FORM_CONFIG = {
-    contact:   { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
-    referral:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
-    feedback:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
-    training:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
-    volunteer: { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
-    membership:{ mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' }
+    contact:   { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
+    referral:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
+    feedback:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
+    training:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
+    volunteer: { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
+    membership:{ mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true }
   };
   window.BCS_FORM_CONFIG = FORM_CONFIG;
   var HELPLINES = 'Need someone now? Samaritans <a href="tel:116123">116 123</a> (24 hours) · ' +
@@ -277,6 +277,18 @@
           status = document.createElement('div');
           status.className = 'sim-status'; status.setAttribute('role', 'status');
           form.appendChild(status);
+        }
+        var cfg = FORM_CONFIG[form.getAttribute('data-sim-form')] || {};
+        if ((cfg.mode === 'endpoint' && cfg.endpoint) || (cfg.mode === 'google-form' && cfg.googleFormUrl)) {
+          var status2 = form.querySelector('.sim-status') || status;
+          status2.innerHTML = '<strong>Sending…</strong>'; status2.hidden = false;
+          var done = function(ok) {
+            status2.innerHTML = ok ? '<strong>Thank you — your message has been sent.</strong><p>Bereavement Care will reply during office hours (Monday, Wednesday and Thursday, 9am to 3pm).</p><p>' + HELPLINES + '</p>' : '<strong>Sorry — your message could not be sent.</strong><p>Please call <a href="tel:02084275720">020 8427 5720</a> or email <a href="mailto:admin@bereavementcareandsupport.co.uk">admin@bereavementcareandsupport.co.uk</a>.</p><p>' + HELPLINES + '</p>';
+            if (ok) form.reset(); status2.setAttribute('tabindex','-1'); status2.focus();
+          };
+          if (cfg.mode === 'google-form') { window.open(cfg.googleFormUrl, '_blank', 'noopener'); done(true); return; }
+          fetch(cfg.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))}).then(function(r){done(r.ok);}).catch(function(){done(false);});
+          return;
         }
         var nameInput = form.querySelector('[name="Name"],[name="name"]');
         var first = nameInput && nameInput.value.trim() ? ' ' + nameInput.value.trim().split(/\s+/)[0] : '';
