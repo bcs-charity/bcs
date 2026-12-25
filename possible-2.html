@@ -334,7 +334,7 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
 <span class="tag" data-net-status></span></p>
 <p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
-<section><h2>${tt("Start where you are")}</h2><div class="doors">
+<section class="card"><p class="eyebrow">Prototype only · Dave test pack</p><h2>Try Possible 2 like Dave would</h2><p>Ten tasks, sixteen persona pathways and a coverage matrix — organised, searchable, easy/confusing feedback.</p><p class="row"><a class="btn" href="#/testpack">Open test pack</a><a class="btn alt" href="#/poster">QR poster</a></p></section><section><h2>${tt("Start where you are")}</h2><div class="doors">
 <button class="door" onclick="doorGo('recent')"><span class="ic">${icon("recent")}</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
 <button class="door" onclick="doorGo('talk')"><span class="ic">${icon("talk")}</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
 <button class="door" onclick="doorGo('child')"><span class="ic">${icon("child")}</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
@@ -697,7 +697,7 @@ VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S
  const body={
  home:`${S.announcement?`<section class="card" role="status"><h3>Announcement</h3><p>${esc(S.announcement)}</p></section>`:""}<section class="grid g3" data-guide><div class="card"><h3>Announcement</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027, The Lodge. Christmas office hours apply.</p></div>
  <div class="card"><h3>Next groups</h3><p>Uxbridge Mon 10.30 · Wealdstone Thu 10.30 · Mill Hill, Ickenham, Northwood monthly. Just turn up.</p></div>
- <div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
+ <div class="card"><h3>Dave test pack</h3><p>Visitor tasks, personas and coverage matrix.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
  worried:`<section class="card" data-guide><h2>Worried about someone?</h2><ol><li>Immediate danger: 999.</li><li>Same day: office 020 8427 5720 (Mon/Wed/Thu 9–3) or your supervisor.</li><li>Safeguarding Lead Richard Segalov; Head of Training Bobbi Riesel. Direct numbers after real sign-in only.</li><li>Confidentiality breaks only to keep someone safe or where law requires.</li></ol></section>`,
  handbook:`<section class="card" data-guide><h2>Handbook essentials</h2><p>Steady listening, usually about an hour, home or agreed venue, no time limit. Not counselling, medical, legal or rescue. Children's visitors: extra training, enhanced DBS, parental consent, school permission.</p><p class="row"><button class="btn small alt" onclick="window.print()">Print</button><button class="btn small alt" onclick="formatSheet()">Language & format</button><a class="btn small alt" href="#/library">Listen & read</a></p><p class="meta">Supervision: sample monthly pattern — reminders would use the same pattern as group reminders. Lone-working check-in is voluntary and sample only; no location tracking, no monitoring.</p></section>`,
  groups:`<section class="card"><h2>Real groups, sample cover</h2><table><tr><th>Group</th><th>When</th><th>Phone</th></tr>${GROUPS.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.when)}</td><td>${esc(g.phone||"")}</td></tr>`).join("")}</table><p class="meta">Cover names are sample; venues/times checked 23 Dec 2026.</p></section>`,
@@ -769,32 +769,39 @@ const PERSONAS=[
 ["volunteer","Volunteer joining","#/about","Training dates, sponsorship and two-year rule clear"],
 ["donor","Donor","#/about","NowDonate route found; donate stays subordinate to help"],
 ["offline","Offline, discreet and print plan","#/pathway","Offline reload works; discreet view hides imagery; plan prints"]];
+function wireTestpack(){let cat="All";const apply=()=>{const q=(document.getElementById("tpSearch")?.value||"").toLowerCase();
+  $$(".tp-item").forEach(el=>{el.hidden=!((cat==="All"||el.dataset.cat===cat)&&(!q||el.dataset.search.includes(q)))})};
+ const inp=document.getElementById("tpSearch");if(inp)inp.oninput=apply;
+ $$("#tpCats .chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$("#tpCats .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()});
+ const deep=location.hash.split("/")[2];if(deep){const el=document.getElementById("persona-"+deep);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),100)}}
 window.testFeedback=(id,rating)=>{S.testFeedback[id]=rating;save();P2_API.request("test-feedback",{task:id,rating});render();toast(rating==="easy"?"Marked easy — thank you":"Marked confusing — that helps us fix it")};
 VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length,easy=TEST_TASKS.filter(t=>S.testFeedback[t.id]==="easy").length,conf=done-easy;
  return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these ten tasks</h1>
  <p class="lede">For Dave, Bobbi, David, Ferah and public visitors. Tap Start, follow the steps, then tell us honestly: easy or confusing? Feedback is counts only — no names, no free text.</p>
  <section class="card" role="status"><h2>Results on this device</h2><div class="progress" aria-label="${done} of ${TEST_TASKS.length} tasks tried"><i style="width:${done*10}%"></i></div>
  <p><strong>${done} of ${TEST_TASKS.length}</strong> tried · ${easy} easy · ${conf} confusing</p>
- <p class="row"><button class="btn small alt" onclick="S.testFeedback={};save();render();toast('Test pack reset on this device')">Reset test pack</button><a class="btn small" href="#/poster">QR poster</a></p></section>
- <section class="grid g2">${TEST_TASKS.map((t,i)=>`<article class="card ${S.testFeedback[t.id]?"taskdone":""}"><p class="eyebrow">Task ${i+1} · ${esc(t.who)}</p><h3>${esc(t.title)}</h3>
+ <p class="row"><button class="btn small alt" onclick="S.testFeedback={};save();render();toast('Test pack reset on this device')">Reset feedback</button><a class="btn small" href="#/poster">QR poster</a></p>
+ <label>Search pathways<input id="tpSearch" type="search" placeholder="spouse, Gujarati, offline, trustee…" aria-label="Search test pathways"></label>
+ <div class="chips" id="tpCats">${["All","Public journeys","Language/access","Practical","Children/professionals","Visitors/office","Trustee/Luna","Audio/voice","Offline/print"].map((c,i)=>`<button class="chip" data-cat="${c}" aria-pressed="${i===0}">${c}</button>`).join("")}</div></section>
+ <section class="grid g2">${TEST_TASKS.map((t,i)=>`<article class="card tp-item ${S.testFeedback[t.id]?"taskdone":""}" data-search="${esc((t.title+" "+t.who).toLowerCase())}" data-cat="${t.who.includes("Public")?"Public journeys":"Visitors/office"}"><p class="eyebrow">Task ${i+1} · ${esc(t.who)}</p><h3>${esc(t.title)}</h3>
  <ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
  <p class="row"><a class="btn small" href="${t.start}">Start task</a>
  <button class="btn small ${S.testFeedback[t.id]==="easy"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="easy"}" onclick="testFeedback('${t.id}','easy')">That was easy</button>
  <button class="btn small ${S.testFeedback[t.id]==="confusing"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="confusing"}" onclick="testFeedback('${t.id}','confusing')">That was confusing</button></p></article>`).join("")}</section>
  <section><h2>Persona pathways</h2><p class="lede">Walk in someone else's shoes. Each pathway has a success test — mark easy or confusing honestly.</p>
- <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card ${S.testFeedback["persona-"+id]?"taskdone":""}"><p class="eyebrow">Persona</p><h3>${title}</h3>
+ <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card tp-item ${S.testFeedback["persona-"+id]?"taskdone":""}" id="persona-${id}" data-search="${esc((title+" "+success).toLowerCase())}" data-cat="${id.includes("english")||id==="bsl"||id==="low-vision"?"Language/access":id==="funeral-admin"?"Practical":id==="school-child"||id==="professional"?"Children/professionals":id==="visitor-worried"||id==="office"?"Visitors/office":id==="trustee"?"Trustee/Luna":id==="offline"?"Offline/print":"Public journeys"}"><p class="eyebrow">Persona</p><h3>${title}</h3>
  <p><strong>Success:</strong> ${success}</p><p class="row"><a class="btn small" href="${start}">Start pathway</a>
  <button class="btn small ${S.testFeedback["persona-"+id]==="easy"?"":"alt"}" onclick="testFeedback('persona-${id}','easy')">That was easy</button>
  <button class="btn small ${S.testFeedback["persona-"+id]==="confusing"?"":"alt"}" onclick="testFeedback('persona-${id}','confusing')">That was confusing</button></p></article>`).join("")}</div></section>
  <section class="card"><h2>Voice demo — mock Whisper</h2>
  <p>Labelled mock: an Azure TTS clip plays as simulated speech and a transcript types itself. Edit it before use.</p>
- <label>Transcript<textarea id="mockText" placeholder="Mock transcript will appear here…"></textarea></label>
+ <label>Mock language<select id="mockLang"><option value="en">English</option><option value="ro">Română</option><option value="gu">ગુજરાતી (real Whisper may romanise)</option><option value="ur">اردو RTL</option></select></label><label>Transcript<textarea id="mockText" placeholder="Mock transcript will appear here…"></textarea></label>
  <p class="row"><button class="btn" onclick="mockWhisper()">Play mock Whisper demo</button>
  <button class="btn alt" onclick="voiceInto('mockText')">Real Whisper opt-in</button></p>
  <p id="mockOut" aria-live="polite" class="meta">Real Whisper downloads only after consent, runs on-device, voice discarded.</p></section>
  <section><h2>Coverage matrix — every feature, one tap away</h2>
  <p class="lede">Cumulatively, the tasks and personas above exercise the whole prototype. This checklist proves nothing is hidden.</p>
- <div class="grid g2">${COVERAGE.map(([title,start,why])=>`<article class="card"><h3>✓ ${title}</h3><p>${why}</p><p><a class="btn small alt" href="${start}">Try it</a></p></article>`).join("")}</div></section>`};
+ <div class="grid g2">${COVERAGE.map(([title,start,why])=>`<article class="card tp-item" data-search="${esc((title+" "+why).toLowerCase())}" data-cat="${title.includes("Voice")||title.includes("Listen")?"Audio/voice":title.includes("Trustee")||title.includes("Luna")?"Trustee/Luna":title.includes("Visitors")?"Visitors/office":title.includes("QR")||title.includes("offline")||title.includes("Backend")?"Offline/print":title.includes("Multilingual")||title.includes("Search")?"Language/access":"Public journeys"}"><h3>✓ ${title}</h3><p>${why}</p><p><a class="btn small alt" href="${start}">Try it</a></p></article>`).join("")}</div></section>`};
 const QR_VENUES=[["gp","GP surgery","My Pathway and callback"],["library","Library","Listen, read and print a plan"],["school","School","Children and schools"],["faith","Faith venue","Faith-matched listening, opt-in"],["funeral","Funeral director","Practical checklist first"]];
 VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for real places</h1>
 <p class="lede">Print A4 or A5 for GP surgeries, libraries, schools, faith venues and funeral directors. Each QR opens a first screen shaped for that moment.</p>
@@ -834,7 +841,7 @@ VIEWS.formats=()=>{const sub=(location.hash.split("/")[2]||"easy");
 
 function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"home"}
 function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
- ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps}[r]||(()=>{}))();
+ ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
  translateDom($("#main"));document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
