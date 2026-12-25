@@ -43,3 +43,11 @@ INSERT OR REPLACE INTO groups VALUES
 ('g3','Gujarati-speaking women''s group','Wed 14 Jan, 11:00am',20,'Harrow (dummy venue)',1.8,'["gu","en"]',4,10,'Community host + BCS volunteer','Step-free, women-only space','Family expectations and grief','assets/img/live-get-help-woman.jpg'),
 ('g4','Online café — camera optional','Mon 5 Jan, 8:00pm',11,'Online (link after booking)',0,'["en"]',8,10,'Trained host, ground rules','Just listen if you prefer','Getting through January','assets/img/live-media-generation-candle-in-window-christmas-0.webp'),
 ('g5','Parents bereaved of a child','Sat 17 Jan, 10:00am',23,'Harrow (dummy venue)',2.2,'["en","ta"]',3,8,'Specialist facilitator','Step-free, quiet room','Anniversaries and other people''s children','assets/img/live-bridge-father-daughters.jpg');
+
+CREATE TABLE IF NOT EXISTS luna_usage (
+  day TEXT PRIMARY KEY, calls INTEGER DEFAULT 0, tokens INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS luna_log (
+  id TEXT PRIMARY KEY, task TEXT, model TEXT, tokens INTEGER,
+  latency_ms INTEGER, created_at TEXT
+);

@@ -53,6 +53,55 @@ async function cleanup(env) {
     await env.DB.prepare(`DELETE FROM ${t} WHERE created_at < ?`).bind(cutoff).run().catch(() => {});
 }
 
+
+const LUNA_TASKS = {
+  proposition: { maxTokens: 500, prompt: (t) => `Dummy/sanitised trustee message: "${t}". Return JSON only: {"action":string,"day":string|null,"new_time":string|null,"needs_confirmation":[string],"publish":false}. Do not invent venue/date.` },
+  search_intent: { maxTokens: 500, prompt: (t) => `Dummy plain-need search: "${t}". Return JSON only: {"intents":[string],"language":string,"route":string,"urgency":"not-crisis-assumed","caveat":string}.` },
+  ask_draft: { maxTokens: 700, prompt: (t) => `Draft Ask BCS reply max 90 words using ONLY approved dummy content: [A] BCS drop-in Tue 10:30 Harrow, Gujarati host, free, no wait. [B] Callback aim 2 working days, interpreter can be booked. [C] Not crisis/counselling; Samaritans 116123. Dummy question: "${t}". Return JSON only: {"draft":string,"citations":[string],"human_approve_required":true}.` },
+  translation_check: { maxTokens: 700, prompt: (t) => `Check this dummy translation draft: "${t}". Return JSON only: {"verdict":string,"issues":[string],"human_check_required":true}.` },
+  feedback_themes: { maxTokens: 600, prompt: (t) => `Summarise dummy feedback comments: "${t}". Return JSON only: {"themes":[{"theme":string,"count":number}],"suggested_next_checks":[string]}.` },
+};
+const LUNA_DAILY_CAP = 50, LUNA_MONTHLY_CAP = 500;
+async function lunaHandler(req, env) {
+  if (env.BCS_LUNA_ENABLED !== "1" || !env.LUNA_API_KEY)
+    return err(req, 501, "LUNA_NOT_CONFIGURED",
+      "Live Luna is fail-closed: paste LUNA_API_KEY as a Worker secret and set BCS_LUNA_ENABLED=1 in the Cloudflare dashboard. Precomputed examples remain available.", false);
+  const raw = await req.text();
+  if (raw.length > 3000) return err(req, 413, "TOO_LARGE", "Dummy text too large (max 3000 chars)");
+  let body; try { body = JSON.parse(raw); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
+  const spec = LUNA_TASKS[body.task];
+  if (!spec) return err(req, 422, "BAD_TASK", "Task must be one of: " + Object.keys(LUNA_TASKS).join(", "));
+  const text = String(body.text || "").trim();
+  if (!text || text.length > 1200) return err(req, 422, "BAD_TEXT", "Dummy/sanitised text required, max 1200 chars. No personal or safeguarding text.");
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(text) || /(?:\+44|0)\d{9,10}/.test(text.replace(/[\s-]/g, "")))
+    return err(req, 422, "PERSONAL_DATA_REJECTED", "Looks like an email/phone number. Dummy/sanitised text only in this prototype.");
+  const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);
+  const today = await env.DB.prepare("SELECT calls FROM luna_usage WHERE day=?").bind(day).first();
+  const monthRow = await env.DB.prepare("SELECT COALESCE(SUM(calls),0) AS n FROM luna_usage WHERE day LIKE ?").bind(month + "%").first();
+  if ((today?.calls || 0) >= LUNA_DAILY_CAP || monthRow.n >= LUNA_MONTHLY_CAP)
+    return err(req, 429, "LUNA_CAP", "Luna cap reached (50/day, 500/month prototype caps)", false);
+  const started = Date.now();
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.LUNA_API_KEY}` },
+    body: JSON.stringify({ model: "gpt-6-luna", temperature: 0, store: false,
+      max_tokens: spec.maxTokens,
+      messages: [{ role: "user", content: spec.prompt(text.replace(/"/g, "'")) }] }),
+  });
+  if (!res.ok) return err(req, 502, "LUNA_UPSTREAM", "Luna call failed (" + res.status + ")", res.status === 429);
+  const data = await res.json();
+  const content = data.choices?.[0]?.message?.content || "";
+  let parsed; try { parsed = JSON.parse(content); }
+  catch { return err(req, 502, "LUNA_BAD_JSON", "Luna returned non-JSON; discarded", true); }
+  const tokens = data.usage?.total_tokens || 0;
+  await env.DB.prepare("INSERT INTO luna_usage(day,calls,tokens) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET calls=calls+1,tokens=tokens+excluded.tokens").bind(day, tokens).run();
+  await env.DB.prepare("INSERT INTO luna_log(id,task,model,tokens,latency_ms,created_at) VALUES(?,?,?,?,?,?)")
+    .bind("luna-" + crypto.randomUUID().slice(0, 8), body.task, data.model || "gpt-6-luna", tokens, Date.now() - started, new Date().toISOString()).run();
+  return json(req, { ok: true, prototype: true, task: body.task, result: parsed,
+    model: data.model, tokens, latencyMs: Date.now() - started,
+    caps: { daily: LUNA_DAILY_CAP, monthly: LUNA_MONTHLY_CAP } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -68,7 +117,7 @@ export default {
           counts[t] = r.n;
         }
         return json(req, { ok: true, prototype: true, dummy: true, service: "bcs-possible2-api",
-          counts, azureTts: env.AZURE_SPEECH_KEY ? "configured" : "placeholder-501",
+          counts, azureTts: env.AZURE_SPEECH_KEY ? "configured" : "placeholder-501", luna: (env.BCS_LUNA_ENABLED==="1"&&env.LUNA_API_KEY)?"enabled":"fail-closed",
           audio: env.AUDIO ? "r2" : "bundled-data-file", ttlDays: TTL_DAYS });
       }
 
@@ -95,6 +144,12 @@ export default {
         return new Response(obj.body, { headers: { "Content-Type": "audio/mpeg",
           "Cache-Control": "public, max-age=86400", ...cors(req) } });
       }
+
+      if (path === "/api/luna" && req.method === "POST") return lunaHandler(req, env);
+      if (path === "/api/luna" && req.method === "GET")
+        return json(req, { ok: true, prototype: true, enabled: env.BCS_LUNA_ENABLED === "1" && !!env.LUNA_API_KEY,
+          tasks: Object.keys(LUNA_TASKS), caps: { daily: LUNA_DAILY_CAP, monthly: LUNA_MONTHLY_CAP },
+          note: "Fail-closed until LUNA_API_KEY secret + BCS_LUNA_ENABLED=1 are set in Cloudflare dashboard." });
 
       // Live Azure TTS placeholder — honest 501 until charity key is set server-side.
       if (path === "/api/tts" && req.method === "POST") {
