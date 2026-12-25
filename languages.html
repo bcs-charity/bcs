@@ -30,7 +30,6 @@ ar:{title:'Bereavement Care — اللغات',logo:'Bereavement Care and Support
 const meta=META[code]||META.en;document.title=meta.title;
 document.documentElement.lang=code;document.body.className=code;document.dir=rtl?'rtl':'ltr';
 document.getElementById('app').innerHTML=`
-<div class="ann">🎄 ${t[0]} · <a style="color:#fff;white-space:nowrap;unicode-bidi:isolate" dir="ltr" href="tel:+442084275720">020 8427 5720</a></div>
 <header><div class="logo"><img src="assets/img/logo.png" alt="${meta.logo}"></div><a class="btn green call" href="tel:+442084275720">${t[7]} <span dir="ltr">020 8427 5720</span></a></header>
 <div class="langs" dir="ltr">${Object.keys(NAMES).map(k=>`<a class="${k===code?'on':''}" href="#${k}">${NAMES[k]}</a>`).join('')}</div>
 <main>
