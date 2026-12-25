@@ -92,6 +92,8 @@ footer a{color:#fff}
 .listenbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--sage2);border:1px solid var(--sage);padding:10px 14px;border-radius:14px;margin:14px 0}
 @media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:40px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:40px;height:40px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}.hero img{height:210px}h1{font-size:1.9rem}nav.main{flex-wrap:nowrap}}
 .door .ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sage2);border:1px solid var(--sage);align-items:center;justify-content:center;color:var(--green);font-family:Georgia,serif}
+html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .kv{direction:rtl}
+.discreet img{display:none}.discreet .eyebrow{color:var(--muted)}
 @media print{header.top,.helpbar,.bottomnav,.proto,footer,.no-print{display:none!important}main{padding:0}body{background:#fff}}
 </style>
 </head>
@@ -131,8 +133,20 @@ ro:{language:"Limbă",helpNow:"Ajutor acum",home:"Acasă",pathway:"Planul meu",s
 gu:{language:"ભાષા",helpNow:"હમણાં મદદ",home:"ઘર",pathway:"મારો માર્ગ",services:"સેવાઓ",groups:"જૂથો",practical:"વ્યવહારુ",library:"સાંભળો અને વાંચો",children:"બાળકો",ask:"BCS ને પૂછો",journal:"ડાયરી",hero:"તમારે એકલા શોક કરવાની જરૂર નથી.",lede:"શું થયું છે તે થોડું કહો. અમે તમારા માટે વ્યક્તિગત યોજના બનાવીશું: આગળનું વ્યવહારુ પગલું, યોગ્ય સ્થાનિક મદદ અને તમારી ભાષામાં વાંચન કે શ્રવણ.",start:"મારો માર્ગ શરૂ કરો",talk:"કોઈની સાથે વાત કરો",sample:"નમૂના અનુવાદ — માનવ ચકાસણી જરૂરી છે."},
 pa:{language:"ਭਾਸ਼ਾ",helpNow:"ਹੁਣ ਮਦਦ",home:"ਘਰ",pathway:"ਮੇਰਾ ਰਾਹ",services:"ਸੇਵਾਵਾਂ",groups:"ਗਰੁੱਪ",practical:"ਵਿਹਾਰਕ",library:"ਸੁਣੋ ਅਤੇ ਪੜ੍ਹੋ",children:"ਬੱਚੇ",ask:"BCS ਨੂੰ ਪੁੱਛੋ",journal:"ਡਾਇਰੀ",hero:"ਤੁਹਾਨੂੰ ਇਕੱਲੇ ਸੋਗ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।",lede:"ਸਾਨੂੰ ਦੱਸੋ ਕੀ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਨਿੱਜੀ ਯੋਜਨਾ ਬਣਾਵਾਂਗੇ: ਅਗਲਾ ਵਿਹਾਰਕ ਕਦਮ, ਸਹੀ ਸਥਾਨਕ ਮਦਦ ਅਤੇ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਪੜ੍ਹਨਾ ਜਾਂ ਸੁਣਨਾ।",start:"ਮੇਰਾ ਰਾਹ ਸ਼ੁਰੂ ਕਰੋ",talk:"ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰੋ",sample:"ਨਮੂਨਾ ਅਨੁਵਾਦ — ਮਨੁੱਖੀ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ।"},
 ta:{language:"மொழி",helpNow:"இப்போது உதவி",home:"முகப்பு",pathway:"என் பாதை",services:"சேவைகள்",groups:"குழுக்கள்",practical:"நடைமுறை",library:"கேளுங்கள், படியுங்கள்",children:"குழந்தைகள்",ask:"BCS-ஐ கேளுங்கள்",journal:"நாட்குறிப்பு",hero:"நீங்கள் தனியாக துக்கப்பட வேண்டியதில்லை.",lede:"என்ன நடந்தது என்பதைச் சிறிது சொல்லுங்கள். உங்களுக்கான தனிப்பட்ட திட்டத்தை உருவாக்குவோம்: அடுத்த நடைமுறை படி, சரியான உள்ளூர் உதவி, உங்கள் மொழியில் வாசிப்பு அல்லது கேட்பது.",start:"என் பாதையைத் தொடங்கு",talk:"யாரிடமாவது பேசுங்கள்",sample:"மாதிரி மொழிபெயர்ப்பு — மனித சரிபார்ப்பு தேவை."}};
+I18N.ur={language:"زبان",helpNow:"ابھی مدد",home:"ہوم",pathway:"میرا راستہ",services:"خدمات",groups:"گروپس",practical:"عملی",library:"سنیں اور پڑھیں",children:"بچے",ask:"BCS سے پوچھیں",journal:"ڈائری",hero:"آپ کو اکیلے غم منانے کی ضرورت نہیں۔",lede:"ہمیں بتائیں کیا ہوا ہے۔ ہم آپ کے لیے ذاتی منصوبہ بنائیں گے۔",start:"میرا راستہ شروع کریں",talk:"کسی سے بات کریں",sample:"نمونہ ترجمہ — انسانی جانچ ضروری ہے۔"};
+I18N.pl={language:"Język",helpNow:"Pomoc teraz",home:"Start",pathway:"Moja ścieżka",services:"Usługi",groups:"Grupy",practical:"Praktyczne",library:"Słuchaj i czytaj",children:"Dzieci",ask:"Zapytaj BCS",journal:"Dziennik",hero:"Nie musisz przeżywać żałoby samotnie.",lede:"Powiedz nam, co się stało. Przygotujemy osobisty plan pomocy.",start:"Rozpocznij moją ścieżkę",talk:"Porozmawiaj z kimś",sample:"Tłumaczenie próbne — wymaga sprawdzenia przez człowieka."};
+I18N.ar={language:"اللغة",helpNow:"مساعدة الآن",home:"الرئيسية",pathway:"مساري",services:"الخدمات",groups:"المجموعات",practical:"عملي",library:"استمع واقرأ",children:"الأطفال",ask:"اسأل BCS",journal:"اليوميات",hero:"لست مضطرًا للحزن وحدك.",lede:"أخبرنا بما حدث. سنعدّ لك خطة شخصية للمساعدة.",start:"ابدأ مساري",talk:"تحدث مع شخص",sample:"ترجمة تجريبية — تحتاج إلى مراجعة بشرية."};
+const STR={
+ro:{"Who has died?":"Cine a murit?","When did they die?":"Când a murit?","What do you need most just now?":"De ce aveți cea mai mare nevoie acum?","My partner":"Partenerul meu","My parent":"Părintele meu","My child":"Copilul meu","In the last few days":"În ultimele zile","Weeks ago":"Acum câteva săptămâni","Months ago":"Acum câteva luni","To talk to someone":"Să vorbesc cu cineva","To meet others who understand":"Să întâlnesc oameni care înțeleg","Practical help & paperwork":"Ajutor practic și acte","Help for a child":"Ajutor pentru un copil","Your plan":"Planul dumneavoastră","Who for":"Pentru cine","Wait":"Așteptare","Cost":"Cost","Languages":"Limbi","Access":"Acces","Boundary":"Limite","Details & book":"Detalii și rezervare","What to do, in order":"Ce trebuie făcut, în ordine","Your question":"Întrebarea dumneavoastră","Save on this device":"Salvează pe acest dispozitiv","We are open now":"Suntem deschiși acum","We are closed just now":"Suntem închiși acum","I need help right now":"Am nevoie de ajutor acum","Listen":"Ascultă","Next groups near you":"Grupuri următoare aproape de dumneavoastră","Start where you are":"Începeți de unde sunteți"},
+gu:{"Who has died?":"કોણનું અવસાન થયું છે?","When did they die?":"તેમનું અવસાન ક્યારે થયું?","What do you need most just now?":"હમણાં તમને સૌથી વધુ શું જોઈએ છે?","My partner":"મારા જીવનસાથી","My parent":"મારા માતા-પિતા","My child":"મારું બાળક","In the last few days":"છેલ્લા થોડા દિવસોમાં","Weeks ago":"અઠવાડિયા પહેલા","Months ago":"મહિના પહેલા","To talk to someone":"કોઈની સાથે વાત કરવી","To meet others who understand":"સમજતા લોકોને મળવું","Practical help & paperwork":"વ્યવહારુ મદદ અને કાગળકામ","Help for a child":"બાળક માટે મદદ","Your plan":"તમારી યોજના","Who for":"કોના માટે","Wait":"રાહ","Cost":"ખર્ચ","Languages":"ભાષાઓ","Access":"પહોંચ","Boundary":"મર્યાદા","Details & book":"વિગતો અને બુકિંગ","What to do, in order":"શું કરવું, ક્રમમાં","Your question":"તમારો પ્રશ્ન","Save on this device":"આ ઉપકરણ પર સાચવો","We are open now":"અમે હમણાં ખુલ્લા છીએ","We are closed just now":"અમે હમણાં બંધ છીએ","I need help right now":"મને હમણાં મદદ જોઈએ છે","Listen":"સાંભળો","Next groups near you":"તમારી નજીકના આગામી જૂથો","Start where you are":"તમે જ્યાં છો ત્યાંથી શરૂ કરો"},
+pa:{"Who has died?":"ਕਿਸ ਦੀ ਮੌਤ ਹੋਈ ਹੈ?","When did they die?":"ਉਨ੍ਹਾਂ ਦੀ ਮੌਤ ਕਦੋਂ ਹੋਈ?","What do you need most just now?":"ਹੁਣ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਕੀ ਚਾਹੀਦਾ ਹੈ?","My partner":"ਮੇਰਾ ਜੀਵਨ ਸਾਥੀ","My parent":"ਮੇਰੇ ਮਾਤਾ-ਪਿਤਾ","My child":"ਮੇਰਾ ਬੱਚਾ","In the last few days":"ਪਿਛਲੇ ਕੁਝ ਦਿਨਾਂ ਵਿੱਚ","Weeks ago":"ਹਫ਼ਤੇ ਪਹਿਲਾਂ","Months ago":"ਮਹੀਨੇ ਪਹਿਲਾਂ","To talk to someone":"ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰਨੀ","To meet others who understand":"ਸਮਝਣ ਵਾਲੇ ਲੋਕਾਂ ਨੂੰ ਮਿਲਣਾ","Practical help & paperwork":"ਵਿਹਾਰਕ ਮਦਦ ਅਤੇ ਕਾਗਜ਼ੀ ਕੰਮ","Help for a child":"ਬੱਚੇ ਲਈ ਮਦਦ","Your plan":"ਤੁਹਾਡੀ ਯੋਜਨਾ","Who for":"ਕਿਸ ਲਈ","Wait":"ਉਡੀਕ","Cost":"ਲਾਗਤ","Languages":"ਭਾਸ਼ਾਵਾਂ","Access":"ਪਹੁੰਚ","Boundary":"ਸੀਮਾ","Details & book":"ਵੇਰਵੇ ਅਤੇ ਬੁਕਿੰਗ","What to do, in order":"ਕੀ ਕਰਨਾ ਹੈ, ਕ੍ਰਮ ਵਿੱਚ","Your question":"ਤੁਹਾਡਾ ਸਵਾਲ","Save on this device":"ਇਸ ਡਿਵਾਈਸ ਤੇ ਸੇਵ ਕਰੋ","We are open now":"ਅਸੀਂ ਹੁਣ ਖੁੱਲ੍ਹੇ ਹਾਂ","We are closed just now":"ਅਸੀਂ ਹੁਣ ਬੰਦ ਹਾਂ","I need help right now":"ਮੈਨੂੰ ਹੁਣ ਮਦਦ ਚਾਹੀਦੀ ਹੈ","Listen":"ਸੁਣੋ","Next groups near you":"ਤੁਹਾਡੇ ਨੇੜੇ ਅਗਲੇ ਗਰੁੱਪ","Start where you are":"ਜਿੱਥੇ ਹੋ ਉੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ"},
+ta:{"Who has died?":"யார் இறந்தார்?","When did they die?":"எப்போது இறந்தார்?","What do you need most just now?":"இப்போது உங்களுக்கு மிகவும் தேவை என்ன?","My partner":"என் துணை","My parent":"என் பெற்றோர்","My child":"என் குழந்தை","In the last few days":"கடந்த சில நாட்களில்","Weeks ago":"வாரங்களுக்கு முன்","Months ago":"மாதங்களுக்கு முன்","To talk to someone":"யாரிடமாவது பேச","To meet others who understand":"புரிந்துகொள்பவர்களை சந்திக்க","Practical help & paperwork":"நடைமுறை உதவி மற்றும் ஆவணங்கள்","Help for a child":"குழந்தைக்கு உதவி","Your plan":"உங்கள் திட்டம்","Who for":"யாருக்காக","Wait":"காத்திருப்பு","Cost":"செலவு","Languages":"மொழிகள்","Access":"அணுகல்","Boundary":"எல்லை","Details & book":"விவரங்கள் மற்றும் முன்பதிவு","What to do, in order":"என்ன செய்ய வேண்டும், வரிசையில்","Your question":"உங்கள் கேள்வி","Save on this device":"இந்த சாதனத்தில் சேமி","We are open now":"நாங்கள் இப்போது திறந்துள்ளோம்","We are closed just now":"நாங்கள் இப்போது மூடியுள்ளோம்","I need help right now":"எனக்கு இப்போது உதவி தேவை","Listen":"கேளுங்கள்","Next groups near you":"உங்களுக்கு அருகிலுள்ள அடுத்த குழுக்கள்","Start where you are":"நீங்கள் இருக்கும் இடத்திலிருந்து தொடங்குங்கள்"},
+ur:{"Who has died?":"کس کا انتقال ہوا ہے؟","When did they die?":"ان کا انتقال کب ہوا؟","What do you need most just now?":"ابھی آپ کو سب سے زیادہ کیا چاہیے؟","My partner":"میرے شریک حیات","My parent":"میرے والدین","My child":"میرا بچہ","In the last few days":"پچھلے چند دنوں میں","Weeks ago":"ہفتے پہلے","Months ago":"مہینے پہلے","To talk to someone":"کسی سے بات کرنا","To meet others who understand":"سمجھنے والوں سے ملنا","Practical help & paperwork":"عملی مدد اور کاغذی کارروائی","Help for a child":"بچے کے لیے مدد","Your plan":"آپ کا منصوبہ","Who for":"کس کے لیے","Wait":"انتظار","Cost":"قیمت","Languages":"زبانیں","Access":"رسائی","Boundary":"حد","Details & book":"تفصیل اور بکنگ","What to do, in order":"کیا کرنا ہے، ترتیب سے","Your question":"آپ کا سوال","Save on this device":"اس ڈیوائس پر محفوظ کریں","We are open now":"ہم ابھی کھلے ہیں","We are closed just now":"ہم ابھی بند ہیں","I need help right now":"مجھے ابھی مدد چاہیے","Listen":"سنیں","Next groups near you":"آپ کے قریب اگلے گروپس","Start where you are":"جہاں ہیں وہیں سے شروع کریں"},
+pl:{"Who has died?":"Kto zmarł?","When did they die?":"Kiedy zmarł?","What do you need most just now?":"Czego najbardziej potrzebujesz teraz?","My partner":"Mój partner / moja partnerka","My parent":"Mój rodzic","My child":"Moje dziecko","In the last few days":"W ostatnich dniach","Weeks ago":"Kilka tygodni temu","Months ago":"Kilka miesięcy temu","To talk to someone":"Porozmawiać z kimś","To meet others who understand":"Spotkać ludzi, którzy rozumieją","Practical help & paperwork":"Pomoc praktyczna i formalności","Help for a child":"Pomoc dla dziecka","Your plan":"Twój plan","Who for":"Dla kogo","Wait":"Czekanie","Cost":"Koszt","Languages":"Języki","Access":"Dostęp","Boundary":"Granice","Details & book":"Szczegóły i rezerwacja","What to do, in order":"Co zrobić, po kolei","Your question":"Twoje pytanie","Save on this device":"Zapisz na tym urządzeniu","We are open now":"Jesteśmy teraz otwarci","We are closed just now":"Jesteśmy teraz zamknięci","I need help right now":"Potrzebuję pomocy teraz","Listen":"Słuchaj","Next groups near you":"Najbliższe grupy w pobliżu","Start where you are":"Zacznij tam, gdzie jesteś"},
+ar:{"Who has died?":"من توفي؟","When did they die?":"متى توفي؟","What do you need most just now?":"ما أكثر ما تحتاجه الآن؟","My partner":"شريكي","My parent":"والدي/والدتي","My child":"طفلي","In the last few days":"في الأيام القليلة الماضية","Weeks ago":"قبل أسابيع","Months ago":"قبل أشهر","To talk to someone":"التحدث مع شخص","To meet others who understand":"لقاء من يفهمون","Practical help & paperwork":"مساعدة عملية وأوراق","Help for a child":"مساعدة لطفل","Your plan":"خطتك","Who for":"لمن","Wait":"الانتظار","Cost":"التكلفة","Languages":"اللغات","Access":"إمكانية الوصول","Boundary":"الحدود","Details & book":"التفاصيل والحجز","What to do, in order":"ما يجب فعله، بالترتيب","Your question":"سؤالك","Save on this device":"احفظ على هذا الجهاز","We are open now":"نحن مفتوحون الآن","We are closed just now":"نحن مغلقون الآن","I need help right now":"أحتاج إلى مساعدة الآن","Listen":"استمع","Next groups near you":"المجموعات التالية بالقرب منك","Start where you are":"ابدأ من حيث أنت"}};
+const tt=en=>(STR[S.lang]&&STR[S.lang][en])||en;
 const t=k=>(I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k;
-const LANGS={en:"English",ro:"Română",gu:"ગુજરાતી",pa:"ਪੰਜਾਬੀ",ta:"தமிழ்"};
+const LANGS={en:"English",ro:"Română",gu:"ગુજરાતી",pa:"ਪੰਜਾਬੀ",ta:"தமிழ்",ur:"اردو",pl:"Polski",ar:"العربية"};
 
 const SERVICES=[
 {id:"bcs-dropin",name:"BCS drop-in support",org:"Bereavement Care and Support",who:"Adults bereaved at any time",need:["talk","group"],lang:["en","gu","pa"],faith:"All faiths and none",cost:"Free",wait:"No wait — just come",access:"Step-free, hearing loop",where:"Harrow",dist:1.2,checked:"12 Dec 2026",boundary:"Listening support, not counselling or crisis care",alt:"Phone callback if travel is hard",img:"assets/img/possible-group.webp"},
@@ -171,15 +185,15 @@ function closeSheet(){$("#overlay").innerHTML=""}
 window.closeSheet=closeSheet;
 function londonNow(){return new Date(new Date().toLocaleString("en-GB",{timeZone:"Europe/London"}))}
 function openState(){const n=londonNow(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const open=[1,3,4].includes(d)&&h>=9&&h<15;let next="";if(!open){const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];for(let i=0;i<8;i++){const dd=(d+i)%7;if([1,3,4].includes(dd)&&(i>0||h<9)){next=(i===0?"today":i===1?"tomorrow":names[dd])+" 9am";break}}}return{open,next}}
-function renderChrome(route){
+function renderChrome(route){document.documentElement.lang={en:"en-GB",ro:"ro",gu:"gu",pa:"pa",ta:"ta",ur:"ur",pl:"pl",ar:"ar"}[S.lang]||"en";document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
  $("#mainNav").innerHTML=NAV.map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}>${ic} ${esc(t(k))}</a>`).join("")+`<a href="#/remembrance">❦ Remembrance</a><a href="#/professionals">✚ Professionals</a><a href="#/ops">♧ Volunteers</a><a href="#/about">ⓘ About</a>`;
  $("#bottomNav").innerHTML=NAV.slice(0,5).map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}><span>${ic}</span>${esc(t(k))}</a>`).join("");
  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
  const o=openState();
- $("#helpBar").innerHTML=`<span><span class="dot ${o.open?"":"closed"}"></span> <strong>${o.open?"We are open now":"We are closed just now"}</strong> · Mon, Wed, Thu 9am–3pm</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" style="min-height:38px" onclick="crisisSheet()">I need help right now</button><span class="small">Not a crisis service — Samaritans <a href="tel:116123">116 123</a>, 24 hours</span>`;
+ $("#helpBar").innerHTML=`<span><span class="dot ${o.open?"":"closed"}"></span> <strong>${o.open?tt("We are open now"):tt("We are closed just now")}</strong> · Mon, Wed, Thu 9am–3pm</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" style="min-height:38px" onclick="crisisSheet()">${tt("I need help right now")}</button><span class="small">Not a crisis service — Samaritans <a href="tel:116123">116 123</a>, 24 hours</span>`;
  document.body.classList.toggle("big",!!S.big);document.body.classList.toggle("easy",!!S.easy);
 }
-function crisisSheet(){openSheet(`<h2>Help right now</h2><div class="crisis"><p><strong>If you might act on thoughts of harming yourself, or someone is in immediate danger:</strong></p><p><a class="btn" href="tel:999">Call 999</a></p><p><a class="btn plum" href="tel:116123">Samaritans 116 123 — free, 24 hours</a></p><p>Text <strong>SHOUT</strong> to <strong>85258</strong> for 24-hour text support. Childline: <a href="tel:08001111">0800 1111</a>.</p></div><p>Bereavement Care and Support is a listening and support charity, not a crisis or counselling service. Our office is open Monday, Wednesday and Thursday, 9am–3pm: <a href="tel:02084275720">020 8427 5720</a>. Outside those hours, leave a message and we will call back on the next open day.</p>`)}
+function crisisSheet(){openSheet(`<h2>${tt("I need help right now")}</h2><p class="meta">${esc(t("sample"))} English wording below is authoritative for safety.</p><div class="crisis"><p><strong>If you might act on thoughts of harming yourself, or someone is in immediate danger:</strong></p><p><a class="btn" href="tel:999">Call 999</a></p><p><a class="btn plum" href="tel:116123">Samaritans 116 123 — free, 24 hours</a></p><p>Text <strong>SHOUT</strong> to <strong>85258</strong> for 24-hour text support. Childline: <a href="tel:08001111">0800 1111</a>.</p></div><p>Bereavement Care and Support is a listening and support charity, not a crisis or counselling service. Our office is open Monday, Wednesday and Thursday, 9am–3pm: <a href="tel:02084275720">020 8427 5720</a>. Outside those hours, leave a message and we will call back on the next open day.</p>`)}
 window.crisisSheet=crisisSheet;
 function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">${esc(t("sample"))}</p>
 <label for="langSel">Language / limbă / ભાષા / ਭਾਸ਼ਾ / மொழி</label>
@@ -193,8 +207,8 @@ function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">
  $("#bigT").onclick=e=>{S.big=!S.big;save();renderChrome(route());e.target.setAttribute("aria-pressed",S.big)};
  $("#easyT").onclick=e=>{S.easy=!S.easy;save();renderChrome(route());e.target.setAttribute("aria-pressed",S.easy)};
  $("#listenT").onclick=()=>speak(document.querySelector("main").innerText.slice(0,900));}
-function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang={en:"en-GB",ro:"ro-RO",gu:"gu-IN",pa:"pa-IN",ta:"ta-IN"}[S.lang]||"en-GB";u.rate=.95;speechSynthesis.speak(u);toast("Reading aloud — tap again in Language to restart")}catch(e){toast("Speech is not available in this browser")}}
-function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">Try “my husband died”, “help for my child”, “paperwork”, “group near me”, “Gujarati”.</p><form class="searchbox" id="sf"><input id="sq" type="search" placeholder="What do you need?" aria-label="Search"><button class="btn">Search</button></form><div id="sr" style="margin-top:14px"></div>`);
+function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang={en:"en-GB",ro:"ro-RO",gu:"gu-IN",pa:"pa-IN",ta:"ta-IN",ur:"ur-PK",pl:"pl-PL",ar:"ar-EG"}[S.lang]||"en-GB";u.rate=.95;speechSynthesis.speak(u);toast("Reading aloud — tap again in Language to restart")}catch(e){toast("Speech is not available in this browser")}}
+function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">Try “my husband died”, “help for my child”, “paperwork”, “group near me”, “Gujarati”.</p><form class="searchbox" id="sf"><input id="sq" type="search" placeholder="What do you need?" aria-label="Search"><button class="btn">Search</button><button type="button" class="btn alt" onclick="closeSheet();voiceIntoSearch()">🎙️ Speak</button></form><div id="sr" style="margin-top:14px"></div>`);
  $("#sf").onsubmit=e=>{e.preventDefault();const q=$("#sq").value.toLowerCase();const hits=[];
   const add=(title,route,why)=>hits.push({title,route,why});
   if(/child|son|daughter|school|young/.test(q))add("Children & schools","children","Adult-mediated help, age bands, school pack");
@@ -206,7 +220,7 @@ function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">
   $("#sr").innerHTML=hits.length?hits.map(h=>`<p><a href="#/${h.route}" onclick="closeSheet()"><strong>${esc(h.title)}</strong></a><br><span class="meta">${esc(h.why)}</span></p>`).join(""):`<div class="empty"><p>No match for “${esc(q)}”.</p><p>Try “group”, “child” or “paperwork” — or call <a href="tel:02084275720">020 8427 5720</a> Mon/Wed/Thu 9–3.</p></div>`;};}
 
 function serviceCard(s){const saved=S.saved.includes(s.id);return `<article class="card"><img class="thumb" src="${s.img}" alt=""><h3>${esc(s.name)}</h3><p class="meta">${esc(s.org)} · ${esc(s.where)}${s.dist?` · ${s.dist} miles`:""}</p>
-<dl class="kv"><dt>Who for</dt><dd>${esc(s.who)}</dd><dt>Wait</dt><dd>${esc(s.wait)}</dd><dt>Cost</dt><dd>${esc(s.cost)}</dd><dt>Languages</dt><dd>${s.lang.map(l=>LANGS[l]||l).join(", ")}</dd><dt>Faith</dt><dd>${esc(s.faith)}</dd><dt>Access</dt><dd>${esc(s.access)}</dd><dt>Boundary</dt><dd>${esc(s.boundary)}</dd><dt>If not</dt><dd>${esc(s.alt)}</dd></dl>
+<dl class="kv"><dt>${tt("Who for")}</dt><dd>${esc(s.who)}</dd><dt>${tt("Wait")}</dt><dd>${esc(s.wait)}</dd><dt>${tt("Cost")}</dt><dd>${esc(s.cost)}</dd><dt>${tt("Languages")}</dt><dd>${s.lang.map(l=>LANGS[l]||l).join(", ")}</dd><dt>Faith</dt><dd>${esc(s.faith)}</dd><dt>${tt("Access")}</dt><dd>${esc(s.access)}</dd><dt>${tt("Boundary")}</dt><dd>${esc(s.boundary)}</dd><dt>If not</dt><dd>${esc(s.alt)}</dd></dl>
 <p><span class="tag">✓ Checked ${esc(s.checked)}</span><span class="tag gold">Dummy listing</span></p>
 <p class="row"><button class="btn small" onclick="bookService('${s.id}')">${s.need.includes("group")?"See groups":"Request callback"}</button>
 <button class="btn small alt" onclick="toggleSave('${s.id}')">${saved?"★ Saved":"☆ Save"}</button></p></article>`}
@@ -224,6 +238,23 @@ function planServices(){const a=S.answers;let list=[...SERVICES];
  if(a.who==="parent")list=list.filter(s=>["children","bcs-dropin","bcs-callback"].includes(s.id));
  if(a.lang&&a.lang!=="en")list.sort((x,y)=>(y.lang.includes(a.lang)?1:0)-(x.lang.includes(a.lang)?1:0));
  return list.slice(0,4)}
+let azureData=null;
+async function playAzure(){try{if(!azureData){await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/audio-p2-data.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});azureData=window.P2_AUDIO}
+ const src=azureData&&azureData[S.lang];if(!src)throw new Error("no clip");
+ const a=new Audio(src);await a.play();toast("Azure voice (prototype clip) — "+(LANGS[S.lang]||S.lang));
+ }catch(e){toast("Azure clip unavailable — using browser voice");speak(t("hero")+" "+t("lede"))}}
+window.playAzure=playAzure;
+function voiceInto(targetId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Voice input is not supported in this browser — please type instead. Production route: on-device Whisper, audio never leaves the device.");return}
+ openSheet(`<h2>🎙️ Tap to talk</h2><p>Your voice is transcribed by your browser for this demo and shown for editing before use. <strong>Nothing is recorded, stored or sent by this prototype.</strong> Production design: on-device Whisper (WASM/WebGPU) so audio need not leave the device; no cloud transcription of distressed users without governance.</p><p id="vStatus" class="meta">Ready — language: ${esc(LANGS[S.lang]||S.lang)}</p><p class="row"><button class="btn" id="vStart">Start listening</button><button class="btn alt" id="vCancel">Cancel</button></p>`);
+ let rec=null;
+ $("#vCancel").onclick=()=>{try{rec&&rec.stop()}catch(e){}closeSheet()};
+ $("#vStart").onclick=()=>{rec=new SR();rec.lang={en:"en-GB",ro:"ro-RO",gu:"gu-IN",pa:"pa-IN",ta:"ta-IN",ur:"ur-PK",pl:"pl-PL",ar:"ar-EG"}[S.lang]||"en-GB";rec.interimResults=false;
+  $("#vStatus").textContent="Listening… speak now. Tap Cancel to stop.";
+  rec.onresult=e=>{const text=e.results[0][0].transcript;closeSheet();const el=document.getElementById(targetId);if(el){el.value=(el.value?el.value+" ":"")+text;el.focus()}toast("Transcript added — edit it before use. Voice was not stored.")};
+  rec.onerror=e=>{$("#vStatus").textContent="Voice input stopped ("+e.error+"). Please type instead — nothing was recorded."};
+  rec.onend=()=>{};try{rec.start()}catch(e){$("#vStatus").textContent="Could not start microphone. Please type instead."}};}
+window.voiceInto=voiceInto;window.voiceIntoSearch=()=>{searchSheet();setTimeout(()=>voiceInto("sq"),50)};
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
 <section class="hero"><div><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p>
@@ -231,27 +262,47 @@ VIEWS.home=()=>{const o=openState();return `
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
 ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}
 </div><img src="assets/img/possible-hero.webp" alt="Warm, calm image of people supporting each other"></section>
-<section><h2>Start where you are</h2><div class="doors">
+<section class="card"><p class="eyebrow">Arrival-context simulator (prototype)</p><h2>Where did you find us?</h2>
+<p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
+<div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
+<p id="arrivalOut" aria-live="polite">${arrivalText()}</p>
+<p class="row"><button class="btn alt" onclick="difficultDay()">🌧️ Difficult Day mode</button>
+<button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
+<span class="tag">${navigator.onLine?"Online":"Offline"} · plan ${S.planSaved?"saved on device":"not saved yet"}</span></p></section>
+<section><h2>${tt("Start where you are")}</h2><div class="doors">
 <button class="door" onclick="doorGo('recent')"><span class="ic">❦</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
 <button class="door" onclick="doorGo('talk')"><span class="ic">✎</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
 <button class="door" onclick="doorGo('child')"><span class="ic">✦</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
 <button class="door" onclick="doorGo('practical')"><span class="ic">☰</span><h3>Paperwork &amp; practical</h3><p>A timed checklist your family can share.</p></button>
 </div></section>
 <section><div class="listenbar"><strong>♪ Listen in your language</strong><span class="meta">English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ்</span><a class="btn small" href="#/library">Open library</a><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></div></section>
-<section><h2>Next groups near you</h2><div class="grid g3">${GROUPS.slice(0,3).map(groupCard).join("")}</div><p><a href="#/groups">See all groups →</a></p></section>
+<section class="card"><p class="eyebrow">Multilingual, audio-first</p><h2>Help in your language</h2>
+<p>Choose a language — navigation, questions and labels change across the app, and your choice is remembered. <span class="tag gold">Sample translations — human checking needed</span> <span class="tag">Crisis wording stays English-authoritative</span></p>
+<div class="chips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" aria-pressed="${S.lang===k}" onclick="setLang('${k}')">${v}</button>`).join("")}</div>
+<p class="row"><button class="btn" onclick="playAzure()">🔊 ${tt("Listen")} — Azure voice</button>
+<button class="btn alt" onclick="formatSheet()">Interpreter / BSL / Easy Read</button></p>
+<p class="meta">Real Azure clips pre-generated for this prototype. Future charity key would live server-side only (Worker secret) — never in the page.</p></section>
+<section><h2>${tt("Next groups near you")}</h2><div class="grid g3">${GROUPS.slice(0,3).map(groupCard).join("")}</div><p><a href="#/groups">See all groups →</a></p></section>
 <section><h2>Honest help, clearly labelled</h2><div class="grid g3">
 <div class="card"><h3>Who it's for</h3><p>Every service says who it fits, what it costs, how long the wait is — and what to try if it doesn't fit.</p></div>
 <div class="card"><h3>Checked, dated</h3><p>Local listings carry a last-checked date. Stale information expires instead of misleading you.</p></div>
 <div class="card"><h3>Private by default</h3><p>No account needed. Your plan, journal and checklist stay on this device unless you choose to share.</p></div>
 </div></section>`};
+window.arrivalText=()=>({gp:"From your GP: start with My Pathway or a callback — no need to explain everything again.",library:"From the library: listen/read in your language, print a plan to take home.",school:"From school: children & schools pack first, referral route for staff.",faith:"From your faith venue: faith-matched listening is opt-in; secular support is equal.",funeral:"From the funeral director: practical checklist and first-days help first."}[S.arrival]||"Choose a venue to see how the first screen would change.");
+window.setArrival=k=>{S.arrival=k;save();render();toast("Arrival context: "+k+" (simulator)")};
+window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
+window.toggleDiscreet=()=>{S.discreet=!S.discreet;save();document.title=S.discreet?"Notes":"Possible 2 — Bereavement Care and Support (prototype)";document.body.classList.toggle("discreet",!!S.discreet);render();toast(S.discreet?"Discreet view: neutral label, imagery hidden":"Normal view")};
+window.setLang=k=>{S.lang=k;save();render();toast("Language: "+LANGS[k]+" (sample — human check needed)")};
+window.makeProposition=()=>{const v=document.getElementById("propIn").value.trim();const out=document.getElementById("propOut");
+ out.innerHTML=v?`<div class="honest"><strong>Proposition preview:</strong> “${esc(v)}”<br>Interpreted as a website update for Dave to approve, edit or reject. Original shown beside interpretation; safeguarding/phone/money details flagged. Nothing published.</div><p class="row"><button class="btn small" onclick="toast('Approved (dummy) — recorded, undoable')">Approve</button><button class="btn small alt" onclick="toast('Rejected (dummy)')">Reject</button></p>`:'<p class="meta">Write or dictate a trustee message first.</p>'};
 window.doorGo=k=>{if(k==="recent")S.answers.when="recent";else S.answers.need=k;save();location.hash="#/pathway"};
 function groupCard(g){return `<article class="card"><img class="thumb" src="${g.img}" alt=""><h3>${esc(g.name)}</h3>
 <p><strong>${esc(g.when)}</strong><br><span class="meta">${esc(g.venue)} · ${g.dist?g.dist+" miles":"online"}</span></p>
 <p>${esc(g.topic)}</p><p>${g.lang.map(l=>`<span class="tag">${LANGS[l]||l}</span>`).join("")}<span class="tag ${g.places?"":"warn"}">${g.places?g.places+" places left":"Full — waitlist open"}</span></p>
-<p class="meta">Host: ${esc(g.host)} · ${esc(g.access)}</p>
-<p class="row"><button class="btn small" onclick="groupDetail('${g.id}')">Details &amp; book</button></p></article>`}
+<p class="meta">Host: ${esc(g.host)} · ${esc(g.access)}<br>🚌 ${g.dist?Math.round(g.dist*9+6)+" min by bus · step-free route · parking nearby":"Online — join from home"} <span class="tag">Checked Dec 2026</span></p>
+<p class="row"><button class="btn small" onclick="groupDetail('${g.id}')">${tt("Details & book")}</button></p></article>`}
 window.groupDetail=id=>{const g=GROUPS.find(x=>x.id===id);openSheet(`<img src="${g.img}" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:14px"><h2>${esc(g.name)}</h2>
-<dl class="kv"><dt>When</dt><dd>${esc(g.when)}</dd><dt>Where</dt><dd>${esc(g.venue)}${g.dist?` · ${g.dist} miles`:""}</dd><dt>Topic</dt><dd>${esc(g.topic)}</dd><dt>Host</dt><dd>${esc(g.host)}</dd><dt>Access</dt><dd>${esc(g.access)}</dd><dt>Languages</dt><dd>${g.lang.map(l=>LANGS[l]).join(", ")}</dd><dt>Places</dt><dd>${g.places?g.places+" of "+g.cap+" left":"Full — join the waitlist"}</dd><dt>Cost</dt><dd>Free</dd></dl>
+<dl class="kv"><dt>When</dt><dd>${esc(g.when)}</dd><dt>Where</dt><dd>${esc(g.venue)}${g.dist?` · ${g.dist} miles`:""}</dd><dt>Topic</dt><dd>${esc(g.topic)}</dd><dt>Host</dt><dd>${esc(g.host)}</dd><dt>${tt("Access")}</dt><dd>${esc(g.access)}</dd><dt>${tt("Languages")}</dt><dd>${g.lang.map(l=>LANGS[l]).join(", ")}</dd><dt>Places</dt><dd>${g.places?g.places+" of "+g.cap+" left":"Full — join the waitlist"}</dd><dt>${tt("Cost")}</dt><dd>Free</dd></dl>
 <div class="honest"><strong>What arriving is like:</strong> come a few minutes early, the host will greet you by name, tea is available, you can just listen, and you can leave whenever you need. Dummy booking — nothing is sent.</div>
 <label>Your first name<input id="bkName"></label><p id="bkErr" class="meta" role="alert"></p>
 <p class="row"><button class="btn" id="bkGo">${g.places?"Book my place (dummy)":"Join waitlist (dummy)"}</button><button class="btn alt" id="bkCall">Ask for a callback instead</button></p>`);
@@ -269,8 +320,9 @@ VIEWS.pathway=()=>{const a=S.answers;const steps=[
  return `<p class="eyebrow">My Pathway</p><h1>A plan shaped around you</h1>
  <p class="lede">A few humane questions. No account, no diagnosis, nothing sent — your answers stay on this device and reshape the plan below.</p>
  <div class="progress" aria-label="Progress"><i style="width:${answered/steps.length*100}%"></i></div><p class="meta">${answered} of ${steps.length} answered ${S.planSaved?"· plan saved on this device":""}</p>
- ${steps.map(([k,q,opts])=>`<section class="card"><h2>${q}</h2><div class="chips">${opts.map(([v,label])=>`<button class="chip" aria-pressed="${a[k]===v}" onclick="answer('${k}','${v}')">${esc(label)}</button>`).join("")}</div></section>`).join("")}
- <section id="plan"><h2>Your plan ${answered?"":"(answer above and it reshapes itself)"}</h2>
+ ${steps.map(([k,q,opts])=>`<section class="card"><h2>${esc(tt(q))}</h2><div class="chips">${opts.map(([v,label])=>`<button class="chip" aria-pressed="${a[k]===v}" onclick="answer('${k}','${v}')">${esc(tt(label))}</button>`).join("")}</div></section>`).join("")}
+ <section class="card"><h2>Anything else, in your own words? (optional)</h2><label>Free text — stays on this device<textarea id="freeText" placeholder="Type or dictate…">${esc(S.answers.free||"")}</textarea></label><p class="row"><button class="btn alt" type="button" onclick="voiceInto('freeText')">🎙️ Dictate</button><button class="btn alt" type="button" onclick="S.answers.free=document.getElementById('freeText').value;save();toast('Noted on this device only')">Save note</button></p></section>
+<section id="plan"><h2>${tt("Your plan")} ${answered?"":"(answer above and it reshapes itself)"}</h2>
  <div class="honest"><strong>Next step:</strong> ${a.when==="recent"?"Register the death, then Tell Us Once — the checklist orders it for you.":a.need==="child"?"Start with the children & schools pack, then a referral if needed.":a.need==="practical"?"Open the practical checklist and share tasks with family.":"Talk to someone: drop-in has no wait, callback aims within 2 working days."}
  ${a.lang&&a.lang!=="en"?` Support in ${LANGS[a.lang]} is shown first.`:""}${a.faith&&a.faith!=="any"&&a.faith!=="none"?" Faith-matched options are included, always opt-in.":""}</div>
  <div class="grid g2">${planServices().map(serviceCard).join("")}</div>
@@ -295,7 +347,11 @@ VIEWS.services=()=>`<p class="eyebrow">Services directory</p><h1>Verified local 
 <label>Access<select id="fAccess"><option value="">Any</option><option value="step">Step-free</option><option value="interp">Interpreter</option><option value="easy">Easy Read / large print</option></select></label>
 <label>Sort<select id="fSort"><option value="dist">Nearest first</option><option value="wait">Shortest wait</option></select></label>
 </div><p class="meta" id="fCount"></p></div>
-<section><div class="grid g2" id="svcGrid"></div></section>`;
+<section><div class="grid g2" id="svcGrid"></div></section>
+<section><h2>Warm handovers</h2><div class="grid g3">
+<div class="card"><h3>St Luke's Hospice</h3><p>Named contact, shared referral with consent, no retelling your story.</p><span class="tag gold">Partner — dummy</span></div>
+<div class="card"><h3>Harlington / CABS</h3><p>Children's bereavement pathway with school liaison.</p><span class="tag gold">Partner — dummy</span></div>
+<div class="card"><h3>GP &amp; library QR</h3><p>Venue-specific first screens in community languages.</p><span class="tag">Checked Dec 2026</span></div></div></section>`;
 function wireServices(){const run=()=>{let list=SERVICES.filter(s=>{
  const need=$("#fNeed").value,lang=$("#fLang").value,cost=$("#fCost").value,faith=$("#fFaith").value,acc=$("#fAccess").value;
  return(!need||s.need.includes(need))&&(!lang||s.lang.includes(lang))&&(!cost||(cost==="free"?s.cost==="Free":/no wait/i.test(s.wait)))&&(!faith||(faith==="opt"?/opt-in/.test(s.faith):s.faith===faith))&&(!acc||(acc==="step"?/step-free/i.test(s.access):acc==="interp"?/interpreter/i.test(s.access):/easy read|large print/i.test(s.access)))});
@@ -318,7 +374,7 @@ function wireGroups(){const run=()=>{const list=GROUPS.filter(g=>{const w=$("#gW
  $("#grpGrid").innerHTML=list.length?list.map(groupCard).join(""):`<div class="empty"><h3>No group matches</h3><p>New groups are added as hosts are trained. A callback can help meanwhile: <a href="tel:02084275720">020 8427 5720</a>.</p></div>`};
  $$("#gWhen,#gDist,#gLang,#gPlaces").forEach(el=>el.onchange=run);run()}
 
-VIEWS.practical=()=>{const done=CHECKS.filter(c=>S.checks[c.id]).length;return `<p class="eyebrow">Practical checklist</p><h1>What to do, in order</h1>
+VIEWS.practical=()=>{const done=CHECKS.filter(c=>S.checks[c.id]).length;return `<p class="eyebrow">Practical checklist</p><h1>${tt("What to do, in order")}</h1>
 <p class="lede">Timed, assignable, shareable with family. Ticks stay on this device.</p>
 <div class="progress"><i style="width:${done/CHECKS.length*100}%"></i></div><p class="meta">${done} of ${CHECKS.length} done</p>
 <section class="card">${CHECKS.map(c=>`<div class="check"><input type="checkbox" id="chk-${c.id}" ${S.checks[c.id]?"checked":""} aria-label="${esc(c.text)}">
@@ -335,7 +391,7 @@ window.shareChecklist=()=>{const text="BCS practical checklist:\n"+CHECKS.map(c=
  if(navigator.share)navigator.share({title:"Practical checklist",text}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text);toast("Checklist copied to share")}};
 window.familySheet=()=>openSheet(`<h2>Family circle</h2><p>Invite-only circle for tasks, dates and notes — the Jointly pattern, reframed for after a death. Dummy: nobody is invited.</p><label>Email to invite<input type="email" placeholder="family@example.org"></label><p><button class="btn" onclick="toast('Dummy invite noted — nothing sent')">Invite (dummy)</button></p><p class="meta">Real version: consent from everyone, activity log, easy removal.</p>`);
 VIEWS.library=()=>`<p class="eyebrow">Listen &amp; read</p><h1>Words for the hard hours</h1><p class="lede">Audio-first, in community languages, human-checked before real use. Sample translations are labelled.</p>
-<p class="row"><button class="btn alt" onclick="formatSheet()">🌐 Language &amp; format</button><span class="tag gold">${esc(t("sample"))}</span></p>
+<p class="row"><button class="btn" onclick="playAzure()">🔊 ${tt("Listen")} — Azure welcome</button><button class="btn alt" onclick="formatSheet()">🌐 Language &amp; format</button><span class="tag gold">${esc(t("sample"))}</span></p>
 <section class="grid g2">${LIBRARY.map(l=>`<article class="card"><h3>${esc(l.title)}</h3><p class="meta">${esc(l.kind)} · ${l.mins} minutes · ${l.lang.map(x=>LANGS[x]).join(", ")}</p><p>${esc(l.body)}</p>
 <p class="row"><button class="btn small" onclick="speak(${JSON.stringify(l.title+". "+l.body)})">🔊 Listen</button>
 <button class="btn small alt" onclick="toast('Dummy download — large print / Easy Read PDF in real service')">Large print</button></p></article>`).join("")}</section>
@@ -353,10 +409,10 @@ const CHILD=[{age:"3-5",t:"Words that help little ones",b:"Clear words — died,
 function wireChildren(){const run=v=>{$("#childGrid").innerHTML=CHILD.filter(c=>v==="all"||c.age===v).map(c=>`<article class="card"><img class="thumb" src="${c.img}" alt=""><h3>${esc(c.t)}</h3><p>${esc(c.b)}</p><p><button class="btn small alt" onclick="toast('Dummy printable — PDF in real service')">Printable (dummy)</button></p></article>`).join("")||'<div class="empty">Nothing for that age yet.</div>'};
  $$("#ageChips .chip").forEach(b=>b.onclick=()=>{$$("#ageChips .chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");run(b.dataset.age)});run("all")}
 VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><p class="lede">Asynchronous, private by default. Response aim: <strong>2 working days</strong> (Mon/Wed/Thu office). Not for crisis — Samaritans 116 123 any time.</p>
-<section class="card"><label>Your question<textarea id="askQ" placeholder="Ask in your own words…"></textarea></label>
+<section class="card"><label>${tt("Your question")}<textarea id="askQ" placeholder="Ask in your own words…"></textarea></label>
 <label>Reply by<select id="askHow"><option>Email</option><option>Phone</option><option>Text</option></select></label>
 <p id="askErr" class="meta" role="alert"></p>
-<p><button class="btn" id="askGo">Send question (dummy)</button></p>
+<p class="row"><button class="btn alt" type="button" onclick="voiceInto('askQ')">🎙️ Dictate</button><button class="btn" id="askGo">Send question (dummy)</button></p>
 <p class="meta">Prototype: nothing is sent. Real version: anonymised answers published only with your consent.</p></section>
 <section id="askThreads">${S.ask.length?S.ask.map((a,i)=>`<article class="card"><p><strong>You:</strong> ${esc(a.q)}</p><p class="meta">Status: ${esc(a.status)} · reply by ${esc(a.how)} · aim 2 working days</p>${a.reply?`<div class="honest"><strong>BCS (dummy reply):</strong> ${esc(a.reply)}</div>`:`<p><button class="btn small alt" onclick="simulateReply(${i})">Simulate BCS reply</button></p>`}</article>`).join(""):'<div class="empty">No questions yet. Your dummy thread will appear here.</div>'}</section>`;
 function wireAsk(){$("#askGo").onclick=()=>{const q=$("#askQ").value.trim();if(q.length<8){$("#askErr").textContent="Please write a little more so a person can answer well.";return}
@@ -366,7 +422,7 @@ VIEWS.journal=()=>`<p class="eyebrow">Private journal &amp; letters</p><h1>Write
 <p class="lede">Letters to the person who died, or notes for yourself. Stored only on this device in this prototype — export or delete any time.</p>
 <section class="card"><label>Title<input id="jTitle" placeholder="A letter to…"></label>
 <label>Your words<textarea id="jBody" placeholder="Dear…"></textarea></label>
-<p class="row"><button class="btn" id="jSave">Save on this device</button>
+<p class="row"><button class="btn alt" type="button" onclick="voiceInto('jBody')">🎙️ Dictate</button><button class="btn" id="jSave">${tt("Save on this device")}</button>
 <button class="btn alt" id="jExport">Export all (.txt)</button></p></section>
 <section class="grid g2">${S.journal.length?S.journal.map((j,i)=>`<article class="card"><h3>${esc(j.title||"Untitled")}</h3><p class="meta">${new Date(j.at).toLocaleDateString("en-GB")}</p><p>${esc(j.body.slice(0,240))}${j.body.length>240?"…":""}</p>
 <p class="row"><button class="btn small alt" onclick="printLetter(${i})">Print</button><button class="btn small alt" onclick="deleteLetter(${i})">Delete</button></p></article>`).join(""):'<div class="empty">Nothing written yet. Some people write weekly; some once. Both are fine.</div>'}</section>`;
@@ -408,6 +464,11 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
 VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without the headache</h1>
 <p class="lede">Trustees contribute by email or simple buttons; proposals arrive for approval. Nobody needs a CMS login. Dummy inbox:</p>
 <section class="grid g2" id="approvalGrid"></section>
+<section class="card"><h2>Trustee voice-note / email → proposition</h2>
+<p class="meta">Trustees email or dictate in plain words (typos fine). It becomes a preview for approval — never straight live. Dummy:</p>
+<label>Trustee message<textarea id="propIn" placeholder="hi dave group tues now 11 pls update xx"></textarea></label>
+<p class="row"><button class="btn alt" type="button" onclick="voiceInto('propIn')">🎙️ Dictate</button><button class="btn" type="button" onclick="makeProposition()">Make proposition</button></p>
+<div id="propOut"></div></section>
 <section class="card"><h2>Noob mode glimpse</h2><p>Four enormous buttons for helpers. Changes go to approval, never straight live.</p>
 <div class="doors">${["Change a group time","Add an event","Homepage notice","Change a photo"].map(x=>`<button class="door" onclick="toast('Dummy: ${x} would open one question per screen')"><h3>${x}</h3></button>`).join("")}</div></section>`;
 const PROPOSALS=[{id:"p1",from:"Margaret (trustee, by email)",what:"Move Tuesday drop-in to 11am from February",preview:"Group card, finder and homepage would update together."},
@@ -422,8 +483,8 @@ function wireOps(){const draw=()=>{$("#approvalGrid").innerHTML=PROPOSALS.map(p=
   if(ed)toast("Dummy editor — plain-English preview before approval")},{once:false})}
 VIEWS.about=()=>`<p class="eyebrow">About, trust &amp; safeguarding</p><h1>A small charity, known locally</h1>
 <section class="hero"><div><p class="lede">Bereavement Care and Support offers free, confidential support across Harrow and Hillingdon — drop-ins, groups, listening and signposting, in the languages our neighbours speak.</p>
-<dl class="kv"><dt>Office</dt><dd>Mon, Wed, Thu 9am–3pm · <a href="tel:02084275720">020 8427 5720</a></dd>
-<dt>Boundary</dt><dd>Listening support — not counselling, medical or crisis care</dd>
+<dl class="kv"><dt>Seasonal</dt><dd>Christmas/New Year hours published in advance and dated (dummy in prototype)</dd><dt>Office</dt><dd>Mon, Wed, Thu 9am–3pm · <a href="tel:02084275720">020 8427 5720</a></dd>
+<dt>${tt("Boundary")}</dt><dd>Listening support — not counselling, medical or crisis care</dd>
 <dt>Crisis</dt><dd>999 · Samaritans 116 123 · text SHOUT to 85258</dd>
 <dt>Privacy</dt><dd>Anonymous first; accounts only for sync, booking, reminders</dd>
 <dt>Safeguarding</dt><dd>Named lead, restricted referral handling, consent before referral</dd></dl></div>
