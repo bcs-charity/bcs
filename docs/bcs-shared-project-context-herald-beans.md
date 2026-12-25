@@ -165,6 +165,14 @@ Beans also corrected an earlier simplification: portal form labels are translate
 >
 > What trustees need to know is simple: this helps people find us and understand the first step, it does not commit us to counselling in other languages, it does not change our current website or email, and the translations still need checking by people who speak those languages well. If a translation is wrong or a promise is unclear, we should fix the wording before we rely on it.
 
+How the portal form works, in trustee-simple terms:
+
+1. The visitor reads the form labels in their chosen language and fills in name, phone, preferred language, help wanted, best time to call, whether it is safe to leave a message, who they lost if they wish to say, whether they want to request an interpreter, and a short message.
+2. The fixed choices are prepared in English for the office. For example, the email subject and first lines make the preferred language and interpreter request obvious, and choices such as morning/afternoon/evening, safe to leave a message yes/no, and help wanted arrive in English even if the visitor used Urdu, Polish or another language on screen.
+3. The visitor’s own message is not rewritten by the page. It stays in the language they wrote, clearly marked as original and not translated, with a Google Translate link the office can click if helpful. The office may also ask the person to write in English or arrange language help; the page does not promise a translated reply.
+4. Pressing the button opens the visitor’s own email app with the message ready. Nothing reaches BCS until the visitor presses send in that email app. The portal page itself does not store the form, does not create a client record, and does not monitor messages. That is why the crisis wording says the form is not watched all the time.
+5. For trustees, the practical point is workload and expectation: the office receives a clearer English-labelled callback request than a wholly foreign-language email, but a human still has to read it, decide whether translation/interpreter help is needed, and reply within BCS’s real capacity.
+
 Trustee talking points, if Dave is asked:
 
 - **Why?** Harrow and Hillingdon include many people who may need bereavement help but struggle with English web pages. A clear first step is better than no step.
