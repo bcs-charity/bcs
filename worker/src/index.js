@@ -179,7 +179,7 @@ export default {
 
       if (path === "/api/test-feedback" && req.method === "POST") {
         let body; try { body = await req.json(); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
-        const tasks=["persona-spouse","persona-adult-child","persona-school-child","persona-low-english","persona-bsl","persona-low-vision","persona-faith","persona-funeral-admin","persona-anniversary","persona-professional","persona-trustee","persona-visitor-worried","persona-office","persona-volunteer","persona-donor","persona-offline","worried","supervision","leaflet","group-week","stats","signin","pathway","public-group","language","help"];
+        const tasks=["persona-spouse","persona-adult-child","persona-school-child","persona-low-english","persona-bsl","persona-low-vision","persona-faith","persona-funeral-admin","persona-anniversary","persona-professional","persona-trustee","persona-visitor-worried","persona-office","persona-volunteer","persona-donor","persona-offline","cms-group-time","cms-announcement","cms-trustee-approve","cms-undo","cms-stale","cms-leaflet","cms-luna-extract","cms-luna-rewrite","cms-luna-conflicts","worried","supervision","leaflet","group-week","stats","signin","pathway","public-group","language","help"];
         if (!tasks.includes(body.task) || !["easy","confusing"].includes(body.rating))
           return err(req, 422, "BAD_FEEDBACK", "Counts only: known task id and easy/confusing rating.");
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS test_feedback(id TEXT PRIMARY KEY,task TEXT,rating TEXT,created_at TEXT)").run();
@@ -190,6 +190,24 @@ export default {
       if (path === "/api/test-feedback" && req.method === "GET") {
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS test_feedback(id TEXT PRIMARY KEY,task TEXT,rating TEXT,created_at TEXT)").run();
         const {results}=await env.DB.prepare("SELECT task,rating,COUNT(*) AS n FROM test_feedback GROUP BY task,rating ORDER BY task,rating").all();
+        return json(req,{ok:true,prototype:true,counts:results});
+      }
+      // Modern CMS dummy persistence: counts/codes only, no free text/personal data.
+      if (path === "/api/cms/events" && req.method === "POST") {
+        let body; try { body = await req.json(); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
+        const actions=["draft","publish","propose","undo","approve","reject","luna_extract","luna_rewrite","luna_alt","luna_accessibility","luna_translation","luna_conflicts","luna_summary"];
+        const cols=["groups","services","announcements","events","handbook","leaflets","poster"];
+        const roles=["dave","admin","office","supervisor","trustee"];
+        if(Object.keys(body).some(k=>!["action","collection","role"].includes(k))||!actions.includes(body.action)||!cols.includes(body.collection)||!roles.includes(body.role))
+          return err(req,422,"BAD_CMS_EVENT","Counts only: known action, collection and role codes. No free text or personal data.");
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS cms_events(id TEXT PRIMARY KEY,action TEXT,collection TEXT,role TEXT,created_at TEXT)").run();
+        const id="dummy-"+crypto.randomUUID().slice(0,8);
+        await env.DB.prepare("INSERT INTO cms_events VALUES(?,?,?,?,?)").bind(id,body.action,body.collection,body.role,new Date().toISOString()).run();
+        return json(req,{ok:true,prototype:true,dummy:true,id,stored:"counts/codes only"},201);
+      }
+      if (path === "/api/cms/events" && req.method === "GET") {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS cms_events(id TEXT PRIMARY KEY,action TEXT,collection TEXT,role TEXT,created_at TEXT)").run();
+        const {results}=await env.DB.prepare("SELECT action,collection,COUNT(*) AS n FROM cms_events GROUP BY action,collection ORDER BY action,collection").all();
         return json(req,{ok:true,prototype:true,counts:results});
       }
       if (path === "/api/luna" && req.method === "POST") return lunaHandler(req, env);

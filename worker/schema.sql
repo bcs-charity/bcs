@@ -59,3 +59,6 @@ CREATE TABLE IF NOT EXISTS luna_log (
   id TEXT PRIMARY KEY, task TEXT, model TEXT, tokens INTEGER,
   latency_ms INTEGER, created_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS cms_events (id TEXT PRIMARY KEY, action TEXT, collection TEXT, role TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS test_feedback (id TEXT PRIMARY KEY, task TEXT, rating TEXT, created_at TEXT);

@@ -1,12 +1,12 @@
 /* Possible 2 offline cache. Registered with scope ./possible-2.html only;
    Original/Possible are outside this scope and are never handled here. */
-const VERSION = "p2-v6";
+const VERSION = "p2-v7";
 const CORE_CACHE = `bcs-possible2-core-${VERSION}`;
 const RUNTIME_CACHE = `bcs-possible2-runtime-${VERSION}`;
 const CORE = [
   "./possible-2.html",
   "./possible-2.webmanifest",
-  "./possible-2-poster.html",
+  "./possible-2-poster.html","./cms-p2.js",
   "./assets/qr/main.svg","./assets/qr/gp.svg","./assets/qr/library.svg","./assets/qr/school.svg","./assets/qr/faith.svg","./assets/qr/funeral.svg",
   "./possible-2-icon.svg",
   "./assets/audio-p2-data.js",
@@ -53,7 +53,7 @@ self.addEventListener("message", (event) => {
 function isPossible2(url) {
   return url.origin === self.location.origin &&
     (url.pathname.endsWith("/possible-2.html") ||
-     url.pathname.endsWith("/possible-2.webmanifest") || url.pathname.endsWith("/possible-2-poster.html") || url.pathname.includes("/assets/qr/") ||
+     url.pathname.endsWith("/possible-2.webmanifest") || url.pathname.endsWith("/possible-2-poster.html") || url.pathname.endsWith("/cms-p2.js") || url.pathname.includes("/assets/qr/") ||
      url.pathname.endsWith("/possible-2-icon.svg") ||
      url.pathname.includes("/assets/audio-p2-data.js") ||
      url.pathname.includes("/assets/p2-images-data.js") ||

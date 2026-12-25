@@ -152,7 +152,7 @@ html:not([lang="en"]) .eyebrow{letter-spacing:0}
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/cms">Modern CMS (prototype)</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
@@ -357,7 +357,7 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
 <span class="tag" data-net-status></span></p>
 <p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
-<section class="card"><p class="eyebrow">Prototype only · Dave test pack</p><h2>Try Possible 2 like Dave would</h2><p>Ten tasks, sixteen persona pathways and a coverage matrix — organised, searchable, easy/confusing feedback.</p><p class="row"><a class="btn" href="#/testpack">Open test pack</a><a class="btn alt" href="#/poster">QR poster</a></p></section><section><h2>${tt("Start where you are")}</h2><div class="doors">
+<section class="card"><p class="eyebrow">Prototype only · Dave test pack</p><h2>Try Possible 2 like Dave would</h2><p>Tasks, sixteen persona pathways and a coverage matrix — organised, searchable, easy/confusing feedback.</p><p class="row"><a class="btn" href="#/testpack">Open test pack</a><a class="btn alt" href="#/poster">QR poster</a></p></section><section><h2>${tt("Start where you are")}</h2><div class="doors">
 <button class="door" onclick="doorGo('recent')"><span class="ic">${icon("recent")}</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
 <button class="door" onclick="doorGo('talk')"><span class="ic">${icon("talk")}</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
 <button class="door" onclick="doorGo('child')"><span class="ic">${icon("child")}</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
@@ -602,7 +602,7 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
   $$("#refFlow .chip").forEach(b=>b.onclick=()=>{ans[step]=b.dataset.o;step++;draw()})};draw()}
 VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without the headache</h1>
 <p class="lede">Trustees contribute by email or simple buttons; proposals arrive for approval. Nobody needs a CMS login. Dummy inbox:</p>
-<section class="grid g3"><div class="card"><h3>Dave test pack</h3><p>Ten tap-through tasks for Dave, Bobbi, David, Ferah and public visitors.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>QR poster</h3><p>Printable A4/A5 poster with venue deep links.</p><p><a class="btn small" href="#/poster">Open poster</a></p></div><div class="card"><h3>Seasonal hours</h3><p>Christmas, New Year and bank-holiday override demo.</p><p><button class="btn small alt" onclick="seasonalDemo()">See demo</button></p></div></section><section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
+<section class="grid g3"><div class="card"><h3>Dave test pack</h3><p>Tap-through tasks for Dave, Bobbi, David, Ferah, public visitors and CMS editors.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>QR poster</h3><p>Printable A4/A5 poster with venue deep links.</p><p><a class="btn small" href="#/poster">Open poster</a></p></div><div class="card"><h3>Modern CMS</h3><p>Edit groups, services, announcements, events, handbook, leaflets and poster hours. Luna assists; Dave approves.</p><p><a class="btn small" href="#/cms">Open CMS</a></p></div><div class="card"><h3>Seasonal hours</h3><p>Christmas, New Year and bank-holiday override demo.</p><p><button class="btn small alt" onclick="seasonalDemo()">See demo</button></p></div></section><section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
 <section class="card"><h2>Trustee voice-note / email → proposition</h2>
 <p class="meta">Trustees email or dictate in plain words (typos fine). It becomes a preview for approval — never straight live. Dummy:</p>
 <label>Trustee message<textarea id="propIn" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
@@ -799,9 +799,9 @@ function wireTestpack(){let cat="All";const apply=()=>{const q=(document.getElem
  const deep=location.hash.split("/")[2];if(deep){const el=document.getElementById("persona-"+deep);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),100)}}
 window.testFeedback=(id,rating)=>{S.testFeedback[id]=rating;save();P2_API.request("test-feedback",{task:id,rating});render();toast(rating==="easy"?"Marked easy — thank you":"Marked confusing — that helps us fix it")};
 VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length,easy=TEST_TASKS.filter(t=>S.testFeedback[t.id]==="easy").length,conf=done-easy;
- return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these ten tasks</h1>
+ return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these tasks</h1>
  <p class="lede">For Dave, Bobbi, David, Ferah and public visitors. Tap Start, follow the steps, then tell us honestly: easy or confusing? Feedback is counts only — no names, no free text.</p>
- <section class="card" role="status"><h2>Results on this device</h2><div class="progress" aria-label="${done} of ${TEST_TASKS.length} tasks tried"><i style="width:${done*10}%"></i></div>
+ <section class="card" role="status"><h2>Results on this device</h2><div class="progress" aria-label="${done} of ${TEST_TASKS.length} tasks tried"><i style="width:${TEST_TASKS.length?done/TEST_TASKS.length*100:0}%"></i></div>
  <p><strong>${done} of ${TEST_TASKS.length}</strong> tried · ${easy} easy · ${conf} confusing</p>
  <p class="row"><button class="btn small alt" onclick="S.testFeedback={};save();render();toast('Test pack reset on this device')">Reset feedback</button><a class="btn small" href="#/poster">QR poster</a></p>
  <label>Search pathways<input id="tpSearch" type="search" placeholder="spouse, Gujarati, offline, trustee…" aria-label="Search test pathways"></label>
@@ -884,5 +884,6 @@ $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.repla
 try{const aq=new URLSearchParams(location.search).get('arrival');if(aq&&['gp','library','school','faith','funeral'].includes(aq)){S.arrival=aq;save()}}catch(e){}
 render();P2_API.loadDirectory().then(()=>render());
 </script>
+<script src="cms-p2.js"></script>
 </body>
 </html>

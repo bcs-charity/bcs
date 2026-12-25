@@ -1,0 +1,33 @@
+import {spawn} from 'child_process';import fs from 'fs';
+const CH=process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell';
+const proc=spawn(CH,['--disable-gpu','--no-sandbox','--remote-debugging-port=9337','--window-size=390,844','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(1500);
+const targets=await (await fetch('http://localhost:9337/json')).json();
+const ws=new WebSocket(targets[0].webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pending=new Map();const errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}
+ if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+(m.params.exceptionDetails.exception?.description||''));
+ if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')errors.push(m.params.entry.text)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pending.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});
+await send('Runtime.enable');await send('Log.enable');await send('Page.enable');
+const ev=async expr=>{const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});
+ if(r.result?.exceptionDetails)console.log('EVALERR',JSON.stringify(r.result.exceptionDetails).slice(0,500));
+ return r.result?.result?.value};
+async function shot(name,w,h){await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<600});await sleep(500);
+ const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+ fs.writeFileSync(process.env.HOME+'/workspace/bcs-possible2/shots/'+name,Buffer.from(r.result.data,'base64'));console.log('shot',name)}
+await send('Page.navigate',{url:'http://localhost:8931/possible-2.html#/cms'});await sleep(1800);
+console.log('cms',await ev(`({h:document.querySelector('h1')?.textContent,overflow:document.documentElement.scrollWidth>391,sw:document.documentElement.scrollWidth,stale:document.body.innerText.includes('stale item'),luna:document.body.innerText.includes('Luna CMS assistant')})`));
+await shot('phone-cms.png',390,844);
+console.log('publish group',await ev(`(async()=>{document.querySelector('#cms-when').value='Every Thursday 11am–12.30pm · next Thu 7 Jan';await cmsPublish();return {when:GROUPS.find(g=>g.id==='g3').when,undo:!!S.cms.undo,backend:S.cms.backend}})()`));
+console.log('undo',await ev(`(async()=>{await cmsUndo();return GROUPS.find(g=>g.id==='g3').when})()`));
+console.log('trustee gate',await ev(`S.cmsRole='Trustee (propose-only)';save();render();document.body.innerText.includes('Publish is disabled')`));
+console.log('luna extract fallback/live',await ev(`(async()=>{S.cmsRole='Dave (Admin)';save();render();document.querySelector('#cms-luna-in').value='hi dave wealdstone thurs closed xmas week pls update xx';await cmsLunaExtract();return {inbox:S.cms.inbox.length,original:document.body.innerText.includes('Original'),proposed:document.body.innerText.includes('Proposed')}})()`));
+await shot('phone-cms-luna.png',390,844);
+console.log('approve inbox',await ev(`(async()=>{await cmsApproveInbox(0);return {ann:S.announcement,inbox:S.cms.inbox.length}})()`));
+console.log('testpack cms',await ev(`location.hash='#/testpack';'nav'`));await sleep(800);
+console.log('tasks',await ev(`({n:TEST_TASKS.length,cms:TEST_TASKS.filter(t=>t.id.startsWith('cms-')).length,shown:document.body.innerText.includes('Luna CMS: scruffy'),overflow:document.documentElement.scrollWidth>391})`));
+await send('Page.navigate',{url:'http://localhost:8931/possible-2.html#/cms'});await sleep(1000);
+await shot('desktop-cms.png',1280,900);
+console.log('desktop',await ev(`({overflow:document.documentElement.scrollWidth>1281,sw:document.documentElement.scrollWidth})`));
+console.log('ERRORS',JSON.stringify(errors));ws.close();proc.kill();
