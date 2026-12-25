@@ -1,6 +1,6 @@
 /* Possible 2 offline cache. Registered with scope ./possible-2.html only;
    Original/Possible are outside this scope and are never handled here. */
-const VERSION = "p2-v4";
+const VERSION = "p2-v5";
 const CORE_CACHE = `bcs-possible2-core-${VERSION}`;
 const RUNTIME_CACHE = `bcs-possible2-runtime-${VERSION}`;
 const CORE = [
