@@ -30,13 +30,13 @@ for(const lang of Object.keys(EN)){
       selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value)};})()`);
   const checks={
     langValueEnglish:out.langValue===EN[lang],
-    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&out.subject.includes('INTERPRETER NEEDED'),
+    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&out.subject.includes('INTERPRETER REQUESTED (not promised)'),
     bodyHeadline:out.body.startsWith('*** PREFERRED LANGUAGE: '+EN[lang]),
     helpEnglish:out.body.includes('Help wanted: A visiting volunteer'),
     timeEnglish:out.body.includes('Best time to call: Morning'),
     safeEnglish:out.body.includes('Safe to leave a message: No'),
     whoEnglish:out.body.includes('Who has died (category): Spouse or partner'),
-    interpEnglish:out.body.includes('Interpreter needed: Yes'),
+    interpEnglish:out.body.includes('Interpreter requested: Yes (requested, not promised)'),
     freeOriginal:out.body.includes('FREE TEXT ORIGINAL '+lang)&&out.body.includes('not translated'),
     translateLink:out.body.includes('https://translate.google.com/?sl='+lang+'&tl=en'),
     noOverflow:!out.overflow};
