@@ -123,3 +123,17 @@ Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200
   hosting routes, group dates/times/venues confirmation (Mill Hill,
   Northwood, Hillingdon, Ickenham, Uxbridge Footprints, Wealdstone),
   Easyfundraising cause refresh.
+
+## Pixel parity next wave — 25 Dec 2026 (late)
+Removed twin-only Possible additions from Original source: 92 poss-only/
+possible-home elements across 40 pages (search widget side card, contact
+hero/Find us, training enquiries/registration prompts, resources/children/
+policies/podcasts/news side cards, homepage Possible panels). Original
+visitor view unchanged (they were display:none in Original); source now
+Original-exact with no hidden prototype content. Homepage hero heading
+corrected to live builder wording "Free Bereavement Support in Harrow &
+Hillingdon". Homepage section order verified: announcement, header/nav,
+hero, languages, open/closed, search, Listen, stats, Get help, Christmas,
+other support, Future events, Children, About, Remembered podcasts, Join,
+Contact, funders. Contact form fields Name/Email/Phone/Message exact.
+Conferences carousel: none in twin or live nav; conference pages static.
