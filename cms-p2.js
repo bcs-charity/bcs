@@ -63,15 +63,23 @@ VIEWS.visitors=()=>{let h=origVisitors();const hb=C().items.find(x=>x.collection
 
 function field(label,id,val,type){return `<label>${label}<${type==="textarea"?"textarea":"input"} id="cms-${id}" ${type==="textarea"?"":`type="${type||"text"}" value="${esc(val||"")}"`}>${type==="textarea"?esc(val||"")+"</textarea>":""}</label>`}
 function previewCard(x){
- const stale=isStale(x)?`<span class="tag gold">⚠ review overdue</span>`:"";
+ /* Visitor-clean publish preview: exactly what a visitor sees.
+    Status, stale, review dates, alt/crop/focal stay in editor chrome. */
  const img=typeof p2img==="function"?p2img(x.image||"group",x.alt||"",""):"";
- const inner=`<article class="cms-pcard"><p class="cms-pcard-kicker">${esc(COLLECTIONS[x.collection])} · ${esc(statusOf(x))} ${stale}</p>${img}
- <h3>${esc(x.title)}</h3>${x.when?`<p class="cms-pcard-when">${esc(x.when)}</p>`:""}${x.venue?`<p class="meta">${esc(x.venue)}</p>`:""}
- <p>${esc(x.summary||"")}</p>${x.body?`<p class="meta">${esc(x.body)}</p>`:""}
- ${x.phone?`<p class="row"><span class="btn small alt">📞 ${esc(x.phone)}</span><span class="tag">Free</span><span class="tag">Just turn up</span></p>`:""}
- <p class="cms-pcard-foot">Alt: “${esc(x.alt||"— missing —")}” · crop ${esc(x.crop||"16:9")} · focal ${esc(String(x.focal??50))}%</p></article>`;
- return `<div class="cms-device ${C().preview}" aria-label="${C().preview} preview"><div class="cms-device-bar"><span></span><span></span><span></span><em>${C().preview==="phone"?"Phone":"Desktop"} preview</em></div>${inner}</div>`;
+ const inner=`<article class="cms-pcard" aria-label="Visitor view preview">${img}
+ <h3 id="pv-title">${esc(x.title)}</h3>${x.when?`<p class="cms-pcard-when" id="pv-when">${esc(x.when)}</p>`:""}${x.venue?`<p class="meta" id="pv-venue">${esc(x.venue)}</p>`:""}
+ <p id="pv-summary">${esc(x.summary||"")}</p>${x.body?`<p class="meta" id="pv-body">${esc(x.body)}</p>`:""}
+ ${x.phone?`<p class="row"><span class="btn small alt" id="pv-phone">📞 ${esc(x.phone)}</span>${x.collection==="groups"?'<span class="tag">Free</span><span class="tag">Just turn up</span>':""}</p>`:""}</article>`;
+ return `<div class="cms-device ${C().preview}" aria-label="Visitor view ${C().preview} preview"><div class="cms-device-bar"><span></span><span></span><span></span><em>Visitor view · ${C().preview==="phone"?"Phone":"Desktop"}</em></div>${inner}</div>`;
 }
+/* Live visitor preview while typing in the editor */
+document.addEventListener("input",e=>{
+ const map={"cms-title":"pv-title","cms-summary":"pv-summary","cms-body":"pv-body","cms-when":"pv-when","cms-venue":"pv-venue"};
+ const target=map[e.target.id];if(target){const el=document.getElementById(target);if(el)el.textContent=e.target.value}
+ if(e.target.id==="cms-phone"){const el=document.getElementById("pv-phone");if(el)el.textContent="📞 "+e.target.value}
+ if(e.target.id==="cms-image"&&window.P2_IMG&&P2_IMG[e.target.value]){const img=document.querySelector(".cms-pcard img[data-p2img]");if(img)img.src=P2_IMG[e.target.value]}
+ if(e.target.id==="cms-alt"){const img=document.querySelector(".cms-pcard img[data-p2img]");if(img)img.alt=e.target.value}
+});
 function inboxHtml(){
  if(!C().inbox.length)return `<div class="cms-empty"><strong>Inbox empty</strong><p>Paste a scruffy trustee or office message, or run a Luna check on the selected item. Proposals land here for a human decision.</p></div>`;
  return C().inbox.map((p,i)=>`<article class="cms-prop">
@@ -259,11 +267,11 @@ VIEWS.cms=()=>{
    ${x.history&&x.history.length?`<ul>${x.history.slice(0,5).map((h,i)=>`<li><span>${esc(h.title)} <span class="meta">· ${new Date(h.at).toLocaleString("en-GB")} · ${esc(h.by||"")}</span></span><button class="btn small alt" onclick="cmsRestore(${i})">Restore</button></li>`).join("")}</ul>`:'<p class="meta">No earlier versions yet. Publishing keeps the previous version here, with undo.</p>'}
    </div>
   </section>
-  <aside class="cms-panel cms-preview" aria-label="Preview">
-   <div class="cms-panel-head"><h2>Preview</h2>
+  <aside class="cms-panel cms-preview" aria-label="Visitor view preview">
+   <div class="cms-panel-head"><h2>Visitor view preview</h2>
    <span class="cms-seg"><button class="chip" aria-pressed="${C().preview==="phone"}" onclick="S.cms.preview='phone';save();render()">📱 Phone</button><button class="chip" aria-pressed="${C().preview==="desktop"}" onclick="S.cms.preview='desktop';save();render()">🖥 Desktop</button></span></div>
    ${previewCard(x)}
-   <p class="meta" style="margin-top:12px">Preview shows the saved version. Save a draft, check phone and desktop, then publish.</p>
+   <p class="meta" style="margin-top:12px">Exactly as a visitor sees it when published — no editor labels. Updates live as you type; status, review dates and image settings stay in the editor.</p>
   </aside>
  </div>
  <section class="cms-panel cms-luna" aria-label="Luna CMS assistant">
@@ -455,7 +463,7 @@ const drawer=document.createElement("aside");drawer.className="p2-drawer";drawer
 drawer.setAttribute("aria-modal","false");drawer.setAttribute("aria-label","Inline editor");document.body.appendChild(drawer);
 
 function renderBar(){
- bar.innerHTML=`<span>✎ Edit mode · hover or tap anything</span>
+ bar.innerHTML=`<span>✎ Visitor preview · Edit mode — hover or tap anything</span>
  <label style="margin:0;color:#fff">Role <select id="p2EditRole" aria-label="Editing role">${ROLES.map(r=>`<option ${S.cmsRole===r?"selected":""}>${r}</option>`).join("")}</select></label>
  <span>${canPublish()?"Can publish":"Propose-only"}</span>
  <button class="ghost" id="p2EditUndo" ${C().undo?"":"disabled"}>↩ Undo</button>
@@ -467,9 +475,10 @@ function renderBar(){
 }
 function setEditMode(on){
  editMode=on;document.body.classList.toggle("p2-editing",on);
+ if(on&&window.scrubProto){scrubProto(document.querySelector("#main"),true);scrubProto(document.querySelector("footer"),true)}
  toggle.setAttribute("aria-pressed",String(on));toggle.style.display=on?"none":"";
  bar.classList.toggle("on",on);if(on)renderBar();else{closeDrawer(false);hideChip()}
- annotate();toast(on?"Edit mode on — hover, focus or tap an element to edit it":"Edit mode off");
+ annotate();if(!on)render();toast(on?"Visitor preview with editor chrome — hover, focus or tap an element to edit it":"Edit mode off");
 }
 toggle.onclick=()=>setEditMode(true);
 

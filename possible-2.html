@@ -250,6 +250,17 @@ html:has(body.motion-off){scroll-behavior:auto}
  .flame{animation:none!important}
 }
 @media print{main.route-enter,.toast,.sheet,.sheet .box{animation:none!important}}
+
+/* Test-pack return bar: minimal chrome over Visitor view */
+.test-return{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:87;display:flex;gap:10px;align-items:center;background:#3f2a44;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(36,53,43,.35);width:min(560px,calc(100vw - 20px));font-size:.86rem;font-weight:650}
+.test-return[hidden]{display:none}
+.test-return span{flex:1;min-width:0;line-height:1.35}.test-return button{border:0;border-radius:999px;background:#fff;color:#3f2a44;font-weight:800;padding:9px 16px;min-height:42px;white-space:nowrap}
+@media(min-width:900px){.test-return{bottom:20px}}
+@media print{.test-return{display:none!important}}
+.tp-mode{display:inline-block;background:var(--sage2);border:1px solid var(--sage);color:var(--green);border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:800;margin:2px 0 6px}
+.tp-mode.proto{background:#f3e8f5;border-color:#dcc6e2;color:var(--plum)}
+/* In-site editing: page is Visitor-clean, only editor chrome shows */
+body.p2-editing .proto,body.p2-editing .proto-strip,body.p2-editing .p2-fab,body.p2-editing .viewswitch,body.p2-editing [data-proto-only]{display:none!important}
 </style>
 </head>
 <body>
@@ -277,6 +288,7 @@ html:has(body.motion-off){scroll-behavior:auto}
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div class="p2-fab"><nav class="p2-fab-menu" id="fabMenu" aria-label="Prototype shortcuts" hidden><div class="fab-head">Prototype shortcuts</div><a href="#/testpack">Test pack</a><a href="#/cms">CMS · Content studio</a><a href="#/visitors">Visitors login</a><a href="#/poster">QR poster</a><button type="button" id="fabEdit">✎ Edit site</button><a href="#/formats/check">Translation check</a><a href="index.html?design=original">Original baseline</a><a href="index.html?design=possible">Possible 1 · rejected archive</a></nav><button class="p2-fab-btn" id="fabBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fabMenu" aria-label="Prototype shortcuts">◇ Prototype</button></div>
 <script>(function(){var b=document.getElementById('fabBtn'),m=document.getElementById('fabMenu');function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){var f=m.querySelector('a,button');if(f)f.focus()}}b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.p2-fab'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.getElementById('fabEdit').addEventListener('click',function(){set(false);var t=document.querySelector('.p2-edit-toggle');if(t)t.click()});})();</script>
+<div class="test-return" id="testReturn" hidden><span id="testReturnText"></span><button type="button" id="testReturnBtn" aria-label="Back to test pack feedback">Back to feedback</button></div>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
 <script>
 "use strict";
@@ -933,28 +945,32 @@ const PERSONAS=[
 ["volunteer","Volunteer joining","#/about","Training dates, sponsorship and two-year rule clear"],
 ["donor","Donor","#/about","NowDonate route found; donate stays subordinate to help"],
 ["offline","Offline, discreet and print plan","#/pathway","Offline reload works; discreet view hides imagery; plan prints"]];
+function taskMode(start,id){if(start.startsWith("#/cms")||/^(cms-|edit-)/.test(id||"")||start==="#/ops"||start==="#/poster"||start.startsWith("#/formats/check"))return"prototype";return"visitor"}
+function modeLabel(start,id){const m=taskMode(start,id);if(m==="prototype")return start.startsWith("#/cms")||/^(cms-|edit-)/.test(id||"")?"Prototype view · editor":"Prototype view";return start.startsWith("#/visitors")?"Visitor view · Visitors login":"Visitor view"}
 function wireTestpack(){let cat="All";const apply=()=>{const q=(document.getElementById("tpSearch")?.value||"").toLowerCase();
   $$(".tp-item").forEach(el=>{el.hidden=!((cat==="All"||el.dataset.cat===cat)&&(!q||el.dataset.search.includes(q)))})};
  const inp=document.getElementById("tpSearch");if(inp)inp.oninput=apply;
  $$("#tpCats .chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$("#tpCats .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()});
+ let focusId=null;try{focusId=sessionStorage.getItem("p2_testFocus");sessionStorage.removeItem("p2_testFocus")}catch(e){}
+ if(focusId){const el=document.getElementById(focusId.startsWith("persona-")?focusId:"task-"+focusId);if(el)setTimeout(()=>{el.scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"center"});el.style.outline="3px solid var(--gold)";setTimeout(()=>el.style.outline="",2600)},120)}
  const deep=location.hash.split("/")[2];if(deep){const el=document.getElementById("persona-"+deep);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),100)}}
 window.testFeedback=(id,rating)=>{S.testFeedback[id]=rating;save();P2_API.request("test-feedback",{task:id,rating});render();toast(rating==="easy"?"Marked easy — thank you":"Marked confusing — that helps us fix it")};
 VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length,easy=TEST_TASKS.filter(t=>S.testFeedback[t.id]==="easy").length,conf=done-easy;
  return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these tasks</h1>
- <p class="lede">For Dave, Bobbi, David, Ferah and public visitors. Tap Start, follow the steps, then tell us honestly: easy or confusing? Feedback is counts only — no names, no free text.</p>
+ <p class="lede">For Dave, Bobbi, David, Ferah and public visitors. Public and persona tasks open in Visitor view, exactly as a first-time visitor sees the app; Visitors tasks use the clean Visitors login; CMS and editing tasks stay in Prototype view, labelled on each card. A return bar brings you back here for feedback. Tap Start, follow the steps, then tell us honestly: easy or confusing? Feedback is counts only — no names, no free text.</p>
  <section class="card" role="status"><h2>Results on this device</h2><div class="progress" aria-label="${done} of ${TEST_TASKS.length} tasks tried"><i style="width:${TEST_TASKS.length?done/TEST_TASKS.length*100:0}%"></i></div>
  <p><strong>${done} of ${TEST_TASKS.length}</strong> tried · ${easy} easy · ${conf} confusing</p>
  <p class="row"><button class="btn small alt" onclick="S.testFeedback={};save();render();toast('Test pack reset on this device')">Reset feedback</button><a class="btn small" href="#/poster">QR poster</a></p>
  <label>Search pathways<input id="tpSearch" type="search" placeholder="spouse, Gujarati, offline, trustee…" aria-label="Search test pathways"></label>
  <div class="chips" id="tpCats">${["All","Public journeys","Language/access","Practical","Children/professionals","Visitors/office","Trustee/Luna","Audio/voice","Offline/print"].map((c,i)=>`<button class="chip" data-cat="${c}" aria-pressed="${i===0}">${c}</button>`).join("")}</div></section>
- <section class="grid g2">${TEST_TASKS.map((t,i)=>`<article class="card tp-item ${S.testFeedback[t.id]?"taskdone":""}" data-search="${esc((t.title+" "+t.who).toLowerCase())}" data-cat="${t.who.includes("Public")?"Public journeys":"Visitors/office"}"><p class="eyebrow">Task ${i+1} · ${esc(t.who)}</p><h3>${esc(t.title)}</h3>
+ <section class="grid g2">${TEST_TASKS.map((t,i)=>`<article class="card tp-item ${S.testFeedback[t.id]?"taskdone":""}" id="task-${t.id}" data-search="${esc((t.title+" "+t.who).toLowerCase())}" data-cat="${t.who.includes("Public")?"Public journeys":"Visitors/office"}"><p class="eyebrow">Task ${i+1} · ${esc(t.who)}</p><span class="tp-mode ${taskMode(t.start,t.id)==="prototype"?"proto":""}">${modeLabel(t.start,t.id)}</span><h3>${esc(t.title)}</h3>
  <ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
- <p class="row"><a class="btn small" href="${t.start}">Start task</a>
+ <p class="row"><button class="btn small" onclick="startTestTask('${t.id}','${t.start}','${taskMode(t.start,t.id)}','${esc(t.title).replace(/'/g,"")}')">Start in ${taskMode(t.start,t.id)==="visitor"?"Visitor":"Prototype"} view</button>
  <button class="btn small ${S.testFeedback[t.id]==="easy"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="easy"}" onclick="testFeedback('${t.id}','easy')">That was easy</button>
  <button class="btn small ${S.testFeedback[t.id]==="confusing"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="confusing"}" onclick="testFeedback('${t.id}','confusing')">That was confusing</button></p></article>`).join("")}</section>
  <section><h2>Persona pathways</h2><p class="lede">Walk in someone else's shoes. Each pathway has a success test — mark easy or confusing honestly.</p>
- <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card tp-item ${S.testFeedback["persona-"+id]?"taskdone":""}" id="persona-${id}" data-search="${esc((title+" "+success).toLowerCase())}" data-cat="${id.includes("english")||id==="bsl"||id==="low-vision"?"Language/access":id==="funeral-admin"?"Practical":id==="school-child"||id==="professional"?"Children/professionals":id==="visitor-worried"||id==="office"?"Visitors/office":id==="trustee"?"Trustee/Luna":id==="offline"?"Offline/print":"Public journeys"}"><p class="eyebrow">Persona</p><h3>${title}</h3>
- <p><strong>Success:</strong> ${success}</p><p class="row"><a class="btn small" href="${start}">Start pathway</a>
+ <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card tp-item ${S.testFeedback["persona-"+id]?"taskdone":""}" id="persona-${id}" data-search="${esc((title+" "+success).toLowerCase())}" data-cat="${id.includes("english")||id==="bsl"||id==="low-vision"?"Language/access":id==="funeral-admin"?"Practical":id==="school-child"||id==="professional"?"Children/professionals":id==="visitor-worried"||id==="office"?"Visitors/office":id==="trustee"?"Trustee/Luna":id==="offline"?"Offline/print":"Public journeys"}"><p class="eyebrow">Persona</p><span class="tp-mode ${taskMode(start,id)==="prototype"?"proto":""}">${modeLabel(start,id)}</span><h3>${title}</h3>
+ <p><strong>Success:</strong> ${success}</p><p class="row"><button class="btn small" onclick="startTestTask('persona-${id}','${start}','${taskMode(start,id)}','${title.replace(/'/g,"")}')">Start in ${taskMode(start,id)==="visitor"?"Visitor":"Prototype"} view</button>
  <button class="btn small ${S.testFeedback["persona-"+id]==="easy"?"":"alt"}" onclick="testFeedback('persona-${id}','easy')">That was easy</button>
  <button class="btn small ${S.testFeedback["persona-"+id]==="confusing"?"":"alt"}" onclick="testFeedback('persona-${id}','confusing')">That was confusing</button></p></article>`).join("")}</div></section>
  <section class="card"><h2>Voice demo — mock Whisper</h2>
@@ -965,7 +981,7 @@ VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length
  <p id="mockOut" aria-live="polite" class="meta">Real Whisper downloads only after consent, runs on-device, voice discarded.</p></section>
  <section><h2>Coverage matrix — every feature, one tap away</h2>
  <p class="lede">Cumulatively, the tasks and personas above exercise the whole prototype. This checklist proves nothing is hidden.</p>
- <div class="grid g2">${COVERAGE.map(([title,start,why])=>`<article class="card tp-item" data-search="${esc((title+" "+why).toLowerCase())}" data-cat="${title.includes("Voice")||title.includes("Listen")?"Audio/voice":title.includes("Trustee")||title.includes("Luna")?"Trustee/Luna":title.includes("Visitors")?"Visitors/office":title.includes("QR")||title.includes("offline")||title.includes("Backend")?"Offline/print":title.includes("Multilingual")||title.includes("Search")?"Language/access":"Public journeys"}"><h3>✓ ${title}</h3><p>${why}</p><p><a class="btn small alt" href="${start}">Try it</a></p></article>`).join("")}</div></section>`};
+ <div class="grid g2">${COVERAGE.map(([title,start,why])=>`<article class="card tp-item" data-search="${esc((title+" "+why).toLowerCase())}" data-cat="${title.includes("Voice")||title.includes("Listen")?"Audio/voice":title.includes("Trustee")||title.includes("Luna")?"Trustee/Luna":title.includes("Visitors")?"Visitors/office":title.includes("QR")||title.includes("offline")||title.includes("Backend")?"Offline/print":title.includes("Multilingual")||title.includes("Search")?"Language/access":"Public journeys"}"><h3>✓ ${title}</h3><span class="tp-mode ${taskMode(start,"")==="prototype"?"proto":""}">${modeLabel(start,"")}</span><p>${why}</p><p><button class="btn small alt" onclick="startTestTask('','${start}','${taskMode(start,"")}','${title.replace(/'/g,"")}')">Try in ${taskMode(start,"")==="visitor"?"Visitor":"Prototype"} view</button></p></article>`).join("")}</div></section>`};
 const QR_VENUES=[["gp","GP surgery","My Pathway and callback"],["library","Library","Listen, read and print a plan"],["school","School","Children and schools"],["faith","Faith venue","Faith-matched listening, opt-in"],["funeral","Funeral director","Practical checklist first"]];
 VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for real places</h1>
 <p class="lede">Print A4 or A5 for GP surgeries, libraries, schools, faith venues and funeral directors. Each QR opens a first screen shaped for that moment.</p>
@@ -1031,7 +1047,7 @@ function cleanText(t){return t
  .replace(/\bsimulator\b/gi,"").replace(/\bSimulator\b/g,"")
  .replace(/\bsample rota\b/gi,"rota").replace(/\bsample cover\b/gi,"cover")
  .replace(/\s{2,}/g," ").replace(/\s+([.,;:!?])/g,"$1").replace(/\(\s*\)/g,"").trim()}
-function scrubProto(root){if(VIEW_MODE!=="visitor")return;
+function scrubProto(root,force){if(VIEW_MODE!=="visitor"&&!force)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  for(const n of nodes){if(n.parentElement&&n.parentElement.closest(".viewswitch,[data-proto-only]"))continue;
   if(/dummy|prototype|pretend|simulator/i.test(n.nodeValue)){const c=cleanText(n.nodeValue);n.nodeValue=c?(" "+c+" "):" "}}
@@ -1045,7 +1061,18 @@ function setViewMode(m,announce){VIEW_MODE=m==="visitor"?"visitor":"prototype";
  try{localStorage.setItem("p2_viewMode",VIEW_MODE);const u=new URL(location.href);u.searchParams.set("view",VIEW_MODE);history.replaceState(null,"",u)}catch(e){}
  applyViewMode();render();
  if(announce)toast(VIEW_MODE==="visitor"?"Visitor view — as a first-time visitor sees it":"Prototype view — tools and demos shown")}
-window.setViewMode=setViewMode;
+window.setViewMode=setViewMode;window.scrubProto=scrubProto;
+function setModeSilent(m){VIEW_MODE=m==="visitor"?"visitor":"prototype";try{localStorage.setItem("p2_viewMode",VIEW_MODE);const u=new URL(location.href);u.searchParams.set("view",VIEW_MODE);history.replaceState(null,"",u)}catch(e){}applyViewMode()}
+window.startTestTask=(id,start,mode,label)=>{try{sessionStorage.setItem("p2_testReturn",JSON.stringify({id,label,mode}))}catch(e){}
+ setModeSilent(mode);if(location.hash===start)render();else location.hash=start;updateTestReturn()};
+function testReturnInfo(){try{return JSON.parse(sessionStorage.getItem("p2_testReturn")||"null")}catch(e){return null}}
+function updateTestReturn(){const bar=$("#testReturn");if(!bar)return;const info=testReturnInfo();const r=route();
+ if(!info||r==="testpack"){bar.hidden=true;return}
+ bar.hidden=false;$("#testReturnText").textContent="Test task: "+info.label+" · "+(info.mode==="visitor"?"Visitor view":"Prototype view")}
+window.updateTestReturn=updateTestReturn;
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="testReturnBtn"){const info=testReturnInfo();
+ try{sessionStorage.removeItem("p2_testReturn");if(info&&info.id)sessionStorage.setItem("p2_testFocus",info.id)}catch(err){}
+ setModeSilent("prototype");if(location.hash==="#/testpack")render();else location.hash="#/testpack"}});
 document.addEventListener("DOMContentLoaded",()=>{});
 const _vsInit=()=>{const v=$("#vsVisitor"),p=$("#vsProto");if(!v||v.dataset.wired)return;v.dataset.wired=p.dataset.wired="1";
  v.addEventListener("click",()=>setViewMode("visitor",true));p.addEventListener("click",()=>setViewMode("prototype",true));
@@ -1060,7 +1087,7 @@ function render(){const r=route();
  renderChrome(r);const _m=$("#main");_m.classList.remove("route-enter");_m.innerHTML=VIEWS[r]();void _m.offsetWidth;_m.classList.add("route-enter");loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
  translateDom($("#main"));if(S.lang!=="en"&&!$("#i18nFallback")){const d=document.createElement("div");d.id="i18nFallback";d.className="honest";d.textContent=(PHRASES["Some detailed content is still in English while translations are checked by a human speaker. Crisis help wording is in English so it is exact."]||{})[S.lang]||"Some detailed content is still in English while translations are checked.";$("#main").prepend(d)}scrubProto($("#main"));scrubProto(document.querySelector("footer"));
- document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support"+(VIEW_MODE==="visitor"?"":" (prototype)");updateNetStatus();applyViewMode()}
+ updateTestReturn();document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support"+(VIEW_MODE==="visitor"?"":" (prototype)");updateNetStatus();applyViewMode()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
 $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.replace("https://www.google.co.uk")};
