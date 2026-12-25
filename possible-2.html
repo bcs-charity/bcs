@@ -24,7 +24,7 @@ a{color:var(--green2)}button{font:inherit;cursor:pointer}
 header.top{position:sticky;top:0;z-index:40;background:rgba(250,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topin{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;line-height:1.1}
-.logo img{width:210px;max-width:46vw;height:auto;object-fit:contain}
+.logo img{width:300px;max-width:52vw;height:auto;object-fit:contain}
 .logo small{display:block;font-family:system-ui;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 .spacer{flex:1}
 .pillbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
@@ -94,7 +94,7 @@ footer a{color:#fff}
 .empty{text-align:center;padding:34px 18px;border:1.5px dashed #c9c2ae;border-radius:var(--radius);background:#fff}
 .searchbox{display:flex;gap:8px}.searchbox input{flex:1}
 .listenbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--sage2);border:1px solid var(--sage);padding:10px 14px;border-radius:14px;margin:14px 0}
-@media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:158px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px;object-position:50% 78%}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
+@media(max-width:640px){.topin{gap:5px;padding:8px 10px;flex-wrap:wrap}#helpBtn{margin-left:auto}[dir="rtl"] #helpBtn{margin-left:0;margin-right:auto}.logo{font-size:.92rem}.logo img{width:198px;max-width:54vw}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px;object-position:50% 78%}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
 .statusline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.netdot{width:10px;height:10px;border-radius:50%;background:#2e9e62;display:inline-block}.netdot.off{background:#c98a2d}
 .door .ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sage2);border:1px solid var(--sage);align-items:center;justify-content:center;color:var(--green);font-family:Georgia,serif}
 html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:auto;scrollbar-width:none}.bottomnav a{font-size:.72rem;line-height:1.15}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .topin,[dir="rtl"] nav.main,[dir="rtl"] .helpbar .in{direction:rtl}[dir="rtl"] table{display:block;overflow-x:auto}img,svg{max-width:100%}*{min-width:0}select,input,textarea{max-width:100%}.grid>*{min-width:0}main{overflow-x:hidden}[dir="rtl"] .kv{direction:rtl}
@@ -147,7 +147,7 @@ html[lang="ur"] #helpBtn,html[lang="ur"] .helpbar .pillbtn{line-height:1.75;padd
 html[lang="ur"] nav.main a{line-height:1.8;padding-block:4px}
 html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #helpBtn,html[lang="gu"] #helpBtn,html[lang="pa"] #helpBtn{line-height:1.5;padding-block:7px}
 @media(max-width:640px){
- html[lang="ur"] .logo img,html[lang="ta"] .logo img,html[lang="ar"] .logo img{width:118px}
+ html[lang="ur"] .logo img,html[lang="ta"] .logo img,html[lang="ar"] .logo img{width:168px}
  html[lang="ur"] .topin,html[lang="ta"] .topin{gap:5px;padding-inline:8px}
  html[lang="ur"] .iconbtn,html[lang="ta"] .iconbtn{width:40px;height:40px}
  html[lang="ur"] .pillbtn,html[lang="ta"] .pillbtn{padding-inline:12px}
@@ -432,7 +432,7 @@ VIEWS.home=()=>{const o=openState();const g=GROUPS[0];
  const arrivalLine=S.arrival?`<p class="honest">${esc(arrivalText())}</p>`:"";
  return `
 ${S.announcement?`<div class="announce" role="status"><strong>Announcement</strong><span>${esc(S.announcement)}</span><span data-proto-only><button class="btn small alt" onclick="undoAnnouncement()">Undo</button></span></div>`:""}
-<section class="hero compact"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p>${arrivalLine}</div>
+<section class="hero compact"><div class="hero-copy"><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p>${arrivalLine}</div>
 <figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta" data-proto-only>Prototype illustration — not a photograph of BCS people.</p>
 <div class="hero-actions"><p class="row">${S.planSaved?`<a class="btn" href="#/pathway">${icon("pathway")} Resume my plan</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button>`:`<a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button>`}</p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p></div></section>
