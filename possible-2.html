@@ -174,6 +174,18 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 .proto-strip .ps-links a{flex-direction:row;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px}
 .proto-strip .ps-links a span{display:none}
 .proto a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+/* Prototype shortcuts FAB */
+.p2-fab{position:fixed;right:14px;bottom:92px;z-index:86;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media(min-width:900px){.p2-fab{bottom:20px}}
+.p2-fab-btn{background:rgba(91,58,94,.92);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.88rem;box-shadow:0 6px 20px rgba(36,53,43,.28);min-height:42px}
+.p2-fab-menu{background:#fffdf8;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;min-width:218px}
+.p2-fab-menu[hidden]{display:none}
+.p2-fab-menu a,.p2-fab-menu button{display:flex;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem;min-height:44px;align-items:center}
+.p2-fab-menu a:hover,.p2-fab-menu button:hover,.p2-fab-menu a:focus-visible,.p2-fab-menu button:focus-visible{background:var(--sage2)}
+.p2-fab-menu .fab-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800;padding:6px 12px 2px}
+.p2-edit-toggle{display:none!important}
+@media print{.p2-fab{display:none}}
 </style>
 </head>
 <body>
@@ -198,6 +210,8 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
   <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors login — trained visitors only</a><br><a href="#/cms">Staff login — Content studio</a><br><span class="small">Prototype: <a href="#/testpack">Dave test pack</a> · <a href="#/poster">QR poster</a></span><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
+<div class="p2-fab"><nav class="p2-fab-menu" id="fabMenu" aria-label="Prototype shortcuts" hidden><div class="fab-head">Prototype shortcuts</div><a href="#/testpack">Test pack</a><a href="#/cms">CMS · Content studio</a><a href="#/visitors">Visitors login</a><a href="#/poster">QR poster</a><button type="button" id="fabEdit">✎ Edit site</button><a href="#/formats/check">Translation check</a><a href="index.html?design=original">Original baseline</a><a href="index.html?design=possible">Possible 1 · rejected archive</a></nav><button class="p2-fab-btn" id="fabBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fabMenu" aria-label="Prototype shortcuts">◇ Prototype</button></div>
+<script>(function(){var b=document.getElementById('fabBtn'),m=document.getElementById('fabMenu');function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){var f=m.querySelector('a,button');if(f)f.focus()}}b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.p2-fab'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.getElementById('fabEdit').addEventListener('click',function(){set(false);var t=document.querySelector('.p2-edit-toggle');if(t)t.click()});})();</script>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
 <script>
 "use strict";
