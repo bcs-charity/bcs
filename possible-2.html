@@ -187,10 +187,35 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 .p2-edit-toggle{display:none!important}
 @media print{.p2-fab{display:none}}
 footer a{display:inline-block;padding:6px 2px;min-height:24px}
+/* Clean preview: Visitor view vs Prototype view */
+.viewswitch{background:#3f2a44;color:#fff}
+.viewswitch .in{max-width:1120px;margin:auto;padding:6px 16px;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.viewswitch .vs-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e8dcec}
+.viewswitch .vs-seg{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
+.viewswitch .vs-seg button{border:0;background:none;color:#fff;font-weight:700;font-size:.88rem;padding:7px 16px;border-radius:999px;min-height:36px}
+.viewswitch .vs-seg button[aria-pressed="true"]{background:#fff;color:#3f2a44}
+body.view-visitor .viewswitch{background:var(--cream);color:var(--muted);border-bottom:1px solid var(--line)}
+body.view-visitor .viewswitch .vs-label{color:var(--muted)}
+body.view-visitor .viewswitch .vs-seg{background:#fff;border-color:var(--line)}
+body.view-visitor .viewswitch .vs-seg button{color:var(--muted)}
+body.view-visitor .viewswitch .vs-seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+body.view-visitor .proto,body.view-visitor .p2-fab,body.view-visitor .proto-strip,body.view-visitor [data-proto-only],body.view-visitor .p2-edit-toggle,body.view-visitor .p2-edit-bar,body.view-visitor .p2-drawer,body.view-visitor .p2-edit-chip{display:none!important}
+@media print{.viewswitch{display:none!important}}
+/* Calm homepage: short scroll, progressive disclosure */
+.announce{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;background:#fdf7e8;border:1px solid #ecd9ae;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+.announce strong{color:var(--green);flex:none}.announce span{flex:1;min-width:200px}
+.hero.compact img{min-height:190px}
+@media(max-width:640px){.hero.compact img{min-height:150px}.doors{grid-template-columns:1fr 1fr;gap:10px}.door{padding:14px}.door p{font-size:.88rem;margin:.3em 0 0}.door h3{font-size:1rem}}
+.nextgroup{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nextgroup .ng-main{flex:1;min-width:220px}
+details.more{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:26px 0}
+details.more>summary{cursor:pointer;font-weight:800;color:var(--green);font-size:1.1rem;padding:14px 0;min-height:48px}
+details.more section{margin:18px 0}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="viewswitch"><div class="in"><span class="vs-label" id="vsLabel">Preview</span><div class="vs-seg" role="group" aria-labelledby="vsLabel"><button type="button" id="vsVisitor" aria-pressed="false" title="See the web app as a first-time visitor (Alt+V)">Visitor view</button><button type="button" id="vsProto" aria-pressed="true" title="Show prototype tools, test pack and demos (Alt+V)">Prototype view</button></div></div></div>
 <div class="proto">Possible prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent · <a href="#/visitors">Visitors login</a> · <a href="#/cms">Staff login</a></div>
 <header class="top">
   <div class="topin">
@@ -208,7 +233,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:24px}
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors login — trained visitors only</a><br><a href="#/cms">Staff login — Content studio</a><br><span class="small">Prototype: <a href="#/testpack">Dave test pack</a> · <a href="#/poster">QR poster</a></span><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors login — trained visitors only</a><br><span data-proto-only><a href="#/cms">Staff login — Content studio</a><br></span><span class="small" data-proto-only>Prototype: <a href="#/testpack">Dave test pack</a> · <a href="#/poster">QR poster</a></span><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small" data-proto-only>Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div class="p2-fab"><nav class="p2-fab-menu" id="fabMenu" aria-label="Prototype shortcuts" hidden><div class="fab-head">Prototype shortcuts</div><a href="#/testpack">Test pack</a><a href="#/cms">CMS · Content studio</a><a href="#/visitors">Visitors login</a><a href="#/poster">QR poster</a><button type="button" id="fabEdit">✎ Edit site</button><a href="#/formats/check">Translation check</a><a href="index.html?design=original">Original baseline</a><a href="index.html?design=possible">Possible 1 · rejected archive</a></nav><button class="p2-fab-btn" id="fabBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fabMenu" aria-label="Prototype shortcuts">◇ Prototype</button></div>
@@ -401,14 +426,18 @@ window.listenText=async(text)=>{const clean=String(text).replace(/\s+/g," ").sli
   currentAudio=new Audio(URL.createObjectURL(blob));await currentAudio.play();toast("Azure voice — "+(LANGS[S.lang]||S.lang)+" (draft translation, human check needed)");}
  catch(e){toast("Azure unavailable — browser voice fallback");speak(clean)}};
 const VIEWS={};
-VIEWS.home=()=>{const o=openState();return `
-${S.announcement?`<section class="card" role="status"><p class="eyebrow">Announcement · trustee-approved prototype</p><h2>${esc(S.announcement)}</h2><p class="row"><button class="btn small alt" onclick="undoAnnouncement()">Undo announcement</button></p></section>`:""}<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
-<figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta">Prototype illustration — not a photograph of BCS people.</p>
-<div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
-<p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
-${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}</div></section>
+VIEWS.home=()=>{const o=openState();const g=GROUPS[0];
+ const now=new Date(),md=(now.getMonth()+1)*100+now.getDate();
+ const seasonal=(md>=1220||md<=102);
+ const arrivalLine=S.arrival?`<p class="honest">${esc(arrivalText())}</p>`:"";
+ return `
+${S.announcement?`<div class="announce" role="status"><strong>Announcement</strong><span>${esc(S.announcement)}</span><span data-proto-only><button class="btn small alt" onclick="undoAnnouncement()">Undo</button></span></div>`:""}
+<section class="hero compact"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p>${arrivalLine}</div>
+<figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta" data-proto-only>Prototype illustration — not a photograph of BCS people.</p>
+<div class="hero-actions"><p class="row">${S.planSaved?`<a class="btn" href="#/pathway">${icon("pathway")} Resume my plan</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button>`:`<a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button>`}</p>
+<p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p></div></section>
 <section class="proto-strip" aria-label="Prototype switching"><div class="ps-head"><h2>Prototype switching</h2><p class="ps-note">For Dave &amp; testers only — would not appear on the real public site</p></div><nav class="ps-links" aria-label="Prototype switching"><a href="#/testpack"><strong>Test pack</strong></a><a href="#/poster"><strong>QR poster</strong></a><a href="index.html?design=original"><strong>Original</strong></a><a href="index.html?design=possible"><strong>Possible 1 archive</strong></a></nav></section>
-<section class="card"><p class="eyebrow">Where did you find us? (simulator)</p><h2>Where did you find us?</h2>
+<section class="card" data-proto-only><p class="eyebrow">Where did you find us? (simulator)</p><h2>Where did you find us?</h2>
 <p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
 <div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
 <p id="arrivalOut" aria-live="polite">${arrivalText()}</p>
@@ -422,18 +451,20 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <button class="door" onclick="doorGo('child')"><span class="ic">${icon("child")}</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
 <button class="door" onclick="doorGo('practical')"><span class="ic">${icon("practical")}</span><h3>Paperwork &amp; practical</h3><p>A timed checklist your family can share.</p></button>
 </div></section>
-<section><div class="listenbar"><strong>♪ Listen in your language</strong><span class="meta">English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ்</span><a class="btn small" href="#/library">Open library</a><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></div></section>
+<section class="card nextgroup"><div class="ng-main"><p class="eyebrow">${tt("Next groups near you")}</p><h2>${esc(g.name)}</h2>
+<p><strong>${esc(g.when)}</strong> · ${esc(g.venue)}<br><span class="meta">${esc(g.topic)} Free, just turn up.</span></p></div>
+<p class="row"><button class="btn" onclick="groupDetail('${g.id}')">Details</button><a class="btn alt" href="#/groups">All groups</a></p></section>
+<section><div class="listenbar"><strong>♪ Listen in your language</strong><span class="meta">English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ் · اردو · Polski · العربية</span><button class="btn small" onclick="playAzure()">🔊 ${tt("Listen")}</button><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></div></section>
+<details class="more"><summary>More about BCS — language, trust, events</summary>
 <section class="card"><p class="eyebrow">Multilingual, audio-first</p><h2>Help in your language</h2>
-<p>Choose a language — navigation, questions and labels change across the app, and your choice is remembered. <span class="tag gold">Sample translations — human checking needed</span> <span class="tag">Crisis wording stays English-authoritative</span></p>
+<p>Choose a language — navigation, questions and labels change across the app, and your choice is remembered. <span class="tag gold" data-proto-only>Sample translations — human checking needed</span> <span class="tag">Crisis wording stays English-authoritative</span></p>
 <div class="chips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" aria-pressed="${S.lang===k}" onclick="setLang('${k}')">${v}</button>`).join("")}</div>
-<p class="row"><button class="btn" onclick="playAzure()">🔊 ${tt("Listen")} — Azure voice</button>
-<button class="btn alt" onclick="formatSheet()">Interpreter / BSL / Easy Read</button></p>
-<p class="meta">Real Azure clips pre-generated for this prototype. Future charity key would live server-side only (Worker secret) — never in the page.</p></section>
-<section><h2>${tt("Next groups near you")}</h2><div class="grid g3">${GROUPS.slice(0,3).map(groupCard).join("")}</div><p><a href="#/groups">See all groups →</a></p></section>
+<p class="row"><button class="btn alt" onclick="formatSheet()">Interpreter / BSL / Easy Read</button></p>
+<p class="meta" data-proto-only>Real Azure clips pre-generated for this prototype. Future charity key would live server-side only (Worker secret) — never in the page.</p></section>
 <section class="grid g3">
 <div class="card"><p class="eyebrow">Since 1981</p><h3>Over 45 years locally</h3><p>About 150 trained volunteers. Free support, no fees, and no time limit — support for as long as you need.</p></div>
-<div class="card"><p class="eyebrow">Christmas & New Year</p><h3>Office hours, dated</h3><p>Closed Christmas Day to Tue 29 Dec. Open Wed 30 Dec 9–3, Thu 31 Dec 11–3, closed Fri 1 Jan, normal service Mon 4 Jan. Calls may go to voicemail; leave a message for a callback.</p><p class="row"><button class="btn small alt" onclick="crisisSheet()">Other help over Christmas</button><button class="btn small alt" onclick="seasonalDemo()">See seasonal-hours demo</button></p></div>
-<div class="card"><p class="eyebrow">Coming up</p><h3>Training & fundraising</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027 at The Lodge. Fish & Chips Supper Quiz Sun 21 Feb, Scott Mitchell evening Sun 14 Mar, Bridge Lunch Thu 8 Apr.</p></div>
+${seasonal?`<div class="card"><p class="eyebrow">Christmas &amp; New Year</p><h3>Office hours, dated</h3><p>Closed Christmas Day to Tue 29 Dec. Open Wed 30 Dec 9–3, Thu 31 Dec 11–3, closed Fri 1 Jan, normal service Mon 4 Jan. Calls may go to voicemail; leave a message for a callback.</p><p class="row"><button class="btn small alt" onclick="crisisSheet()">Other help over Christmas</button><button class="btn small alt" data-proto-only onclick="seasonalDemo()">See seasonal-hours demo</button></p></div>`:""}
+<div class="card"><p class="eyebrow">Coming up</p><h3>Training &amp; fundraising</h3><p>Initial Bereavement Training Tue 12 &amp; 19 Jan 2027 at The Lodge. Fish &amp; Chips Supper Quiz Sun 21 Feb, Scott Mitchell evening Sun 14 Mar, Bridge Lunch Thu 8 Apr.</p></div>
 </section>
 <section class="card"><p class="eyebrow">In people's words</p><h2>“Such wonderful love and caring”</h2>
 <p>“I went to the bereavement support group at Holy Trinity Church, Wealdstone after three weeks of losing my husband. I found such wonderful love and caring, I can't begin to describe it.”</p>
@@ -442,7 +473,9 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <div class="card"><h3>Who it's for</h3><p>Every service says who it fits, what it costs, how long the wait is — and what to try if it doesn't fit.</p></div>
 <div class="card"><h3>Checked, dated</h3><p>Local listings carry a last-checked date. Stale information expires instead of misleading you.</p></div>
 <div class="card"><h3>Private by default</h3><p>No account needed. Your plan, journal and checklist stay on this device unless you choose to share.</p></div>
-</div></section>`};
+</div></section>
+</details>`};
+
 window.arrivalText=()=>({gp:"From your GP: start with My Pathway or a callback — no need to explain everything again.",library:"From the library: listen/read in your language, print a plan to take home.",school:"From school: children & schools pack first, referral route for staff.",faith:"From your faith venue: faith-matched listening is opt-in; secular support is equal.",funeral:"From the funeral director: practical checklist and first-days help first."}[S.arrival]||"Choose a venue to see how the first screen would change.");
 window.setArrival=k=>{S.arrival=k;save();render();toast("Arrival context: "+k+" (simulator)")};
 window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();P2_API.request('reminders',{date:document.getElementById('ddDate').value,lang:S.lang});closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
@@ -661,7 +694,7 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
   $$("#refFlow .chip").forEach(b=>b.onclick=()=>{ans[step]=b.dataset.o;step++;draw()})};draw()}
 VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without the headache</h1>
 <p class="lede">Trustees contribute by email or simple buttons; proposals arrive for approval. Nobody needs a CMS login. Dummy inbox:</p>
-<section class="grid g3"><div class="card"><h3>Dave test pack</h3><p>Tap-through tasks for Dave, Bobbi, David, Ferah, public visitors and CMS editors.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>QR poster</h3><p>Printable A4/A5 poster with venue deep links.</p><p><a class="btn small" href="#/poster">Open poster</a></p></div><div class="card"><h3>Modern CMS</h3><p>Edit groups, services, announcements, events, handbook, leaflets and poster hours. Luna assists; Dave approves.</p><p><a class="btn small" href="#/cms">Open CMS</a></p></div><div class="card"><h3>Seasonal hours</h3><p>Christmas, New Year and bank-holiday override demo.</p><p><button class="btn small alt" onclick="seasonalDemo()">See demo</button></p></div></section><section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
+<section class="grid g3" data-proto-only><div class="card"><h3>Dave test pack</h3><p>Tap-through tasks for Dave, Bobbi, David, Ferah, public visitors and CMS editors.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>QR poster</h3><p>Printable A4/A5 poster with venue deep links.</p><p><a class="btn small" href="#/poster">Open poster</a></p></div><div class="card"><h3>Modern CMS</h3><p>Edit groups, services, announcements, events, handbook, leaflets and poster hours. Luna assists; Dave approves.</p><p><a class="btn small" href="#/cms">Open CMS</a></p></div><div class="card"><h3>Seasonal hours</h3><p>Christmas, New Year and bank-holiday override demo.</p><p><button class="btn small alt" onclick="seasonalDemo()">See demo</button></p></div></section><section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
 <section class="card"><h2>Trustee voice-note / email → proposition</h2>
 <p class="meta">Trustees email or dictate in plain words (typos fine). It becomes a preview for approval — never straight live. Dummy:</p>
 <label>Trustee message<textarea id="propIn" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
@@ -780,7 +813,7 @@ VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S
  const body={
  home:`${S.announcement?`<section class="card" role="status"><h3>Announcement</h3><p>${esc(S.announcement)}</p></section>`:""}<section class="grid g3" data-guide><div class="card"><h3>Announcement</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027, The Lodge. Christmas office hours apply.</p></div>
  <div class="card"><h3>Next groups</h3><p>Uxbridge Mon 10.30 · Wealdstone Thu 10.30 · Mill Hill, Ickenham, Northwood monthly. Just turn up.</p></div>
- <div class="card"><h3>Dave test pack</h3><p>Visitor tasks, personas and coverage matrix.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
+ <div class="card" data-proto-only><h3>Dave test pack</h3><p>Visitor tasks, personas and coverage matrix.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
  worried:`<section class="card" data-guide><h2>Worried about someone?</h2><ol><li>Immediate danger: 999.</li><li>Same day: office 020 8427 5720 (Mon/Wed/Thu 9–3) or your supervisor.</li><li>Safeguarding Lead Richard Segalov; Head of Training Bobbi Riesel. Direct numbers after real sign-in only.</li><li>Confidentiality breaks only to keep someone safe or where law requires.</li></ol></section>`,
  handbook:`<section class="card" data-guide><h2>Handbook essentials</h2><p>Steady listening, usually about an hour, home or agreed venue, no time limit. Not counselling, medical, legal or rescue. Children's visitors: extra training, enhanced DBS, parental consent, school permission.</p><p class="row"><button class="btn small alt" onclick="window.print()">Print</button><button class="btn small alt" onclick="formatSheet()">Language & format</button><a class="btn small alt" href="#/library">Listen & read</a></p><p class="meta">Supervision: sample monthly pattern — reminders would use the same pattern as group reminders. Lone-working check-in is voluntary and sample only; no location tracking, no monitoring.</p></section>`,
  groups:`<section class="card"><h2>Real groups, sample cover</h2><table><tr><th>Group</th><th>When</th><th>Phone</th></tr>${GROUPS.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.when)}</td><td>${esc(g.phone||"")}</td></tr>`).join("")}</table><p class="meta">Cover names are sample; venues/times checked 23 Dec 2026.</p></section>`,
@@ -935,10 +968,51 @@ VIEWS.formats=()=>{const sub=(location.hash.split("/")[2]||"easy");
  <p class="meta">Sample Easy Read for testing with readers. Real version needs Easy Read checking before use.</p></section>`};
 
 VIEWS.notfound=()=>`<p class="eyebrow">Possible · prototype</p><h1>That page is not here</h1><p class="lede">The link may be old or mistyped. Help is still here.</p><p class="row"><a class="btn" href="#/home">Go home</a><a class="btn alt" href="#/groups">Find a group</a><a class="btn alt" href="tel:02084275720">Call 020 8427 5720</a></p>`;
+
+/* Clean preview toggle: Visitor view (as if real, first visit) vs Prototype view (all tools/demos) */
+let VIEW_MODE=(()=>{try{const q=new URLSearchParams(location.search).get("view");if(q==="visitor"||q==="prototype"){localStorage.setItem("p2_viewMode",q);return q}return localStorage.getItem("p2_viewMode")==="visitor"?"visitor":"prototype"}catch(e){return "prototype"}})();
+const PROTO_ROUTES=["testpack","poster","cms"];
+function cleanText(t){return t
+ .replace(/\s*\((?:dummy|prototype|pretend|sample)\)/gi,"")
+ .replace(/\bDummy\s+/g,"").replace(/\bdummy\s+/g,"")
+ .replace(/\s*[—–-]\s*nothing (?:you type )?is sent\.?/gi,"")
+ .replace(/\bnothing (?:is|was) sent\.?/gi,"")
+ .replace(/\bPretend sign-in only\.\s*/g,"Sign in with your named visitor account. ").replace(/, ever, in this prototype\./g,", ever.").replace(/, ever, in this\./g,", ever.").replace(/\bin this\s*\./g,"here.")
+ .replace(/\bpretend\b/gi,"").replace(/\bPretend\b/g,"")
+ .replace(/\s*·\s*prototype\b/gi,"").replace(/\bprototype\b/gi,"").replace(/\bPrototype\b/g,"")
+ .replace(/\bsimulator\b/gi,"").replace(/\bSimulator\b/g,"")
+ .replace(/\bsample rota\b/gi,"rota").replace(/\bsample cover\b/gi,"cover")
+ .replace(/\s{2,}/g," ").replace(/\s+([.,;:!?])/g,"$1").replace(/\(\s*\)/g,"").trim()}
+function scrubProto(root){if(VIEW_MODE!=="visitor")return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){if(n.parentElement&&n.parentElement.closest(".viewswitch,[data-proto-only]"))continue;
+  if(/dummy|prototype|pretend|simulator/i.test(n.nodeValue)){const c=cleanText(n.nodeValue);n.nodeValue=c?(" "+c+" "):" "}}
+ $$("button,a",root).forEach(el=>{if(/seasonal-hours demo|sync queued|dummy backend|simulate .* reply|translation check/i.test(el.textContent))el.setAttribute("data-proto-only","")});
+ $$(".honest,.meta,section,article,div",root).forEach(el=>{const t=el.textContent.trim();
+  if(/^(This prototype|Precomputed Luna|Voice demo|Dave test pack|QR poster|Modern CMS)/.test(t)&&el.children.length<8)el.setAttribute("data-proto-only","")});}
+function applyViewMode(){document.body.classList.toggle("view-visitor",VIEW_MODE==="visitor");
+ const v=$("#vsVisitor"),p=$("#vsProto");if(v)v.setAttribute("aria-pressed",String(VIEW_MODE==="visitor"));if(p)p.setAttribute("aria-pressed",String(VIEW_MODE!=="visitor"));
+ if(VIEW_MODE==="visitor"){const fab=$("#fabMenu");if(fab)fab.hidden=true;const fb=$("#fabBtn");if(fb)fb.setAttribute("aria-expanded","false")}}
+function setViewMode(m,announce){VIEW_MODE=m==="visitor"?"visitor":"prototype";
+ try{localStorage.setItem("p2_viewMode",VIEW_MODE);const u=new URL(location.href);u.searchParams.set("view",VIEW_MODE);history.replaceState(null,"",u)}catch(e){}
+ applyViewMode();render();
+ if(announce)toast(VIEW_MODE==="visitor"?"Visitor view — as a first-time visitor sees it":"Prototype view — tools and demos shown")}
+window.setViewMode=setViewMode;
+document.addEventListener("DOMContentLoaded",()=>{});
+const _vsInit=()=>{const v=$("#vsVisitor"),p=$("#vsProto");if(!v||v.dataset.wired)return;v.dataset.wired=p.dataset.wired="1";
+ v.addEventListener("click",()=>setViewMode("visitor",true));p.addEventListener("click",()=>setViewMode("prototype",true));
+ document.addEventListener("keydown",e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==="v"||e.key==="V")){e.preventDefault();setViewMode(VIEW_MODE==="visitor"?"prototype":"visitor",true)}});
+ applyViewMode()};
+_vsInit();
+/* scrub sheets/toasts rendered after main */
+new MutationObserver(muts=>{if(VIEW_MODE!=="visitor")return;for(const m of muts)for(const n of m.addedNodes)if(n.nodeType===1)scrubProto(n)}).observe(document.body,{childList:true,subtree:true});
 function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"notfound"}
-function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
+function render(){const r=route();
+ if(VIEW_MODE==="visitor"&&(PROTO_ROUTES.includes(r)||location.hash.startsWith("#/formats/check"))){VIEW_MODE="prototype";try{localStorage.setItem("p2_viewMode","prototype");const u=new URL(location.href);u.searchParams.set("view","prototype");history.replaceState(null,"",u)}catch(e){}applyViewMode()}
+ renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
- translateDom($("#main"));document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
+ translateDom($("#main"));scrubProto($("#main"));scrubProto(document.querySelector("footer"));
+ document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support"+(VIEW_MODE==="visitor"?"":" (prototype)");updateNetStatus();applyViewMode()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
 $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.replace("https://www.google.co.uk")};
