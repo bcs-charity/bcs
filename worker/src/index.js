@@ -22,13 +22,31 @@ const KINDS = {
   propositions:{ table: "propositions", fields: ["source","chars"], aim: "Proposition queued for approval (dummy)" },
 };
 
+
+const GOOGLE_CLIENT_ID="117004760545-hpcplqb02eguic24j1v86sohhlvag5j5.apps.googleusercontent.com";
+const ALLOWED_EMAILS=new Set(["jlscott.uk@gmail.com","davescott121@gmail.com","davescott@bereavementcareandsupport.co.uk"]);
+let jwksCache=null,jwksAt=0;
+const b64u=x=>{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";return Uint8Array.from(atob(x),c=>c.charCodeAt(0))};
+async function verifyGoogle(req){
+ const h=req.headers.get("Authorization")||""; if(!h.startsWith("Bearer "))return null;
+ const tok=h.slice(7),parts=tok.split("."); if(parts.length!==3)return null;
+ let head,pay; try{head=JSON.parse(new TextDecoder().decode(b64u(parts[0])));pay=JSON.parse(new TextDecoder().decode(b64u(parts[1])))}catch{return null}
+ if(head.alg!=="RS256"||pay.aud!==GOOGLE_CLIENT_ID||!["accounts.google.com","https://accounts.google.com"].includes(pay.iss))return null;
+ if(!pay.exp||pay.exp*1000<Date.now()||pay.email_verified!==true||!ALLOWED_EMAILS.has(String(pay.email||"").toLowerCase()))return null;
+ if(!jwksCache||Date.now()-jwksAt>3600000){const r=await fetch("https://www.googleapis.com/oauth2/v3/certs");if(!r.ok)return null;jwksCache=await r.json();jwksAt=Date.now()}
+ const jwk=(jwksCache.keys||[]).find(k=>k.kid===head.kid); if(!jwk)return null;
+ const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+ const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,b64u(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
+ return ok?pay:null;
+}
+
 function cors(req) {
   const origin = req.headers.get("Origin") || "";
   const allow = ALLOWED_ORIGINS.has(origin) ? origin : "https://new.bereavementcareandsupport.co.uk";
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin",
   };
 }
@@ -108,6 +126,9 @@ export default {
     const path = url.pathname.replace(/\/$/, "") || "/";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
     if (rateLimited(req)) return err(req, 429, "RATE_LIMIT", "Too many requests — wait a minute", true);
+    const user=await verifyGoogle(req);
+    if(!user) return err(req,401,"AUTH_REQUIRED","Sign in with an approved Google account. Luna and backend are gated.");
+    if(path==="/api/auth/me"&&req.method==="GET") return json(req,{ok:true,email:user.email});
 
     try {
       if (path === "/api/health" && req.method === "GET") {

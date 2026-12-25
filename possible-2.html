@@ -261,9 +261,24 @@ html:has(body.motion-off){scroll-behavior:auto}
 .tp-mode.proto{background:#f3e8f5;border-color:#dcc6e2;color:var(--plum)}
 /* In-site editing: page is Visitor-clean, only editor chrome shows */
 body.p2-editing .proto,body.p2-editing .proto-strip,body.p2-editing .p2-fab,body.p2-editing .viewswitch,body.p2-editing [data-proto-only]{display:none!important}
+.authgate{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:20px}.authgate[hidden]{display:none}.authcard{max-width:440px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px;text-align:center}.authcard img{width:min(300px,80%);height:auto}.autherr{color:var(--danger);font-weight:700;min-height:1.5em}body.locked>*:not(.authgate){visibility:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="authgate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="authcard"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support" onerror="this.style.display='none'"><h1 id="authTitle">Possible is private</h1><p>Sign in with Google to continue. Access is limited to Jon and Dave while this prototype uses live Luna and Azure.</p><div id="googleBtn" style="display:flex;justify-content:center;min-height:44px"></div><p class="autherr" id="authErr" role="alert"></p><p class="small">Original site and live website are unaffected. After sign-in, Visitor view shows the clean first-visit experience.</p></div></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){const CID="117004760545-hpcplqb02eguic24j1v86sohhlvag5j5.apps.googleusercontent.com",API="https://bcs-possible2-api.jlscott-uk.workers.dev";
+function payload(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return{}}}
+function token(){const t=localStorage.getItem("p2_google_id")||"";if(!t||payload(t).exp*1000<Date.now()){localStorage.removeItem("p2_google_id");return""}return t}
+window.P2_AUTH={token,headers:()=>token()?{Authorization:"Bearer "+token()}:{},email:()=>payload(token()).email||"",logout(){localStorage.removeItem("p2_google_id");if(window.google)google.accounts.id.disableAutoSelect();location.reload()}};
+async function verify(t){const r=await fetch(API+"/api/auth/me",{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("not approved");return r.json()}
+async function unlock(t){try{await verify(t);localStorage.setItem("p2_google_id",t);document.body.classList.remove("locked");document.getElementById("authGate").hidden=true;const b=document.getElementById("logoutBtn");if(b){b.hidden=false;b.textContent="Sign out ("+(payload(t).email||"")+")"}if(window.P2_API)P2_API.loadDirectory().then(()=>window.render&&render())}catch(e){localStorage.removeItem("p2_google_id");document.getElementById("authErr").textContent="That Google account is not approved for Possible."}}
+function init(){if(token()){unlock(token());return}document.body.classList.add("locked");
+ const wait=setInterval(()=>{if(window.google&&google.accounts){clearInterval(wait);google.accounts.id.initialize({client_id:CID,callback:r=>unlock(r.credential),auto_select:false});google.accounts.id.renderButton(document.getElementById("googleBtn"),{theme:"outline",size:"large",text:"signin_with",shape:"pill"})}},100)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+
 <a class="skip" href="#main">Skip to content</a>
 <div class="viewswitch"><div class="in"><span class="vs-label" id="vsLabel">Preview</span><div class="vs-seg" role="group" aria-labelledby="vsLabel"><button type="button" id="vsVisitor" aria-pressed="false" title="See the web app as a first-time visitor (Alt+V)">Visitor view</button><button type="button" id="vsProto" aria-pressed="true" title="Show prototype tools, test pack and demos (Alt+V)">Prototype view</button></div></div></div>
 <div class="proto">Possible prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent · <a href="#/visitors">Visitors login</a> · <a href="#/cms">Staff login</a></div>
@@ -277,7 +292,7 @@ body.p2-editing .proto,body.p2-editing .proto-strip,body.p2-editing .p2-fab,body
     <button class="pillbtn exit" id="exitBtn" title="Leave this site quickly">Exit</button>
   </div>
   <nav class="main" id="mainNav" aria-label="Main"></nav>
-</header>
+<div style="text-align:right;padding:0 16px 8px"><button id="logoutBtn" class="pillbtn" hidden onclick="P2_AUTH.logout()">Sign out</button></div></header>
 <div class="helpbar"><div class="in" id="helpBar"></div></div>
 <main id="main" tabindex="-1"></main>
 <footer><div class="in">
@@ -443,7 +458,7 @@ function planServices(){const a=S.answers;let list=[...SERVICES];
  if(a.lang&&a.lang!=="en")list.sort((x,y)=>(y.lang.includes(a.lang)?1:0)-(x.lang.includes(a.lang)?1:0));
  return list.slice(0,4)}
 let azureData=null;
-async function playAzure(){try{const a=new Audio("https://bcs-possible2-api.jlscott-uk.workers.dev/api/audio/welcome-"+S.lang+".mp3");await a.play();toast("Azure voice from R2 (prototype clip) — "+(LANGS[S.lang]||S.lang));return}catch(e){}
+async function playAzure(){try{const rr=await fetch("https://bcs-possible2-api.jlscott-uk.workers.dev/api/audio/welcome-"+S.lang+".mp3",{headers:P2_AUTH.headers()});if(!rr.ok)throw new Error("audio auth");const a=new Audio(URL.createObjectURL(await rr.blob()));await a.play();toast("Azure voice from R2 (prototype clip) — "+(LANGS[S.lang]||S.lang));return}catch(e){}
  try{if(!azureData){await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/audio-p2-data.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});azureData=window.P2_AUDIO}
  const src=azureData&&azureData[S.lang];if(!src)throw new Error("no clip");
  const a=new Audio(src);await a.play();toast("Azure voice (prototype clip) — "+(LANGS[S.lang]||S.lang));
@@ -479,7 +494,7 @@ function translateDom(root=document){if(S.lang==="en")return;const walk=document
   let v=raw;for(const [a,b] of (FRAG[S.lang]||[]))v=v.split(a).join(b);if(v!==raw)n.nodeValue=v}}
 let currentAudio=null;
 window.listenText=async(text)=>{const clean=String(text).replace(/\s+/g," ").slice(0,300);
- try{toast("Azure voice loading…");const r=await fetch(P2_API.base+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean,lang:S.lang})});
+ try{toast("Azure voice loading…");const r=await fetch(P2_API.base+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json",...P2_AUTH.headers()},body:JSON.stringify({text:clean,lang:S.lang})});
   if(!r.ok)throw new Error("tts");const blob=await r.blob();if(currentAudio)currentAudio.pause();
   currentAudio=new Audio(URL.createObjectURL(blob));await currentAudio.play();toast("Azure voice — "+(LANGS[S.lang]||S.lang)+" (draft translation, human check needed)");}
  catch(e){toast("Azure unavailable — browser voice fallback");speak(clean)}};
@@ -552,7 +567,7 @@ window.makeProposition=async()=>{const v=document.getElementById("propIn").value
  if(!v){out.innerHTML='<p class="meta">Write or dictate a trustee message first.</p>';return}
  out.innerHTML='<p class="meta" role="status">Asking Luna to shape a proposition… dummy text only.</p>';
  let result=null,source="live Luna";
- try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"proposition",text:v})});
+ try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json",...P2_AUTH.headers()},body:JSON.stringify({task:"proposition",text:v})});
   const d=await r.json();if(d.ok)result=d.result;else throw new Error(d.message||"Luna unavailable");
  }catch(e){source="manual fallback (Luna unavailable)";result={action:"announcement",day:null,new_time:null,needs_confirmation:["Check dates, venue and wording before approving"],publish:false}}
  const announcement=v.replace(/^(hi|hello)\s+dave[, ]*/i,"").replace(/\s*xx+$/i,"").trim();
@@ -809,7 +824,7 @@ const P2_API={
   if(!navigator.onLine&&opts.queue!==false){S.outbox.push(item);save();updateNetStatus();return {ok:true,queued:true,id:item.id,status:"queued-offline"}}
   try{
    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),6000);
-   const res=await fetch(this.base+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl.signal});
+   const res=await fetch(this.base+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json",...P2_AUTH.headers()},body:JSON.stringify(payload),signal:ctl.signal});
    clearTimeout(timer);const data=await res.json().catch(()=>({ok:false,code:"BAD_RESPONSE",message:"Dummy backend returned non-JSON",retryable:true}));
    if(data.ok){S.lastSync=Date.now();save();updateNetStatus();return data}
    if(data.retryable&&opts.queue!==false){item.status="failed";S.outbox.push(item);save();updateNetStatus()}
@@ -828,7 +843,7 @@ const P2_API={
   return {sent,left:left.length};
  },
  async loadDirectory(){
-  try{const [a,b]=await Promise.all([fetch(this.base+"/api/services"),fetch(this.base+"/api/groups")]);
+  try{const [a,b]=await Promise.all([fetch(this.base+"/api/services",{headers:P2_AUTH.headers()}),fetch(this.base+"/api/groups",{headers:P2_AUTH.headers()})]);
    const sa=await a.json(),gb=await b.json();
    if(sa.ok&&sa.services.length){const ph=Object.fromEntries(SERVICES.map(x=>[x.id,x.phone]));SERVICES=sa.services.map(x=>({...x,phone:x.phone||ph[x.id]}))}
    if(gb.ok&&gb.groups.length){const ph=Object.fromEntries(GROUPS.map(x=>[x.id,x.phone]));GROUPS=gb.groups.map(x=>({...x,phone:x.phone||ph[x.id]}))}
@@ -898,7 +913,7 @@ const TEST_TASKS=[
 window.checkTranslation=async()=>{const v=document.getElementById("tcIn").value.trim();const out=document.getElementById("tcOut");
  if(!v){out.innerHTML='<p class="meta">Paste a dummy draft first.</p>';return}
  out.innerHTML='<p class="meta" role="status">Asking Luna… dummy text only.</p>';
- try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"translation_check",text:v})});
+ try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json",...P2_AUTH.headers()},body:JSON.stringify({task:"translation_check",text:v})});
   const d=await r.json();if(!d.ok)throw new Error(d.message);
   out.innerHTML=`<div class="honest"><strong>Verdict:</strong> ${esc(d.result.verdict||"review")}<ul>${(d.result.issues||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><strong>Human check required:</strong> yes. Draft only.</p></div>`;
  }catch(e){out.innerHTML='<div class="honest"><strong>Manual fallback:</strong> Luna unavailable. Check register, script, gender agreement and local usage with a human speaker. Human check required.</div>'}};

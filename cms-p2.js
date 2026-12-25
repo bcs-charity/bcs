@@ -35,7 +35,7 @@ function audit(what,source){S.audit=S.audit||[];S.audit.unshift({what,at:Date.no
 async function backend(action,collection){
  /* Counts/codes only — no titles, body text, names or personal data. */
  try{
-  const r=await fetch(P2_API.base+"/api/cms/events",{method:"POST",headers:{"Content-Type":"application/json"},
+  const r=await fetch(P2_API.base+"/api/cms/events",{method:"POST",headers:{"Content-Type":"application/json",...(window.P2_AUTH?P2_AUTH.headers():{})},
    body:JSON.stringify({action,collection,role:(S.cmsRole||"").split(" ")[0].toLowerCase(),chars:0})});
   const d=await r.json(); if(!d.ok)throw new Error(d.code||"backend");
   C().backend="dummy D1 counts saved ("+action+")"; return true;
@@ -337,7 +337,7 @@ window.cmsApproveInbox=async i=>{if(!canPublish())return;const p=C().inbox[i];if
 window.cmsRejectInbox=async i=>{const p=C().inbox.splice(i,1)[0];audit("Rejected proposition: "+(p?p.title:""),p?p.source:"");await backend("reject","announcements");save();render();toast("Rejected — nothing changed")};
 
 async function luna(task,text){
- const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task,text})});
+ const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json",...(window.P2_AUTH?P2_AUTH.headers():{})},body:JSON.stringify({task,text})});
  const d=await r.json();if(!d.ok)throw new Error(d.message||"Luna unavailable");return d;
 }
 function flagsFor(x,text){

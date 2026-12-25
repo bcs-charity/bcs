@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse;background:#fff;display:block;overflow
 details{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:750;cursor:pointer;min-height:48px}
 .toast{position:fixed;left:16px;right:16px;bottom:18px;background:var(--green);color:#fff;padding:16px;border-radius:14px;z-index:50;max-width:640px;margin:auto}
 @media print{header,.proto,.no-print{display:none}main{padding:0}body{background:#fff}}
-</style><link rel="icon" href="possible-2-icon.svg" type="image/svg+xml"></head><body><div style="max-width:1100px;margin:0 auto;padding:14px 18px 0"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support" style="width:220px;max-width:60vw;height:auto"></div>
+</style><link rel="icon" href="possible-2-icon.svg" type="image/svg+xml"></head><body><script>if(!localStorage.getItem("p2_google_id"))location.replace("possible-2.html#/visitors")</script><div style="max-width:1100px;margin:0 auto;padding:14px 18px 0"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support" style="width:220px;max-width:60vw;height:auto"></div>
 <div class="proto">Prototype Visitors area · pretend sign-in · sample people and dummy data only · nothing is sent or stored on a server</div>
 <header><div class="top"><div class="brand">Visitors area<small>Bereavement Care and Support · Possible</small></div><div class="spacer"></div>
 <button class="btn alt small" onclick="toggleText()">Large text</button><button class="btn alt small" onclick="window.print()">Print</button>
@@ -170,7 +170,7 @@ V.updates=()=>guard()||`<p class="eyebrow">Email, calendar or doc update</p><h1>
 <p class="row"><button class="btn small" onclick="toast('Approved (dummy), recorded and undoable')">Approve</button><button class="btn alt small" onclick="toast('Rejected (dummy), sender told kindly')">Reject</button></p></section>`;
 window.makeUpdate=async()=>{const text=$("#upText").value.trim();if(!text)return toast("Write a dummy update first");
  $("#upOut").innerHTML="<p class='meta'>Asking Luna…</p>";
- try{const r=await fetch(API+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"proposition",text})});
+ try{const r=await fetch(API+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json",...(window.P2_AUTH?P2_AUTH.headers():{})},body:JSON.stringify({task:"proposition",text})});
   const d=await r.json();if(!d.ok)throw new Error(d.message||"Luna unavailable");
   $("#upOut").innerHTML=`<div class="honest"><h2>Proposition for Dave</h2><p><strong>Original:</strong> “${esc(text)}”</p><pre style="white-space:pre-wrap">${esc(JSON.stringify(d.result,null,2))}</pre><p class="meta">Live Luna · ${d.tokens} tokens · ${d.latencyMs}ms · publish:false until Dave approves.</p></div>`;
  }catch(e){$("#upOut").innerHTML=`<div class="honest"><h2>Proposition preview (fallback)</h2><p>“${esc(text)}” interpreted as a rota/poster update for Dave to approve, edit or reject. Luna was unavailable (${esc(e.message)}); nothing published.</p></div>`}};
@@ -178,7 +178,7 @@ function wire(r){if(r==="stats"){const f=$("#statsForm");if(f)f.onsubmit=async e
  const payload={month:$("#stMonth").value,visits:+$("#stVisits").value,calls:+$("#stCalls").value,groups:+$("#stGroups").value,newPeople:+$("#stNew").value};
  S.stats.unshift(payload);save();
  let msg="Dummy counts saved on this device.";
- try{const res=await fetch(API+"/api/visitors/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await res.json();msg=d.ok?"Dummy counts accepted by backend (counts only).":"Backend said: "+d.message}catch(e){}
+ try{const res=await fetch(API+"/api/visitors/stats",{method:"POST",headers:{"Content-Type":"application/json",...(window.P2_AUTH?P2_AUTH.headers():{})},body:JSON.stringify(payload)});const d=await res.json();msg=d.ok?"Dummy counts accepted by backend (counts only).":"Backend said: "+d.message}catch(e){}
  $("#statsOut").innerHTML=`<div class="honest"><strong>${esc(msg)}</strong><br>${esc(payload.month)}: ${payload.visits} visits, ${payload.calls} calls, ${payload.groups} groups, ${payload.newPeople} new. No names sent.</div>`;toast(msg)}}}
 function render(){const r=(location.hash||"#/signin").replace("#/","");const view=V[r]?r:(S.person?"home":"signin");chrome(view);$("#main").innerHTML=V[view]();wire(view);document.title="Visitors area — "+view}
 addEventListener("hashchange",()=>{render();scrollTo(0,0);$("#main").focus({preventScroll:true})});render();
