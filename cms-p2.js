@@ -1,4 +1,4 @@
-/* BCS Possible 2 modern CMS prototype + Luna CMS assistant.
+/* BCS Possible modern CMS prototype + Luna CMS assistant.
    Dummy only: full content stays on this device (local fallback); backend
    receives counts/codes only, never free text or personal data.
    Luna is a sensor, never publisher: original beside proposal, human

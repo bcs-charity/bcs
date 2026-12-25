@@ -4,7 +4,7 @@
 // Retired variants (improved, calm) map to Possible so old links never break.
 (function () {
   var DESIGNS = ['original', 'possible'];
-  var LABELS = { original: 'Original', possible: 'Possible' };
+  var LABELS = { original: 'Original', possible: 'Possible 1 (rejected archive)' };
   function valid(d) { return DESIGNS.indexOf(d) !== -1; }
   function norm(d){ return (d==='calm'||d==='improved') ? 'possible' : d; }
   function initial() {
@@ -42,7 +42,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Choose a design');
     var label = document.createElement('span');
-    label.textContent = 'Design:';
+    label.textContent = 'Archive designs:';
     bar.appendChild(label);
     DESIGNS.forEach(function (d) {
       var b = document.createElement('button');

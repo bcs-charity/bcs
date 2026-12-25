@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Possible 2 — Bereavement Care and Support (prototype)</title>
+<title>Possible — Bereavement Care and Support (prototype)</title>
 <meta name="description" content="Prototype web app for Bereavement Care and Support. Dummy data, nothing is sent.">
 <meta name="theme-color" content="#14532d">
 <link rel="manifest" href="possible-2.webmanifest">
@@ -153,11 +153,25 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
  html[lang="ur"] .pillbtn,html[lang="ta"] .pillbtn{padding-inline:12px}
  html[lang="ur"] #helpBtn{padding-inline:16px}
 }
+
+/* Prototype strip on Home */
+.proto-strip{margin:22px 0 6px;background:linear-gradient(135deg,#3f2a44,var(--plum));color:#fff;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.proto-strip .ps-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.proto-strip h2{color:#fff;font-size:1.18rem;margin:0}
+.proto-strip .ps-note{color:#e8dcec;font-size:.88rem;margin:0}
+.proto-strip .ps-links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.proto-strip a{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 13px;color:#fff;text-decoration:none;min-height:64px}
+.proto-strip a:hover,.proto-strip a:focus-visible{background:rgba(255,255,255,.18);border-color:#fff}
+.proto-strip a strong{font-size:1rem;line-height:1.25}
+.proto-strip a span{color:#e8dcec;font-size:.82rem;line-height:1.35}
+.proto-strip .ps-alt{display:flex;flex-wrap:wrap;gap:6px 16px;margin:11px 0 0;font-size:.88rem}.proto-strip .ps-alt a{display:inline;background:none;border:0;padding:2px 0;min-height:0;border-radius:4px;text-decoration:underline;text-underline-offset:3px}.proto-strip .ps-alt a:hover{background:none}
+@media(max-width:760px){.proto-strip .ps-links{grid-template-columns:1fr 1fr}.proto-strip{padding:14px}}
+@media(max-width:380px){.proto-strip .ps-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="proto">Possible 2 prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent</div>
+<div class="proto">Possible prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent</div>
 <header class="top">
   <div class="topin">
     <a class="logo" href="#/home"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support"></a>
@@ -174,7 +188,7 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/cms">Modern CMS (prototype)</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/cms">Modern CMS (prototype)</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
@@ -366,11 +380,12 @@ window.listenText=async(text)=>{const clean=String(text).replace(/\s+/g," ").sli
  catch(e){toast("Azure unavailable — browser voice fallback");speak(clean)}};
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
-${S.announcement?`<section class="card" role="status"><p class="eyebrow">Announcement · trustee-approved prototype</p><h2>${esc(S.announcement)}</h2><p class="row"><button class="btn small alt" onclick="undoAnnouncement()">Undo announcement</button></p></section>`:""}<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
+${S.announcement?`<section class="card" role="status"><p class="eyebrow">Announcement · trustee-approved prototype</p><h2>${esc(S.announcement)}</h2><p class="row"><button class="btn small alt" onclick="undoAnnouncement()">Undo announcement</button></p></section>`:""}<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
 <figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta">Prototype illustration — not a photograph of BCS people.</p>
 <div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
 ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}</div></section>
+<section class="proto-strip" aria-label="Prototype tools"><div class="ps-head"><h2>Prototype tools</h2><p class="ps-note">For Dave &amp; testers — dummy only, not part of the public design</p></div><nav class="ps-links" aria-label="Prototype sections"><a href="#/testpack"><strong>Test pack</strong><span>Tasks &amp; persona pathways</span></a><a href="#/cms"><strong>CMS</strong><span>Content studio &amp; Luna</span></a><a href="#/visitors"><strong>Visitors</strong><span>Trained visitors area</span></a><a href="#/poster"><strong>QR poster</strong><span>Printable venue poster</span></a></nav><p class="ps-alt"><span>Other versions:</span><a href="index.html?design=original">Original</a><a href="index.html?design=possible">Possible 1 (rejected archive)</a><a href="admin/">Admin CMS</a></p></section>
 <section class="card"><p class="eyebrow">Where did you find us? (simulator)</p><h2>Where did you find us?</h2>
 <p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
 <div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
@@ -378,8 +393,8 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <p class="row"><button class="btn alt" onclick="difficultDay()">🌧️ Difficult Day mode</button>
 <button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
 <span class="tag" data-net-status></span></p>
-<p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
-<section class="card"><p class="eyebrow">Prototype only · Dave test pack</p><h2>Try Possible 2 like Dave would</h2><p>Tasks, sixteen persona pathways and a coverage matrix — organised, searchable, easy/confusing feedback.</p><p class="row"><a class="btn" href="#/testpack">Open test pack</a><a class="btn alt" href="#/poster">QR poster</a></p></section><section><h2>${tt("Start where you are")}</h2><div class="doors">
+<p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible</button><button class="btn small alt" onclick="syncNow()">Sync queued</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
+<section><h2>${tt("Start where you are")}</h2><div class="doors">
 <button class="door" onclick="doorGo('recent')"><span class="ic">${icon("recent")}</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
 <button class="door" onclick="doorGo('talk')"><span class="ic">${icon("talk")}</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
 <button class="door" onclick="doorGo('child')"><span class="ic">${icon("child")}</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
@@ -409,7 +424,7 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 window.arrivalText=()=>({gp:"From your GP: start with My Pathway or a callback — no need to explain everything again.",library:"From the library: listen/read in your language, print a plan to take home.",school:"From school: children & schools pack first, referral route for staff.",faith:"From your faith venue: faith-matched listening is opt-in; secular support is equal.",funeral:"From the funeral director: practical checklist and first-days help first."}[S.arrival]||"Choose a venue to see how the first screen would change.");
 window.setArrival=k=>{S.arrival=k;save();render();toast("Arrival context: "+k+" (simulator)")};
 window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();P2_API.request('reminders',{date:document.getElementById('ddDate').value,lang:S.lang});closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
-window.toggleDiscreet=()=>{S.discreet=!S.discreet;save();document.title=S.discreet?"Notes":"Possible 2 — Bereavement Care and Support (prototype)";document.body.classList.toggle("discreet",!!S.discreet);render();toast(S.discreet?"Discreet view: neutral label, imagery hidden":"Normal view")};
+window.toggleDiscreet=()=>{S.discreet=!S.discreet;save();document.title=S.discreet?"Notes":"Possible — Bereavement Care and Support (prototype)";document.body.classList.toggle("discreet",!!S.discreet);render();toast(S.discreet?"Discreet view: neutral label, imagery hidden":"Normal view")};
 window.setLang=k=>{S.lang=k;save();render();toast("Language: "+LANGS[k]+" (sample — human check needed)")};
 window.undoAnnouncement=()=>{const prev=S.announcement;S.announcement=null;S.audit.unshift({what:"Announcement undone",at:Date.now()});save();render();toast("Announcement undone",()=>{S.announcement=prev;save();render()})};
 window.seasonalDemo=()=>openSheet(`<h2>Seasonal hours — how overrides work</h2><p>Normal: Mon/Wed/Thu 9am–3pm. Dated overrides replace normal hours and drive the green Help bar automatically.</p><table><tr><th>Dates</th><th>Office</th><th>Bar would show</th></tr>
@@ -556,7 +571,7 @@ ${[["Mariam and John — Shared Paths","1oNBiNw5PCVNhuHilmPo3cN2vE63LpyUm"],["We
 <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1K7ON-pM2VeTWbt7YNwRrBzn7rd22N4BA/view">BCS leaflet (PDF)</a> ·
 <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/10ZfTyV1RirKJlCOR_U409MAgE2sFSF3h/view">My Last Wishes</a></p>
 <p><em>Bereavement Care: Story of the Harrow Charity</em> by John A Spencer — proceeds to BCS. Newsletters run to issue 38 (May 2025); annual reports 2018–2024 are published. Ask the office for copies.</p>
-<div class="honest"><strong>BSL &amp; other formats:</strong> not yet evidenced on the live site, so Possible 2 labels them as a design proposal, not a current offer. Interpreter, large print and Easy Read need Dave to confirm what BCS can really provide.</div></section>`;
+<div class="honest"><strong>BSL &amp; other formats:</strong> not yet evidenced on the live site, so Possible labels them as a design proposal, not a current offer. Interpreter, large print and Easy Read need Dave to confirm what BCS can really provide.</div></section>`;
 VIEWS.children=()=>`<p class="eyebrow">Children &amp; schools</p><h1>Help for a grieving child, through the adults around them</h1>
 <p class="lede">Free Children's Visiting Group across Harrow and Hillingdon: specially trained, enhanced-DBS volunteers visit at home or school. No child accounts, no child chat.</p>
 <div class="chips" id="ageChips">${[["all","All"],["5-11","Ages 5–11"],["12-17","Ages 12–17"],["18-25","Young people"],["school","Schools"]].map(([v,l])=>`<button class="chip" data-age="${v}" aria-pressed="${v==="all"}">${l}</button>`).join("")}</div>
@@ -569,7 +584,7 @@ const CHILD=[{age:"5-11",t:"Play, art and storytelling",b:"Younger children ofte
 {age:"school",t:"Schools liaison & staff training",b:"Visits with headteacher permission and Inclusion Department liaison; advice on classroom bereavement, attendance and behaviour; book recommendations.",img:"group"}];
 function wireChildren(){const run=v=>{$("#childGrid").innerHTML=CHILD.filter(c=>v==="all"||c.age===v).map(c=>`<article class="card">${p2img(c.img,"Illustration for "+esc(c.t))}<h3>${esc(c.t)}</h3><p>${esc(c.b)}</p><p><button class="btn small alt" onclick="toast('Ask the office for current printables — dummy button')">Printables (dummy)</button></p></article>`).join("")||'<div class="empty">Nothing for that age yet.</div>'};
  $$("#ageChips .chip").forEach(b=>b.onclick=()=>{$$("#ageChips .chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");run(b.dataset.age)});run("all")}
-VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><p class="lede">Asynchronous, private by default. Office open Mon/Wed/Thu 9–3; leave a message outside those hours for a callback. No published response-time promise exists yet, so Possible 2 does not invent one. Not for crisis — Samaritans 116 123 any time.</p>
+VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><p class="lede">Asynchronous, private by default. Office open Mon/Wed/Thu 9–3; leave a message outside those hours for a callback. No published response-time promise exists yet, so Possible does not invent one. Not for crisis — Samaritans 116 123 any time.</p>
 <section class="card"><label>${tt("Your question")}<textarea id="askQ" placeholder="Ask in your own words…"></textarea></label>
 <label>Reply by<select id="askHow"><option>Email</option><option>Phone</option><option>Text</option></select></label>
 <p id="askErr" class="meta" role="alert"></p>
@@ -720,7 +735,7 @@ window.demoBackendError=async()=>{const r=await P2_API.request("ask",{forceError
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  navigator.serviceWorker.register("possible-2-sw.js",{scope:"./possible-2.html"}).then(reg=>{
   pwaReady=true;updateNetStatus();
-  reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller){toast("A newer Possible 2 is ready",()=>{nw.postMessage({type:"SKIP_WAITING"});setTimeout(()=>location.reload(),250)})}})});
+  reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller){toast("A newer Possible is ready",()=>{nw.postMessage({type:"SKIP_WAITING"});setTimeout(()=>location.reload(),250)})}})});
  }).catch(()=>{pwaReady=false;updateNetStatus()});
  navigator.serviceWorker.ready.then(()=>{pwaReady=true;updateNetStatus()}).catch(()=>{});
 }
@@ -856,7 +871,7 @@ VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for re
 <img class="logo2" src="assets/bcs-logo.svg" alt="Bereavement Care and Support">
 <h2>You don't have to grieve alone.</h2>
 <p class="lede">Free, confidential bereavement support in Harrow and Hillingdon.</p>
-<img class="qr" src="assets/qr/main.svg" alt="QR code to Possible 2">
+<img class="qr" src="assets/qr/main.svg" alt="QR code to Possible">
 <p><strong>Scan for help in your language</strong><br>English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ் · اردو · Polski · العربية</p>
 <p><strong>020 8427 5720</strong> · Mon, Wed, Thu 9am–3pm<br>The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · Registered charity 1157002</p>
 <p class="meta">Not a crisis service. Samaritans 116 123, free, 24 hours. Prototype poster — dummy booking, real contact details checked 23 Dec 2026.</p></section>
@@ -900,7 +915,7 @@ VIEWS.formats=()=>{const sub=(location.hash.split("/")[2]||"easy");
 function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"home"}
 function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
- translateDom($("#main"));document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
+ translateDom($("#main"));document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
 $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.replace("https://www.google.co.uk")};
