@@ -177,6 +177,21 @@ export default {
         return json(req, { ok: true, prototype: true, dummy: true, id, counts: nums }, 201);
       }
 
+      if (path === "/api/test-feedback" && req.method === "POST") {
+        let body; try { body = await req.json(); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
+        const tasks=["worried","supervision","leaflet","group-week","stats","signin","pathway","public-group","language","help"];
+        if (!tasks.includes(body.task) || !["easy","confusing"].includes(body.rating))
+          return err(req, 422, "BAD_FEEDBACK", "Counts only: known task id and easy/confusing rating.");
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS test_feedback(id TEXT PRIMARY KEY,task TEXT,rating TEXT,created_at TEXT)").run();
+        const id="dummy-"+crypto.randomUUID().slice(0,8);
+        await env.DB.prepare("INSERT INTO test_feedback VALUES(?,?,?,?)").bind(id,body.task,body.rating,new Date().toISOString()).run();
+        return json(req,{ok:true,prototype:true,dummy:true,id},201);
+      }
+      if (path === "/api/test-feedback" && req.method === "GET") {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS test_feedback(id TEXT PRIMARY KEY,task TEXT,rating TEXT,created_at TEXT)").run();
+        const {results}=await env.DB.prepare("SELECT task,rating,COUNT(*) AS n FROM test_feedback GROUP BY task,rating ORDER BY task,rating").all();
+        return json(req,{ok:true,prototype:true,counts:results});
+      }
       if (path === "/api/luna" && req.method === "POST") return lunaHandler(req, env);
       if (path === "/api/luna" && req.method === "GET")
         return json(req, { ok: true, prototype: true, enabled: env.BCS_LUNA_ENABLED === "1" && !!env.LUNA_API_KEY,

@@ -10,16 +10,16 @@
 <link rel="manifest" href="possible-2.webmanifest">
 <link rel="icon" href="possible-2-icon.svg" type="image/svg+xml">
 <style>
-:root{--cream:#faf5ec;--paper:#fffdf8;--ink:#24352b;--muted:#5d6f63;--green:#14532d;--green2:#00875a;--sage:#dcebe0;--sage2:#eef5ef;--plum:#5b3a5e;--gold:#c98a2d;--rose:#f6e3dd;--line:#e3dccb;--danger:#9b2c2c;--radius:18px;--shadow:0 10px 30px rgba(36,53,43,.10);--fs:17px}
+:root{--cream:#faf5ec;--paper:#fffdf8;--ink:#24352b;--muted:#5d6f63;--green:#14532d;--green2:#00875a;--sage:#dcebe0;--sage2:#eef5ef;--plum:#5b3a5e;--gold:#9a6414;--rose:#f6e3dd;--line:#e3dccb;--danger:#9b2c2c;--radius:18px;--shadow:0 10px 30px rgba(36,53,43,.10);--fs:17px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:var(--fs);line-height:1.55}
+body{margin:0;font-family:system-ui,"Noto Sans","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Tamil","Noto Nastaliq Urdu","Noto Sans Arabic",,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:var(--fs);line-height:1.55}
 body.big{--fs:20px}body.easy{--fs:20px;line-height:1.9;letter-spacing:.01em}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:var(--green);margin:.2em 0 .45em}
 h1{font-size:2.15rem}h2{font-size:1.55rem}h3{font-size:1.15rem}
 a{color:var(--green2)}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 14px;z-index:99}
+.skip{position:fixed;left:8px;top:-80px;z-index:99}.skip:focus{top:8px;background:#fff;padding:8px 14px}
 .proto{background:var(--plum);color:#fff;text-align:center;padding:6px 12px;font-size:.85rem}
 header.top{position:sticky;top:0;z-index:40;background:rgba(250,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topin{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
@@ -97,9 +97,17 @@ footer a{color:#fff}
 @media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:158px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px;object-position:50% 78%}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
 .statusline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.netdot{width:10px;height:10px;border-radius:50%;background:#2e9e62;display:inline-block}.netdot.off{background:#c98a2d}
 .door .ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sage2);border:1px solid var(--sage);align-items:center;justify-content:center;color:var(--green);font-family:Georgia,serif}
-html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:auto;scrollbar-width:none}.bottomnav a{font-size:.72rem;line-height:1.15}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .kv{direction:rtl}
+html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:auto;scrollbar-width:none}.bottomnav a{font-size:.72rem;line-height:1.15}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .topin,[dir="rtl"] nav.main,[dir="rtl"] .helpbar .in{direction:rtl}[dir="rtl"] table{display:block;overflow-x:auto}img,svg{max-width:100%}*{min-width:0}select,input,textarea{max-width:100%}.grid>*{min-width:0}main{overflow-x:hidden}[dir="rtl"] .kv{direction:rtl}
 .discreet img{display:none}.discreet .eyebrow{color:var(--muted)}
 @media print{header.top,.helpbar,.bottomnav,.proto,footer,.no-print{display:none!important}main{padding:0}body{background:#fff}}
+.poster{background:var(--paper);border:2px solid var(--green);border-radius:24px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.poster img.logo2{width:min(340px,80%);height:auto}.poster .qr{width:min(280px,70vw);height:auto;background:#fffdf8}
+.poster h2{font-size:2.2rem}.qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.qrgrid img{width:100%;max-width:180px;height:auto}
+.taskdone{border-color:var(--green2);background:var(--sage2)} .easyread{font-size:1.35rem;line-height:1.9;letter-spacing:.01em}.easyread li{margin:.7em 0}
+.candlewrap{text-align:center;padding:18px;background:radial-gradient(circle at 50% 35%,#fff3cf,#fdf7e8 55%,#fffdf8);border-radius:18px}
+.flame{font-size:4rem;display:inline-block;filter:drop-shadow(0 0 18px #f2c14e);animation:flicker 1.6s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+@media print{.poster{border:0;box-shadow:none;page-break-inside:avoid}body{font-size:14pt}}
 </style>
 </head>
 <body>
@@ -121,7 +129,7 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
@@ -130,11 +138,11 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw;overflow-x:
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("p2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("p2_"+k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({lang:"en",big:false,easy:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[],outbox:[],lastSync:null},store.get("state",{}));
+let S=Object.assign({lang:"en",big:false,easy:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[],testFeedback:{},announcement:null,audit:[],outbox:[],lastSync:null},store.get("state",{}));
 const save=()=>store.set("state",S);
 const I18N={
 en:{language:"Language",helpNow:"Help now",home:"Home",pathway:"My Pathway",services:"Services",groups:"Groups",practical:"Practical",library:"Listen & read",children:"Children",ask:"Ask BCS",journal:"Journal",hero:"You don't have to grieve alone.",lede:"Tell us a little about what has happened. We will shape a personal plan: the next practical step, the right local help, and reading or listening in your language.",start:"Start My Pathway",talk:"Talk to someone",sample:"Sample translation — human checking needed before real use."},
-ro:{language:"Limbă",helpNow:"Ajutor acum",home:"Acasă",pathway:"Planul meu",services:"Servicii",groups:"Grupuri",practical:"Practic",library:"Ascultă și citește",children:"Copii",ask:"Întreabă BCS",journal:"Jurnal",hero:"Nu trebuie să treceți singur prin durere.",lede:"Spuneți-ne puțin despre ce s-a întâmplat. Vă pregătim un plan personal: următorul pas practic, ajutorul local potrivit și materiale în limba dumneavoastră.",start:"Începe planul meu",talk:"Vorbește cu cineva",sample:"Traducere de probă — necesită verificare umană."},
+ro:{language:"Limbă",helpNow:"Ajutor acum",home:"Acasă",pathway:"Planul meu",services:"Servicii",groups:"Grupuri",practical:"Practic",library:"Ascultă și citește",children:"Copii",ask:"Întreabă BCS",journal:"Jurnal",hero:"Doliul nu trebuie îndurat în singurătate.",lede:"Spuneți-ne puțin despre ce s-a întâmplat. Vă pregătim un plan personal: următorul pas practic, ajutorul local potrivit și materiale în limba dumneavoastră.",start:"Începe planul meu",talk:"Vorbește cu cineva",sample:"Traducere de probă — necesită verificare umană."},
 gu:{language:"ભાષા",helpNow:"હમણાં મદદ",home:"ઘર",pathway:"મારો માર્ગ",services:"સેવાઓ",groups:"જૂથો",practical:"વ્યવહારુ",library:"સાંભળો અને વાંચો",children:"બાળકો",ask:"BCS ને પૂછો",journal:"ડાયરી",hero:"તમારે એકલા શોક કરવાની જરૂર નથી.",lede:"શું થયું છે તે થોડું કહો. અમે તમારા માટે વ્યક્તિગત યોજના બનાવીશું: આગળનું વ્યવહારુ પગલું, યોગ્ય સ્થાનિક મદદ અને તમારી ભાષામાં વાંચન કે શ્રવણ.",start:"મારો માર્ગ શરૂ કરો",talk:"કોઈની સાથે વાત કરો",sample:"નમૂના અનુવાદ — માનવ ચકાસણી જરૂરી છે."},
 pa:{language:"ਭਾਸ਼ਾ",helpNow:"ਹੁਣ ਮਦਦ",home:"ਘਰ",pathway:"ਮੇਰਾ ਰਾਹ",services:"ਸੇਵਾਵਾਂ",groups:"ਗਰੁੱਪ",practical:"ਵਿਹਾਰਕ",library:"ਸੁਣੋ ਅਤੇ ਪੜ੍ਹੋ",children:"ਬੱਚੇ",ask:"BCS ਨੂੰ ਪੁੱਛੋ",journal:"ਡਾਇਰੀ",hero:"ਤੁਹਾਨੂੰ ਇਕੱਲੇ ਸੋਗ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।",lede:"ਸਾਨੂੰ ਦੱਸੋ ਕੀ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਨਿੱਜੀ ਯੋਜਨਾ ਬਣਾਵਾਂਗੇ: ਅਗਲਾ ਵਿਹਾਰਕ ਕਦਮ, ਸਹੀ ਸਥਾਨਕ ਮਦਦ ਅਤੇ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਪੜ੍ਹਨਾ ਜਾਂ ਸੁਣਨਾ।",start:"ਮੇਰਾ ਰਾਹ ਸ਼ੁਰੂ ਕਰੋ",talk:"ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰੋ",sample:"ਨਮੂਨਾ ਅਨੁਵਾਦ — ਮਨੁੱਖੀ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ।"},
 ta:{language:"மொழி",helpNow:"இப்போது உதவி",home:"முகப்பு",pathway:"என் பாதை",services:"சேவைகள்",groups:"குழுக்கள்",practical:"நடைமுறை",library:"கேளுங்கள், படியுங்கள்",children:"குழந்தைகள்",ask:"BCS-ஐ கேளுங்கள்",journal:"நாட்குறிப்பு",hero:"நீங்கள் தனியாக துக்கப்பட வேண்டியதில்லை.",lede:"என்ன நடந்தது என்பதைச் சிறிது சொல்லுங்கள். உங்களுக்கான தனிப்பட்ட திட்டத்தை உருவாக்குவோம்: அடுத்த நடைமுறை படி, சரியான உள்ளூர் உதவி, உங்கள் மொழியில் வாசிப்பு அல்லது கேட்பது.",start:"என் பாதையைத் தொடங்கு",talk:"யாரிடமாவது பேசுங்கள்",sample:"மாதிரி மொழிபெயர்ப்பு — மனித சரிபார்ப்பு தேவை."}};
@@ -232,7 +240,8 @@ function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">
 <p class="row" style="margin-top:16px"><button class="chip" id="bigT" aria-pressed="${!!S.big}">Large text</button>
 <button class="chip" id="easyT" aria-pressed="${!!S.easy}">Easy Read spacing</button>
 <button class="chip" id="listenT">🔊 Listen to this page</button></p>
-<div class="honest"><strong>Other formats (prototype):</strong> BSL video, Easy Read booklet, large print and interpreter requests would be offered here with a stated response time. <button class="btn small alt" onclick="toast('Dummy request noted — nothing sent')">Request a format</button></div>
+<div class="honest"><strong>Other formats (sample routes):</strong> try the sample Easy Read page, BSL video placeholder and interpreter booking route. Labelled prototype — Dave to confirm real provision before promising.</div>
+<p class="row"><a class="btn small" href="#/formats" onclick="closeSheet()">Easy Read sample</a><a class="btn small alt" href="#/formats/bsl" onclick="closeSheet()">BSL &amp; interpreter</a><button class="btn small alt" onclick="toast('Dummy large-print request noted — nothing sent')">Large print (dummy)</button></p>
 <p class="small">Your choices are remembered on this device only, across the whole app.</p>`);
  $("#langSel").onchange=e=>{S.lang=e.target.value;save();render();toast("Language saved on this device")};
  $("#bigT").onclick=e=>{S.big=!S.big;save();renderChrome(route());e.target.setAttribute("aria-pressed",S.big)};
@@ -257,7 +266,7 @@ function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">
 function serviceCard(s){const saved=S.saved.includes(s.id);return `<article class="card">${p2img(s.img,"Illustration for "+esc(s.name))}<h3>${esc(s.name)}</h3><p class="meta">${esc(s.org)} · ${esc(s.where)}${s.dist?` · ${s.dist} miles`:""}</p>
 <dl class="kv"><dt>${tt("Who for")}</dt><dd>${esc(s.who)}</dd><dt>${tt("Wait")}</dt><dd>${esc(s.wait)}</dd><dt>${tt("Cost")}</dt><dd>${esc(s.cost)}</dd><dt>${tt("Languages")}</dt><dd>${s.lang.map(l=>LANGS[l]||l).join(", ")}</dd><dt>Faith</dt><dd>${esc(s.faith)}</dd><dt>${tt("Access")}</dt><dd>${esc(s.access)}</dd><dt>${tt("Boundary")}</dt><dd>${esc(s.boundary)}</dd><dt>If not</dt><dd>${esc(s.alt)}</dd></dl>
 <p><span class="tag">✓ Checked ${esc(s.checked)}</span><span class="tag gold">Real information</span>${s.phone?`<a class="tag" href="tel:${s.phone.replace(/\s/g,"")}">📞 ${esc(s.phone)}</a>`:""}</p>
-<p class="row"><button class="btn small" onclick="bookService('${s.id}')">${s.need.includes("group")?"See groups":"Request callback (dummy)"}</button>
+<p class="row"><button class="btn small alt" onclick="listenText(${JSON.stringify(s.name+'. '+s.who+'. '+s.wait)})">🔊 ${tt("Listen")}</button><button class="btn small" onclick="bookService('${s.id}')">${s.need.includes("group")?"See groups":"Request callback (dummy)"}</button>
 <button class="btn small alt" onclick="toggleSave('${s.id}')">${saved?"★ Saved":"☆ Save"}</button></p></article>`}
 window.toggleSave=id=>{const i=S.saved.indexOf(id);if(i>=0){S.saved.splice(i,1);save();render();toast("Removed from saved",()=>{S.saved.push(id);save();render()})}else{S.saved.push(id);save();render();toast("Saved on this device")}};
 window.bookService=id=>{const s=SERVICES.find(x=>x.id===id);if(s.need.includes("group")){location.hash="#/groups";return}
@@ -298,9 +307,21 @@ function voiceInto(targetId){
 }
 function startWhisper(targetId){P2Whisper.voiceInto(targetId,{lang:S.lang,openSheet,closeSheet,toast,fallbackVoiceInto:voiceIntoBrowser})}
 window.voiceInto=voiceInto;window.voiceIntoBrowser=voiceIntoBrowser;window.voiceIntoSearch=()=>{searchSheet();setTimeout(()=>voiceInto("sq"),50)};
+const PHRASES={"Verified local help": {"ro": "Ajutor local verificat", "gu": "ચકાસાયેલ સ્થાનિક મદદ", "pa": "ਜਾਂਚੀ ਹੋਈ ਸਥਾਨਕ ਮਦਦ", "ta": "சரிபார்க்கப்பட்ட உள்ளூர் உதவி", "ur": "تصدیق شدہ مقامی مدد", "pl": "Sprawdzona lokalna pomoc", "ar": "مساعدة محلية موثقة"}, "Meet others who understand": {"ro": "Întâlniți oameni care înțeleg", "gu": "સમજતા લોકોને મળો", "pa": "ਸਮਝਣ ਵਾਲਿਆਂ ਨੂੰ ਮਿਲੋ", "ta": "புரிந்துகொள்பவர்களைச் சந்தியுங்கள்", "ur": "سمجھنے والوں سے ملیں", "pl": "Spotkaj ludzi, którzy rozumieją", "ar": "قابل من يفهمون"}, "Free": {"ro": "Gratuit", "gu": "મફત", "pa": "ਮੁਫ਼ਤ", "ta": "இலவசம்", "ur": "مفت", "pl": "Bezpłatnie", "ar": "مجاني"}, "Just turn up": {"ro": "Veniți pur și simplu", "gu": "સીધા આવો", "pa": "ਸਿੱਧਾ ਆਓ", "ta": "நேரடியாக வாருங்கள்", "ur": "بس آ جائیں", "pl": "Po prostu przyjdź", "ar": "احضر مباشرة"}, "Host": {"ro": "Gazdă", "gu": "યજમાન", "pa": "ਮੇਜ਼ਬਾਨ", "ta": "நடத்துபவர்", "ur": "میزبان", "pl": "Prowadzący", "ar": "المضيف"}, "Places": {"ro": "Locuri", "gu": "જગ્યાઓ", "pa": "ਥਾਵਾਂ", "ta": "இடங்கள்", "ur": "جگہیں", "pl": "Miejsca", "ar": "الأماكن"}, "See groups": {"ro": "Vezi grupurile", "gu": "જૂથો જુઓ", "pa": "ਗਰੁੱਪ ਵੇਖੋ", "ta": "குழுக்களைப் பாருங்கள்", "ur": "گروپس دیکھیں", "pl": "Zobacz grupy", "ar": "عرض المجموعات"}, "Request callback (dummy)": {"ro": "Cereți apel (probă)", "gu": "કૉલબેક માંગો (નમૂનો)", "pa": "ਕਾਲਬੈਕ ਮੰਗੋ (ਨਮੂਨਾ)", "ta": "திரும்ப அழைக்கக் கேளுங்கள் (மாதிரி)", "ur": "کال بیک مانگیں (نمونہ)", "pl": "Poproś o telefon (próbka)", "ar": "اطلب معاودة الاتصال (تجريبي)"}, "Visitors area": {"ro": "Zona vizitatorilor", "gu": "મુલાકાતીઓનો વિભાગ", "pa": "ਵਿਜ਼ਿਟਰ ਖੇਤਰ", "ta": "பார்வையாளர் பகுதி", "ur": "وزیٹرز کا حصہ", "pl": "Strefa odwiedzających", "ar": "منطقة الزوار"}, "Worried": {"ro": "Îngrijorat", "gu": "ચિંતા", "pa": "ਚਿੰਤਾ", "ta": "கவலை", "ur": "فکر مند", "pl": "Martwię się", "ar": "قلق"}, "Handbook": {"ro": "Manual", "gu": "માર્ગદર્શિકા", "pa": "ਹੈਂਡਬੁੱਕ", "ta": "கையேடு", "ur": "رہنما کتابچہ", "pl": "Podręcznik", "ar": "الدليل"}, "Training": {"ro": "Formare", "gu": "તાલીમ", "pa": "ਸਿਖਲਾਈ", "ta": "பயிற்சி", "ur": "تربیت", "pl": "Szkolenie", "ar": "التدريب"}, "Leaflets": {"ro": "Pliante", "gu": "પત્રિકાઓ", "pa": "ਪਰਚੇ", "ta": "துண்டுப் பிரசுரங்கள்", "ur": "پرچے", "pl": "Ulotki", "ar": "النشرات"}, "Stats": {"ro": "Statistici", "gu": "આંકડા", "pa": "ਅੰਕੜੇ", "ta": "புள்ளிவிவரங்கள்", "ur": "اعداد و شمار", "pl": "Statystyki", "ar": "الإحصائيات"}, "Announcement": {"ro": "Anunț", "gu": "જાહેરાત", "pa": "ਐਲਾਨ", "ta": "அறிவிப்பு", "ur": "اعلان", "pl": "Ogłoszenie", "ar": "إعلان"}, "Worried about someone?": {"ro": "Îngrijorat pentru cineva?", "gu": "કોઈની ચિંતા છે?", "pa": "ਕਿਸੇ ਦੀ ਚਿੰਤਾ ਹੈ?", "ta": "யாரைப் பற்றியாவது கவலையா?", "ur": "کسی کے بارے میں فکر ہے؟", "pl": "Martwisz się o kogoś?", "ar": "هل أنت قلق بشأن شخص ما؟"}, "Handbook essentials": {"ro": "Esențialul din manual", "gu": "માર્ગદર્શિકાની મુખ્ય બાબતો", "pa": "ਹੈਂਡਬੁੱਕ ਦੀਆਂ ਮੁੱਖ ਗੱਲਾਂ", "ta": "கையேட்டின் முக்கியங்கள்", "ur": "رہنما کتابچے کی اہم باتیں", "pl": "Najważniejsze z podręcznika", "ar": "أساسيات الدليل"}, "Counts only — never client names": {"ro": "Doar numere — niciodată nume de clienți", "gu": "ફક્ત આંકડા — ક્યારેય ગ્રાહકોનાં નામ નહીં", "pa": "ਸਿਰਫ਼ ਅੰਕੜੇ — ਕਦੇ ਗਾਹਕਾਂ ਦੇ ਨਾਂ ਨਹੀਂ", "ta": "எண்ணிக்கை மட்டும் — வாடிக்கையாளர் பெயர்கள் ஒருபோதும் இல்லை", "ur": "صرف اعداد — کلائنٹ کے نام کبھی نہیں", "pl": "Tylko liczby — nigdy nazwiska klientów", "ar": "أعداد فقط — لا أسماء للعملاء أبدًا"}, "Help in your language": {"ro": "Ajutor în limba dumneavoastră", "gu": "તમારી ભાષામાં મદદ", "pa": "ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮਦਦ", "ta": "உங்கள் மொழியில் உதவி", "ur": "آپ کی زبان میں مدد", "pl": "Pomoc w Twoim języku", "ar": "مساعدة بلغتك"}, "Someone died recently": {"ro": "Cineva a murit recent", "gu": "તાજેતરમાં કોઈનું અવસાન થયું", "pa": "ਹਾਲ ਹੀ ਵਿੱਚ ਕਿਸੇ ਦੀ ਮੌਤ ਹੋਈ", "ta": "சமீபத்தில் யாரோ இறந்தார்", "ur": "حال ہی میں کسی کا انتقال ہوا", "pl": "Ktoś niedawno zmarł", "ar": "توفي شخص مؤخرًا"}, "I need to talk": {"ro": "Trebuie să vorbesc", "gu": "મારે વાત કરવી છે", "pa": "ਮੈਨੂੰ ਗੱਲ ਕਰਨੀ ਹੈ", "ta": "நான் பேச வேண்டும்", "ur": "مجھے بات کرنی ہے", "pl": "Muszę porozmawiać", "ar": "أحتاج إلى التحدث"}, "Paperwork & practical": {"ro": "Acte și practic", "gu": "કાગળકામ અને વ્યવહારુ", "pa": "ਕਾਗਜ਼ੀ ਕੰਮ ਅਤੇ ਵਿਹਾਰਕ", "ta": "ஆவணங்கள் மற்றும் நடைமுறை", "ur": "کاغذی کارروائی اور عملی مدد", "pl": "Formalności i praktyczne sprawy", "ar": "الأوراق والأمور العملية"}, "Free & confidential": {"ro": "Gratuit și confidențial", "gu": "મફત અને ગોપનીય", "pa": "ਮੁਫ਼ਤ ਅਤੇ ਗੁਪਤ", "ta": "இலவசம் மற்றும் ரகசியம்", "ur": "مفت اور خفیہ", "pl": "Bezpłatnie i poufnie", "ar": "مجاني وسري"}, "Open library": {"ro": "Deschide biblioteca", "gu": "લાઇબ્રેરી ખોલો", "pa": "ਲਾਇਬ੍ਰੇਰੀ ਖੋਲ੍ਹੋ", "ta": "நூலகத்தைத் திறங்கள்", "ur": "لائبریری کھولیں", "pl": "Otwórz bibliotekę", "ar": "افتح المكتبة"}, "Language & format": {"ro": "Limbă și format", "gu": "ભાષા અને ફોર્મેટ", "pa": "ਭਾਸ਼ਾ ਅਤੇ ਫਾਰਮੈਟ", "ta": "மொழி மற்றும் வடிவம்", "ur": "زبان اور فارمیٹ", "pl": "Język i format", "ar": "اللغة والتنسيق"}, "Easy Read: getting help": {"ro": "Citire ușoară: ajutor", "gu": "સરળ વાંચન: મદદ મેળવવી", "pa": "ਆਸਾਨ ਪੜ੍ਹਨਾ: ਮਦਦ ਲੈਣੀ", "ta": "எளிய வாசிப்பு: உதவி பெறுதல்", "ur": "آسان مطالعہ: مدد حاصل کرنا", "pl": "Łatwe czytanie: pomoc", "ar": "قراءة سهلة: الحصول على المساعدة"}, "British Sign Language and interpreters": {"ro": "Limbajul semnelor britanic și interpreți", "gu": "બ્રિટિશ સંકેત ભાષા અને દુભાષિયા", "pa": "ਬ੍ਰਿਟਿਸ਼ ਸੰਕੇਤ ਭਾਸ਼ਾ ਅਤੇ ਦੁਭਾਸ਼ੀਏ", "ta": "பிரிட்டிஷ் சைகை மொழி மற்றும் மொழிபெயர்ப்பாளர்கள்", "ur": "برطانوی اشاروں کی زبان اور ترجمان", "pl": "Brytyjski język migowy i tłumacze", "ar": "لغة الإشارة البريطانية والمترجمون"}, "Try these ten tasks": {"ro": "Încercați aceste zece sarcini", "gu": "આ દસ કાર્યો અજમાવો", "pa": "ਇਹ ਦਸ ਕੰਮ ਅਜ਼ਮਾਓ", "ta": "இந்தப் பத்து பணிகளை முயற்சிக்கவும்", "ur": "یہ دس کام آزمائیں", "pl": "Wypróbuj te dziesięć zadań", "ar": "جرّب هذه المهام العشر"}, "Poster for real places": {"ro": "Afiș pentru locuri reale", "gu": "વાસ્તવિક સ્થળો માટે પોસ્ટર", "pa": "ਅਸਲ ਥਾਵਾਂ ਲਈ ਪੋਸਟਰ", "ta": "உண்மையான இடங்களுக்கான சுவரொட்டி", "ur": "اصل جگہوں کے لیے پوسٹر", "pl": "Plakat do prawdziwych miejsc", "ar": "ملصق للأماكن الحقيقية"}, "Remember them, your way": {"ro": "Amintiți-vă de ei, în felul dumneavoastră", "gu": "તેમને તમારી રીતે યાદ કરો", "pa": "ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣੇ ਤਰੀਕੇ ਨਾਲ ਯਾਦ ਕਰੋ", "ta": "உங்கள் வழியில் அவர்களை நினைவுகூருங்கள்", "ur": "انہیں اپنے انداز میں یاد کریں", "pl": "Pamiętaj o nich na swój sposób", "ar": "تذكّرهم بطريقتك"}, "Ask, and a person replies": {"ro": "Întrebați, și o persoană răspunde", "gu": "પૂછો, અને વ્યક્તિ જવાબ આપશે", "pa": "ਪੁੱਛੋ, ਅਤੇ ਇੱਕ ਵਿਅਕਤੀ ਜਵਾਬ ਦੇਵੇਗਾ", "ta": "கேளுங்கள், ஒரு நபர் பதிலளிப்பார்", "ur": "پوچھیں، اور ایک شخص جواب دے گا", "pl": "Zapytaj, a odpowie człowiek", "ar": "اسأل، وسيرد عليك شخص"}, "Words for the hard hours": {"ro": "Cuvinte pentru orele grele", "gu": "મુશ્કેલ સમય માટે શબ્દો", "pa": "ਮੁਸ਼ਕਲ ਸਮੇਂ ਲਈ ਸ਼ਬਦ", "ta": "கடினமான நேரங்களுக்கான வார்த்தைகள்", "ur": "مشکل وقت کے لیے الفاظ", "pl": "Słowa na trudne godziny", "ar": "كلمات للأوقات الصعبة"}};
+const LOCALES={en:"en-GB",ro:"ro-RO",gu:"gu-IN",pa:"pa-IN",ta:"ta-IN",ur:"ur-PK",pl:"pl-PL",ar:"ar-EG"};
+const fmtDate=(d,opts={weekday:"long",day:"numeric",month:"long",year:"numeric"})=>{try{return new Intl.DateTimeFormat(LOCALES[S.lang]||"en-GB",opts).format(d)}catch(e){return d.toDateString()}};
+const fmtNum=n=>{try{return new Intl.NumberFormat(LOCALES[S.lang]||"en-GB").format(n)}catch(e){return String(n)}};
+function translateDom(root=document){if(S.lang==="en")return;const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+ for(const n of nodes){const raw=n.nodeValue,trim=raw.trim();const hit=PHRASES[trim]&&PHRASES[trim][S.lang];if(hit)n.nodeValue=raw.replace(trim,hit)}}
+let currentAudio=null;
+window.listenText=async(text)=>{const clean=String(text).replace(/\s+/g," ").slice(0,300);
+ try{toast("Azure voice loading…");const r=await fetch(P2_API.base+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean,lang:S.lang})});
+  if(!r.ok)throw new Error("tts");const blob=await r.blob();if(currentAudio)currentAudio.pause();
+  currentAudio=new Audio(URL.createObjectURL(blob));await currentAudio.play();toast("Azure voice — "+(LANGS[S.lang]||S.lang)+" (draft translation, human check needed)");}
+ catch(e){toast("Azure unavailable — browser voice fallback");speak(clean)}};
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
-<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
+${S.announcement?`<section class="card" role="status"><p class="eyebrow">Announcement · trustee-approved prototype</p><h2>${esc(S.announcement)}</h2><p class="row"><button class="btn small alt" onclick="undoAnnouncement()">Undo announcement</button></p></section>`:""}<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
 <figure class="hero-media">${p2img("group","Illustration of a diverse group sitting calmly together with tea in a warm community room","")}</figure><p class="meta">Prototype illustration — not a photograph of BCS people.</p>
 <div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
@@ -329,7 +350,7 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 <section><h2>${tt("Next groups near you")}</h2><div class="grid g3">${GROUPS.slice(0,3).map(groupCard).join("")}</div><p><a href="#/groups">See all groups →</a></p></section>
 <section class="grid g3">
 <div class="card"><p class="eyebrow">Since 1981</p><h3>Over 45 years locally</h3><p>About 150 trained volunteers. Free support, no fees, and no time limit — support for as long as you need.</p></div>
-<div class="card"><p class="eyebrow">Christmas & New Year</p><h3>Office hours, dated</h3><p>Closed Christmas Day to Tue 29 Dec. Open Wed 30 Dec 9–3, Thu 31 Dec 11–3, closed Fri 1 Jan, normal service Mon 4 Jan. Calls may go to voicemail; leave a message for a callback.</p><p><button class="btn small alt" onclick="crisisSheet()">Other help over Christmas</button></p></div>
+<div class="card"><p class="eyebrow">Christmas & New Year</p><h3>Office hours, dated</h3><p>Closed Christmas Day to Tue 29 Dec. Open Wed 30 Dec 9–3, Thu 31 Dec 11–3, closed Fri 1 Jan, normal service Mon 4 Jan. Calls may go to voicemail; leave a message for a callback.</p><p class="row"><button class="btn small alt" onclick="crisisSheet()">Other help over Christmas</button><button class="btn small alt" onclick="seasonalDemo()">See seasonal-hours demo</button></p></div>
 <div class="card"><p class="eyebrow">Coming up</p><h3>Training & fundraising</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027 at The Lodge. Fish & Chips Supper Quiz Sun 21 Feb, Scott Mitchell evening Sun 14 Mar, Bridge Lunch Thu 8 Apr.</p></div>
 </section>
 <section class="card"><p class="eyebrow">In people's words</p><h2>“Such wonderful love and caring”</h2>
@@ -345,14 +366,43 @@ window.setArrival=k=>{S.arrival=k;save();render();toast("Arrival context: "+k+" 
 window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();P2_API.request('reminders',{date:document.getElementById('ddDate').value,lang:S.lang});closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
 window.toggleDiscreet=()=>{S.discreet=!S.discreet;save();document.title=S.discreet?"Notes":"Possible 2 — Bereavement Care and Support (prototype)";document.body.classList.toggle("discreet",!!S.discreet);render();toast(S.discreet?"Discreet view: neutral label, imagery hidden":"Normal view")};
 window.setLang=k=>{S.lang=k;save();render();toast("Language: "+LANGS[k]+" (sample — human check needed)")};
-window.makeProposition=()=>{const v=document.getElementById("propIn").value.trim();if(v)P2_API.request('propositions',{source:'trustee-demo',chars:v.length});const out=document.getElementById("propOut");
- out.innerHTML=v?`<div class="honest"><strong>Proposition preview:</strong> “${esc(v)}”<br>Interpreted as a website update for Dave to approve, edit or reject. Original shown beside interpretation; safeguarding/phone/money details flagged. Nothing published.</div><p class="row"><button class="btn small" onclick="toast('Approved (dummy) — recorded, undoable')">Approve</button><button class="btn small alt" onclick="toast('Rejected (dummy)')">Reject</button></p>`:'<p class="meta">Write or dictate a trustee message first.</p>'};
+window.undoAnnouncement=()=>{const prev=S.announcement;S.announcement=null;S.audit.unshift({what:"Announcement undone",at:Date.now()});save();render();toast("Announcement undone",()=>{S.announcement=prev;save();render()})};
+window.seasonalDemo=()=>openSheet(`<h2>Seasonal hours — how overrides work</h2><p>Normal: Mon/Wed/Thu 9am–3pm. Dated overrides replace normal hours and drive the green Help bar automatically.</p><table><tr><th>Dates</th><th>Office</th><th>Bar would show</th></tr>
+<tr><td>25–29 Dec 2026</td><td>Closed</td><td>Closed — next open Wed 30 Dec 9am</td></tr>
+<tr><td>30 Dec 2026</td><td>9am–3pm</td><td>Open now / next Thu 31 Dec 11am</td></tr>
+<tr><td>31 Dec 2026</td><td>11am–3pm</td><td>Open from 11am</td></tr>
+<tr><td>1 Jan 2027</td><td>Closed (bank holiday)</td><td>Closed — normal service Mon 4 Jan</td></tr>
+<tr><td>Bank holidays</td><td>Closed unless Dave approves otherwise</td><td>Next normal open day</td></tr></table>
+<p class="meta">Demo only. Real overrides would be proposed by office/trustee, approved by Dave, dated to expire, and shown on home, groups and Visitors together.</p>`);
+let propDraft=null;
+window.makeProposition=async()=>{const v=document.getElementById("propIn").value.trim();const out=document.getElementById("propOut");
+ if(!v){out.innerHTML='<p class="meta">Write or dictate a trustee message first.</p>';return}
+ out.innerHTML='<p class="meta" role="status">Asking Luna to shape a proposition… dummy text only.</p>';
+ let result=null,source="live Luna";
+ try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"proposition",text:v})});
+  const d=await r.json();if(d.ok)result=d.result;else throw new Error(d.message||"Luna unavailable");
+ }catch(e){source="manual fallback (Luna unavailable)";result={action:"announcement",day:null,new_time:null,needs_confirmation:["Check dates, venue and wording before approving"],publish:false}}
+ const announcement=v.replace(/^(hi|hello)\s+dave[, ]*/i,"").replace(/\s*xx+$/i,"").trim();
+ propDraft={original:v,result,announcement:announcement.charAt(0).toUpperCase()+announcement.slice(1),source};
+ P2_API.request('propositions',{source:'trustee-demo',chars:v.length});
+ out.innerHTML=`<div class="honest"><p class="eyebrow">Proposition preview · ${esc(source)}</p>
+ <p><strong>Original:</strong> “${esc(v)}”</p><p><strong>Interpreted:</strong> ${esc(result.action||"update")}${result.day?" · "+esc(result.day):""}${result.new_time?" · "+esc(result.new_time):""}</p>
+ ${(result.needs_confirmation||[]).length?`<p><strong>Needs confirmation:</strong> ${result.needs_confirmation.map(esc).join("; ")}</p>`:""}
+ <label>Announcement Dave would approve<textarea id="propEdit">${esc(propDraft.announcement)}</textarea></label>
+ <p class="meta">Nothing publishes without Dave. Safeguarding, phone and money details must be checked by a person.</p>
+ <p class="row"><button class="btn small" onclick="approveProposition()">Dave: approve</button><button class="btn small alt" onclick="document.getElementById('propEdit').focus()">Edit</button><button class="btn small alt" onclick="rejectProposition()">Reject</button></p></div>`};
+window.approveProposition=()=>{if(!propDraft)return;const prev=S.announcement;S.announcement=document.getElementById("propEdit").value.trim()||propDraft.announcement;
+ S.audit.unshift({what:"Approved: "+S.announcement,source:propDraft.source,at:Date.now()});save();
+ document.getElementById("propOut").innerHTML=`<div class="honest"><strong>Approved (prototype).</strong> Announcement now appears on Home and Visitors. <a href="#/home">See it on Home →</a></div>`;renderAudit();
+ toast("Announcement live in prototype",()=>{S.announcement=prev;save();render()})};
+window.rejectProposition=()=>{S.audit.unshift({what:"Rejected proposition",at:Date.now()});save();document.getElementById("propOut").innerHTML='<p class="meta">Rejected. Nothing changed.</p>';renderAudit();toast("Rejected — nothing changed")};
+window.renderAudit=()=>{const el=document.getElementById("auditLog");if(el)el.innerHTML=S.audit.length?S.audit.slice(0,8).map(a=>`<li>${esc(a.what)} <span class="meta">${new Date(a.at).toLocaleString("en-GB")}${a.source?" · "+esc(a.source):""}</span></li>`).join(""):"<li>No trustee decisions yet in this prototype.</li>"};
 window.doorGo=k=>{if(k==="recent")S.answers.when="recent";else S.answers.need=k;save();location.hash="#/pathway"};
 function groupCard(g){return `<article class="card">${p2img(g.img,"Illustration of a calm support group")}
 <h3>${esc(g.name)}</h3><p><strong>${esc(g.when)}</strong><br><span class="meta">${esc(g.venue)}</span></p>
 <p>${esc(g.topic)}</p><p><span class="tag">Free</span><span class="tag">Just turn up</span><span class="tag">Checked 23 Dec 2026</span></p>
 <p class="meta">Host: ${esc(g.host)}<br>${esc(g.access)}</p>
-<p class="row"><button class="btn small" onclick="groupDetail('${g.id}')">${tt("Details & book")}</button>
+<p class="row"><button class="btn small alt" onclick="listenText(${JSON.stringify(g.name+'. '+g.when+'. '+g.topic)})">🔊 ${tt("Listen")}</button><button class="btn small" onclick="groupDetail('${g.id}')">${tt("Details & book")}</button>
 <a class="btn small alt" href="tel:${(g.phone||"").replace(/\s/g,"")}">📞 ${esc(g.phone||"")}</a></p></article>`}
 window.groupDetail=id=>{const g=GROUPS.find(x=>x.id===id);openSheet(`${p2img(g.img,"Illustration of a calm support group","thumb")}<h2>${esc(g.name)}</h2>
 <dl class="kv"><dt>When</dt><dd>${esc(g.when)}</dd><dt>Where</dt><dd>${esc(g.venue)}${g.dist?` · ${g.dist} miles`:""}</dd><dt>Topic</dt><dd>${esc(g.topic)}</dd><dt>Host</dt><dd>${esc(g.host)}</dd><dt>${tt("Access")}</dt><dd>${esc(g.access)}</dd><dt>${tt("Languages")}</dt><dd>${g.lang.map(l=>LANGS[l]).join(", ")}</dd><dt>Places</dt><dd>Just turn up — no booking needed</dd><dt>${tt("Cost")}</dt><dd>Free</dd></dl>
@@ -502,13 +552,13 @@ VIEWS.remembrance=()=>`<p class="eyebrow">Remembrance</p><h1>Remember them, your
 <p class="lede">Private by default — never public unless you choose. Tribute fundraising via a partner, with fees stated before you create anything.</p>
 <section class="grid g2">
 <article class="card">${p2img("visitor","Illustration of a candle, framed silhouette and a visitor walking to a welcoming door")}<h3>Light a candle</h3><p>A quiet moment, on this device. Add a name if you wish.</p>
-<label>Name (optional)<input id="candleName" placeholder="For…"></label><p><button class="btn" id="candleGo">❦ Light a candle</button></p><p id="candleOut" aria-live="polite"></p></article>
+<div class="candlewrap" id="candleWrap"><span class="flame" aria-hidden="true">🕯️</span><p class="meta">A quiet moment, just for you.</p></div><label>Name (optional)<input id="candleName" placeholder="For…"></label><label>One memory or word (optional)<input id="candleWord" placeholder="Her laugh · his garden · thank you"></label><p><button class="btn" id="candleGo">❦ Light a candle</button></p><p id="candleOut" aria-live="polite"></p>${S.tribute.length?`<p class="meta">${S.tribute.length} candle${S.tribute.length===1?"":"s"} lit on this device. Private by default.</p>`:""}</article>
 <article class="card"><h3>Tribute page (partner, dummy)</h3><dl class="kv"><dt>Privacy</dt><dd>Private unless you choose public</dd><dt>Fees</dt><dd>Stated upfront before creation (partner terms)</dd><dt>Control</dt><dd>You moderate every contribution</dd></dl>
 <p><button class="btn plum" onclick="toast('Dummy — partner tribute flow in real service')">Create tribute (dummy)</button></p>
 <p class="meta">Donations keep support free. Donate is deliberately quiet here — help comes first.</p>
 <p><button class="btn alt" onclick="toast('Prototype: use the real NowDonate link in About — no payment here')">Donate (dummy)</button></p></article>
 </section>`;
-function wireRemembrance(){$("#candleGo").onclick=()=>{const n=$("#candleName").value.trim();S.tribute.push({name:n,at:Date.now()});save();$("#candleOut").innerHTML=`❦ <strong>Candle lit${n?" for "+esc(n):""}.</strong> Take all the time you need.`;toast("Candle lit on this device")}}
+function wireRemembrance(){$("#candleGo").onclick=()=>{const n=$("#candleName").value.trim(),w=$("#candleWord").value.trim();S.tribute.push({name:n,word:w,at:Date.now()});save();$("#candleOut").innerHTML=`❦ <strong>Candle lit${n?" for "+esc(n):""}.</strong>${w?" “"+esc(w)+".”":""} Take all the time you need. <button class="btn small alt" onclick="render()">Light another</button>`;toast("Candle lit on this device")}}
 VIEWS.professionals=()=>`<p class="eyebrow">Professionals &amp; referrals</p><h1>Refer with confidence</h1>
 <p class="lede">Real BCS routes: self-referral by phone, GP/professional/family with agreement, children via parent, school, CAMHS or Local Authority with parental consent.</p>
 <section class="card"><h2>Referral flow (dummy)</h2><div id="refFlow"></div></section>
@@ -529,14 +579,14 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
   $$("#refFlow .chip").forEach(b=>b.onclick=()=>{ans[step]=b.dataset.o;step++;draw()})};draw()}
 VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without the headache</h1>
 <p class="lede">Trustees contribute by email or simple buttons; proposals arrive for approval. Nobody needs a CMS login. Dummy inbox:</p>
-<section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
+<section class="grid g3"><div class="card"><h3>Dave test pack</h3><p>Ten tap-through tasks for Dave, Bobbi, David, Ferah and public visitors.</p><p><a class="btn small" href="#/testpack">Open test pack</a></p></div><div class="card"><h3>QR poster</h3><p>Printable A4/A5 poster with venue deep links.</p><p><a class="btn small" href="#/poster">Open poster</a></p></div><div class="card"><h3>Seasonal hours</h3><p>Christmas, New Year and bank-holiday override demo.</p><p><button class="btn small alt" onclick="seasonalDemo()">See demo</button></p></div></section><section class="card"><p class="eyebrow">Visitors door · prototype</p><h2>Trained visitors area</h2><p>Integrated guidance, real groups, sample cover, counts-only stats — same shell, offline copy and pretend sign-in.</p><p><a class="btn" href="#/visitors">Open Visitors</a></p></section><section class="grid g2" id="approvalGrid"></section>
 <section class="card"><h2>Trustee voice-note / email → proposition</h2>
 <p class="meta">Trustees email or dictate in plain words (typos fine). It becomes a preview for approval — never straight live. Dummy:</p>
 <label>Trustee message<textarea id="propIn" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
 <p class="row"><button class="btn alt" type="button" onclick="voiceInto('propIn')">🎙️ Dictate</button><button class="btn" type="button" onclick="makeProposition()">Make proposition</button></p>
-<div id="propOut"></div></section>
+<p class="row"><button class="chip" onclick="document.getElementById('propIn').value='hi dave wealdstone thurs closed xmas week pls update xx'">Sample: group closure</button><button class="chip" onclick="document.getElementById('propIn').value='office closed bank holiday monday, back wednesday 9am'">Sample: office hours</button></p><div id="propOut"></div><h3>Audit log (dummy)</h3><ul id="auditLog"></ul></section>
 <section class="card"><h2>Precomputed Luna examples (dummy text only)</h2>
-<p class="meta">Generated once with GPT-6 Luna via Jon's connector, embedded here. <strong>No live Luna key in page or backend</strong>; real shape is fail-closed: server-side key + enable gate + daily/monthly caps + kill switch, logging task/cost only, never message bodies. Latency 3.2–4.6s per call; tiny capped calls.</p>
+<p class="meta">Generated once with GPT-6 Luna via Jon's connector, embedded here. <strong>Live Luna runs server-side in the dummy backend</strong> with enable gate, caps and kill switch, logging task/cost only, never message bodies. The examples below were precomputed. Latency 3.2–4.6s per call; tiny capped calls.</p>
 <div class="grid g2">
 <article class="card"><h3>Trustee email → proposition</h3><p class="meta">Input: “hi dave wealdstone thurs closed xmas week pls update xx”</p><pre style="white-space:pre-wrap">{action:"update_schedule", group:"Wealdstone Thursday", change:"closed Christmas week", needs_confirmation:["Which dates exactly?"], publish:false}</pre></article>
 <article class="card"><h3>Plain-need search intent</h3><p class="meta">“my husband died last week, I speak Gujarati, paperwork is overwhelming”</p><pre style="white-space:pre-wrap">{intents:["bereavement_support","death_paperwork_help","Gujarati_language_support"], language:"Gujarati", urgency:"not-crisis-assumed"}</pre></article>
@@ -551,7 +601,7 @@ const PROPOSALS=[{id:"p1",from:"Office calendar",what:"Initial Bereavement Train
 {id:"p3",from:"Trustee email (sample)",what:"Check Wealdstone Thursday group Christmas closure wording",preview:"Group card and finder would show the closure until it expires."}];
 function wireOps(){const draw=()=>{$("#approvalGrid").innerHTML=PROPOSALS.map(p=>{const st=S.approvals[p.id];return `<article class="card"><p class="meta">From: ${esc(p.from)}</p><h3>${esc(p.what)}</h3><p>${esc(p.preview)}</p>
 <p>${st?`<span class="tag ${st==="approved"?"":"warn"}">${st}</span>`:`<button class="btn small" data-ap="${p.id}">Approve</button> <button class="btn small alt" data-rj="${p.id}">Reject</button> <button class="btn small alt" data-ed="${p.id}">Edit preview</button>`}</p></article>`}).join("")};
- draw();
+ draw();renderAudit();
  document.addEventListener("click",e=>{const ap=e.target.dataset&&e.target.dataset.ap,rj=e.target.dataset&&e.target.dataset.rj,ed=e.target.dataset&&e.target.dataset.ed;
   if(ap){S.approvals[ap]="approved";save();draw();toast("Approved (dummy) — would publish with undo",()=>{delete S.approvals[ap];save();draw()})}
   if(rj){S.approvals[rj]="rejected";save();draw();toast("Rejected (dummy)",()=>{delete S.approvals[rj];save();draw()})}
@@ -645,7 +695,7 @@ VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S
  <p class="meta">Real sign-in recommendation: magic-link email for named visitors, office-managed leaver removal, no shared passwords.</p></div>${p2img("visitor","Illustration of a visitor walking to a welcoming door","")}</section>`;
  const tabs=[["worried","Worried"],["home","Home"],["handbook","Handbook"],["groups","Groups"],["training","Training"],["resources","Leaflets"],["stats","Stats"]];
  const body={
- home:`<section class="grid g3" data-guide><div class="card"><h3>Announcement</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027, The Lodge. Christmas office hours apply.</p></div>
+ home:`${S.announcement?`<section class="card" role="status"><h3>Announcement</h3><p>${esc(S.announcement)}</p></section>`:""}<section class="grid g3" data-guide><div class="card"><h3>Announcement</h3><p>Initial Bereavement Training Tue 12 & 19 Jan 2027, The Lodge. Christmas office hours apply.</p></div>
  <div class="card"><h3>Next groups</h3><p>Uxbridge Mon 10.30 · Wealdstone Thu 10.30 · Mill Hill, Ickenham, Northwood monthly. Just turn up.</p></div>
  <div class="card"><h3>Your role</h3><p>${esc(role)} (pretend). ${role.includes("Trustee")?"Read-only: counts and guidance, no editing.":"Guidance, rota and counts only — no client records."}</p></div></section>`,
  worried:`<section class="card" data-guide><h2>Worried about someone?</h2><ol><li>Immediate danger: 999.</li><li>Same day: office 020 8427 5720 (Mon/Wed/Thu 9–3) or your supervisor.</li><li>Safeguarding Lead Richard Segalov; Head of Training Bobbi Riesel. Direct numbers after real sign-in only.</li><li>Confidentiality breaks only to keep someone safe or where law requires.</li></ol></section>`,
@@ -657,13 +707,82 @@ VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S
  return `<p class="eyebrow">Visitors · ${esc(role)} · prototype</p><h1>Visitors area</h1>
  <p><input type="search" aria-label="Search visitor guidance" placeholder="Search guidance — safeguarding, supervision, leaflets…" oninput="const q=this.value.toLowerCase();$$('[data-guide]').forEach(el=>el.hidden=q&&!el.textContent.toLowerCase().includes(q))"></p><nav class="row" aria-label="Visitors">${tabs.map(([k,l])=>`<a class="chip ${sub===k?"on":""}" href="#/visitors/${k}">${l}</a>`).join("")}
  <button class="chip" onclick="S.visitorRole=null;save();render()">Sign out (pretend)</button></nav>${body}`};
+
+const TEST_TASKS=[
+{id:"worried",who:"Dave / Bobbi / David / Ferah",title:"I am worried about someone — who do I ring?",start:"#/visitors/worried",steps:["Open Visitors and choose a pretend role","Tap Worried","Find 999, office and safeguarding names"]},
+{id:"supervision",who:"David / Ferah",title:"When is my next supervision?",start:"#/visitors/handbook",steps:["Open Visitors","Tap Handbook","Find the supervision note and reminder pattern"]},
+{id:"leaflet",who:"Bobbi / Office",title:"Where is the current leaflet?",start:"#/visitors/resources",steps:["Open Visitors","Tap Leaflets","Open the BCS leaflet PDF link"]},
+{id:"group-week",who:"Dave / David",title:"Which group meets this week, and where?",start:"#/groups",steps:["Open Groups","Find the next date and venue","Check free / just turn up"]},
+{id:"stats",who:"Ferah / Office",title:"How do I send monthly stats?",start:"#/visitors/stats",steps:["Open Visitors","Tap Stats","Send dummy counts — no client names"]},
+{id:"signin",who:"Dave / Bobbi",title:"I cannot sign in — what do I do?",start:"#/visitors",steps:["Open Visitors sign-in","Read the magic-link recommendation","Find paper/phone alternative in guidance"]},
+{id:"pathway",who:"Public",title:"Start My Pathway and get a plan",start:"#/pathway",steps:["Answer who died","Answer what you need","Read your plan"]},
+{id:"public-group",who:"Public",title:"Find a free group near Harrow",start:"#/groups",steps:["Open Groups","Pick a session","Open details"]},
+{id:"language",who:"Public",title:"Change language and listen",start:"#/library",steps:["Tap Language","Choose a language","Tap Listen"]},
+{id:"help",who:"Public",title:"Find help right now",start:"#/home",steps:["Tap Help now","Find Samaritans 116 123","Find BCS office hours"]}];
+window.checkTranslation=async()=>{const v=document.getElementById("tcIn").value.trim();const out=document.getElementById("tcOut");
+ if(!v){out.innerHTML='<p class="meta">Paste a dummy draft first.</p>';return}
+ out.innerHTML='<p class="meta" role="status">Asking Luna… dummy text only.</p>';
+ try{const r=await fetch(P2_API.base+"/api/luna",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"translation_check",text:v})});
+  const d=await r.json();if(!d.ok)throw new Error(d.message);
+  out.innerHTML=`<div class="honest"><strong>Verdict:</strong> ${esc(d.result.verdict||"review")}<ul>${(d.result.issues||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><strong>Human check required:</strong> yes. Draft only.</p></div>`;
+ }catch(e){out.innerHTML='<div class="honest"><strong>Manual fallback:</strong> Luna unavailable. Check register, script, gender agreement and local usage with a human speaker. Human check required.</div>'}};
+window.testFeedback=(id,rating)=>{S.testFeedback[id]=rating;save();P2_API.request("test-feedback",{task:id,rating});render();toast(rating==="easy"?"Marked easy — thank you":"Marked confusing — that helps us fix it")};
+VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length,easy=TEST_TASKS.filter(t=>S.testFeedback[t.id]==="easy").length,conf=done-easy;
+ return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these ten tasks</h1>
+ <p class="lede">For Dave, Bobbi, David, Ferah and public visitors. Tap Start, follow the steps, then tell us honestly: easy or confusing? Feedback is counts only — no names, no free text.</p>
+ <section class="card" role="status"><h2>Results on this device</h2><div class="progress" aria-label="${done} of ${TEST_TASKS.length} tasks tried"><i style="width:${done*10}%"></i></div>
+ <p><strong>${done} of ${TEST_TASKS.length}</strong> tried · ${easy} easy · ${conf} confusing</p>
+ <p class="row"><button class="btn small alt" onclick="S.testFeedback={};save();render();toast('Test pack reset on this device')">Reset test pack</button><a class="btn small" href="#/poster">QR poster</a></p></section>
+ <section class="grid g2">${TEST_TASKS.map((t,i)=>`<article class="card ${S.testFeedback[t.id]?"taskdone":""}"><p class="eyebrow">Task ${i+1} · ${esc(t.who)}</p><h3>${esc(t.title)}</h3>
+ <ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <p class="row"><a class="btn small" href="${t.start}">Start task</a>
+ <button class="btn small ${S.testFeedback[t.id]==="easy"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="easy"}" onclick="testFeedback('${t.id}','easy')">That was easy</button>
+ <button class="btn small ${S.testFeedback[t.id]==="confusing"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="confusing"}" onclick="testFeedback('${t.id}','confusing')">That was confusing</button></p></article>`).join("")}</section>`};
+const QR_VENUES=[["gp","GP surgery","My Pathway and callback"],["library","Library","Listen, read and print a plan"],["school","School","Children and schools"],["faith","Faith venue","Faith-matched listening, opt-in"],["funeral","Funeral director","Practical checklist first"]];
+VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for real places</h1>
+<p class="lede">Print A4 or A5 for GP surgeries, libraries, schools, faith venues and funeral directors. Each QR opens a first screen shaped for that moment.</p>
+<p class="row no-print"><button class="btn" onclick="window.print()">Print poster</button><a class="btn alt" href="possible-2-poster.html">Open print page</a><a class="btn alt" href="#/testpack">Dave test pack</a></p>
+<section class="poster" aria-label="Printable BCS poster">
+<img class="logo2" src="assets/bcs-logo.svg" alt="Bereavement Care and Support">
+<h2>You don't have to grieve alone.</h2>
+<p class="lede">Free, confidential bereavement support in Harrow and Hillingdon.</p>
+<img class="qr" src="assets/qr/main.svg" alt="QR code to Possible 2">
+<p><strong>Scan for help in your language</strong><br>English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ் · اردو · Polski · العربية</p>
+<p><strong>020 8427 5720</strong> · Mon, Wed, Thu 9am–3pm<br>The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · Registered charity 1157002</p>
+<p class="meta">Not a crisis service. Samaritans 116 123, free, 24 hours. Prototype poster — dummy booking, real contact details checked 23 Dec 2026.</p></section>
+<section class="card"><h2>Venue QR codes</h2><div class="qrgrid">${QR_VENUES.map(([k,v,why])=>`<article class="card"><h3>${v}</h3><img src="assets/qr/${k}.svg" alt="QR code for ${v} arrival"><p class="meta">${why}</p></article>`).join("")}</div></section>`;
+VIEWS.formats=()=>{const sub=(location.hash.split("/")[2]||"easy");
+ if(sub==="check")return `<p class="eyebrow">Translation check · draft</p><h1>Check a draft translation</h1>
+ <p class="lede">Luna flags possible issues. A human checker is always required. Crisis wording stays English-authoritative and is never machine-translated for real use.</p>
+ <section class="card"><label>Draft text<textarea id="tcIn" placeholder="Paste a dummy draft translation…">Nu trebuie să treceți singur prin durere.</textarea></label>
+ <p class="row"><button class="btn" onclick="checkTranslation()">Check with Luna</button><a class="btn alt" href="#/formats">Easy Read</a><a class="btn alt" href="#/formats/bsl">BSL & interpreter</a><a class="btn alt" href="#/formats/check">Translation check</a></p>
+ <div id="tcOut" aria-live="polite"></div></section>`;
+
+ if(sub==="bsl")return `<p class="eyebrow">BSL & interpreter · sample route</p><h1>British Sign Language and interpreters</h1>
+ <section class="card"><div class="empty" role="img" aria-label="Placeholder for a BSL video"><p style="font-size:3rem" aria-hidden="true">🤟</p><h2>BSL video placeholder</h2><p>A signed welcome video would sit here, filmed with a Deaf signer and checked by BSL users. This prototype does not fake it.</p></div>
+ <h2>Book an interpreter (dummy)</h2><p>Labelled sample route. Dave to confirm real interpreter and BSL provision before this is promised.</p>
+ <label>Language or BSL<select id="interpLang"><option>British Sign Language</option>${Object.values(LANGS).map(x=>`<option>${x}</option>`).join("")}</select></label>
+ <label>What for?<select id="interpWhat"><option>Phone callback</option><option>Drop-in group</option><option>Home visit</option><option>Children's support</option></select></label>
+ <p class="row"><button class="btn" onclick="toast('Dummy interpreter request noted — nothing sent. Real route: 020 8427 5720')">Request interpreter (dummy)</button><a class="btn alt" href="#/formats">Easy Read sample</a></p></section>`;
+ return `<p class="eyebrow">Easy Read · sample page</p><h1>Easy Read: getting help</h1>
+ <section class="card easyread"><p><strong>Someone you love has died.</strong></p><ul>
+ <li>You can talk to us.</li><li>It is free.</li><li>We listen. We do not judge.</li>
+ <li>You can come to a group.</li><li>You can ask us to phone you.</li>
+ <li>Children can get help too.</li></ul>
+ <p><strong>Phone us:</strong> 020 8427 5720</p><p>We are open Monday, Wednesday and Thursday.<br>9 in the morning to 3 in the afternoon.</p>
+ <p>If you need help now, phone Samaritans: <strong>116 123</strong>. It is free, day and night.</p>
+ <p class="row"><button class="btn" onclick="speak('Someone you love has died. You can talk to us. It is free. Phone 020 8427 5720, Monday Wednesday Thursday, 9 to 3. Samaritans 116 123, free day and night.')">🔊 Listen</button>
+ <button class="btn alt" onclick="window.print()">Print Easy Read</button><a class="btn alt" href="#/formats/bsl">BSL & interpreter</a></p>
+ <p class="meta">Sample Easy Read for testing with readers. Real version needs Easy Read checking before use.</p></section>`};
+
 function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"home"}
 function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps}[r]||(()=>{}))();
- document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
+ translateDom($("#main"));document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
 $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.replace("https://www.google.co.uk")};
+try{const aq=new URLSearchParams(location.search).get('arrival');if(aq&&['gp','library','school','faith','funeral'].includes(aq)){S.arrival=aq;save()}}catch(e){}
 render();P2_API.loadDirectory().then(()=>render());
 </script>
 </body>
