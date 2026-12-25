@@ -179,7 +179,7 @@ export default {
 
       if (path === "/api/test-feedback" && req.method === "POST") {
         let body; try { body = await req.json(); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
-        const tasks=["worried","supervision","leaflet","group-week","stats","signin","pathway","public-group","language","help"];
+        const tasks=["persona-spouse","persona-adult-child","persona-school-child","persona-low-english","persona-bsl","persona-low-vision","persona-faith","persona-funeral-admin","persona-anniversary","persona-professional","persona-trustee","persona-visitor-worried","persona-office","persona-volunteer","persona-donor","persona-offline","worried","supervision","leaflet","group-week","stats","signin","pathway","public-group","language","help"];
         if (!tasks.includes(body.task) || !["easy","confusing"].includes(body.rating))
           return err(req, 422, "BAD_FEEDBACK", "Counts only: known task id and easy/confusing rating.");
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS test_feedback(id TEXT PRIMARY KEY,task TEXT,rating TEXT,created_at TEXT)").run();

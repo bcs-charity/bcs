@@ -726,6 +726,23 @@ window.checkTranslation=async()=>{const v=document.getElementById("tcIn").value.
   const d=await r.json();if(!d.ok)throw new Error(d.message);
   out.innerHTML=`<div class="honest"><strong>Verdict:</strong> ${esc(d.result.verdict||"review")}<ul>${(d.result.issues||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><strong>Human check required:</strong> yes. Draft only.</p></div>`;
  }catch(e){out.innerHTML='<div class="honest"><strong>Manual fallback:</strong> Luna unavailable. Check register, script, gender agreement and local usage with a human speaker. Human check required.</div>'}};
+const PERSONAS=[
+["spouse","Newly bereaved spouse","#/pathway","Plan names talk/group help and one practical next step; Help Now visible"],
+["adult-child","Adult child after a parent's death","#/pathway","Plan fits parent loss; callback and paperwork routes clear"],
+["school-child","Parent / school supporting a child","#/children","Age band found; consent and school route clear; no child account"],
+["low-english","Low-English Gujarati / Romanian visitor","#/library","Language switches app-wide, persists, Listen plays Azure voice"],
+["bsl","Deaf / BSL route","#/formats/bsl","BSL placeholder honest; interpreter request route labelled dummy"],
+["low-vision","Low vision: large text and listen","#/formats","Large text/Easy Read spacing on; listen button works"],
+["faith","Faith and culture","#/library","Remembered podcasts found; faith-matched help opt-in, secular equal"],
+["funeral-admin","Practical funeral and admin checklist","#/practical","Checklist ticked, assigned, printable; undo works"],
+["anniversary","Anniversary / difficult day","#/remembrance","Candle lit privately; Difficult Day plan noted"],
+["professional","Professional referral","#/professionals","Consent and urgent routes separated; dummy referral noted"],
+["trustee","Trustee scruffy update approval","#/ops","Luna proposition previewed; Dave approve/edit/reject; undo and audit log"],
+["visitor-worried","Visitor worried about someone","#/visitors/worried","999, office, safeguarding names found in under a minute"],
+["office","Office rota and stats","#/visitors/stats","Counts-only stats sent dummy; no client names accepted"],
+["volunteer","Volunteer joining","#/about","Training dates, sponsorship and two-year rule clear"],
+["donor","Donor","#/about","NowDonate route found; donate stays subordinate to help"],
+["offline","Offline, discreet and print plan","#/pathway","Offline reload works; discreet view hides imagery; plan prints"]];
 window.testFeedback=(id,rating)=>{S.testFeedback[id]=rating;save();P2_API.request("test-feedback",{task:id,rating});render();toast(rating==="easy"?"Marked easy — thank you":"Marked confusing — that helps us fix it")};
 VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length,easy=TEST_TASKS.filter(t=>S.testFeedback[t.id]==="easy").length,conf=done-easy;
  return `<p class="eyebrow">Dave test pack · prototype</p><h1>Try these ten tasks</h1>
@@ -737,7 +754,12 @@ VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length
  <ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
  <p class="row"><a class="btn small" href="${t.start}">Start task</a>
  <button class="btn small ${S.testFeedback[t.id]==="easy"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="easy"}" onclick="testFeedback('${t.id}','easy')">That was easy</button>
- <button class="btn small ${S.testFeedback[t.id]==="confusing"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="confusing"}" onclick="testFeedback('${t.id}','confusing')">That was confusing</button></p></article>`).join("")}</section>`};
+ <button class="btn small ${S.testFeedback[t.id]==="confusing"?"":"alt"}" aria-pressed="${S.testFeedback[t.id]==="confusing"}" onclick="testFeedback('${t.id}','confusing')">That was confusing</button></p></article>`).join("")}</section>
+ <section><h2>Persona pathways</h2><p class="lede">Walk in someone else's shoes. Each pathway has a success test — mark easy or confusing honestly.</p>
+ <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card ${S.testFeedback["persona-"+id]?"taskdone":""}"><p class="eyebrow">Persona</p><h3>${title}</h3>
+ <p><strong>Success:</strong> ${success}</p><p class="row"><a class="btn small" href="${start}">Start pathway</a>
+ <button class="btn small ${S.testFeedback["persona-"+id]==="easy"?"":"alt"}" onclick="testFeedback('persona-${id}','easy')">That was easy</button>
+ <button class="btn small ${S.testFeedback["persona-"+id]==="confusing"?"":"alt"}" onclick="testFeedback('persona-${id}','confusing')">That was confusing</button></p></article>`).join("")}</div></section>`};
 const QR_VENUES=[["gp","GP surgery","My Pathway and callback"],["library","Library","Listen, read and print a plan"],["school","School","Children and schools"],["faith","Faith venue","Faith-matched listening, opt-in"],["funeral","Funeral director","Practical checklist first"]];
 VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for real places</h1>
 <p class="lede">Print A4 or A5 for GP surgeries, libraries, schools, faith venues and funeral directors. Each QR opens a first screen shaped for that moment.</p>
