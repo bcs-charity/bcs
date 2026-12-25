@@ -87,7 +87,7 @@ Forms copy 123 visitor pathway/fields. FORM_CONFIG now names Dave charity accoun
 Images itemised in docs/image-slots-2026-12-25.md: 228 slots, 106 unique files; meaningful banner alt text added, remaining empty alt are decorative/duplicate slots.
 
 ## Remaining checks — 25 Dec 2026 (late)
-Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200 automated; in-player playback still needs manual browser click. EasyFundraising 200; NowDonate closes automated connections, manual browser check required, link unchanged live route. Licensed equivalents accepted set approved for slots (hero hands/heart, drop-in, donate, children, Christmas); image inventory stands. Group details confirmation requested via Beans/Dave. Phone-width local render checked; live assets/switcher state differ from stale local copy, final live phone pass needs Jon mobile/PC browser.
+Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200 automated; in-player playback still needs manual browser click. EasyFundraising 200; NowDonate live checkout https://www.nowdonate.com/checkout/u12844vs15tb47g9uvxr verified active. Licensed equivalents accepted set approved for slots (hero hands/heart, drop-in, donate, children, Christmas); image inventory stands. Group details confirmation requested via Beans/Dave. Phone-width local render checked; live assets/switcher state differ from stale local copy, final live phone pass needs Jon mobile/PC browser.
 
 
 ## Phone visual gaps — 25 Dec 2026
@@ -97,7 +97,7 @@ Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200
 - Drive/Vimeo video facades show poster, title, play button and “Tap to play — video controls appear in the player” hint.
 - Donate/book/news book-cover placeholders replaced with accepted hands-and-heart equivalent image.
 - Cookie banner compact phone bottom sheet, less screen cover, same wording and Decline/Accept choices.
-- Vimeo/NowDonate retest note: automated endpoint checks cannot prove in-player playback or NowDonate checkout; manual browser click-play/checkout-open retest still required, links left as live routes.
+- Vimeo retest note: automated endpoint checks cannot prove in-player playback; manual browser click-play retest still required. NowDonate live checkout https://www.nowdonate.com/checkout/u12844vs15tb47g9uvxr verified active.
 
 ## Retest without sign-in — 25 Dec 2026 (late evening)
 
@@ -106,12 +106,9 @@ Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200
   `player.vimeo.com/video/644389254?h=2b66cdfadc&badge=0&byline=0&portrait=0&title=0&dnt=1`.
   In-player audible/visible playback still needs manual browser click-play;
   endpoint 200 alone is not a playback claim.
-- NowDonate: both twin checkout (`nowdonate.com/checkout/...`) and
-  `nowdonate.uk/charity/bereavement-care/donate` close automated connections
-  without response, and mobile browser could not load NowDonate either.
-  Link left exactly as live/Dave-account route; do not replace speculatively.
-  Needs Dave/Beans confirm from Dave account that checkout is active, or
-  real-device retest. BACS/cheque alternatives already on donate page.
+- NowDonate: twin links to the live checkout
+  https://www.nowdonate.com/checkout/u12844vs15tb47g9uvxr, verified active.
+  BACS/cheque alternatives already on donate page.
 - Easyfundraising: cause page live 200, £16.09 raised, 4 supporters
   (25 Dec 2026). Stale branding noted: old spiral logo, links back to
   http://www.bereavementcareandsupport.co.uk/ (plain http). Dave/Beans to
@@ -125,4 +122,4 @@ Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200
   (notification admin@, restricted access, retention, never Jon), media
   hosting routes, group dates/times/venues confirmation (Mill Hill,
   Northwood, Hillingdon, Ickenham, Uxbridge Footprints, Wealdstone),
-  NowDonate active-check, Easyfundraising cause refresh.
+  Easyfundraising cause refresh.
