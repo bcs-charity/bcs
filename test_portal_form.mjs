@@ -1,0 +1,54 @@
+// Portal callback form: structured choices must arrive in English for the office,
+// free text stays original with an office translate link, preferred language prominent.
+import {spawn} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
+const root=process.env.HOME+'/workspace/bcs-possible2';
+const server=http.createServer((req,res)=>{const f=path.join(root,decodeURIComponent(req.url.split('#')[0].split('?')[0]));fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':'application/octet-stream'});res.end(d)}})});
+await new Promise(r=>server.listen(8947,r));
+const CH=process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell';
+const proc=spawn(CH,['--disable-gpu','--no-sandbox','--remote-debugging-port=9347','--window-size=390,844','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(1500);
+const targets=await (await fetch('http://localhost:9347/json')).json();
+const ws=new WebSocket(targets[0].webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pending=new Map();const errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pending.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});
+await send('Runtime.enable');await send('Page.enable');
+const ev=async expr=>{const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.result?.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails));return r.result?.result?.value};
+const EN={en:'English',ro:'Romanian',gu:'Gujarati',pa:'Punjabi',ta:'Tamil',ur:'Urdu',pl:'Polish',ar:'Arabic'};
+let fail=0;
+for(const lang of Object.keys(EN)){
+  await send('Page.navigate',{url:`http://localhost:8947/languages.html#${lang}`});await sleep(700);
+  const out=await ev(`(()=>{const f=document.getElementById('f');
+    f.elements.name.value='Test Person';f.elements.phone.value='07000000000';
+    f.elements.help.selectedIndex=2;f.elements.time.selectedIndex=0;
+    f.elements.safe.selectedIndex=1;f.elements.who.selectedIndex=1;
+    f.elements.interpreter.checked=true;f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
+    const url=buildCallbackMailto(new FormData(f));
+    const u=new URL(url);
+    return {subject:u.searchParams.get('subject'),body:u.searchParams.get('body'),
+      langValue:f.elements.language.value,overflow:document.documentElement.scrollWidth>391,
+      selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value)};})()`);
+  const checks={
+    langValueEnglish:out.langValue===EN[lang],
+    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&out.subject.includes('INTERPRETER NEEDED'),
+    bodyHeadline:out.body.startsWith('*** PREFERRED LANGUAGE: '+EN[lang]),
+    helpEnglish:out.body.includes('Help wanted: A visiting volunteer'),
+    timeEnglish:out.body.includes('Best time to call: Morning'),
+    safeEnglish:out.body.includes('Safe to leave a message: No'),
+    whoEnglish:out.body.includes('Who has died (category): Spouse or partner'),
+    interpEnglish:out.body.includes('Interpreter needed: Yes'),
+    freeOriginal:out.body.includes('FREE TEXT ORIGINAL '+lang)&&out.body.includes('not translated'),
+    translateLink:out.body.includes('https://translate.google.com/?sl='+lang+'&tl=en'),
+    noOverflow:!out.overflow};
+  const bad=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
+  console.log(lang,bad.length?'FAIL '+bad.join(','):'ok',out.selects.join(' '));
+  if(bad.length){fail++;console.log(out.subject);console.log(out.body)}
+  if(lang==='ur'){
+    await ev(`(()=>{const f=document.getElementById('f');f.reset();f.scrollIntoView()})()`);await sleep(400);
+    const shot=await send('Page.captureScreenshot',{format:'png'});
+    fs.writeFileSync(root+'/shots/portal-form-english-choices-ur.png',Buffer.from(shot.result.data,'base64'));
+  }
+}
+console.log('page errors',errors);
+ws.close();proc.kill();server.close();
+process.exit(fail||errors.length?1:0);
