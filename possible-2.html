@@ -211,6 +211,45 @@ body.view-visitor .proto,body.view-visitor .p2-fab,body.view-visitor .proto-stri
 details.more{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:26px 0}
 details.more>summary{cursor:pointer;font-weight:800;color:var(--green);font-size:1.1rem;padding:14px 0;min-height:48px}
 details.more section{margin:18px 0}
+
+/* Subtle motion 25 Dec: bereavement-appropriate, transform/opacity only.
+   Nothing loops except a lit candle; hover lift only on fine pointers.
+   Off via prefers-reduced-motion or Language & format > Gentle motion. */
+:root{--motion-fast:160ms;--motion-med:240ms;--motion-ease:cubic-bezier(.22,.61,.36,1)}
+@keyframes p2-route-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main.route-enter{animation:p2-route-in var(--motion-med) var(--motion-ease) both}
+.btn,.chip,.pillbtn,.iconbtn,nav.main a,.bottomnav a,.viewswitch .vs-seg button{transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) ease}
+.btn:active,.chip:active,.pillbtn:active{transform:scale(.985)}
+.card,.door{transition:transform var(--motion-med) var(--motion-ease),box-shadow var(--motion-med) var(--motion-ease),border-color var(--motion-fast) ease}
+@media(hover:hover) and (pointer:fine){
+ .door:hover,.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(36,53,43,.10)}
+ .p2-fab-btn:hover{transform:translateY(-1px)}
+}
+.door:focus-visible,.card:focus-within{border-color:var(--green2)}
+@keyframes p2-sheet-in{from{opacity:0}to{opacity:1}}
+@keyframes p2-sheet-box-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sheet{animation:p2-sheet-in var(--motion-fast) ease both}
+.sheet .box{animation:p2-sheet-box-in var(--motion-med) var(--motion-ease) both}
+@keyframes p2-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast{animation:p2-toast-in var(--motion-med) var(--motion-ease) both}
+@keyframes p2-fab-in{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+.p2-fab-menu{transform-origin:bottom right;animation:p2-fab-in var(--motion-fast) var(--motion-ease) both}
+.p2-fab-btn{transition:transform var(--motion-fast) ease,background-color var(--motion-fast) ease}
+.progress i{transition:width 450ms var(--motion-ease)}
+/* Candle: still and dim until lit, then a slow, small flicker. */
+.flame{opacity:.45;filter:grayscale(.45) drop-shadow(0 0 6px rgba(242,193,78,.35));animation:none}
+.candlewrap.lit .flame{opacity:1;filter:drop-shadow(0 0 18px #f2c14e);animation:flicker 3.2s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(1) rotate(-.7deg)}to{transform:scale(1.035) rotate(.7deg)}}
+details.more>summary{transition:color var(--motion-fast) ease}
+/* Motion off: in-app choice and system preference both win. */
+body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important}
+html:has(body.motion-off){scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .flame{animation:none!important}
+}
+@media print{main.route-enter,.toast,.sheet,.sheet .box{animation:none!important}}
 </style>
 </head>
 <body>
@@ -244,7 +283,7 @@ details.more section{margin:18px 0}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("p2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("p2_"+k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({lang:"en",big:false,easy:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[],testFeedback:{},announcement:null,audit:[],outbox:[],lastSync:null},store.get("state",{}));
+let S=Object.assign({lang:"en",big:false,easy:false,motionOff:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[],testFeedback:{},announcement:null,audit:[],outbox:[],lastSync:null},store.get("state",{}));
 const save=()=>store.set("state",S);
 const I18N={
 en:{language:"Language",helpNow:"Help now",home:"Home",pathway:"My Pathway",services:"Services",groups:"Groups",practical:"Practical",library:"Listen & read",children:"Children",ask:"Ask BCS",journal:"Journal",hero:"You don't have to grieve alone.",lede:"Tell us a little about what has happened. We will shape a personal plan: the next practical step, the right local help, and reading or listening in your language.",start:"Start My Pathway",talk:"Talk to someone",sample:"Sample translation — human checking needed before real use."},
@@ -345,6 +384,7 @@ function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">
 <select id="langSel">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${S.lang===k?"selected":""}>${v}</option>`).join("")}</select>
 <p class="row" style="margin-top:16px"><button class="chip" id="bigT" aria-pressed="${!!S.big}">Large text</button>
 <button class="chip" id="easyT" aria-pressed="${!!S.easy}">Easy Read spacing</button>
+<button class="chip" id="motionT" aria-pressed="${!S.motionOff}">Gentle motion</button>
 <button class="chip" id="listenT">🔊 Listen to this page</button></p>
 <div class="honest"><strong>Other formats (sample routes):</strong> try the sample Easy Read page, BSL video placeholder and interpreter booking route. Labelled prototype — Dave to confirm real provision before promising.</div>
 <p class="row"><a class="btn small" href="#/formats" onclick="closeSheet()">Easy Read sample</a><a class="btn small alt" href="#/formats/bsl" onclick="closeSheet()">BSL &amp; interpreter</a><button class="btn small alt" onclick="toast('Dummy large-print request noted — nothing sent')">Large print (dummy)</button></p>
@@ -352,6 +392,8 @@ function formatSheet(){openSheet(`<h2>Language &amp; format</h2><p class="meta">
  $("#langSel").onchange=e=>{S.lang=e.target.value;save();render();toast("Language saved on this device")};
  $("#bigT").onclick=e=>{S.big=!S.big;save();renderChrome(route());e.target.setAttribute("aria-pressed",S.big)};
  $("#easyT").onclick=e=>{S.easy=!S.easy;save();renderChrome(route());e.target.setAttribute("aria-pressed",S.easy)};
+ $("#motionT").onclick=e=>{S.motionOff=!S.motionOff;save();applyMotion();e.target.setAttribute("aria-pressed",!S.motionOff);toast(S.motionOff?"Motion off":"Gentle motion on")};
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){const m=$("#motionT");m.disabled=true;m.setAttribute("aria-pressed","false");m.title="Your device asks for reduced motion, so motion stays off"}
  $("#listenT").onclick=()=>speak(document.querySelector("main").innerText.slice(0,900));}
 function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang={en:"en-GB",ro:"ro-RO",gu:"gu-IN",pa:"pa-IN",ta:"ta-IN",ur:"ur-PK",pl:"pl-PL",ar:"ar-EG"}[S.lang]||"en-GB";u.rate=.95;speechSynthesis.speak(u);toast("Reading aloud — tap again in Language to restart")}catch(e){toast("Speech is not available in this browser")}}
 function searchSheet(){openSheet(`<h2>Search in plain words</h2><p class="meta">Try “my husband died”, “help for my child”, “paperwork”, “group near me”, “Gujarati”.</p><form class="searchbox" id="sf"><input id="sq" type="search" placeholder="What do you need?" aria-label="Search"><button class="btn">Search</button><button type="button" class="btn alt" onclick="closeSheet();voiceIntoSearch()">🎙️ Speak</button></form><div id="sr" style="margin-top:14px"></div>`);
@@ -541,7 +583,7 @@ VIEWS.pathway=()=>{const a=S.answers;const steps=[
  const answered=steps.filter(([k])=>a[k]).length;
  return `<p class="eyebrow">My Pathway</p><h1>A plan shaped around you</h1>
  <p class="lede">A few humane questions. No account, no diagnosis, nothing sent — your answers stay on this device and reshape the plan below.</p>
- <div class="progress" aria-label="Progress"><i style="width:${answered/steps.length*100}%"></i></div><p class="meta">${answered} of ${steps.length} answered ${S.planSaved?"· plan saved on this device":""}</p>
+ <div class="progress" role="progressbar" aria-label="Pathway progress" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${answered}"><i style="width:${answered/steps.length*100}%"></i></div><p class="meta">${answered} of ${steps.length} answered ${S.planSaved?"· plan saved on this device":""}</p>
  ${steps.map(([k,q,opts])=>`<section class="card"><h2>${esc(tt(q))}</h2><div class="chips">${opts.map(([v,label])=>`<button class="chip" aria-pressed="${a[k]===v}" onclick="answer('${k}','${v}')">${esc(tt(label))}</button>`).join("")}</div></section>`).join("")}
  <section class="card"><h2>Anything else, in your own words? (optional)</h2><label>Free text — stays on this device<textarea id="freeText" placeholder="Type or dictate…">${esc(S.answers.free||"")}</textarea></label><p class="row"><button class="btn alt" type="button" onclick="voiceInto('freeText')">🎙️ Dictate</button><button class="btn alt" type="button" onclick="S.answers.free=document.getElementById('freeText').value;save();toast('Noted on this device only')">Save note</button></p></section>
 <section id="plan"><h2>${tt("Your plan")} ${answered?"":"(answer above and it reshapes itself)"}</h2>
@@ -555,7 +597,7 @@ VIEWS.pathway=()=>{const a=S.answers;const steps=[
  <a class="btn alt" href="#/practical">Practical checklist</a></p>
  <p class="meta">Anniversary or difficult day coming? <button class="btn small alt" onclick="reminderSheet()">Set a gentle reminder (dummy)</button> ${S.reminders.length?`· ${S.reminders.length} reminder(s) noted`:""}</p>
  </section>`};
-window.answer=(k,v)=>{S.answers[k]=v;if(k==="lang")S.lang=v;save();render();const p=$("#plan");if(p)p.scrollIntoView({behavior:"smooth",block:"start"})};
+window.answer=(k,v)=>{S.answers[k]=v;if(k==="lang")S.lang=v;save();render();const p=$("#plan");if(p)p.scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"start"})};
 window.savePlan=()=>{S.planSaved=true;save();toast("Plan saved on this device — resume any time from Home")};
 window.sharePlan=()=>{const text="My BCS plan: "+planServices().map(s=>s.name).join("; ");if(navigator.share)navigator.share({title:"My Pathway",text}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text);toast("Plan copied — paste it wherever you like")}};
 window.reminderSheet=()=>{openSheet(`<h2>Gentle reminder</h2><p class="meta">Dummy: nothing is sent. Real version would be opt-in, discreet, and easy to stop.</p><label>Date<input type="date" id="rmDate"></label><label>Words to include (optional)<input id="rmText" placeholder="Mum's birthday"></label><p><button class="btn" id="rmGo">Note reminder (dummy)</button></p>`);
@@ -677,7 +719,7 @@ VIEWS.remembrance=()=>`<p class="eyebrow">Remembrance</p><h1>Remember them, your
 <p class="meta">Donations keep support free. Donate is deliberately quiet here — help comes first.</p>
 <p><button class="btn alt" onclick="toast('Prototype: use the real NowDonate link in About — no payment here')">Donate (dummy)</button></p></article>
 </section>`;
-function wireRemembrance(){$("#candleGo").onclick=()=>{const n=$("#candleName").value.trim(),w=$("#candleWord").value.trim();S.tribute.push({name:n,word:w,at:Date.now()});save();$("#candleOut").innerHTML=`❦ <strong>Candle lit${n?" for "+esc(n):""}.</strong>${w?" “"+esc(w)+".”":""} Take all the time you need. <button class="btn small alt" onclick="render()">Light another</button>`;toast("Candle lit on this device")}}
+function wireRemembrance(){$("#candleGo").onclick=()=>{const n=$("#candleName").value.trim(),w=$("#candleWord").value.trim();S.tribute.push({name:n,word:w,at:Date.now()});save();const cw=$("#candleWrap");if(cw)cw.classList.add("lit");$("#candleOut").innerHTML=`❦ <strong>Candle lit${n?" for "+esc(n):""}.</strong>${w?" “"+esc(w)+".”":""} Take all the time you need. <button class="btn small alt" onclick="render()">Light another</button>`;toast("Candle lit on this device")}}
 VIEWS.professionals=()=>`<p class="eyebrow">Professionals &amp; referrals</p><h1>Refer with confidence</h1>
 <p class="lede">Real BCS routes: self-referral by phone, GP/professional/family with agreement, children via parent, school, CAMHS or Local Authority with parental consent.</p>
 <section class="card"><h2>Referral flow (dummy)</h2><div id="refFlow"></div></section>
@@ -799,7 +841,9 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  navigator.serviceWorker.ready.then(()=>{pwaReady=true;updateNetStatus()}).catch(()=>{});
 }
 
-function renderChrome(r){const nav=[["home","home"],["pathway","pathway"],["services","services"],["groups","groups"],["practical","practical"],["library","library"],["children","children"],["ask","ask"],["journal","journal"]];
+function motionOff(){return !!S.motionOff||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function applyMotion(){document.body.classList.toggle("motion-off",!!S.motionOff)}
+function renderChrome(r){applyMotion();const nav=[["home","home"],["pathway","pathway"],["services","services"],["groups","groups"],["practical","practical"],["library","library"],["children","children"],["ask","ask"],["journal","journal"]];
  $("#mainNav").innerHTML=NAV.map(([k,,ic])=>`<a href="#/${k}" class="${r===k?"on":""}" ${r===k?'aria-current="page"':""}>${icon(ic)}${esc(t(k))}</a>`).join("");
  const SHORT={en:{pathway:"Pathway",library:"Listen",ask:"Ask"},ro:{pathway:"Planul",library:"Ascultă",ask:"Întreabă"},gu:{library:"સાંભળો",ask:"પૂછો"},pa:{library:"ਸੁਣੋ",ask:"ਪੁੱਛੋ"},ta:{pathway:"பாதை",library:"நூலகம்",ask:"கேள்வி"},ur:{pathway:"راستہ",library:"سنیں",ask:"پوچھیں"},pl:{pathway:"Ścieżka",library:"Słuchaj",ask:"Zapytaj"},ar:{library:"استمع",ask:"اسأل"}};
  $("#bottomNav").innerHTML=[["home","home"],["pathway","pathway"],["groups","groups"],["library","library"],["ask","ask"]].map(([k,ic])=>`<a href="#/${k}" class="${r===k?"on":""}" aria-label="${esc(t(k))}">${icon(ic)}<span class="lbl">${esc((SHORT[S.lang]||{})[k]||t(k))}</span></a>`).join("");
@@ -1013,7 +1057,7 @@ new MutationObserver(muts=>{if(VIEW_MODE!=="visitor")return;for(const m of muts)
 function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"notfound"}
 function render(){const r=route();
  if(VIEW_MODE==="visitor"&&(PROTO_ROUTES.includes(r)||location.hash.startsWith("#/formats/check"))){VIEW_MODE="prototype";try{localStorage.setItem("p2_viewMode","prototype");const u=new URL(location.href);u.searchParams.set("view","prototype");history.replaceState(null,"",u)}catch(e){}applyViewMode()}
- renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
+ renderChrome(r);const _m=$("#main");_m.classList.remove("route-enter");_m.innerHTML=VIEWS[r]();void _m.offsetWidth;_m.classList.add("route-enter");loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
  translateDom($("#main"));if(S.lang!=="en"&&!$("#i18nFallback")){const d=document.createElement("div");d.id="i18nFallback";d.className="honest";d.textContent=(PHRASES["Some detailed content is still in English while translations are checked by a human speaker. Crisis help wording is in English so it is exact."]||{})[S.lang]||"Some detailed content is still in English while translations are checked.";$("#main").prepend(d)}scrubProto($("#main"));scrubProto(document.querySelector("footer"));
  document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support"+(VIEW_MODE==="visitor"?"":" (prototype)");updateNetStatus();applyViewMode()}

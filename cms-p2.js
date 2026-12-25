@@ -428,6 +428,12 @@ const style=document.createElement("style");style.textContent=`
 .p2-drawer{position:fixed;z-index:95;background:#fffdf8;box-shadow:0 18px 50px rgba(36,53,43,.35);
  right:0;top:0;height:100dvh;width:min(420px,100vw);overflow:auto;padding:22px 22px 96px;display:none}
 .p2-drawer.on{display:block}
+@keyframes p2-drawer-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.p2-drawer.on{animation:p2-drawer-in 240ms cubic-bezier(.22,.61,.36,1) both}
+@media(max-width:640px){@keyframes p2-drawer-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+.p2-edit-chip{transition:opacity 120ms ease}
+body.motion-off .p2-drawer.on{animation:none!important}
+@media(prefers-reduced-motion:reduce){.p2-drawer.on{animation:none!important}}
 @media(max-width:640px){.p2-drawer{top:auto;bottom:0;left:0;right:0;width:100vw;height:auto;max-height:82dvh;border-radius:22px 22px 0 0}}
 .p2-drawer h2{font-family:Georgia,serif;color:#14532d;font-size:1.35rem;margin:.15em 0 .3em}
 .p2-drawer label{font-size:.88rem;font-weight:700;display:block;margin:13px 0 0;color:#3c4f43}
