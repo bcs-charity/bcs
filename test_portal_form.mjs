@@ -27,7 +27,7 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     const u=new URL(url);
     return {subject:u.searchParams.get('subject'),body:u.searchParams.get('body'),
       langValue:f.elements.language.value,noCheckbox:!f.elements.interpreter,pageText:document.body.innerText,overflow:document.documentElement.scrollWidth>391,
-      selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value)};})()`);
+      selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value),timeOptions:[...f.elements.time.options].map(o=>o.value+'='+o.textContent)};})()`);
   const checks={
     langValueEnglish:out.langValue===EN[lang],
     subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&!out.subject.toLowerCase().includes('interpreter'),
@@ -39,7 +39,7 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     noTranslators:out.body.includes('Our support service is in English. We do not have translators.')&&!out.body.toLowerCase().includes('interpreter requested'),
     freeOriginal:out.body.includes('FREE TEXT ORIGINAL '+lang)&&out.body.includes('not translated'),
     translateLink:out.body.includes('https://translate.google.com/?sl='+lang+'&tl=en'),
-    noOverflow:!out.overflow,noCheckbox:out.noCheckbox};
+    noOverflow:!out.overflow,noCheckbox:out.noCheckbox,noEvening:out.timeOptions.length===3&&out.timeOptions.map(x=>x.split('=')[0]).join('|')==='Morning|Afternoon|Any time during office hours'};
   const bad=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
   console.log(lang,bad.length?'FAIL '+bad.join(','):'ok',out.selects.join(' '));
   if(bad.length){fail++;console.log(out.subject);console.log(out.body)}
