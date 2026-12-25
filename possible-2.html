@@ -131,6 +131,28 @@ html[lang="ro"] h1,html[lang="ro"] h2,html[lang="ro"] h3,html[lang="pl"] h1,html
 html[lang="ro"] body,html[lang="pl"] body{line-height:1.65}
 html:not([lang="en"]) .eyebrow{letter-spacing:0}
 @media(max-width:640px){html[lang="ur"] h1{font-size:1.55rem}html[lang="ta"] h1{font-size:1.5rem}html[lang="ar"] h1{font-size:1.6rem}}
+
+/* Script nits 25 Dec: Tamil bottom-nav wrap + Urdu Help Now tall oval */
+.bottomnav{gap:0;padding-inline:4px}
+.bottomnav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:5px 2px 6px;overflow:visible}
+.bottomnav a svg{width:22px;height:22px;flex:none}
+.bottomnav .lbl{display:block;max-width:100%;white-space:nowrap;overflow:visible;line-height:1.35;font-size:.68rem;letter-spacing:0}
+html[lang="ta"] .bottomnav .lbl{font-size:.62rem;line-height:1.5}
+html[lang="gu"] .bottomnav .lbl,html[lang="pa"] .bottomnav .lbl{font-size:.64rem;line-height:1.5}
+html[lang="ur"] .bottomnav .lbl{font-size:.72rem;line-height:1.75;padding-block:1px}
+html[lang="ar"] .bottomnav .lbl{font-size:.68rem;line-height:1.6}
+html[lang="ta"] .bottomnav a,html[lang="gu"] .bottomnav a,html[lang="pa"] .bottomnav a,html[lang="ur"] .bottomnav a{overflow-wrap:normal;word-break:normal}
+#helpBtn,.helpbar .pillbtn{white-space:nowrap;flex:none}
+html[lang="ur"] #helpBtn,html[lang="ur"] .helpbar .pillbtn{line-height:1.75;padding:3px 18px 7px;min-height:46px;border-radius:999px;font-size:1rem}
+html[lang="ur"] nav.main a{line-height:1.8;padding-block:4px}
+html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #helpBtn,html[lang="gu"] #helpBtn,html[lang="pa"] #helpBtn{line-height:1.5;padding-block:7px}
+@media(max-width:640px){
+ html[lang="ur"] .logo img,html[lang="ta"] .logo img,html[lang="ar"] .logo img{width:118px}
+ html[lang="ur"] .topin,html[lang="ta"] .topin{gap:5px;padding-inline:8px}
+ html[lang="ur"] .iconbtn,html[lang="ta"] .iconbtn{width:40px;height:40px}
+ html[lang="ur"] .pillbtn,html[lang="ta"] .pillbtn{padding-inline:12px}
+ html[lang="ur"] #helpBtn{padding-inline:16px}
+}
 </style>
 </head>
 <body>
@@ -705,7 +727,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 
 function renderChrome(r){const nav=[["home","home"],["pathway","pathway"],["services","services"],["groups","groups"],["practical","practical"],["library","library"],["children","children"],["ask","ask"],["journal","journal"]];
  $("#mainNav").innerHTML=NAV.map(([k,,ic])=>`<a href="#/${k}" class="${r===k?"on":""}" ${r===k?'aria-current="page"':""}>${icon(ic)}${esc(t(k))}</a>`).join("");
- $("#bottomNav").innerHTML=[["home","home"],["pathway","pathway"],["groups","groups"],["library","library"],["ask","ask"]].map(([k,ic])=>`<a href="#/${k}" class="${r===k?"on":""}">${icon(ic)}${esc(t(k))}</a>`).join("");
+ const SHORT={en:{pathway:"Pathway",library:"Listen",ask:"Ask"},ro:{pathway:"Planul",library:"Ascultă",ask:"Întreabă"},gu:{library:"સાંભળો",ask:"પૂછો"},pa:{library:"ਸੁਣੋ",ask:"ਪੁੱਛੋ"},ta:{pathway:"பாதை",library:"நூலகம்",ask:"கேள்வி"},ur:{pathway:"راستہ",library:"سنیں",ask:"پوچھیں"},pl:{pathway:"Ścieżka",library:"Słuchaj",ask:"Zapytaj"},ar:{library:"استمع",ask:"اسأل"}};
+ $("#bottomNav").innerHTML=[["home","home"],["pathway","pathway"],["groups","groups"],["library","library"],["ask","ask"]].map(([k,ic])=>`<a href="#/${k}" class="${r===k?"on":""}" aria-label="${esc(t(k))}">${icon(ic)}<span class="lbl">${esc((SHORT[S.lang]||{})[k]||t(k))}</span></a>`).join("");
  const o=openState();
  $("#helpBar").innerHTML=`<strong>${o.open?tt("We are open now"):tt("We are closed just now")}</strong><span>Office Mon/Wed/Thu 9am–3pm${o.open?"":" · next open "+esc(o.next)}</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" onclick="crisisSheet()">${tt("I need help right now")}</button>`;
  document.documentElement.lang=S.lang;document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
