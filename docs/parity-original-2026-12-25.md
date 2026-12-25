@@ -37,3 +37,41 @@ demonstration-form notice instead of live reCAPTCHA line (no false
 claim); Original | Possible switcher pill; noindex trial protection;
 language portal in-source. Group dates/times/venues still need Dave
 confirmation. Newsletter gaps / AGM labels / Facebook footer as before.
+
+## Follow-up crawl — 25 Dec 2026 (later)
+
+Public read-only crawl of the long-tail pages not word-checked earlier
+(faqs, trustees, join-our-team, donate, background, membership,
+our-employees-1, testimonials-1, annual-report, bereavement-supporters,
+our-donors, previous-events-1, what-to-expect-1, bereavement-support-1,
+drop-in-support-groups, visits-and-referrals, advanced-personal-info,
+understanding-grief, childrens-visitors-1, privacy-policy,
+policies,-gdpr-&-api, how-we-can-help-you?, previous-conferences-1,
+about-bereavement, conference-2020-2024): copy matches twin in every
+case checked. Sparse-fetch pages (safeguarding, newsletters,
+video-library-1, book, feedback, downloads-gdpr, membership-1,
+dangoor, grief-is-universal, feeling-so-up-and-down) are media/form/
+download pages; twin equivalents present. Live slugs with punctuation
+(/the-stages-of-grief%3F, /how-we-can-help-you%3F,
+/policies%2C-gdpr-%26-api, /children-&-young-people) are covered by
+the twin 404 redirect map.
+
+Fixed: Possible homepage search index was missing previous-events,
+previous-conferences, conference-2020-2024, dangoor, gdpr,
+membership-1 and languages (Original search.html index was already
+complete); Advanced Personal Info Possible section carried a visible
+internal audit note and a My Last Wishes button mislinking to
+Policies — note removed, button now opens the same Drive form as
+Original's Get the form. Internal audits clean: no broken anchors,
+duplicate ids, missing alt, or noopener gaps; cookie choice persists;
+all forms dummy-safe simulated with FORM_CONFIG placeholders null.
+
+Still requiring builder login or Dave: exact live button label/target
+on Advanced Personal Info (fetch cannot see it); newsletter issue 22
+and any newer issues; AGM/conference labels and the twin's 45th
+conference section (not visible in public live fetch — confirm
+whether live has it behind an accordion or twin is ahead); group
+dates/times/venues confirmation; real form destination route
+(Dave/charity-owned restricted form/endpoint, notifications,
+retention); stock-image equivalents where live images are licensed
+stock; Facebook footer presence on live.
