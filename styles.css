@@ -1519,3 +1519,29 @@ html[data-design="original"] .bc-big-panel .podcast-art{aspect-ratio:16/10!impor
  html[data-design="original"] .cookie button{height:38px}
 }
 .bc-book-equivalent{display:block;width:min(180px,100%);aspect-ratio:2/3;object-fit:cover;margin:0 auto 24px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+
+/* Pixel parity pass 25 Dec 2026: measured live geometry (1440/390) */
+@media(min-width:1024px){
+ html[data-design="original"] .announce{min-height:32px}
+ html[data-design="original"] header{padding-top:21px}
+ html[data-design="original"] header nav{margin-top:46px;gap:32px}
+ html[data-design="original"] .navitem{padding:0}
+ html[data-design="original"] .prod-hero h1{font-size:44px;line-height:1.6;width:min(432px,60.5%)}
+}
+html[data-design="original"] .btn{line-height:1.2;margin:0}
+html[data-design="original"] .bcs-search-btn{background:#2e7d32}
+html[data-design="original"] .bc-languages a{font-weight:400}
+@media(min-width:768px){
+ html[data-design="original"] header.shrunk{background:linear-gradient(180deg,#fff 0,#fff 112px,transparent 112px)!important}
+}
+@media(min-width:1024px){
+ html[data-design="original"] .announce{height:32px;min-height:32px}
+ html[data-design="original"] header{align-items:flex-start;padding-top:0;padding-bottom:0}
+ html[data-design="original"] header .logo{margin-top:24px}
+ html[data-design="original"] header nav{margin-top:79px;gap:19px}
+ html[data-design="original"] .prod-hero{padding-top:13px}
+}
+@media(min-width:1024px){
+ html[data-design="original"] header nav{margin-top:82px}
+ html[data-design="original"] .prod-hero h1{margin-top:16px}
+}
