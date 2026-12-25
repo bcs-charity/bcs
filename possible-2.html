@@ -167,11 +167,18 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 .proto-strip .ps-alt{display:flex;flex-wrap:wrap;gap:6px 16px;margin:11px 0 0;font-size:.88rem}.proto-strip .ps-alt a{display:inline;background:none;border:0;padding:2px 0;min-height:0;border-radius:4px;text-decoration:underline;text-underline-offset:3px}.proto-strip .ps-alt a:hover{background:none}
 @media(max-width:760px){.proto-strip .ps-links{grid-template-columns:1fr 1fr}.proto-strip{padding:14px}}
 @media(max-width:380px){.proto-strip .ps-links{grid-template-columns:1fr}}
+
+/* Realistic discoverability: slim prototype switching strip */
+.proto-strip{padding:11px 16px;border-radius:14px;margin:18px 0 2px}
+.proto-strip .ps-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.proto-strip .ps-links a{flex-direction:row;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px}
+.proto-strip .ps-links a span{display:none}
+.proto a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="proto">Possible prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent</div>
+<div class="proto">Possible prototype · real BCS information checked 23 Dec 2026 · bookings and forms are dummy — nothing you type is sent · <a href="#/visitors">Visitors login</a> · <a href="#/cms">Staff login</a></div>
 <header class="top">
   <div class="topin">
     <a class="logo" href="#/home"><img src="assets/bcs-logo.svg" alt="Bereavement Care and Support"></a>
@@ -188,7 +195,7 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 <footer><div class="in">
   <div><strong>Bereavement Care and Support</strong><br>Free, confidential bereavement support in Harrow and Hillingdon.<br><a href="tel:02084275720">020 8427 5720</a><br>Mon, Wed, Thu 9am–3pm</div>
   <div><strong>Not a crisis service.</strong><br>If you might act on thoughts of harming yourself, call <a href="tel:999">999</a>, Samaritans <a href="tel:116123">116 123</a> (free, 24 hours), or text SHOUT to 85258.</div>
-  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors area (prototype)</a><br><a href="#/testpack">Dave test pack</a><br><a href="#/cms">Modern CMS (prototype)</a><br><a href="#/poster">QR poster</a><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
+  <div><a href="#/about">About, trust &amp; safeguarding</a><br><a href="#/professionals">Professionals &amp; referrals</a><br><a href="#/ops">Volunteers &amp; trustees</a><br><a href="#/visitors">Visitors login — trained visitors only</a><br><a href="#/cms">Staff login — Content studio</a><br><span class="small">Prototype: <a href="#/testpack">Dave test pack</a> · <a href="#/poster">QR poster</a></span><br><a href="#/formats">Easy Read &amp; BSL</a><br><span class="small">Archive: <a href="index.html?design=possible">Possible 1 (rejected design)</a> · <a href="index.html?design=original">Original baseline</a></span><br><span class="small">Registered charity 1157002 · The Lodge, 64 Pinner Rd, Harrow HA1 4HZ · admin@bereavementcareandsupport.co.uk</span></div>
 </div></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Quick"></nav>
 <div id="overlay"></div><div id="toastZone" aria-live="polite"></div>
@@ -385,7 +392,7 @@ ${S.announcement?`<section class="card" role="status"><p class="eyebrow">Announc
 <div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
 ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}</div></section>
-<section class="proto-strip" aria-label="Prototype tools"><div class="ps-head"><h2>Prototype tools</h2><p class="ps-note">For Dave &amp; testers — dummy only, not part of the public design</p></div><nav class="ps-links" aria-label="Prototype sections"><a href="#/testpack"><strong>Test pack</strong><span>Tasks &amp; persona pathways</span></a><a href="#/cms"><strong>CMS</strong><span>Content studio &amp; Luna</span></a><a href="#/visitors"><strong>Visitors</strong><span>Trained visitors area</span></a><a href="#/poster"><strong>QR poster</strong><span>Printable venue poster</span></a></nav><p class="ps-alt"><span>Other versions:</span><a href="index.html?design=original">Original</a><a href="index.html?design=possible">Possible 1 (rejected archive)</a><a href="admin/">Admin CMS</a></p></section>
+<section class="proto-strip" aria-label="Prototype switching"><div class="ps-head"><h2>Prototype switching</h2><p class="ps-note">For Dave &amp; testers only — would not appear on the real public site</p></div><nav class="ps-links" aria-label="Prototype switching"><a href="#/testpack"><strong>Test pack</strong></a><a href="#/poster"><strong>QR poster</strong></a><a href="index.html?design=original"><strong>Original</strong></a><a href="index.html?design=possible"><strong>Possible 1 archive</strong></a></nav></section>
 <section class="card"><p class="eyebrow">Where did you find us? (simulator)</p><h2>Where did you find us?</h2>
 <p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
 <div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
