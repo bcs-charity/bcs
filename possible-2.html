@@ -186,6 +186,7 @@ html[lang="ta"] #helpBtn,html[lang="ta"] .helpbar .pillbtn,html[lang="ar"] #help
 .p2-fab-menu .fab-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800;padding:6px 12px 2px}
 .p2-edit-toggle{display:none!important}
 @media print{.p2-fab{display:none}}
+footer a{display:inline-block;padding:6px 2px;min-height:24px}
 </style>
 </head>
 <body>
@@ -785,7 +786,7 @@ VIEWS.visitors=()=>{const sub=(location.hash.split("/")[2]||"home");const role=S
  groups:`<section class="card"><h2>Real groups, sample cover</h2><table><tr><th>Group</th><th>When</th><th>Phone</th></tr>${GROUPS.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.when)}</td><td>${esc(g.phone||"")}</td></tr>`).join("")}</table><p class="meta">Cover names are sample; venues/times checked 23 Dec 2026.</p></section>`,
  training:`<section class="grid g2"><div class="card"><h3>Initial training</h3><p>12 & 19 Jan 2027, £100/£65 members, sponsorship, two-year rule.</p></div><div class="card"><h3>Children & Grief</h3><p>One day £90; ask office for dates.</p></div><div class="card"><h3>Remembered podcasts</h3><p>12 Faith and Belief Forum conversations.</p><p><a href="#/library">Listen →</a></p></div></section>`,
  resources:`<section class="card"><h2>Leaflets & policies</h2><p><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1K7ON-pM2VeTWbt7YNwRrBzn7rd22N4BA/view">BCS leaflet PDF</a> · Safeguarding Children 18.2025 · Safeguarding Adults 17.2026 · <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/10ZfTyV1RirKJlCOR_U409MAgE2sFSF3h/view">My Last Wishes</a></p><p class="meta">Expenses/mileage process is sample until Dave confirms.</p></section>`,
- stats:`<section class="card"><h2>Counts only — never client names</h2><p>Dummy monthly counts are saved on this device in the standalone draft; backend accepts counts only, no personal-data fields.</p><p><button class="btn small" onclick="toast('Dummy counts noted — trustee ops would see counts only, never names')">Send dummy counts</button></p></section>`}[sub]||"";
+ stats:`<section class="card"><h2>Counts only — never client names</h2><p>Dummy monthly counts. Backend accepts counts only and rejects personal-data fields.</p><div class="grid g3"><label>Visits this month<input id="vsVisits" type="number" min="0" value="0"></label><label>Drop-in chats<input id="vsChats" type="number" min="0" value="0"></label><label>Phone calls<input id="vsCalls" type="number" min="0" value="0"></label></div><p><button class="btn small" onclick="P2_API.request('visitors/stats',{visits:+document.getElementById('vsVisits').value||0,chats:+document.getElementById('vsChats').value||0,calls:+document.getElementById('vsCalls').value||0});toast('Dummy counts noted — trustee ops would see counts only, never names')">Send dummy counts</button></p></section>`}[sub]||"";
  return `<p class="eyebrow">Visitors · ${esc(role)} · prototype</p><h1>Visitors area</h1>
  <p><input type="search" aria-label="Search visitor guidance" placeholder="Search guidance — safeguarding, supervision, leaflets…" oninput="const q=this.value.toLowerCase();$$('[data-guide]').forEach(el=>el.hidden=q&&!el.textContent.toLowerCase().includes(q))"></p><nav class="row" aria-label="Visitors">${tabs.map(([k,l])=>`<a class="chip ${sub===k?"on":""}" href="#/visitors/${k}">${l}</a>`).join("")}
  <button class="chip" onclick="S.visitorRole=null;save();render()">Sign out (pretend)</button></nav>${body}`};
@@ -933,7 +934,8 @@ VIEWS.formats=()=>{const sub=(location.hash.split("/")[2]||"easy");
  <button class="btn alt" onclick="window.print()">Print Easy Read</button><a class="btn alt" href="#/formats/bsl">BSL & interpreter</a></p>
  <p class="meta">Sample Easy Read for testing with readers. Real version needs Easy Read checking before use.</p></section>`};
 
-function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"home"}
+VIEWS.notfound=()=>`<p class="eyebrow">Possible · prototype</p><h1>That page is not here</h1><p class="lede">The link may be old or mistyped. Help is still here.</p><p class="row"><a class="btn" href="#/home">Go home</a><a class="btn alt" href="#/groups">Find a group</a><a class="btn alt" href="tel:02084275720">Call 020 8427 5720</a></p>`;
+function route(){const h=(location.hash||"#/home").replace("#/","").split("/")[0];return VIEWS[h]?h:"notfound"}
 function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();loadP2Images();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps,testpack:wireTestpack}[r]||(()=>{}))();
  translateDom($("#main"));document.title=S.discreet?"Notes":"Possible — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
