@@ -1,0 +1,19 @@
+name = "bcs-possible2-api"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+# Dummy-data prototype on Jon's Cloudflare account as placeholder.
+# Real service: charity-owned account, same shape. No personal data.
+# Live Azure TTS: paste charity key server-side only:
+#   wrangler secret put AZURE_SPEECH_KEY
+# Until then POST /api/tts returns honest 501 placeholder.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bcs-possible2-dummy"
+database_id = "0d549d41-1c10-4014-8920-692278d1e976"
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "bcs-possible2-audio"

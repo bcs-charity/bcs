@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Possible 2 — Bereavement Care and Support (prototype)</title>
 <meta name="description" content="Prototype web app for Bereavement Care and Support. Dummy data, nothing is sent.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="possible-2.webmanifest">
+<link rel="icon" href="possible-2-icon.svg" type="image/svg+xml">
 <style>
 :root{--cream:#faf5ec;--paper:#fffdf8;--ink:#24352b;--muted:#5d6f63;--green:#14532d;--green2:#00875a;--sage:#dcebe0;--sage2:#eef5ef;--plum:#5b3a5e;--gold:#c98a2d;--rose:#f6e3dd;--line:#e3dccb;--danger:#9b2c2c;--radius:18px;--shadow:0 10px 30px rgba(36,53,43,.10);--fs:17px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -27,24 +30,25 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(250,245,236,.96);bac
 .pillbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
 .pillbtn.solid{background:var(--green);color:#fff}
 .pillbtn.exit{border-color:#bbb;color:#555}
-.iconbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;width:44px;height:44px;font-size:1.05rem}
+.iconbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;color:var(--green);flex:none}.iconbtn svg,.pillbtn svg{width:23px;height:23px;flex:none}.pillbtn{display:inline-flex;align-items:center;gap:7px;justify-content:center}
 nav.main{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:4px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
-nav.main a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 13px;border-radius:999px;font-weight:600;font-size:.95rem}
+nav.main a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 13px;border-radius:999px;font-weight:600;font-size:.95rem}
 nav.main a[aria-current="page"]{background:var(--green);color:#fff}
-nav.main a:hover{background:var(--sage)}
+nav.main a:hover{background:var(--sage)}nav.main svg{width:18px;height:18px;flex:none}
 .helpbar{background:var(--green);color:#fff}
 .helpbar .in{max-width:1120px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .helpbar a{color:#fff;font-weight:800}
 .dot{width:10px;height:10px;border-radius:50%;background:#7ee2a8;display:inline-block}
 .dot.closed{background:#f2c14e}
 main{max-width:1120px;margin:auto;padding:22px 16px 110px}
-.hero{display:grid;gap:18px;align-items:center}
-@media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr}}
-.hero img{width:100%;height:320px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+.hero{display:grid;gap:16px;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(118px,.75fr);grid-template-areas:"copy media" "actions media"}
+.hero-copy{grid-area:copy}.hero-actions{grid-area:actions}.hero-media{grid-area:media;margin:0}
+.hero img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:center;border-radius:24px;box-shadow:var(--shadow);display:block}
+@media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr;grid-template-areas:"copy media" "actions media"}.hero img{min-height:330px}}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:800;color:var(--gold)}
 .lede{font-size:1.18rem;color:#3c4f43}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;min-height:48px;background:var(--green);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;min-height:48px;background:var(--green);color:#fff}
 .btn.alt{background:#fff;color:var(--green);border:1.5px solid var(--green)}
 .btn.plum{background:var(--plum)} .btn.small{padding:9px 15px;min-height:42px;font-size:.93rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -59,7 +63,7 @@ main{max-width:1120px;margin:auto;padding:22px 16px 110px}
 section{margin:30px 0}
 .doors{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .door{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
-.door:hover{border-color:var(--green2)} .door .ic{font-size:1.7rem}
+.door:hover{border-color:var(--green2)} .door .ic svg{width:25px;height:25px}.bottomnav a span{display:flex;justify-content:center}.bottomnav svg{width:23px;height:23px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:9px 15px;font-weight:700;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--green);color:#fff}
@@ -90,7 +94,8 @@ footer a{color:#fff}
 .empty{text-align:center;padding:34px 18px;border:1.5px dashed #c9c2ae;border-radius:var(--radius);background:#fff}
 .searchbox{display:flex;gap:8px}.searchbox input{flex:1}
 .listenbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--sage2);border:1px solid var(--sage);padding:10px 14px;border-radius:14px;margin:14px 0}
-@media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:40px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:40px;height:40px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}.hero img{height:210px}h1{font-size:1.9rem}nav.main{flex-wrap:nowrap}}
+@media(max-width:640px){.topin{gap:6px;padding:8px 10px}.logo{font-size:.92rem}.logo img{width:40px}.logo small{display:none}.pillbtn{padding:7px 10px;font-size:.88rem}.iconbtn{width:44px;height:44px}.langword{display:none}.helpbar .in{padding:8px 12px;gap:6px 12px;font-size:.92rem}main{padding-top:16px}.hero{gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(104px,.65fr);grid-template-areas:"copy media" "actions actions";align-items:start}.hero-media{align-self:stretch}.hero img{min-height:196px;border-radius:18px}.hero .lede{font-size:1.02rem}.eyebrow{font-size:.7rem}h1{font-size:1.78rem}nav.main{flex-wrap:nowrap}.hero-actions .btn{width:100%;justify-content:center}}
+.statusline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.netdot{width:10px;height:10px;border-radius:50%;background:#2e9e62;display:inline-block}.netdot.off{background:#c98a2d}
 .door .ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sage2);border:1px solid var(--sage);align-items:center;justify-content:center;color:var(--green);font-family:Georgia,serif}
 html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{min-width:0}[dir="rtl"] body{text-align:right}[dir="rtl"] .kv{direction:rtl}
 .discreet img{display:none}.discreet .eyebrow{color:var(--muted)}
@@ -104,8 +109,8 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{mi
   <div class="topin">
     <a class="logo" href="#/home"><img src="assets/img/logo.png" alt=""><span>Bereavement Care<small>and Support · Harrow &amp; Hillingdon</small></span></a>
     <div class="spacer"></div>
-    <button class="iconbtn" id="searchBtn" aria-label="Search">🔍</button>
-    <button class="pillbtn" id="formatBtn" aria-haspopup="dialog" aria-label="Language and format">🌐 <span class="langword" data-i18n="language">Language</span></button>
+    <button class="iconbtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <button class="pillbtn" id="formatBtn" aria-haspopup="dialog" aria-label="Language and format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="langword" data-i18n="language">Language</span></button>
     <button class="pillbtn solid" id="helpBtn" data-i18n="helpNow">Help now</button>
     <button class="pillbtn exit" id="exitBtn" title="Leave this site quickly">Exit</button>
   </div>
@@ -125,7 +130,7 @@ html,body{overflow-x:hidden;max-width:100vw}nav.main{max-width:100vw}.topin>*{mi
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("p2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("p2_"+k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({lang:"en",big:false,easy:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[]},store.get("state",{}));
+let S=Object.assign({lang:"en",big:false,easy:false,answers:{},planSaved:false,checks:{},assign:{},journal:[],bookings:[],reminders:[],saved:[],ask:[],approvals:{},tribute:[],outbox:[],lastSync:null},store.get("state",{}));
 const save=()=>store.set("state",S);
 const I18N={
 en:{language:"Language",helpNow:"Help now",home:"Home",pathway:"My Pathway",services:"Services",groups:"Groups",practical:"Practical",library:"Listen & read",children:"Children",ask:"Ask BCS",journal:"Journal",hero:"You don't have to grieve alone.",lede:"Tell us a little about what has happened. We will shape a personal plan: the next practical step, the right local help, and reading or listening in your language.",start:"Start My Pathway",talk:"Talk to someone",sample:"Sample translation — human checking needed before real use."},
@@ -148,7 +153,7 @@ const tt=en=>(STR[S.lang]&&STR[S.lang][en])||en;
 const t=k=>(I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k;
 const LANGS={en:"English",ro:"Română",gu:"ગુજરાતી",pa:"ਪੰਜਾਬੀ",ta:"தமிழ்",ur:"اردو",pl:"Polski",ar:"العربية"};
 
-const SERVICES=[
+let SERVICES=[
 {id:"bcs-dropin",name:"BCS drop-in support",org:"Bereavement Care and Support",who:"Adults bereaved at any time",need:["talk","group"],lang:["en","gu","pa"],faith:"All faiths and none",cost:"Free",wait:"No wait — just come",access:"Step-free, hearing loop",where:"Harrow",dist:1.2,checked:"12 Dec 2026",boundary:"Listening support, not counselling or crisis care",alt:"Phone callback if travel is hard",img:"assets/img/possible-group.webp"},
 {id:"bcs-callback",name:"BCS phone callback",org:"Bereavement Care and Support",who:"Anyone who would rather talk by phone",need:["talk"],lang:["en","ro","gu","pa","ta"],faith:"All faiths and none",cost:"Free",wait:"Aim: within 2 working days",access:"Interpreter can be booked",where:"By phone",dist:0,checked:"12 Dec 2026",boundary:"Office hours Mon/Wed/Thu 9–3",alt:"Samaritans 116 123 any time",img:"assets/img/live-get-help-woman.jpg"},
 {id:"children",name:"Children & young people support",org:"BCS with local partners",who:"Bereaved children, via a parent, carer or school",need:["child"],lang:["en","gu","ta"],faith:"All faiths and none",cost:"Free",wait:"Referral reply aim: 5 working days",access:"School or home-area venues",where:"Harrow & Hillingdon",dist:2.4,checked:"9 Dec 2026",boundary:"Adult must refer; no child chat",alt:"Child Bereavement UK 0800 02 888 40",img:"assets/img/possible-child.webp"},
@@ -157,7 +162,7 @@ const SERVICES=[
 {id:"sudden",name:"Sudden & traumatic death help",org:"Specialist partner (dummy)",who:"After sudden, violent or traumatic death",need:["talk","practical"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Triage within 1 working day",access:"Phone/video first",where:"London-wide",dist:6,checked:"5 Dec 2026",boundary:"Not an emergency service — 999 if unsafe",alt:"Samaritans 116 123",img:"assets/img/original-hands-heart.jpg"},
 {id:"practical",name:"Practical help after a death",org:"BCS volunteers (dummy)",who:"Paperwork, benefits, Tell Us Once, probate signposting",need:["practical"],lang:["en","ro","gu"],faith:"All faiths and none",cost:"Free",wait:"Checklist now; help within a week",access:"Large print & Easy Read",where:"Phone / Harrow office",dist:1.2,checked:"15 Dec 2026",boundary:"Signposting, not legal or financial advice",alt:"Citizens Advice",img:"assets/img/live-volunteers-collecting.jpg"},
 {id:"young",name:"Young widowed peer group",org:"Partner group (dummy)",who:"Widowed people under 51",need:["group","talk"],lang:["en"],faith:"All faiths and none",cost:"Free",wait:"Next group in 9 days",access:"Evening, step-free café venue",where:"Harrow",dist:2.1,checked:"18 Dec 2026",boundary:"Peer support, trained host",alt:"BCS drop-in",img:"assets/img/donate-mother-daughter-tree.jpg"}];
-const GROUPS=[
+let GROUPS=[
 {id:"g1",name:"Harrow drop-in — Tuesday morning",when:"Tue 6 Jan, 10:30am",days:12,venue:"The Lodge, Harrow",dist:1.2,lang:["en","gu"],places:6,cap:14,host:"Trained BCS volunteers",access:"Step-free, hearing loop, parking nearby",topic:"Open listening — come as you are",img:"assets/img/possible-group.webp"},
 {id:"g2",name:"Hillingdon evening group",when:"Thu 8 Jan, 7:00pm",days:14,venue:"Community room, Hayes (dummy)",dist:4.6,lang:["en","pa"],places:0,cap:12,host:"Trained BCS volunteers",access:"Step-free",topic:"Sleep, evenings and the quiet house",img:"assets/img/live-woodland-woman-listening.jpg"},
 {id:"g3",name:"Gujarati-speaking women's group",when:"Wed 14 Jan, 11:00am",days:20,venue:"Harrow (dummy venue)",dist:1.8,lang:["gu","en"],places:4,cap:10,host:"Community host + BCS volunteer",access:"Step-free, women-only space",topic:"Family expectations and grief",img:"assets/img/live-get-help-woman.jpg"},
@@ -178,7 +183,23 @@ const LIBRARY=[
 {id:"l3",title:"Supporting a grieving child",mins:7,lang:["en","ta","gu"],kind:"For adults",body:"Children grieve in bursts. Use clear words — died, not lost or gone to sleep. Keep routines, answer questions honestly in small pieces, and let school know."},
 {id:"l4",title:"Grief in your faith and culture",mins:6,lang:["en","gu","pa","ta","ro"],kind:"Listen / read",body:"Rituals, mourning periods, food, prayer and community can carry people — and sometimes expectations can press hard. Both can be true. Support should fit your beliefs, never replace them."},
 {id:"l5",title:"When grief feels too much",mins:4,lang:["en","ro"],kind:"Listen / read",body:"If you might act on thoughts of harming yourself, call 999 or Samaritans on 116 123, free at any hour, or text SHOUT to 85258. Asking for urgent help is a strength."}];
-const NAV=[["home","⌂","home"],["pathway","◎","pathway"],["services","✿","services"],["groups","♡","groups"],["practical","☰","practical"],["library","♪","library"],["children","✦","children"],["ask","✎","ask"],["journal","✉","journal"]];
+
+const ICON_PATHS={
+home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
+pathway:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+services:'<path d="M12 21c-4.5-1.6-7-5-7-10V5.5C8 5.7 10.6 7 12 9c1.4-2 4-3.3 7-3.5V11c0 5-2.5 8.4-7 10Z"/><path d="M12 9v9"/>',
+groups:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5S13.8 16 14.5 19"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.7c2.2.2 3.7 1.6 4.2 4"/>',
+practical:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/>',
+library:'<path d="M4 18v-6a8 8 0 0 1 16 0v6"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/><path d="M19 20a4 4 0 0 1-4 2h-2"/>',
+children:'<path d="M12 21v-8"/><path d="M12 13C12 9.5 9.5 7 5.5 7c0 4 2.5 6.5 6.5 6Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 4-2.5 6.5-6.5 6Z"/>',
+ask:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-5 4Z"/><path d="M8 8h8M8 11.5h5"/>',
+journal:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 7 8 6 8-6"/>',
+recent:'<path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 5V3M4.5 8 3 6.5M19.5 8 21 6.5M3 21h18M6 18h12"/>',
+talk:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-5 4Z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>',
+child:'<circle cx="12" cy="7" r="3"/><path d="M5.5 20c.8-3.5 3.2-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/><path d="M12 12.5v2"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'};
+const icon=(name,label="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name]||ICON_PATHS.home}</svg>`;
+const NAV=[["home","home","home"],["pathway","pathway","pathway"],["services","services","services"],["groups","groups","groups"],["practical","practical","practical"],["library","library","library"],["children","children","children"],["ask","ask","ask"],["journal","journal","journal"]];
 function toast(msg,undo){const z=$("#toastZone");z.innerHTML=`<div class="toast" role="status"><span>${esc(msg)}</span>${undo?'<button id="undoBtn">Undo</button>':""}</div>`;if(undo)$("#undoBtn").onclick=()=>{undo();z.innerHTML=""};setTimeout(()=>{if(z.firstChild)z.innerHTML=""},5200)}
 function openSheet(html){$("#overlay").innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="box">${html}<p class="row"><button class="btn alt" onclick="closeSheet()">Close</button></p></div></div>`;const b=$("#overlay .box button, #overlay .box input, #overlay .box select");if(b)b.focus()}
 function closeSheet(){$("#overlay").innerHTML=""}
@@ -186,8 +207,8 @@ window.closeSheet=closeSheet;
 function londonNow(){return new Date(new Date().toLocaleString("en-GB",{timeZone:"Europe/London"}))}
 function openState(){const n=londonNow(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const open=[1,3,4].includes(d)&&h>=9&&h<15;let next="";if(!open){const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];for(let i=0;i<8;i++){const dd=(d+i)%7;if([1,3,4].includes(dd)&&(i>0||h<9)){next=(i===0?"today":i===1?"tomorrow":names[dd])+" 9am";break}}}return{open,next}}
 function renderChrome(route){document.documentElement.lang={en:"en-GB",ro:"ro",gu:"gu",pa:"pa",ta:"ta",ur:"ur",pl:"pl",ar:"ar"}[S.lang]||"en";document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
- $("#mainNav").innerHTML=NAV.map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}>${ic} ${esc(t(k))}</a>`).join("")+`<a href="#/remembrance">❦ Remembrance</a><a href="#/professionals">✚ Professionals</a><a href="#/ops">♧ Volunteers</a><a href="#/about">ⓘ About</a>`;
- $("#bottomNav").innerHTML=NAV.slice(0,5).map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}><span>${ic}</span>${esc(t(k))}</a>`).join("");
+ $("#mainNav").innerHTML=NAV.map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}>${icon(ic)} ${esc(t(k))}</a>`).join("")+`<a href="#/remembrance">${icon("recent")} Remembrance</a><a href="#/professionals">${icon("ask")} Professionals</a><a href="#/ops">${icon("groups")} Volunteers</a><a href="#/about">${icon("services")} About</a>`;
+ $("#bottomNav").innerHTML=NAV.slice(0,5).map(([r,ic,k])=>`<a href="#/${r}" ${route===r?'aria-current="page"':""}><span>${icon(ic)}</span>${esc(t(k))}</a>`).join("");
  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
  const o=openState();
  $("#helpBar").innerHTML=`<span><span class="dot ${o.open?"":"closed"}"></span> <strong>${o.open?tt("We are open now"):tt("We are closed just now")}</strong> · Mon, Wed, Thu 9am–3pm</span><a href="tel:02084275720">📞 020 8427 5720</a><button class="pillbtn" style="min-height:38px" onclick="crisisSheet()">${tt("I need help right now")}</button><span class="small">Not a crisis service — Samaritans <a href="tel:116123">116 123</a>, 24 hours</span>`;
@@ -231,7 +252,7 @@ window.bookService=id=>{const s=SERVICES.find(x=>x.id===id);if(s.need.includes("
  <label>Best time<select id="cbTime"><option>Morning</option><option>Afternoon</option><option>Either</option></select></label>
  <p id="cbErr" class="meta" role="alert"></p><p><button class="btn" id="cbGo">Request callback (dummy)</button></p>`);
  $("#cbGo").onclick=()=>{if(!$("#cbName").value.trim()||$("#cbPhone").value.replace(/\D/g,"").length<10){$("#cbErr").textContent="Please add your name and a phone number so we could call you back.";return}
-  S.bookings.push({kind:"callback",what:s.name,when:$("#cbTime").value,at:Date.now()});save();closeSheet();toast("Dummy callback noted — nothing sent. Aim: "+s.wait)};};
+  S.bookings.push({kind:"callback",what:s.name,when:$("#cbTime").value,at:Date.now()});save();P2_API.request("callbacks",{service:s.id,when:$("#cbTime").value},{aim:s.wait});closeSheet();toast("Dummy callback noted — nothing sent. Aim: "+s.wait)};};
 function planServices(){const a=S.answers;let list=[...SERVICES];
  if(a.need)list=list.filter(s=>s.need.includes(a.need)||s.id==="bcs-callback");
  if(a.who==="child")list=list.filter(s=>["children","bcs-callback","faith"].includes(s.id));
@@ -239,7 +260,8 @@ function planServices(){const a=S.answers;let list=[...SERVICES];
  if(a.lang&&a.lang!=="en")list.sort((x,y)=>(y.lang.includes(a.lang)?1:0)-(x.lang.includes(a.lang)?1:0));
  return list.slice(0,4)}
 let azureData=null;
-async function playAzure(){try{if(!azureData){await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/audio-p2-data.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});azureData=window.P2_AUDIO}
+async function playAzure(){try{const a=new Audio("https://bcs-possible2-api.jlscott-uk.workers.dev/api/audio/welcome-"+S.lang+".mp3");await a.play();toast("Azure voice from R2 (prototype clip) — "+(LANGS[S.lang]||S.lang));return}catch(e){}
+ try{if(!azureData){await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/audio-p2-data.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});azureData=window.P2_AUDIO}
  const src=azureData&&azureData[S.lang];if(!src)throw new Error("no clip");
  const a=new Audio(src);await a.play();toast("Azure voice (prototype clip) — "+(LANGS[S.lang]||S.lang));
  }catch(e){toast("Azure clip unavailable — using browser voice");speak(t("hero")+" "+t("lede"))}}
@@ -257,23 +279,24 @@ function voiceInto(targetId){const SR=window.SpeechRecognition||window.webkitSpe
 window.voiceInto=voiceInto;window.voiceIntoSearch=()=>{searchSheet();setTimeout(()=>voiceInto("sq"),50)};
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
-<section class="hero"><div><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p>
-<p class="row"><a class="btn" href="#/pathway">◎ ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">📞 ${esc(t("talk"))}</button></p>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
+<figure class="hero-media"><img src="assets/img/possible-hero.webp" alt="Warm, calm image of people supporting each other" fetchpriority="high"></figure>
+<div class="hero-actions"><p class="row"><a class="btn" href="#/pathway">${icon("pathway")} ${esc(t("start"))}</a><button class="btn alt" onclick="crisisSheet()">${esc(t("talk"))}</button></p>
 <p class="meta"><span class="dot ${o.open?"":"closed"}"></span> ${o.open?"Open now until 3pm":"Closed just now — next open "+esc(o.next)} · <a href="tel:02084275720">020 8427 5720</a> · Free &amp; confidential</p>
-${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}
-</div><img src="assets/img/possible-hero.webp" alt="Warm, calm image of people supporting each other"></section>
+${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is saved on this device. <a href="#/pathway">Resume My Pathway →</a></div>`:""}</div></section>
 <section class="card"><p class="eyebrow">Arrival-context simulator (prototype)</p><h2>Where did you find us?</h2>
 <p class="meta">In the real service, a QR code at each venue opens a first screen shaped for that moment.</p>
 <div class="chips">${[["gp","GP surgery"],["library","Library"],["school","School"],["faith","Faith venue"],["funeral","Funeral director"]].map(([k,v])=>`<button class="chip" aria-pressed="${S.arrival===k}" onclick="setArrival('${k}')">${v}</button>`).join("")}</div>
 <p id="arrivalOut" aria-live="polite">${arrivalText()}</p>
 <p class="row"><button class="btn alt" onclick="difficultDay()">🌧️ Difficult Day mode</button>
 <button class="btn alt" onclick="toggleDiscreet()">${S.discreet?"Show normal view":"Discreet view"}</button>
-<span class="tag">${navigator.onLine?"Online":"Offline"} · plan ${S.planSaved?"saved on device":"not saved yet"}</span></p></section>
+<span class="tag" data-net-status></span></p>
+<p class="statusline"><button class="btn small alt" id="installBtn" hidden onclick="installP2()">Install Possible 2</button><button class="btn small alt" onclick="syncNow()">Sync queued (dummy)</button><span class="meta">Works offline after first load: pathway, journal, checklist and saved plan stay on this device.</span></p></section>
 <section><h2>${tt("Start where you are")}</h2><div class="doors">
-<button class="door" onclick="doorGo('recent')"><span class="ic">❦</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
-<button class="door" onclick="doorGo('talk')"><span class="ic">✎</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
-<button class="door" onclick="doorGo('child')"><span class="ic">✦</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
-<button class="door" onclick="doorGo('practical')"><span class="ic">☰</span><h3>Paperwork &amp; practical</h3><p>A timed checklist your family can share.</p></button>
+<button class="door" onclick="doorGo('recent')"><span class="ic">${icon("recent")}</span><h3>Someone died recently</h3><p>The first days: what to do, who to call, what can wait.</p></button>
+<button class="door" onclick="doorGo('talk')"><span class="ic">${icon("talk")}</span><h3>I need to talk</h3><p>Drop-in, callback and groups — with honest waits.</p></button>
+<button class="door" onclick="doorGo('child')"><span class="ic">${icon("child")}</span><h3>I'm supporting a child</h3><p>Age-banded help for parents, carers and schools.</p></button>
+<button class="door" onclick="doorGo('practical')"><span class="ic">${icon("practical")}</span><h3>Paperwork &amp; practical</h3><p>A timed checklist your family can share.</p></button>
 </div></section>
 <section><div class="listenbar"><strong>♪ Listen in your language</strong><span class="meta">English · Română · ગુજરાતી · ਪੰਜਾਬੀ · தமிழ்</span><a class="btn small" href="#/library">Open library</a><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></div></section>
 <section class="card"><p class="eyebrow">Multilingual, audio-first</p><h2>Help in your language</h2>
@@ -290,10 +313,10 @@ ${S.planSaved?`<div class="honest"><strong>Welcome back.</strong> Your plan is s
 </div></section>`};
 window.arrivalText=()=>({gp:"From your GP: start with My Pathway or a callback — no need to explain everything again.",library:"From the library: listen/read in your language, print a plan to take home.",school:"From school: children & schools pack first, referral route for staff.",faith:"From your faith venue: faith-matched listening is opt-in; secular support is equal.",funeral:"From the funeral director: practical checklist and first-days help first."}[S.arrival]||"Choose a venue to see how the first screen would change.");
 window.setArrival=k=>{S.arrival=k;save();render();toast("Arrival context: "+k+" (simulator)")};
-window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
+window.difficultDay=()=>openSheet(`<h2>🌧️ Difficult Day mode</h2><p>Anniversary, birthday or holiday coming? A small plan helps: who to be with, what to skip, one comforting thing, and permission to leave early.</p><label>Date<input type="date" id="ddDate"></label><label>One comforting thing<input id="ddThing" placeholder="Walk, photo, favourite food…"></label><p class="row"><button class="btn" onclick="S.reminders.push({date:document.getElementById('ddDate').value,text:document.getElementById('ddThing').value});save();P2_API.request('reminders',{date:document.getElementById('ddDate').value,lang:S.lang});closeSheet();toast('Difficult Day plan noted on this device (dummy)')">Save plan (dummy)</button><a class="btn alt" href="#/remembrance" onclick="closeSheet()">Remembrance</a></p>`);
 window.toggleDiscreet=()=>{S.discreet=!S.discreet;save();document.title=S.discreet?"Notes":"Possible 2 — Bereavement Care and Support (prototype)";document.body.classList.toggle("discreet",!!S.discreet);render();toast(S.discreet?"Discreet view: neutral label, imagery hidden":"Normal view")};
 window.setLang=k=>{S.lang=k;save();render();toast("Language: "+LANGS[k]+" (sample — human check needed)")};
-window.makeProposition=()=>{const v=document.getElementById("propIn").value.trim();const out=document.getElementById("propOut");
+window.makeProposition=()=>{const v=document.getElementById("propIn").value.trim();if(v)P2_API.request('propositions',{source:'trustee-demo',chars:v.length});const out=document.getElementById("propOut");
  out.innerHTML=v?`<div class="honest"><strong>Proposition preview:</strong> “${esc(v)}”<br>Interpreted as a website update for Dave to approve, edit or reject. Original shown beside interpretation; safeguarding/phone/money details flagged. Nothing published.</div><p class="row"><button class="btn small" onclick="toast('Approved (dummy) — recorded, undoable')">Approve</button><button class="btn small alt" onclick="toast('Rejected (dummy)')">Reject</button></p>`:'<p class="meta">Write or dictate a trustee message first.</p>'};
 window.doorGo=k=>{if(k==="recent")S.answers.when="recent";else S.answers.need=k;save();location.hash="#/pathway"};
 function groupCard(g){return `<article class="card"><img class="thumb" src="${g.img}" alt=""><h3>${esc(g.name)}</h3>
@@ -307,8 +330,8 @@ window.groupDetail=id=>{const g=GROUPS.find(x=>x.id===id);openSheet(`<img src="$
 <label>Your first name<input id="bkName"></label><p id="bkErr" class="meta" role="alert"></p>
 <p class="row"><button class="btn" id="bkGo">${g.places?"Book my place (dummy)":"Join waitlist (dummy)"}</button><button class="btn alt" id="bkCall">Ask for a callback instead</button></p>`);
  $("#bkGo").onclick=()=>{if(!$("#bkName").value.trim()){$("#bkErr").textContent="Please add a first name so the host can greet you.";return}
-  S.bookings.push({kind:g.places?"group":"waitlist",what:g.name,when:g.when,at:Date.now()});save();closeSheet();toast((g.places?"Place held (dummy): ":"On the waitlist (dummy): ")+g.name+" · "+g.when)};
- $("#bkCall").onclick=()=>{S.bookings.push({kind:"callback",what:g.name,when:"Next open day",at:Date.now()});save();closeSheet();toast("Dummy callback noted — nothing sent")};}
+  S.bookings.push({kind:g.places?"group":"waitlist",what:g.name,when:g.when,at:Date.now()});save();P2_API.request("bookings",{group:g.id,kind:g.places?"place":"waitlist"});closeSheet();toast((g.places?"Place held (dummy): ":"On the waitlist (dummy): ")+g.name+" · "+g.when)};
+ $("#bkCall").onclick=()=>{S.bookings.push({kind:"callback",what:g.name,when:"Next open day",at:Date.now()});save();P2_API.request("callbacks",{group:g.id});closeSheet();toast("Dummy callback noted — nothing sent")};}
 
 VIEWS.pathway=()=>{const a=S.answers;const steps=[
  ["who","Who has died?",[["partner","My partner"],["parent","My parent"],["child","My child"],["sibling","My brother or sister"],["friend","A friend"],["other","Someone else"]]],
@@ -416,7 +439,7 @@ VIEWS.ask=()=>`<p class="eyebrow">Ask BCS</p><h1>Ask, and a person replies</h1><
 <p class="meta">Prototype: nothing is sent. Real version: anonymised answers published only with your consent.</p></section>
 <section id="askThreads">${S.ask.length?S.ask.map((a,i)=>`<article class="card"><p><strong>You:</strong> ${esc(a.q)}</p><p class="meta">Status: ${esc(a.status)} · reply by ${esc(a.how)} · aim 2 working days</p>${a.reply?`<div class="honest"><strong>BCS (dummy reply):</strong> ${esc(a.reply)}</div>`:`<p><button class="btn small alt" onclick="simulateReply(${i})">Simulate BCS reply</button></p>`}</article>`).join(""):'<div class="empty">No questions yet. Your dummy thread will appear here.</div>'}</section>`;
 function wireAsk(){$("#askGo").onclick=()=>{const q=$("#askQ").value.trim();if(q.length<8){$("#askErr").textContent="Please write a little more so a person can answer well.";return}
- S.ask.unshift({q,how:$("#askHow").value,status:"Received (dummy)",reply:""});save();render();toast("Question noted (dummy) — aim: reply within 2 working days")}}
+ S.ask.unshift({q,how:$("#askHow").value,status:navigator.onLine?"Received (dummy)":"Queued offline (dummy)",reply:""});save();P2_API.request("ask",{how:$("#askHow").value,chars:q.length});render();toast("Question noted (dummy) — aim: reply within 2 working days")}}
 window.simulateReply=i=>{S.ask[i].status="Answered (dummy)";S.ask[i].reply="Thank you for asking. A trained volunteer would answer here, signpost local help, and offer a callback. This is a dummy reply.";save();render()};
 VIEWS.journal=()=>`<p class="eyebrow">Private journal &amp; letters</p><h1>Write it down, keep it yours</h1>
 <p class="lede">Letters to the person who died, or notes for yourself. Stored only on this device in this prototype — export or delete any time.</p>
@@ -457,7 +480,7 @@ function wireProfessionals(){let step=0;const ans={};const steps=[
  {q:"Preferred language?",opts:Object.values(LANGS)}];
  const draw=()=>{const box=$("#refFlow");if(step>=steps.length){
    box.innerHTML=ans[2]&&ans[2].startsWith("Yes")?`<div class="crisis"><h3>Urgent route</h3><p>Call 999 if someone is in immediate danger. Samaritans 116 123, Childline 0800 1111. BCS is not a crisis service.</p></div>`
-   :`<div class="honest"><h3>Referral ready (dummy)</h3><p>${esc(ans[0])} · ${esc(ans[1])} · language: ${esc(ans[3])}. Reply aim: <strong>5 working days</strong>. Restricted handling: only named BCS staff would see this. Nothing has been sent.</p></div><p><button class="btn" onclick="toast('Dummy referral noted — nothing sent')">Submit referral (dummy)</button> <button class="btn alt" id="refAgain">Start again</button></p>`;
+   :`<div class="honest"><h3>Referral ready (dummy)</h3><p>${esc(ans[0])} · ${esc(ans[1])} · language: ${esc(ans[3])}. Reply aim: <strong>5 working days</strong>. Restricted handling: only named BCS staff would see this. Nothing has been sent.</p></div><p><button class="btn" onclick="P2_API.request('referrals',{route:'professional'});toast('Dummy referral noted — nothing sent')">Submit referral (dummy)</button> <button class="btn alt" id="refAgain">Start again</button></p>`;
    const a=$("#refAgain");if(a)a.onclick=()=>{step=0;draw()};return}
   box.innerHTML=`<p class="meta">Step ${step+1} of ${steps.length}</p><h3>${steps[step].q}</h3><div class="chips">${steps[step].opts.map(o=>`<button class="chip" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   $$("#refFlow .chip").forEach(b=>b.onclick=()=>{ans[step]=b.dataset.o;step++;draw()})};draw()}
@@ -469,6 +492,15 @@ VIEWS.ops=()=>`<p class="eyebrow">Volunteers &amp; trustees</p><h1>Help without 
 <label>Trustee message<textarea id="propIn" placeholder="hi dave group tues now 11 pls update xx"></textarea></label>
 <p class="row"><button class="btn alt" type="button" onclick="voiceInto('propIn')">🎙️ Dictate</button><button class="btn" type="button" onclick="makeProposition()">Make proposition</button></p>
 <div id="propOut"></div></section>
+<section class="card"><h2>Precomputed Luna examples (dummy text only)</h2>
+<p class="meta">Generated once with GPT-6 Luna via Jon's connector, embedded here. <strong>No live Luna key in page or backend</strong>; real shape is fail-closed: server-side key + enable gate + daily/monthly caps + kill switch, logging task/cost only, never message bodies. Latency 3.2–4.6s per call; tiny capped calls.</p>
+<div class="grid g2">
+<article class="card"><h3>Trustee email → proposition</h3><p class="meta">Input: “hi dave group tues now 11 pls update xx”</p><pre style="white-space:pre-wrap">{action:"update_schedule", day:"Tuesday", new_time:"11", needs_confirmation:["Does 11 mean AM or PM?","Which group?"], publish:false}</pre></article>
+<article class="card"><h3>Plain-need search intent</h3><p class="meta">“my husband died last week, I speak Gujarati, paperwork is overwhelming”</p><pre style="white-space:pre-wrap">{intents:["bereavement_support","death_paperwork_help","Gujarati_language_support"], language:"Gujarati", urgency:"not-crisis-assumed"}</pre></article>
+<article class="card"><h3>Ask BCS draft, cited</h3><p>Yes—you can drop in without booking: BCS is free on Tuesday at 10:30 in Harrow, with a Gujarati host and no wait. [A] Callback aim 2 working days, interpreter can be booked. [B] Not crisis/counselling; Samaritans 116123. [C]</p><p class="meta">Human approves before sending. Draft only from approved dummy content.</p></article>
+<article class="card"><h3>Translation draft check</h3><pre style="white-space:pre-wrap">{verdict:"needs_revision", issues:["treceți/singur agreement; use singur(ă) or rephrase","prin durere = through pain; consider prin perioada de doliu"], human_check_required:true}</pre></article>
+<article class="card"><h3>Feedback themes</h3><pre style="white-space:pre-wrap">{themes:[{theme:"Group timing / evening availability",count:2},{theme:"Appreciation for Gujarati host",count:1},{theme:"Website text too small",count:1},{theme:"Parking unclear",count:1}]}</pre></article>
+</div></section>
 <section class="card"><h2>Noob mode glimpse</h2><p>Four enormous buttons for helpers. Changes go to approval, never straight live.</p>
 <div class="doors">${["Change a group time","Add an event","Homepage notice","Change a photo"].map(x=>`<button class="door" onclick="toast('Dummy: ${x} would open one question per screen')"><h3>${x}</h3></button>`).join("")}</div></section>`;
 const PROPOSALS=[{id:"p1",from:"Margaret (trustee, by email)",what:"Move Tuesday drop-in to 11am from February",preview:"Group card, finder and homepage would update together."},
@@ -492,15 +524,72 @@ VIEWS.about=()=>`<p class="eyebrow">About, trust &amp; safeguarding</p><h1>A sma
 <section class="grid g3">
 <div class="card"><h3>What we will never do</h3><p>No AI grief bots, no open forums, no child chat, no selling data, no public-by-default memorials.</p></div>
 <div class="card"><h3>Accessibility</h3><p>BSL, Easy Read, large print, interpreters and audio as first-class routes with response times.</p><p><button class="btn small alt" onclick="formatSheet()">Language &amp; format</button></p></div>
-<div class="card"><h3>This prototype</h3><p>Possible 2: dummy data, on-device state, nothing sent. Built from prior-art research across 19 services.</p></div></section>`;
+<div class="card"><h3>This prototype</h3><p>Possible 2: dummy data, on-device state, nothing sent. Offline copy and a mock backend contract are built in; the recommended real backend is a charity-owned Cloudflare Worker + D1/R2/Queues, not Vercel. See <code>docs/possible-2-backend.md</code> in the repo.</p><p class="row"><button class="btn small alt" onclick="demoBackendError()">Try dummy backend error</button><button class="btn small alt" onclick="syncNow()">Sync queued</button></p><p class="meta" data-net-status></p></div></section>`;
+
+/* Mock backend contract (prototype): no network calls are made.
+   Real shape: POST /api/bookings, POST /api/callbacks, POST /api/ask,
+   POST /api/referrals, POST /api/reminders, GET /api/services, GET /api/groups.
+   Responses: {ok,id,status,aim}. Errors: {ok:false,code,message,retryable}. */
+let pwaReady=false, deferredInstall=null;
+const P2_API={
+ base:"https://bcs-possible2-api.jlscott-uk.workers.dev",
+ contract:{bookings:"POST /api/bookings",callbacks:"POST /api/callbacks",ask:"POST /api/ask",referrals:"POST /api/referrals",reminders:"POST /api/reminders",propositions:"POST /api/propositions",services:"GET /api/services",groups:"GET /api/groups",health:"GET /api/health"},
+ async request(kind,payload={},opts={}){
+  const item={id:"q-"+Date.now().toString(36),kind,payload,at:Date.now(),status:"queued"};
+  if(!navigator.onLine&&opts.queue!==false){S.outbox.push(item);save();updateNetStatus();return {ok:true,queued:true,id:item.id,status:"queued-offline"}}
+  try{
+   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),6000);
+   const res=await fetch(this.base+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl.signal});
+   clearTimeout(timer);const data=await res.json().catch(()=>({ok:false,code:"BAD_RESPONSE",message:"Dummy backend returned non-JSON",retryable:true}));
+   if(data.ok){S.lastSync=Date.now();save();updateNetStatus();return data}
+   if(data.retryable&&opts.queue!==false){item.status="failed";S.outbox.push(item);save();updateNetStatus()}
+   return data;
+  }catch(e){
+   if(opts.queue!==false){S.outbox.push(item);save();updateNetStatus();return {ok:true,queued:true,id:item.id,status:"queued-offline",message:"Dummy backend unreachable — queued on device"}}
+   return {ok:false,code:"NETWORK",message:"Dummy backend unreachable",retryable:true};
+  }
+ },
+ async flushOutbox(){
+  if(!navigator.onLine||!S.outbox.length){updateNetStatus();return {sent:0,left:S.outbox.length}}
+  let sent=0;const left=[];
+  for(const item of S.outbox){const r=await this.request(item.kind,item.payload,{queue:false});if(r.ok)sent++;else left.push(item)}
+  S.outbox=left;if(sent)S.lastSync=Date.now();save();updateNetStatus();
+  if(sent)toast(sent+" queued item"+(sent===1?"":"s")+" synced to dummy backend — no personal data sent");
+  return {sent,left:left.length};
+ },
+ async loadDirectory(){
+  try{const [a,b]=await Promise.all([fetch(this.base+"/api/services"),fetch(this.base+"/api/groups")]);
+   const sa=await a.json(),gb=await b.json();
+   if(sa.ok&&sa.services.length)SERVICES=sa.services;
+   if(gb.ok&&gb.groups.length)GROUPS=gb.groups;
+   if(sa.ok||gb.ok){S.lastSync=Date.now();save()}
+  }catch(e){/* local seed fallback stays */}
+ }
+};
+window.P2_API=P2_API;
+function netStatusText(){const queued=S.outbox.length;return `${navigator.onLine?"Online":"Offline — saved on this device"} · ${pwaReady?"offline copy ready":"offline copy preparing"} · ${queued?queued+" queued":"nothing queued"}${S.lastSync?" · last backend sync "+new Date(S.lastSync).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):""}`}
+function updateNetStatus(){$$("[data-net-status]").forEach(el=>{el.innerHTML=`<span class="netdot ${navigator.onLine?"":"off"}"></span> ${esc(netStatusText())}`});const b=$("#installBtn");if(b)b.hidden=!deferredInstall}
+window.addEventListener("online",()=>{updateNetStatus();P2_API.flushOutbox();toast("Back online — checking queued dummy items")});
+window.addEventListener("offline",()=>{updateNetStatus();toast("Offline — plan, journal and checklist still work on this device")});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;updateNetStatus()});
+window.installP2=async()=>{if(!deferredInstall){toast("Install: use your browser menu → Add to Home screen");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;updateNetStatus()};
+window.syncNow=()=>P2_API.flushOutbox();
+window.demoBackendError=async()=>{const r=await P2_API.request("ask",{forceError:true},{aim:"2 working days"});toast(r.ok?"Dummy backend accepted":"Dummy backend error shown safely: "+r.message+" (queued for retry)");render()};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("possible-2-sw.js",{scope:"./possible-2.html"}).then(reg=>{
+  pwaReady=true;updateNetStatus();
+  reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller){toast("A newer Possible 2 is ready",()=>{nw.postMessage({type:"SKIP_WAITING"});setTimeout(()=>location.reload(),250)})}})});
+ }).catch(()=>{pwaReady=false;updateNetStatus()});
+ navigator.serviceWorker.ready.then(()=>{pwaReady=true;updateNetStatus()}).catch(()=>{});
+}
 function route(){const h=(location.hash||"#/home").replace("#/","");return VIEWS[h]?h:"home"}
 function render(){const r=route();renderChrome(r);$("#main").innerHTML=VIEWS[r]();
  ({services:wireServices,groups:wireGroups,practical:wirePractical,children:wireChildren,ask:wireAsk,journal:wireJournal,remembrance:wireRemembrance,professionals:wireProfessionals,ops:wireOps}[r]||(()=>{}))();
- document.title="Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)"}
+ document.title=S.discreet?"Notes":"Possible 2 — "+r[0].toUpperCase()+r.slice(1)+" · Bereavement Care and Support (prototype)";updateNetStatus()}
 window.addEventListener("hashchange",()=>{render();$("#main").focus({preventScroll:true});window.scrollTo(0,0)});
 $("#helpBtn").onclick=crisisSheet;$("#formatBtn").onclick=formatSheet;$("#searchBtn").onclick=searchSheet;
 $("#exitBtn").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}location.replace("https://www.google.co.uk")};
-render();
+render();P2_API.loadDirectory().then(()=>render());
 </script>
 </body>
 </html>
