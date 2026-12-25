@@ -98,3 +98,31 @@ Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200
 - Donate/book/news book-cover placeholders replaced with accepted hands-and-heart equivalent image.
 - Cookie banner compact phone bottom sheet, less screen cover, same wording and Decline/Accept choices.
 - Vimeo/NowDonate retest note: automated endpoint checks cannot prove in-player playback or NowDonate checkout; manual browser click-play/checkout-open retest still required, links left as live routes.
+
+## Retest without sign-in — 25 Dec 2026 (late evening)
+
+- Vimeo: player URL returned 200 automated, but twin embed carried malformed
+  query parameters (`?=login&_=&true=_`) copied from builder chaff; cleaned to
+  `player.vimeo.com/video/644389254?h=2b66cdfadc&badge=0&byline=0&portrait=0&title=0&dnt=1`.
+  In-player audible/visible playback still needs manual browser click-play;
+  endpoint 200 alone is not a playback claim.
+- NowDonate: both twin checkout (`nowdonate.com/checkout/...`) and
+  `nowdonate.uk/charity/bereavement-care/donate` close automated connections
+  without response, and mobile browser could not load NowDonate either.
+  Link left exactly as live/Dave-account route; do not replace speculatively.
+  Needs Dave/Beans confirm from Dave account that checkout is active, or
+  real-device retest. BACS/cheque alternatives already on donate page.
+- Easyfundraising: cause page live 200, £16.09 raised, 4 supporters
+  (25 Dec 2026). Stale branding noted: old spiral logo, links back to
+  http://www.bereavementcareandsupport.co.uk/ (plain http). Dave/Beans to
+  update cause admin details/logo/website URL; twin link itself is correct.
+- Hosting separation: prototype files removed from twin (commits 22:41 GMT);
+  twin possible-2.html and possible-2-visitors.html verified 404, root and
+  languages.html 200. Dead github.io redirect script removed from twin index.
+  Possible sign-in on bcs-charity.github.io/bcs-prototypes still awaiting
+  Jon authenticated verification; Worker CORS already allows that origin.
+- Beans/Dave coordination still owed: exact Dave-account form destinations
+  (notification admin@, restricted access, retention, never Jon), media
+  hosting routes, group dates/times/venues confirmation (Mill Hill,
+  Northwood, Hillingdon, Ickenham, Uxbridge Footprints, Wealdstone),
+  NowDonate active-check, Easyfundraising cause refresh.
