@@ -266,7 +266,7 @@ async function playAzure(){try{const a=new Audio("https://bcs-possible2-api.jlsc
  const a=new Audio(src);await a.play();toast("Azure voice (prototype clip) — "+(LANGS[S.lang]||S.lang));
  }catch(e){toast("Azure clip unavailable — using browser voice");speak(t("hero")+" "+t("lede"))}}
 window.playAzure=playAzure;
-function voiceInto(targetId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function voiceIntoBrowser(targetId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast("Voice input is not supported in this browser — please type instead. Production route: on-device Whisper, audio never leaves the device.");return}
  openSheet(`<h2>🎙️ Tap to talk</h2><p>Your voice is transcribed by your browser for this demo and shown for editing before use. <strong>Nothing is recorded, stored or sent by this prototype.</strong> Production design: on-device Whisper (WASM/WebGPU) so audio need not leave the device; no cloud transcription of distressed users without governance.</p><p id="vStatus" class="meta">Ready — language: ${esc(LANGS[S.lang]||S.lang)}</p><p class="row"><button class="btn" id="vStart">Start listening</button><button class="btn alt" id="vCancel">Cancel</button></p>`);
  let rec=null;
@@ -276,7 +276,14 @@ function voiceInto(targetId){const SR=window.SpeechRecognition||window.webkitSpe
   rec.onresult=e=>{const text=e.results[0][0].transcript;closeSheet();const el=document.getElementById(targetId);if(el){el.value=(el.value?el.value+" ":"")+text;el.focus()}toast("Transcript added — edit it before use. Voice was not stored.")};
   rec.onerror=e=>{$("#vStatus").textContent="Voice input stopped ("+e.error+"). Please type instead — nothing was recorded."};
   rec.onend=()=>{};try{rec.start()}catch(e){$("#vStatus").textContent="Could not start microphone. Please type instead."}};}
-window.voiceInto=voiceInto;window.voiceIntoSearch=()=>{searchSheet();setTimeout(()=>voiceInto("sq"),50)};
+let whisperLoading=null;
+function voiceInto(targetId){
+ if(window.P2Whisper)return startWhisper(targetId);
+ if(!whisperLoading)whisperLoading=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="whisper-p2.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+ whisperLoading.then(()=>startWhisper(targetId)).catch(()=>toast("Dictation module failed to load — please type instead."));
+}
+function startWhisper(targetId){P2Whisper.voiceInto(targetId,{lang:S.lang,openSheet,closeSheet,toast,fallbackVoiceInto:voiceIntoBrowser})}
+window.voiceInto=voiceInto;window.voiceIntoBrowser=voiceIntoBrowser;window.voiceIntoSearch=()=>{searchSheet();setTimeout(()=>voiceInto("sq"),50)};
 const VIEWS={};
 VIEWS.home=()=>{const o=openState();return `
 <section class="hero"><div class="hero-copy"><p class="eyebrow">Bereavement Care and Support · Possible 2</p><h1>${esc(t("hero"))}</h1><p class="lede">${esc(t("lede"))}</p></div>
