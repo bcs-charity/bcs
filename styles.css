@@ -1488,3 +1488,19 @@ html[data-design="original"] .faq-list,html[data-design="original"] .faqs{max-wi
 html[data-design="original"] details.faq,html[data-design="original"] .faq-item{margin-bottom:33px}
 html[data-design="original"] .prod-hero h1{width:min(464px,60.5%);min-width:0}
 @media(max-width:767px){html[data-design="original"] .prod-hero h1{width:min(342px,100%)}}
+
+/* Parity 25 Dec 2026: live nav overflow, languages selector, search page */
+html[data-design="original"] .bc-languages{text-align:center;padding-top:8px;padding-bottom:8px}
+html[data-design="original"] .bc-languages p{margin:4px 0;font-size:16px}
+html[data-design="original"] .bc-languages a{color:#005231;font-weight:700}
+@media(min-width:1600px){
+ html[data-design="original"] .navitem[data-nav="podcast"],
+ html[data-design="original"] .navitem[data-nav="search"],
+ html[data-design="original"] .navitem[data-nav="gethelp2"]{display:block}
+ html[data-design="original"] .navitem[data-nav="more"]{display:none}
+}
+html[data-design="original"] .search-popular,html[data-design="original"] .bcs-search-words,html[data-design="original"] .search-label{display:none}
+html[data-design="original"] .bcs-search-layout{grid-template-columns:1fr;max-width:725px;margin:0 auto}
+html[data-design="original"] .bcs-search-sub{font-size:18px}
+html[data-design="original"] .bcs-search-btn{margin-top:12px;padding:12px 28px;background:#2f7d32;color:#fff;border:0;font:inherit;font-weight:700;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

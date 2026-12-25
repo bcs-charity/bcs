@@ -163,13 +163,22 @@
      later is a config change here plus a destination Dave owns
      (Google Form or Worker-to-email); until then every form is
      simulated and sends nothing, whatever its markup says. */
+  /* BLOCKER (Dave route undecided): real responses must go only to a
+     Dave/charity-owned destination (restricted Google Form or endpoint
+     Dave chooses, with named notification mailbox + retention agreed).
+     Never route real responses to Jon. Until Dave decides, every form
+     stays simulated: googleFormUrl/endpoint are placeholders (null)
+     and nothing is sent, whatever a visitor types. To go live later,
+     set mode:'google-form' + googleFormUrl (Dave-owned form) or
+     mode:'endpoint' + endpoint (Dave-owned HTTPS endpoint) here only,
+     after Dave/trustees agree notification, access and retention. */
   var FORM_CONFIG = {
-    contact:   { mode: 'simulated', destination: null },
-    referral:  { mode: 'simulated', destination: null },
-    feedback:  { mode: 'simulated', destination: null },
-    training:  { mode: 'simulated', destination: null },
-    volunteer: { mode: 'simulated', destination: null },
-    membership:{ mode: 'simulated', destination: null }
+    contact:   { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
+    referral:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
+    feedback:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
+    training:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
+    volunteer: { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' },
+    membership:{ mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave/charity — route to be decided' }
   };
   window.BCS_FORM_CONFIG = FORM_CONFIG;
   var HELPLINES = 'Need someone now? Samaritans <a href="tel:116123">116 123</a> (24 hours) · ' +
