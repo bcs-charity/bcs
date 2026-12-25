@@ -22,7 +22,7 @@ await shot('phone-cms.png',390,844);
 console.log('publish group',await ev(`(async()=>{document.querySelector('#cms-when').value='Every Thursday 11am–12.30pm · next Thu 7 Jan';await cmsPublish();return {when:GROUPS.find(g=>g.id==='g3').when,undo:!!S.cms.undo,backend:S.cms.backend}})()`));
 console.log('undo',await ev(`(async()=>{await cmsUndo();return GROUPS.find(g=>g.id==='g3').when})()`));
 console.log('trustee gate',await ev(`S.cmsRole='Trustee (propose-only)';save();render();document.body.innerText.includes('Publish is disabled')`));
-console.log('luna extract fallback/live',await ev(`(async()=>{S.cmsRole='Dave (Admin)';save();render();document.querySelector('#cms-luna-in').value='hi dave wealdstone thurs closed xmas week pls update xx';await cmsLunaExtract();return {inbox:S.cms.inbox.length,original:document.body.innerText.includes('Original'),proposed:document.body.innerText.includes('Proposed')}})()`));
+console.log('luna extract fallback/live',await ev(`(async()=>{S.cmsRole='Dave (Admin)';save();render();document.querySelector('#cms-luna-in').value='hi dave wealdstone thurs closed xmas week pls update xx';await cmsLunaExtract();return {inbox:S.cms.inbox.length,original:/original/i.test(document.body.innerText),proposed:/proposed/i.test(document.body.innerText)}})()`));
 await shot('phone-cms-luna.png',390,844);
 console.log('approve inbox',await ev(`(async()=>{await cmsApproveInbox(0);return {ann:S.announcement,inbox:S.cms.inbox.length}})()`));
 console.log('testpack cms',await ev(`location.hash='#/testpack';'nav'`));await sleep(800);

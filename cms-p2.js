@@ -65,81 +65,235 @@ function field(label,id,val,type){return `<label>${label}<${type==="textarea"?"t
 function previewCard(x){
  const stale=isStale(x)?`<span class="tag gold">⚠ review overdue</span>`:"";
  const img=typeof p2img==="function"?p2img(x.image||"group",x.alt||"",""):"";
- const inner=`<article class="card cms-preview-card"><p class="eyebrow">${esc(COLLECTIONS[x.collection])} · ${esc(statusOf(x))} ${stale}</p>${img}
- <h3>${esc(x.title)}</h3><p><strong>${esc(x.when||"")}</strong>${x.venue?`<br><span class="meta">${esc(x.venue)}</span>`:""}</p>
- <p>${esc(x.summary||"")}</p><p class="meta">${esc(x.body||"")}</p>
+ const inner=`<article class="cms-pcard"><p class="cms-pcard-kicker">${esc(COLLECTIONS[x.collection])} · ${esc(statusOf(x))} ${stale}</p>${img}
+ <h3>${esc(x.title)}</h3>${x.when?`<p class="cms-pcard-when">${esc(x.when)}</p>`:""}${x.venue?`<p class="meta">${esc(x.venue)}</p>`:""}
+ <p>${esc(x.summary||"")}</p>${x.body?`<p class="meta">${esc(x.body)}</p>`:""}
  ${x.phone?`<p class="row"><span class="btn small alt">📞 ${esc(x.phone)}</span><span class="tag">Free</span><span class="tag">Just turn up</span></p>`:""}
- <p class="meta">Image alt: “${esc(x.alt||"— missing —")}” · crop ${esc(x.crop||"16:9")} · focal ${esc(String(x.focal??50))}%</p></article>`;
- return `<div class="cms-device ${C().preview}" aria-label="${C().preview} preview">${inner}</div>`;
+ <p class="cms-pcard-foot">Alt: “${esc(x.alt||"— missing —")}” · crop ${esc(x.crop||"16:9")} · focal ${esc(String(x.focal??50))}%</p></article>`;
+ return `<div class="cms-device ${C().preview}" aria-label="${C().preview} preview"><div class="cms-device-bar"><span></span><span></span><span></span><em>${C().preview==="phone"?"Phone":"Desktop"} preview</em></div>${inner}</div>`;
 }
 function inboxHtml(){
- if(!C().inbox.length)return `<p class="meta">Inbox empty. Paste a scruffy trustee/office message, or run a Luna check on the selected item.</p>`;
- return C().inbox.map((p,i)=>`<article class="card"><p class="eyebrow">Luna proposition · ${esc(p.source)} · human decision required</p>
- <div class="grid g2"><div><h3>Original</h3><p>${esc(p.original)}</p></div>
- <div><h3>Proposed</h3><p><strong>${esc(p.title)}</strong></p><p>${esc(p.summary)}</p><p class="meta">${esc(p.detail||"")}</p>
- ${(p.flags||[]).length?`<p><strong>Flags:</strong> ${p.flags.map(esc).join("; ")}</p>`:""}</div></div>
- <label>Edit before approving<textarea id="cms-inbox-${i}">${esc(p.summary)}</textarea></label>
- <p class="row"><button class="btn small" onclick="cmsApproveInbox(${i})" ${canPublish()?"":"disabled title='Trustee/Office propose-only — Dave/Admin approves'"}>Approve & publish</button>
- <button class="btn small alt" onclick="cmsRejectInbox(${i})">Reject</button></p>
- ${canPublish()?"":'<p class="meta">Your role proposes; Dave/Admin approves. Nothing publishes from here.</p>'}</article>`).join("");
+ if(!C().inbox.length)return `<div class="cms-empty"><strong>Inbox empty</strong><p>Paste a scruffy trustee or office message, or run a Luna check on the selected item. Proposals land here for a human decision.</p></div>`;
+ return C().inbox.map((p,i)=>`<article class="cms-prop">
+ <div class="cms-prop-head"><span class="cms-prop-badge">✨ Luna proposition</span><span class="meta">${esc(p.source)} · human decision required</span></div>
+ <div class="cms-prop-grid">
+  <div class="cms-prop-pane orig"><h4>Original</h4><p>${esc(p.original)}</p></div>
+  <div class="cms-prop-pane prop"><h4>Proposed</h4><p><strong>${esc(p.title)}</strong></p><p>${esc(p.summary)}</p>${p.detail?`<p class="meta">${esc(p.detail)}</p>`:""}
+  ${(p.flags||[]).length?`<ul class="cms-flags">${p.flags.map(f=>`<li>⚠ ${esc(f)}</li>`).join("")}</ul>`:""}</div>
+ </div>
+ <label class="cms-field">Edit before approving<textarea id="cms-inbox-${i}">${esc(p.summary)}</textarea></label>
+ <div class="cms-actions">
+  <button class="btn" onclick="cmsApproveInbox(${i})" ${canPublish()?"":"disabled title='Trustee/Office propose-only — Dave/Admin approves'"}>Approve &amp; publish</button>
+  <button class="btn alt" onclick="cmsRejectInbox(${i})">Reject</button>
+  ${canPublish()?"":'<span class="meta">Your role proposes; Dave/Admin approves. Nothing publishes from here.</span>'}
+ </div></article>`).join("");
 }
 VIEWS.cms=()=>{
  const x=item(),stale=C().items.filter(isStale),q=(C().query||"").toLowerCase();
  const list=C().items.filter(i=>(C().filter==="all"||i.collection===C().filter)&&(!q||(i.title+i.summary+COLLECTIONS[i.collection]).toLowerCase().includes(q)));
+ const count=k=>k==="all"?C().items.length:C().items.filter(i=>i.collection===k).length;
+ const dot=i=>isStale(i)?"stale":statusOf(i)==="published"?"live":statusOf(i)==="draft"?"draft":"sched";
  return `<style>
- .cms-device{margin:auto;border:2px solid var(--line);border-radius:22px;padding:10px;background:#fff}.cms-device.phone{max-width:390px}.cms-device.desktop{max-width:760px}
- .cms-list button{width:100%;text-align:left}.cms-warn{background:#fff4d6;border:1px solid #e5c15c;border-radius:14px;padding:12px}
+ .cmsx{--panel:#fffdf8;--soft:#f3efe3;font-size:.97rem}
+ .cmsx section{margin:0}.cmsx h1{font-size:1.9rem;margin:.1em 0 .25em}.cmsx h2{font-family:system-ui,sans-serif;font-size:1.02rem;letter-spacing:.01em;color:var(--ink);margin:0}
+ .cmsx .btn{border-radius:11px;padding:11px 17px;min-height:44px;font-size:.94rem}
+ .cmsx .btn.alt{border-color:#cfc7ad;color:var(--ink);background:#fff}
+ .cmsx .btn.small{padding:8px 13px;min-height:38px;font-size:.88rem}
+ .cms-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:2px 0 14px}
+ .cms-head p.sub{color:var(--muted);max-width:62ch;margin:0}
+ .cms-status{display:flex;flex-wrap:wrap;gap:7px}
+ .cms-status span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;color:var(--green)}
+ .cms-status span.warn{color:#7a5510;background:#fdf3d7;border-color:#ecd9ae}
+ .cms-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 22px rgba(36,53,43,.06)}
+ .cms-panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+ .cms-panel-head .meta{font-size:.84rem;text-align:right}
+ .cms-stale{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fdf3d7;border:1px solid #e8cf8f;border-radius:14px;padding:11px 15px;margin-bottom:14px;font-size:.93rem}
+ .cms-stale strong{color:#7a5510}.cms-stale .btn{margin-left:auto}
+ .cms-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:13px 16px;margin-bottom:16px}
+ .cms-roles{display:flex;gap:3px;background:var(--sage2);border:1px solid var(--sage);border-radius:13px;padding:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ .cms-roles .chip{border:0;background:transparent;border-radius:10px;padding:8px 13px;min-height:40px;font-size:.9rem;white-space:nowrap;color:var(--muted)}
+ .cms-roles .chip[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(36,53,43,.14)}
+ .cms-toolbar .acts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+ .cms-grid{display:grid;gap:16px;align-items:start}
+ .cms-side{padding:16px}
+ .cms-side input[type=search]{padding:10px 13px;border-radius:11px;font-size:.94rem}
+ .cms-collections{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+ .cms-collections button{flex:none;display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:.87rem;font-weight:700;color:var(--muted)}
+ .cms-collections button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+ .cms-collections button i{font-style:normal;font-size:.76rem;background:var(--sage2);color:var(--green);border-radius:999px;padding:1px 7px}
+ .cms-collections button[aria-pressed="true"] i{background:rgba(255,255,255,.22);color:#fff}
+ .cms-items{display:grid;gap:4px;margin-top:10px;max-height:290px;overflow:auto;padding-right:2px}
+ .cms-item{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:transparent;border:1px solid transparent;border-radius:13px;padding:10px 11px}
+ .cms-item:hover{background:var(--soft)}
+ .cms-item.on{background:var(--sage2);border-color:var(--sage)}
+ .cms-item .dot2{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px;background:#b9c4bb}
+ .cms-item .dot2.live{background:#2e9e62}.cms-item .dot2.stale{background:#d9a521}.cms-item .dot2.draft{background:#9a6414}.cms-item .dot2.sched{background:#5b3a5e}
+ .cms-item b{display:block;font-size:.94rem;line-height:1.35;color:var(--ink)}
+ .cms-item small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+ .cms-item .stale-tag{color:#7a5510;font-weight:800}
+ .cms-editor-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+ .cms-editor-head h2{font-family:Georgia,serif;font-size:1.45rem;color:var(--green);line-height:1.2}
+ .cms-editor-head .meta{font-size:.85rem}
+ .cms-pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800;background:var(--sage2);color:var(--green);border:1px solid var(--sage)}
+ .cms-pill.amber{background:#fdf3d7;color:#7a5510;border-color:#ecd9ae}
+ .cmsx fieldset{border:0;border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+ .cmsx fieldset:first-of-type{border-top:0;margin-top:8px}
+ .cmsx legend{font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);padding:0}
+ .cmsx label{font-size:.88rem;font-weight:700;margin:12px 0 0;color:#3c4f43}
+ .cmsx input,.cmsx select,.cmsx textarea{margin-top:5px;padding:10px 13px;border:1.5px solid #d8d0ba;border-radius:11px;font-size:.95rem;background:#fff}
+ .cmsx textarea{min-height:84px;line-height:1.5}
+ .cmsx input:focus,.cmsx select:focus,.cmsx textarea:focus{border-color:var(--green2);outline:2px solid var(--sage)}
+ .cms-2col{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ .cms-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:18px}
+ .cms-editor-actions{position:sticky;bottom:78px;background:rgba(255,253,248,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:15px;padding:11px 13px;box-shadow:0 8px 24px rgba(36,53,43,.12);z-index:5}
+ .cms-editor-actions .spacer{flex:1}
+ .cms-history{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+ .cms-history ul,.cms-audit ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px;font-size:.9rem}
+ .cms-history li,.cms-audit li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:11px;padding:8px 12px}
+ .cms-preview{padding:16px}
+ .cms-seg{display:inline-flex;gap:3px;background:var(--sage2);border:1px solid var(--sage);border-radius:12px;padding:4px}
+ .cms-seg .chip{border:0;background:transparent;border-radius:9px;padding:7px 13px;min-height:38px;font-size:.9rem;color:var(--muted)}
+ .cms-seg .chip[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(36,53,43,.14)}
+ .cms-device{margin:14px auto 0;border:1.5px solid #d8d0ba;border-radius:24px;padding:10px;background:var(--cream)}
+ .cms-device.phone{max-width:350px}.cms-device.desktop{max-width:none}
+ .cms-device-bar{display:flex;align-items:center;gap:6px;padding:2px 6px 10px}
+ .cms-device-bar span{width:9px;height:9px;border-radius:50%;background:#cfc7ad}
+ .cms-device-bar em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:.06em;text-transform:uppercase}
+ .cms-pcard{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px}
+ .cms-pcard img.thumb{width:100%;height:132px;object-fit:cover;border-radius:12px;margin:8px 0 12px}
+ .cms-pcard-kicker{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0}
+ .cms-pcard h3{font-size:1.3rem;margin:.25em 0 .35em}
+ .cms-pcard-when{font-weight:800;color:var(--green);margin:.2em 0}
+ .cms-pcard-foot{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-bottom:0}
+ .cms-luna{margin-top:16px}
+ .cms-luna-grid{display:grid;gap:20px;align-items:start}
+ .cms-assist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+ .cms-assist button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;font-weight:700;font-size:.9rem;color:var(--ink)}
+ .cms-assist button:hover{border-color:var(--green2);background:var(--sage2)}
+ .cms-assist button small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:2px}
+ .cms-empty{border:1.5px dashed #cfc7ad;border-radius:16px;padding:20px;text-align:center;color:var(--muted)}
+ .cms-empty strong{color:var(--green);font-family:Georgia,serif;font-size:1.1rem}
+ .cms-empty p{margin:.4em 0 0;font-size:.92rem}
+ .cms-prop{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fff;margin-bottom:14px}
+ .cms-prop-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+ .cms-prop-badge{background:var(--plum);color:#fff;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800}
+ .cms-prop-grid{display:grid;gap:12px}
+ .cms-prop-pane{border-radius:13px;padding:13px 15px;font-size:.94rem}
+ .cms-prop-pane h4{margin:0 0 6px;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase}
+ .cms-prop-pane.orig{background:var(--soft)}.cms-prop-pane.orig h4{color:var(--muted)}
+ .cms-prop-pane.prop{background:var(--sage2)}.cms-prop-pane.prop h4{color:var(--green)}
+ .cms-prop-pane p{margin:.3em 0}
+ .cms-flags{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:4px;font-size:.87rem;color:#7a5510;font-weight:700}
+ .cms-audit{margin-top:16px;padding:16px 20px}
+ @media(min-width:900px){
+  .cms-grid{grid-template-columns:252px minmax(0,1fr) 308px;gap:14px}
+  .cms-side{position:sticky;top:158px}.cms-items{max-height:52vh}
+  .cms-collections{flex-direction:column;overflow:visible;align-items:stretch}
+  .cms-collections button{justify-content:space-between;border-radius:11px;padding:9px 12px}
+  .cms-preview{position:sticky;top:158px}
+  .cms-editor-actions{bottom:16px}
+  .cms-luna-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .cms-prop-grid{grid-template-columns:1fr 1fr}
+ }
+ @media(min-width:900px) and (max-width:1140px){
+  .cms-grid{grid-template-columns:248px minmax(0,1fr)}
+  .cms-preview{grid-column:1/-1;position:static}
+ }
+ @media(max-width:640px){
+  .cmsx h1{font-size:1.6rem}.cms-panel{padding:16px;border-radius:17px}
+  .cms-2col{grid-template-columns:1fr}
+  .cms-toolbar{align-items:stretch}.cms-roles{width:100%}
+  .cms-stale .btn{margin-left:0}
+  .cms-editor-actions .btn{flex:1;justify-content:center}
+ }
  </style>
- <p class="eyebrow">Modern CMS · dummy prototype</p><h1>Edit once, appear everywhere</h1>
- <p class="lede">Friendly structured editing for groups, services, announcements, events, Visitors handbook, leaflets and poster hours. Draft, preview, publish, undo and history — with Luna helping, never publishing.</p>
- <div class="honest"><strong>Dummy labelled:</strong> content lives on this device; backend stores counts/codes only, no personal data. Live 123 Reg site untouched. Backend: ${esc(C().backend)}</div>
- <section class="card"><h2>Who is editing? (pretend sign-in)</h2>
- <div class="chips">${ROLES.map(r=>`<button class="chip" aria-pressed="${S.cmsRole===r}" onclick="S.cmsRole='${r}';save();render()">${r}</button>`).join("")}</div>
- <p class="meta">${canPublish()?"You can publish and undo.":"Propose-only: you can draft and propose; Dave/Admin approves before anything appears."} Real version: named Google Workspace/magic-link sign-in, leaver removal, no shared passwords.</p>
- ${stale.length?`<p class="cms-warn" role="status"><strong>⚠ ${stale.length} stale item(s) need review:</strong> ${stale.map(i=>esc(i.title)).join(", ")}. <button class="btn small alt" onclick="cmsSelect('${stale[0].id}')">Open first stale item</button></p>`:""}
- <p class="row"><button class="btn small alt" onclick="cmsNew()">＋ New announcement</button>
- <button class="btn small alt" onclick="cmsUndo()" ${C().undo?"":"disabled"}>↩ Undo last publish</button>
- <a class="btn small alt" href="#/testpack">CMS test pack</a><a class="btn small alt" href="#/ops">Ops</a></p></section>
- <section class="grid g2"><div class="card cms-list"><h2>Content</h2>
- <label>Search<input type="search" value="${esc(C().query||"")}" placeholder="group, leaflet, poster…" oninput="S.cms.query=this.value;save();render()"></label>
- <div class="chips">${[["all","All"],...Object.entries(COLLECTIONS)].map(([k,v])=>`<button class="chip" aria-pressed="${C().filter===k}" onclick="S.cms.filter='${k}';save();render()">${v}</button>`).join("")}</div>
- ${list.map(i=>`<p><button class="btn small ${i.id===x.id?"":"alt"}" onclick="cmsSelect('${i.id}')">${esc(i.title)} <span class="meta">· ${esc(COLLECTIONS[i.collection])} · ${esc(statusOf(i))}${isStale(i)?" · ⚠ stale":""}</span></button></p>`).join("")||'<p class="meta">Nothing matches.</p>'}
+ <div class="cmsx">
+ <header class="cms-head">
+  <div><p class="eyebrow">Modern CMS · dummy prototype</p>
+  <h1>Content studio</h1>
+  <p class="sub">Edit once, appear everywhere — groups, services, announcements, events, Visitors handbook, leaflets and poster hours. Luna helps, never publishes.</p></div>
+  <div class="cms-status"><span>Dummy data · on this device</span><span>${canPublish()?"You can publish":"Propose-only"}</span><span class="${/unavailable/.test(C().backend)?"warn":""}">Backend: ${esc(C().backend)}</span></div>
+ </header>
+ ${stale.length?`<div class="cms-stale" role="status"><span>⚠ <strong>${stale.length} stale item${stale.length>1?"s":""} need review:</strong> ${stale.map(i=>esc(i.title)).join(" · ")}</span><button class="btn small alt" onclick="cmsSelect('${stale[0].id}')">Open first stale item</button></div>`:""}
+ <div class="cms-panel cms-toolbar">
+  <div class="cms-roles" role="group" aria-label="Who is editing (pretend sign-in)">${ROLES.map(r=>`<button class="chip" aria-pressed="${S.cmsRole===r}" onclick="S.cmsRole='${r}';save();render()">${r}</button>`).join("")}</div>
+  <div class="acts"><button class="btn small" onclick="cmsNew()">＋ New announcement</button>
+  <button class="btn small alt" onclick="cmsUndo()" ${C().undo?"":"disabled"}>↩ Undo last publish</button>
+  <a class="btn small alt" href="#/testpack">CMS test pack</a><a class="btn small alt" href="#/ops">Ops</a></div>
  </div>
- <div class="card"><h2>Edit: ${esc(x.title)}</h2><p class="meta">${esc(COLLECTIONS[x.collection])} · status ${esc(statusOf(x))} · updated ${new Date(x.updated).toLocaleString("en-GB")}</p>
- ${field("Title","title",x.title)}${field("Summary (plain English)","summary",x.summary,"textarea")}
- ${field("Details / boundary","body",x.body,"textarea")}${field("When / hours","when",x.when)}
- ${field("Venue / where","venue",x.venue)}${field("Public phone","phone",x.phone,"tel")}
- <div class="grid g2">${field("Publish from (schedule)","publishAt",x.publishAt,"date")}${field("Expires","expires",x.expires,"date")}
- ${field("Review by (stale warning)","reviewBy",x.reviewBy,"date")}
- <label>Image<select id="cms-image">${["group","listening","visitor","children"].map(v=>`<option ${x.image===v?"selected":""}>${v}</option>`).join("")}</select></label></div>
- ${field("Image alt text (required)","alt",x.alt)}
- <div class="grid g2"><label>Crop placeholder<select id="cms-crop">${["16:9","4:3","1:1"].map(v=>`<option ${x.crop===v?"selected":""}>${v}</option>`).join("")}</select></label>
- <label>Focal point %<input id="cms-focal" type="range" min="0" max="100" value="${x.focal??50}"></label></div>
- <p class="meta">Crop is a placeholder control: real version stores focal point and generates sizes; alt text is required before publish.</p>
- <p class="row"><button class="btn alt" onclick="cmsSaveDraft()">Save draft</button>
- <button class="btn" onclick="cmsPublish()" ${canPublish()?"":"disabled title='Propose-only role'"}>Publish</button>
- <button class="btn alt" onclick="cmsPropose()">Propose for Dave</button></p>
- ${canPublish()?"":'<p class="meta">Publish is disabled for this role — propose instead.</p>'}
- <h3>History</h3>${x.history&&x.history.length?`<ul>${x.history.slice(0,5).map((h,i)=>`<li>${esc(h.title)} · ${new Date(h.at).toLocaleString("en-GB")} · ${esc(h.by||"")} <button class="btn small alt" onclick="cmsRestore(${i})">Restore</button></li>`).join("")}</ul>`:'<p class="meta">No earlier versions yet. Publishing keeps the previous version here.</p>'}
- </div></section>
- <section class="card"><h2>Preview</h2><div class="chips">
- <button class="chip" aria-pressed="${C().preview==="phone"}" onclick="S.cms.preview='phone';save();render()">📱 Phone</button>
- <button class="chip" aria-pressed="${C().preview==="desktop"}" onclick="S.cms.preview='desktop';save();render()">🖥 Desktop</button></div>
- ${previewCard(x)}<p class="meta">Preview uses the saved draft. Save draft, then check phone and desktop before publishing.</p></section>
- <section class="card"><h2>✨ Luna CMS assistant</h2>
- <p class="meta">Narrow jobs only: scruffy email/voice → structured fields, plain-English rewrite, alt-text draft, translation-draft check, stale/duplicate/conflict flags, announcement/event extraction, accessibility wording, change summary. Original beside proposal; human approve/edit/reject; undo; fail-closed manual fallback. Dummy/sanitised text only — no personal, safeguarding or case text.</p>
- <label>Scruffy trustee / office message<textarea id="cms-luna-in" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
- <p class="row"><button class="btn alt" onclick="voiceInto('cms-luna-in')">🎙 Dictate</button>
- <button class="btn" onclick="cmsLunaExtract()">Luna: extract announcement/event</button>
- <button class="chip" onclick="document.getElementById('cms-luna-in').value='office closed bank holiday monday, back wednesday 9am'">Sample: hours</button></p>
- <p class="row"><button class="btn small alt" onclick="cmsLunaAssist('rewrite')">Plain-English rewrite</button>
- <button class="btn small alt" onclick="cmsLunaAssist('alt')">Alt-text draft</button>
- <button class="btn small alt" onclick="cmsLunaAssist('accessibility')">Accessibility wording</button>
- <button class="btn small alt" onclick="cmsLunaAssist('translation')">Translation-draft check</button>
- <button class="btn small alt" onclick="cmsLunaAssist('conflicts')">Stale / duplicate / conflict check</button>
- <button class="btn small alt" onclick="cmsLunaAssist('summary')">Summarise changes</button></p>
- <div id="cmsLunaOut" aria-live="polite"></div><h3>Proposition inbox</h3>${inboxHtml()}</section>
- <section class="card"><h2>Audit (dummy)</h2><ul>${(S.audit||[]).slice(0,8).map(a=>`<li>${esc(a.what)} <span class="meta">${new Date(a.at).toLocaleString("en-GB")} · ${esc(a.source||"")}</span></li>`).join("")||"<li>Nothing yet.</li>"}</ul></section>`;
+ <p class="meta" style="margin:-6px 2px 14px">${canPublish()?"Publishing updates Groups, Services, announcement, poster and Visitors in this prototype.":"Publish is disabled for this role — propose instead, and Dave/Admin approves."} Real version: named Google Workspace/magic-link sign-in, leaver removal, no shared passwords. Backend stores counts/codes only, no personal data; live 123 Reg site untouched.</p>
+ <div class="cms-grid">
+  <aside class="cms-panel cms-side" aria-label="Content library">
+   <div class="cms-panel-head"><h2>Library</h2><span class="meta">${C().items.length} items</span></div>
+   <input type="search" aria-label="Search content" value="${esc(C().query||"")}" placeholder="Search group, leaflet, poster…" oninput="S.cms.query=this.value;save();render()">
+   <nav class="cms-collections" aria-label="Collections">${[["all","All content"],...Object.entries(COLLECTIONS)].map(([k,v])=>`<button aria-pressed="${C().filter===k}" onclick="S.cms.filter='${k}';save();render()"><span>${v}</span><i>${count(k)}</i></button>`).join("")}</nav>
+   <div class="cms-items">${list.map(i=>`<button class="cms-item ${i.id===x.id?"on":""}" onclick="cmsSelect('${i.id}')" ${i.id===x.id?'aria-current="true"':""}><span class="dot2 ${dot(i)}"></span><span><b>${esc(i.title)}</b><small>${esc(COLLECTIONS[i.collection])} · ${esc(statusOf(i))}${isStale(i)?' · <span class="stale-tag">⚠ stale</span>':""}</small></span></button>`).join("")||'<p class="meta">Nothing matches that search.</p>'}</div>
+  </aside>
+  <section class="cms-panel cms-editor" aria-label="Editor">
+   <div class="cms-editor-head"><div><p class="eyebrow">${esc(COLLECTIONS[x.collection])}</p><h2>${esc(x.title)}</h2>
+   <p class="meta">Updated ${new Date(x.updated).toLocaleString("en-GB")} · review by ${esc(x.reviewBy||"—")}</p></div>
+   <span class="cms-pill ${isStale(x)?"amber":""}">${isStale(x)?"⚠ review overdue":esc(statusOf(x))}</span></div>
+   <fieldset><legend>Content</legend>
+   ${field("Title","title",x.title)}${field("Summary (plain English)","summary",x.summary,"textarea")}
+   ${field("Details / boundary","body",x.body,"textarea")}</fieldset>
+   <fieldset><legend>When &amp; where</legend>
+   <div class="cms-2col">${field("When / hours","when",x.when)}${field("Public phone","phone",x.phone,"tel")}</div>
+   ${field("Venue / where","venue",x.venue)}</fieldset>
+   <fieldset><legend>Publishing</legend>
+   <div class="cms-2col">${field("Publish from (schedule)","publishAt",x.publishAt,"date")}${field("Expires","expires",x.expires,"date")}
+   ${field("Review by (stale warning)","reviewBy",x.reviewBy,"date")}</div></fieldset>
+   <fieldset><legend>Image</legend>
+   <div class="cms-2col"><label>Image<select id="cms-image">${["group","listening","visitor","children"].map(v=>`<option ${x.image===v?"selected":""}>${v}</option>`).join("")}</select></label>
+   <label>Crop placeholder<select id="cms-crop">${["16:9","4:3","1:1"].map(v=>`<option ${x.crop===v?"selected":""}>${v}</option>`).join("")}</select></label></div>
+   ${field("Image alt text (required before publish)","alt",x.alt)}
+   <label>Focal point %<input id="cms-focal" type="range" min="0" max="100" value="${x.focal??50}"></label>
+   <p class="meta">Crop is a placeholder control: the real version stores the focal point and generates sizes.</p></fieldset>
+   <div class="cms-actions cms-editor-actions">
+    <button class="btn alt" onclick="cmsSaveDraft()">Save draft</button>
+    <button class="btn alt" onclick="cmsPropose()">Propose for Dave</button>
+    <span class="spacer"></span>
+    <button class="btn" onclick="cmsPublish()" ${canPublish()?"":"disabled title='Propose-only role'"}>Publish</button>
+   </div>
+   ${canPublish()?"":'<p class="meta">Publish is disabled for this role — propose instead.</p>'}
+   <div class="cms-history"><h2>History</h2>
+   ${x.history&&x.history.length?`<ul>${x.history.slice(0,5).map((h,i)=>`<li><span>${esc(h.title)} <span class="meta">· ${new Date(h.at).toLocaleString("en-GB")} · ${esc(h.by||"")}</span></span><button class="btn small alt" onclick="cmsRestore(${i})">Restore</button></li>`).join("")}</ul>`:'<p class="meta">No earlier versions yet. Publishing keeps the previous version here, with undo.</p>'}
+   </div>
+  </section>
+  <aside class="cms-panel cms-preview" aria-label="Preview">
+   <div class="cms-panel-head"><h2>Preview</h2>
+   <span class="cms-seg"><button class="chip" aria-pressed="${C().preview==="phone"}" onclick="S.cms.preview='phone';save();render()">📱 Phone</button><button class="chip" aria-pressed="${C().preview==="desktop"}" onclick="S.cms.preview='desktop';save();render()">🖥 Desktop</button></span></div>
+   ${previewCard(x)}
+   <p class="meta" style="margin-top:12px">Preview shows the saved version. Save a draft, check phone and desktop, then publish.</p>
+  </aside>
+ </div>
+ <section class="cms-panel cms-luna" aria-label="Luna CMS assistant">
+  <div class="cms-panel-head"><h2>✨ Luna CMS assistant</h2><span class="meta">Sensor, never publisher · dummy text only</span></div>
+  <div class="cms-luna-grid">
+   <div>
+    <p class="meta" style="margin-top:0">Narrow jobs: scruffy email or voice → structured fields, plain-English rewrite, alt text, translation check, stale/duplicate/conflict flags, accessibility wording, change summary. No personal, safeguarding or case text.</p>
+    <label>Scruffy trustee / office message<textarea id="cms-luna-in" placeholder="hi dave wealdstone thurs closed xmas week pls update xx"></textarea></label>
+    <div class="cms-actions">
+     <button class="btn alt" onclick="voiceInto('cms-luna-in')">🎙 Dictate</button>
+     <button class="btn" onclick="cmsLunaExtract()">Luna: extract announcement/event</button>
+     <button class="btn small alt" onclick="document.getElementById('cms-luna-in').value='office closed bank holiday monday, back wednesday 9am'">Sample: hours</button>
+    </div>
+    <div class="cms-assist">
+     <button onclick="cmsLunaAssist('rewrite')">Plain-English rewrite<small>Selected item, warmer and clearer</small></button>
+     <button onclick="cmsLunaAssist('alt')">Alt-text draft<small>For the selected image</small></button>
+     <button onclick="cmsLunaAssist('accessibility')">Accessibility wording<small>Plain words, boundaries, phone</small></button>
+     <button onclick="cmsLunaAssist('translation')">Translation-draft check<small>Human checker still required</small></button>
+     <button onclick="cmsLunaAssist('conflicts')">Stale / duplicate / conflict<small>Flags, never silent fixes</small></button>
+     <button onclick="cmsLunaAssist('summary')">Summarise changes<small>For Dave before approval</small></button>
+    </div>
+    <div id="cmsLunaOut" aria-live="polite"></div>
+   </div>
+   <div><div class="cms-panel-head"><h2>Proposition inbox</h2><span class="meta">${C().inbox.length} waiting</span></div>
+   ${inboxHtml()}</div>
+  </div>
+ </section>
+ <section class="cms-panel cms-audit" aria-label="Audit"><div class="cms-panel-head"><h2>Audit (dummy)</h2><span class="meta">Latest first</span></div>
+ <ul>${(S.audit||[]).slice(0,8).map(a=>`<li><span>${esc(a.what)}</span><span class="meta">${new Date(a.at).toLocaleString("en-GB")} · ${esc(a.source||"")}</span></li>`).join("")||"<li>Nothing yet.</li>"}</ul></section>
+ </div>`;
 };
 function readEditor(x){
  const g=id=>{const el=document.getElementById("cms-"+id);return el?el.value.trim():""};
@@ -236,5 +390,270 @@ CMS_TASKS.forEach(t=>{if(!TEST_TASKS.some(y=>y.id===t.id))TEST_TASKS.push(t)});
 if(!COVERAGE.some(c=>c[0].includes("Modern CMS")))COVERAGE.push(
  ["Modern CMS editor","#/cms","Structured groups/services/announcements/events/handbook/leaflets/poster, draft/publish/undo/history, roles, stale warnings"],
  ["Luna CMS assistant","#/cms","Extract, rewrite, alt text, translation check, conflicts, accessibility, summary — human approve/edit/reject"]);
+
+/* ---- Live in-site editing: hover/focus outline + label, click to edit ----
+   No pencils everywhere. Edit mode is role-gated by the CMS role: Dave/Admin
+   publish, Office/Supervisor/Trustee propose. Outline + floating chip only,
+   so nothing shifts layout. Drawer edits the same CMS items/history/Luna. */
+(function(){
+"use strict";
+let editMode=false,drawerKey=null,dirty=false,lastFocus=null;
+const REG=new Map();
+COLLECTIONS.pages="Page headings & text";
+function ensurePageItems(){
+ const defs=[
+  ["cms-page-hero","Home hero heading","You don't have to grieve alone."],
+  ["cms-page-lede","Home hero text","Tell us a little about what has happened. We will shape a personal plan: the next practical step, the right local help, and reading or listening in your language."],
+  ["cms-page-heroimg","Home hero image","Illustration of a diverse group sitting calmly together with tea in a warm community room"]];
+ defs.forEach(([id,title,summary])=>{if(!C().items.some(x=>x.id===id))
+  C().items.push({id,collection:"pages",title,summary,body:"",when:"",venue:"",phone:"",status:"published",reviewBy:plusDays(90),publishAt:"",expires:"",image:"group",alt:summary,crop:"16:9",focal:50,updated:Date.now(),history:[]})});
+ S.pageText=S.pageText||{};
+}
+ensurePageItems();
+const style=document.createElement("style");style.textContent=`
+.p2-editable{cursor:pointer}
+.p2-edit-hover{outline:2px dashed #5b3a5e!important;outline-offset:3px}
+.p2-edit-chip{position:fixed;z-index:90;background:#5b3a5e;color:#fff;font:700 .78rem system-ui,sans-serif;
+ padding:4px 10px;border-radius:999px;pointer-events:none;box-shadow:0 4px 14px rgba(36,53,43,.3);display:none;white-space:nowrap}
+.p2-edit-toggle{position:fixed;right:14px;bottom:88px;z-index:85;background:#5b3a5e;color:#fff;border:0;border-radius:999px;
+ padding:12px 18px;font:800 .92rem system-ui,sans-serif;box-shadow:0 8px 24px rgba(36,53,43,.3);min-height:48px}
+@media(min-width:900px){.p2-edit-toggle{bottom:20px}}
+.p2-edit-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:86;display:none;gap:9px;align-items:center;
+ background:#24352b;color:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 10px 30px rgba(36,53,43,.35);
+ font:700 .84rem system-ui,sans-serif;max-width:96vw;flex-wrap:wrap;justify-content:center;width:max-content}
+@media(min-width:900px){.p2-edit-bar{bottom:20px}}
+.p2-edit-bar.on{display:flex}.p2-edit-bar select{width:auto;max-width:158px;padding:7px 9px;border-radius:9px;font-size:.84rem}
+.p2-edit-bar button{border:0;border-radius:10px;padding:9px 14px;font-weight:800;background:#fff;color:#14532d;min-height:42px}
+.p2-edit-bar button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.p2-drawer{position:fixed;z-index:95;background:#fffdf8;box-shadow:0 18px 50px rgba(36,53,43,.35);
+ right:0;top:0;height:100dvh;width:min(420px,100vw);overflow:auto;padding:22px 22px 96px;display:none}
+.p2-drawer.on{display:block}
+@media(max-width:640px){.p2-drawer{top:auto;bottom:0;left:0;right:0;width:100vw;height:auto;max-height:82dvh;border-radius:22px 22px 0 0}}
+.p2-drawer h2{font-family:Georgia,serif;color:#14532d;font-size:1.35rem;margin:.15em 0 .3em}
+.p2-drawer label{font-size:.88rem;font-weight:700;display:block;margin:13px 0 0;color:#3c4f43}
+.p2-drawer input,.p2-drawer select,.p2-drawer textarea{margin-top:5px;padding:10px 13px;border:1.5px solid #d8d0ba;border-radius:11px;font-size:.95rem;width:100%}
+.p2-drawer textarea{min-height:80px}
+.p2-drawer .acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:sticky;bottom:0;background:#fffdf8;padding:12px 0 4px}
+.p2-drawer .acts .btn{border-radius:11px;padding:11px 16px;min-height:44px}
+.p2-drawer-close{float:right;border:1.5px solid #cfc7ad;background:#fff;border-radius:999px;width:42px;height:42px;font-size:1.05rem}
+body.p2-editing main a,body.p2-editing main button{cursor:pointer}
+`;
+document.head.appendChild(style);
+const chip=document.createElement("div");chip.className="p2-edit-chip";chip.setAttribute("aria-hidden","true");document.body.appendChild(chip);
+const toggle=document.createElement("button");toggle.className="p2-edit-toggle";toggle.textContent="✎ Edit site";
+toggle.setAttribute("aria-pressed","false");toggle.setAttribute("aria-label","Turn on live in-site editing (prototype, role-gated)");
+document.body.appendChild(toggle);
+const bar=document.createElement("div");bar.className="p2-edit-bar";bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Edit mode");
+document.body.appendChild(bar);
+const drawer=document.createElement("aside");drawer.className="p2-drawer";drawer.setAttribute("role","dialog");
+drawer.setAttribute("aria-modal","false");drawer.setAttribute("aria-label","Inline editor");document.body.appendChild(drawer);
+
+function renderBar(){
+ bar.innerHTML=`<span>✎ Edit mode · hover or tap anything</span>
+ <label style="margin:0;color:#fff">Role <select id="p2EditRole" aria-label="Editing role">${ROLES.map(r=>`<option ${S.cmsRole===r?"selected":""}>${r}</option>`).join("")}</select></label>
+ <span>${canPublish()?"Can publish":"Propose-only"}</span>
+ <button class="ghost" id="p2EditUndo" ${C().undo?"":"disabled"}>↩ Undo</button>
+ <a href="#/cms" style="color:#ffd98a;font-weight:800">Content studio</a>
+ <button id="p2EditDone">Done</button>`;
+ const sel=bar.querySelector("#p2EditRole");sel.onchange=()=>{S.cmsRole=sel.value;save();renderBar();if(drawerKey)openDrawer(drawerKey,true)};
+ bar.querySelector("#p2EditDone").onclick=()=>setEditMode(false);
+ const u=bar.querySelector("#p2EditUndo");if(u)u.onclick=async()=>{await window.cmsUndo();renderBar()};
+}
+function setEditMode(on){
+ editMode=on;document.body.classList.toggle("p2-editing",on);
+ toggle.setAttribute("aria-pressed",String(on));toggle.style.display=on?"none":"";
+ bar.classList.toggle("on",on);if(on)renderBar();else{closeDrawer(false);hideChip()}
+ annotate();toast(on?"Edit mode on — hover, focus or tap an element to edit it":"Edit mode off");
+}
+toggle.onclick=()=>setEditMode(true);
+
+function reg(el,key,itemId,field,label,kind){
+ if(!el)return;el.dataset.editKey=key;REG.set(key,{itemId,field,label,kind,el});
+ if(editMode){el.classList.add("p2-editable");el.tabIndex=0;el.setAttribute("aria-label","Edit "+label)}
+ else{el.classList.remove("p2-editable","p2-edit-hover");el.removeAttribute("tabindex");el.removeAttribute("aria-label")}
+}
+let annotating=false;
+function annotate(){
+ if(annotating)return;annotating=true;
+ try{
+  REG.clear();const main=document.querySelector("#main");if(!main)return;
+  const r=typeof route==="function"?route():"";
+  if(["cms","testpack"].includes(r)){hideChip();return}
+  /* Page text overrides (English; translations stay draft-checked) */
+  if(S.lang==="en"&&r==="home"){
+   const h1=main.querySelector(".hero h1"),lede=main.querySelector(".hero .lede");
+   if(h1&&S.pageText["cms-page-hero"])h1.textContent=S.pageText["cms-page-hero"];
+   if(lede&&S.pageText["cms-page-lede"])lede.textContent=S.pageText["cms-page-lede"];
+  }
+  /* Announcement */
+  const ann=main.querySelector('section[role="status"] h2');
+  if(ann){const it=C().items.filter(x=>x.collection==="announcements").sort((a,b)=>b.updated-a.updated)[0];
+   if(it)reg(ann,"announcement",it.id,"summary","announcement","announcement")}
+  /* Hero heading / text / image */
+  if(r==="home"){
+   reg(main.querySelector(".hero h1"),"hero-h1","cms-page-hero","summary","heading · Home hero","heading");
+   reg(main.querySelector(".hero .lede"),"hero-lede","cms-page-lede","summary","text · Home hero","text");
+   reg(main.querySelector(".hero-media img"),"hero-img","cms-page-heroimg","alt","image · Home hero","image");
+  }
+  /* Group and service cards, with nested heading/text/image targets */
+  main.querySelectorAll("article.card").forEach((card,ci)=>{
+   const h3=card.querySelector("h3");if(!h3)return;const name=h3.textContent.trim();
+   const g=GROUPS.find(x=>x.name===name),sv=SERVICES.find(x=>x.name===name);
+   const it=g?C().items.find(x=>x.collection==="groups"&&x.ref===g.id)
+           :sv?C().items.find(x=>x.collection==="services"&&x.ref===sv.id):null;
+   if(!it)return;const kind=g?"group":"service";
+   reg(card,"card-"+it.id,it.id,"summary",kind+" · "+name,kind);
+   reg(h3,"title-"+it.id,it.id,"title","heading · "+name,"heading");
+   const img=card.querySelector("img[data-p2img]");
+   if(img)reg(img,"img-"+it.id,it.id,"alt","image · "+name,"image");
+   const paras=[...card.querySelectorAll("p")].filter(p=>p.textContent.trim().length>25&&!p.classList.contains("meta"));
+   if(paras[0])reg(paras[0],"text-"+it.id,it.id,"summary","text · "+name,"text");
+  });
+  /* Generic headings and ledes elsewhere */
+  if(r!=="home"){
+   main.querySelectorAll("h1").forEach((h,i)=>{
+    const id="cms-page-"+r+"-h1";ensureGeneric(id,h.textContent.trim());
+    if(S.lang==="en"&&S.pageText[id])h.textContent=S.pageText[id];
+    reg(h,"h1-"+r,id,"summary","heading · "+h.textContent.trim().slice(0,40),"heading")});
+   main.querySelectorAll("p.lede").forEach((p,i)=>{
+    const id="cms-page-"+r+"-lede";ensureGeneric(id,p.textContent.trim());
+    if(S.lang==="en"&&S.pageText[id])p.textContent=S.pageText[id];
+    reg(p,"lede-"+r,id,"summary","text · introduction","text")});
+  }
+ }finally{annotating=false}
+}
+function ensureGeneric(id,text){
+ if(!C().items.some(x=>x.id===id))C().items.push({id,collection:"pages",title:id.replace("cms-page-","").replace(/-/g," "),
+  summary:text,body:"",when:"",venue:"",phone:"",status:"published",reviewBy:plusDays(90),publishAt:"",expires:"",
+  image:"group",alt:"",crop:"16:9",focal:50,updated:Date.now(),history:[]});
+}
+function showChip(el,label){
+ const r=el.getBoundingClientRect();chip.textContent="✎ "+label;chip.style.display="block";
+ chip.style.left=Math.max(8,Math.min(r.left,innerWidth-chip.offsetWidth-8))+"px";
+ chip.style.top=Math.max(8,r.top-chip.offsetHeight-6)+"px";
+ el.classList.add("p2-edit-hover");
+}
+function hideChip(){chip.style.display="none";document.querySelectorAll(".p2-edit-hover").forEach(e=>e.classList.remove("p2-edit-hover"))}
+function targetFrom(e){const el=e.target.closest?e.target.closest("[data-edit-key]"):null;
+ return el&&REG.has(el.dataset.editKey)?el:null}
+document.addEventListener("mouseover",e=>{if(!editMode)return;const el=targetFrom(e);
+ if(el)showChip(el,REG.get(el.dataset.editKey).label);else hideChip()});
+document.addEventListener("focusin",e=>{if(!editMode)return;const el=targetFrom(e);
+ if(el)showChip(el,REG.get(el.dataset.editKey).label)});
+document.addEventListener("focusout",()=>{if(editMode)hideChip()});
+document.addEventListener("click",e=>{
+ if(!editMode)return;const el=targetFrom(e);if(!el)return;
+ e.preventDefault();e.stopPropagation();lastFocus=el;openDrawer(el.dataset.editKey);
+},true);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){if(drawer.classList.contains("on"))closeDrawer(true);else if(editMode)setEditMode(false);return}
+ if(!editMode)return;const el=targetFrom(e);
+ if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();lastFocus=el;openDrawer(el.dataset.editKey)}
+});
+const mainEl=document.querySelector("#main");
+if(mainEl)new MutationObserver(()=>{if(!annotating)setTimeout(annotate,30)}).observe(mainEl,{childList:true});
+
+function drawerField(label,id,val,area){
+ return `<label>${label}${area?`<textarea id="p2d-${id}">${esc(val||"")}</textarea>`:`<input id="p2d-${id}" value="${esc(val||"")}">`}</label>`;
+}
+function openDrawer(key,keep){
+ const t=REG.get(key);if(!t)return;const x=C().items.find(i=>i.id===t.itemId);if(!x)return;
+ drawerKey=key;dirty=false;C().selected=x.id;
+ const structured=["groups","services","announcements","events","handbook","leaflets","poster"].includes(x.collection);
+ drawer.innerHTML=`
+ <button class="p2-drawer-close" id="p2dClose" aria-label="Close editor">✕</button>
+ <p class="eyebrow">${esc(t.label)} · ${esc(COLLECTIONS[x.collection]||x.collection)}</p>
+ <h2>Edit in place</h2>
+ <p class="meta">${canPublish()?"Draft, publish and undo here — same history as the Content studio.":"Propose-only role: Dave/Admin approves before anything appears."} Preview updates live behind this panel.</p>
+ ${drawerField("Title","title",x.title)}
+ ${drawerField(x.collection==="pages"?"Text":"Summary (plain English)","summary",x.summary,true)}
+ ${structured?drawerField("Details / boundary","body",x.body,true):""}
+ ${structured?drawerField("When / hours","when",x.when)+drawerField("Venue / where","venue",x.venue)+drawerField("Public phone","phone",x.phone):""}
+ <label>Image<select id="p2d-image">${["group","listening","visitor","children"].map(v=>`<option ${x.image===v?"selected":""}>${v}</option>`).join("")}</select></label>
+ ${drawerField("Image alt text (required)","alt",x.alt)}
+ <p class="meta" id="p2dLunaOut" aria-live="polite"></p>
+ <div class="acts">
+  <button class="btn alt" id="p2dLuna">✨ Luna rewrite</button>
+  <button class="btn alt" id="p2dDraft">Save draft</button>
+  <button class="btn alt" id="p2dPropose">Propose</button>
+  <button class="btn" id="p2dPublish" ${canPublish()?"":"disabled title='Propose-only role'"}>Publish</button>
+ </div>
+ <p class="meta">Esc closes without publishing. History and undo live in the <a href="#/cms">Content studio</a>.</p>`;
+ drawer.classList.add("on");
+ drawer.querySelector("#p2dClose").onclick=()=>closeDrawer(true);
+ const focusId=t.field==="alt"?"alt":t.field==="title"?"title":"summary";
+ const f=drawer.querySelector("#p2d-"+focusId);if(f&&!keep){f.focus();f.select&&f.select()}
+ drawer.querySelectorAll("input,textarea,select").forEach(el=>el.addEventListener("input",()=>{dirty=true;livePreview(t,x)}));
+ drawer.querySelector("#p2dDraft").onclick=()=>saveInline(t,x,"draft");
+ drawer.querySelector("#p2dPropose").onclick=()=>saveInline(t,x,"propose");
+ const pub=drawer.querySelector("#p2dPublish");if(pub)pub.onclick=()=>saveInline(t,x,"publish");
+ drawer.querySelector("#p2dLuna").onclick=()=>lunaRewrite(t,x);
+ showChip(t.el,t.label);
+}
+function readDrawer(x){
+ const g=id=>{const el=drawer.querySelector("#p2d-"+id);return el?el.value.trim():(x[id]||"")};
+ return {...x,title:g("title")||x.title,summary:g("summary"),body:g("body"),when:g("when"),
+  venue:g("venue"),phone:g("phone"),image:g("image")||x.image,alt:g("alt"),updated:Date.now()};
+}
+function livePreview(t,x){
+ const v=readDrawer(x);const el=t.el;if(!el||!document.contains(el))return;
+ if(t.kind==="heading")el.textContent=t.field==="title"?v.title:v.summary;
+ else if(t.kind==="text"||t.kind==="announcement")el.textContent=v.summary;
+ else if(t.kind==="image"){el.alt=v.alt;if(window.P2_IMG&&P2_IMG[v.image])el.src=P2_IMG[v.image]}
+ else{const h=el.querySelector("h3");if(h)h.textContent=v.title;
+  const img=el.querySelector("img[data-p2img]");if(img){img.alt=v.alt;if(window.P2_IMG&&P2_IMG[v.image])img.src=P2_IMG[v.image]}}
+}
+async function saveInline(t,x,mode){
+ const before=JSON.parse(JSON.stringify(x));const next=readDrawer(x);
+ if(mode==="publish"&&!next.alt){toast("Alt text required before publishing");return}
+ if(mode==="draft"){next.status="draft";replaceItem(next);audit("Saved inline draft: "+next.title);
+  await backend("draft",next.collection);save();dirty=false;closeDrawer(false);render();toast("Draft saved — not live yet");return}
+ if(mode==="propose"){next.status="draft";replaceItem(next);
+  C().inbox.unshift({original:"Inline proposal by "+S.cmsRole,title:next.title,summary:next.summary,
+   detail:next.when+" · "+next.venue,flags:["Human approval required"],source:"In-site editing",itemId:next.id});
+  audit("Proposed inline edit: "+next.title);await backend("propose",next.collection);save();dirty=false;
+  closeDrawer(false);render();toast("Proposed — Dave/Admin approves in the Content studio inbox");return}
+ next.history=[{...before,at:Date.now(),by:S.cmsRole},...(next.history||[])].slice(0,10);
+ next.status="published";
+ C().undo={id:next.id,before,pageTextBefore:JSON.parse(JSON.stringify(S.pageText||{}))};
+ replaceItem(next);
+ if(next.collection==="pages")S.pageText[next.id]=next.summary;
+ if(next.collection==="announcements")S.announcement=next.summary;
+ applyPublished();audit("Published inline edit: "+next.title);
+ await backend("publish",next.collection);save();dirty=false;closeDrawer(false);render();renderBar();
+ toast("Published in place — everywhere it appears",async()=>{await window.cmsUndo();renderBar()});
+}
+async function lunaRewrite(t,x){
+ const out=drawer.querySelector("#p2dLunaOut");const cur=readDrawer(x);
+ out.textContent="Asking Luna for a plainer rewrite… dummy text only.";
+ let proposal="",source="live Luna";
+ try{const d=await luna("ask_draft","Plain-English rewrite for dummy CMS item: "+cur.title+". "+cur.summary);
+  proposal=d.result.draft||cur.summary}
+ catch(e){source="manual fallback (Luna unavailable — fail closed)";proposal=cur.summary.replace(/\s+/g," ").trim()}
+ const ta=drawer.querySelector("#p2d-summary");ta.value=proposal;dirty=true;livePreview(t,x);
+ out.textContent="Luna rewrite ("+source+") filled in — read it, edit it, then draft/propose/publish. Human check required.";
+ audit("Luna inline rewrite proposed: "+cur.title,source);
+}
+function closeDrawer(revert){
+ const was=drawer.classList.contains("on");drawer.classList.remove("on");drawerKey=null;hideChip();
+ if(was&&revert&&dirty){dirty=false;render()}
+ if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+/* Undo also restores page-text overrides */
+const origUndo=window.cmsUndo;
+window.cmsUndo=async()=>{const pt=C().undo&&C().undo.pageTextBefore;await origUndo();
+ if(pt){S.pageText=pt;save();render()}};
+window.p2SetEditMode=setEditMode;
+window.p2Annotate=annotate;
+const EDIT_TASKS=[
+ {id:"edit-hover-heading",who:"Dave",title:"In-site editing: hover a heading",start:"#/home",steps:["Tap Edit site","Hover or focus the hero heading — outline and label chip appear, nothing shifts","Click, change the words, watch live preview, publish, undo"]},
+ {id:"edit-group-card",who:"Office / Dave",title:"In-site editing: edit a group card in place",start:"#/groups",steps:["Turn on Edit site","Tap a group card, then its heading and image — each labels itself","Change the time, save draft, publish, check Groups and CMS history"]},
+ {id:"edit-trustee-propose",who:"Trustee / Dave",title:"In-site editing: trustee proposes, Dave approves",start:"#/home",steps:["Edit mode, role Trustee (propose-only)","Edit the announcement and propose — publish is disabled","Dave approves in the Content studio inbox"]},
+ {id:"edit-keyboard-touch",who:"Bobbi / Ferah",title:"In-site editing: keyboard and touch",start:"#/services",steps:["Edit mode on phone: tap a service card to open the drawer","Desktop: Tab to an element, Enter to edit, Esc to close","Done exits edit mode; page behaves normally again"]}];
+EDIT_TASKS.forEach(t=>{if(!TEST_TASKS.some(y=>y.id===t.id))TEST_TASKS.push(t)});
+if(!COVERAGE.some(c=>c[0].includes("In-site editing")))COVERAGE.push(
+ ["Live in-site editing","#/home","Edit mode toggle, hover/focus outline + label chip, inline drawer, live preview, draft/publish/undo, Luna rewrite, keyboard and touch"]);
+setTimeout(annotate,60);
+})();
 try{render()}catch(e){}
 })();
