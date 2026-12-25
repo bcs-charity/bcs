@@ -149,6 +149,30 @@ Beans also corrected an earlier simplification: portal form labels are translate
 
 ---
 
+### Portal description Dave can share with trustees
+
+> **Information in other languages — what we have made**
+>
+> We have made a simple extra page linked from our website for people who find English difficult. It is not a new website and it does not replace our current website. Our current website, email and phone number stay exactly as they are.
+>
+> The page gives the most important help in Romanian, Gujarati, Punjabi, Tamil, Urdu, Polish and Arabic, as well as English. It explains who we help, that support is free and confidential, our phone number and opening times, drop-in groups, help for children and families, practical first steps after a death, and how to ask us to call back. People can also listen to a short welcome message in their language.
+>
+> The page is honest at the top. It says sorry, this page is still being developed, it is not our full website, only key help is translated, a translation tool helped, a native speaker has not checked it yet, and there may be mistakes. It asks people to tell us if anything is unclear or wrong. It also says our service is in English. That matters: we are offering information in other languages, not promising support in every language.
+>
+> If someone fills in the callback form, it opens their own email app. Their choices, such as preferred language and best time to call, arrive to the office in English. Their own message stays in their language, with a translation link for the office. Nothing is sent until they press send themselves. The page does not store their details. It also says clearly that we are not a crisis service, the form is not watched all the time, and gives Samaritans, Shout and 999.
+>
+> People can ask for an interpreter, but the page says we cannot promise one. That is deliberate, so we do not raise hopes we may not be able to meet. Trustees do not need to learn any new system for this. Dave remains in control of the live website. The only change needed on our current website, if Dave and trustees agree, is a small row of language names in a clear place, such as inside the cream open/closed box under “Get help”, saying: “Information in other languages. Our service is in English.”
+>
+> What trustees need to know is simple: this helps people find us and understand the first step, it does not commit us to counselling in other languages, it does not change our current website or email, and the translations still need checking by people who speak those languages well. If a translation is wrong or a promise is unclear, we should fix the wording before we rely on it.
+
+Trustee talking points, if Dave is asked:
+
+- **Why?** Harrow and Hillingdon include many people who may need bereavement help but struggle with English web pages. A clear first step is better than no step.
+- **Is it safe?** It is information and a callback request only. No client records, no chat, no counselling, no crisis promise, no stored form details on the page.
+- **What does it cost?** The portal itself is a static page on the trial site; the real cost is human checking of translations and office time replying.
+- **What are we promising?** Information in other languages, service in English, interpreter can be requested but not promised.
+- **What happens next?** Dave/trustees decide whether to add the small language link on the live site, park it for January, or ask community speakers to check wording first.
+
 ## 7. Backend, Luna, Azure, Whisper
 
 ### Backend
