@@ -85,3 +85,16 @@ Hosting separation: new.bereavementcareandsupport.co.uk root is clean Original t
 Forms copy 123 visitor pathway/fields. FORM_CONFIG now names Dave charity account, notification admin@bereavementcareandsupport.co.uk, restricted destination, and supports Dave-owned Google Form/endpoint submission when configured. Until Dave confirms restricted destination/access/retention, forms remain dummy-safe simulated and no real response goes to Jon.
 
 Images itemised in docs/image-slots-2026-12-25.md: 228 slots, 106 unique files; meaningful banner alt text added, remaining empty alt are decorative/duplicate slots.
+
+## Remaining checks — 25 Dec 2026 (late)
+Drive/Vimeo: all 34 unique Drive file/preview URLs and Vimeo player returned 200 automated; in-player playback still needs manual browser click. EasyFundraising 200; NowDonate closes automated connections, manual browser check required, link unchanged live route. Licensed equivalents accepted set approved for slots (hero hands/heart, drop-in, donate, children, Christmas); image inventory stands. Group details confirmation requested via Beans/Dave. Phone-width local render checked; live assets/switcher state differ from stale local copy, final live phone pass needs Jon mobile/PC browser.
+
+
+## Phone visual gaps — 25 Dec 2026
+
+- Sticky header now solid white when shrunk (no transparent lower band).
+- Homepage Remembered podcasts artwork no longer forced square/contain with empty black gap; cropped 16:10 cover.
+- Drive/Vimeo video facades show poster, title, play button and “Tap to play — video controls appear in the player” hint.
+- Donate/book/news book-cover placeholders replaced with accepted hands-and-heart equivalent image.
+- Cookie banner compact phone bottom sheet, less screen cover, same wording and Decline/Accept choices.
+- Vimeo/NowDonate retest note: automated endpoint checks cannot prove in-player playback or NowDonate checkout; manual browser click-play/checkout-open retest still required, links left as live routes.

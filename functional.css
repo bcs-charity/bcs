@@ -73,3 +73,8 @@ html[data-design="possible"] .bcs-video-facade,html[data-design="possible"] .bcs
 /* v4: home contact form per-field error highlight (was status-only) */
 html[data-design="original"] form.contact [aria-invalid="true"]{border-bottom-color:#b3261e!important;outline:2px solid rgba(179,38,30,.35);outline-offset:0}
 html[data-design="original"] form.contact .sim-error{color:#b3261e;font-weight:600;font-size:15px;margin:-16px 0 16px}
+
+/* Drive/Vimeo player affordance */
+.bcs-video-caption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));font:700 15px/1.35 Arial,sans-serif;text-align:left;pointer-events:none}
+.bcs-video-hint{display:block;font-weight:400;font-size:13px;margin-top:2px}
+.bcs-video-facade{min-height:180px}

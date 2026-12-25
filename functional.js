@@ -363,7 +363,7 @@
         if (poster) {
           var caption = document.createElement('span');
           caption.className = 'bcs-video-caption';
-          caption.textContent = title;
+          caption.innerHTML = title.replace(/[<>&"]/g,'') + '<span class="bcs-video-hint">Tap to play — video controls appear in the player</span>';
           btn.appendChild(caption);
         }
         var play = document.createElement('span');

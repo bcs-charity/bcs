@@ -1504,3 +1504,18 @@ html[data-design="original"] .bcs-search-layout{grid-template-columns:1fr;max-wi
 html[data-design="original"] .bcs-search-sub{font-size:18px}
 html[data-design="original"] .bcs-search-btn{margin-top:12px;padding:12px 28px;background:#2f7d32;color:#fff;border:0;font:inherit;font-weight:700;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Phone visual gaps 25 Dec 2026 */
+html[data-design="original"] header,html[data-design="original"] header.shrunk{background:#fff!important;box-shadow:0 1px 0 #e5e5e5}
+html[data-design="original"] .bc-big-panel .podcast-art{aspect-ratio:16/10!important;object-fit:cover!important;background:#fff4e5;width:min(100%,520px)!important;max-width:520px!important;margin-bottom:16px}
+@media(max-width:560px){
+ html[data-design="original"] .psec:has(.podcast-art){padding-top:28px;padding-bottom:28px}
+ html[data-design="original"] .bc-big-panel:has(.podcast-art){padding:16px 16px 20px}
+ html[data-design="original"] .bc-big-panel .podcast-art{width:100%!important;max-width:100%!important}
+ html[data-design="original"] .cookie{left:12px;right:12px;bottom:12px;width:auto;max-height:38vh;overflow:auto;padding:14px 16px;border-radius:12px}
+ html[data-design="original"] .cookie .cookie-title{font-size:18px;line-height:22px;margin-bottom:6px}
+ html[data-design="original"] .cookie p{font-size:14px;line-height:19px;margin-bottom:10px}
+ html[data-design="original"] .cookie-btns{gap:10px}
+ html[data-design="original"] .cookie button{height:38px}
+}
+.bc-book-equivalent{display:block;width:min(180px,100%);aspect-ratio:2/3;object-fit:cover;margin:0 auto 24px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
