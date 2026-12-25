@@ -145,6 +145,38 @@ export default {
           "Cache-Control": "public, max-age=86400", ...cors(req) } });
       }
 
+      // Visitors area dummy endpoints: sample announcements/rota, counts-only stats.
+      if (path === "/api/visitors/announcements" && req.method === "GET")
+        return json(req, { ok: true, prototype: true, announcements: [
+          { id: "sample-1", text: "Next supervision Tuesday 10.30am (sample).", audience: "Visitors" },
+          { id: "sample-2", text: "Monthly counts due Friday — counts only, never client names.", audience: "Visitors" }] });
+      if (path === "/api/visitors/rota" && req.method === "GET")
+        return json(req, { ok: true, prototype: true, rota: [
+          { group: "Harrow drop-in (sample)", when: "Tue 10.30", host: "David (sample)", cover: "Ferah (sample)" },
+          { group: "Hillingdon drop-in (sample)", when: "Thu 14.00", host: "Ferah (sample)", cover: "Office to confirm" }] });
+      if (path === "/api/visitors/stats" && req.method === "POST") {
+        const raw = await req.text();
+        if (raw.length > 1000) return err(req, 413, "TOO_LARGE", "Counts only, small payload");
+        let body; try { body = JSON.parse(raw); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
+        for (const k of Object.keys(body))
+          if (!["month","visits","calls","groups","newPeople"].includes(k))
+            return err(req, 422, "PERSONAL_DATA_REJECTED", "Counts only — no names or free text in Visitors stats.");
+        if (!/^\d{4}-\d{2}$/.test(body.month || ""))
+          return err(req, 422, "BAD_MONTH", "Month must be YYYY-MM");
+        const nums = {};
+        for (const k of ["visits","calls","groups","newPeople"]) {
+          const v = Number(body[k]);
+          if (!Number.isInteger(v) || v < 0 || v > 1000)
+            return err(req, 422, "BAD_COUNT", k + " must be a whole count 0–1000");
+          nums[k] = v;
+        }
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS visitor_stats(id TEXT PRIMARY KEY,month TEXT,visits INTEGER,calls INTEGER,groups INTEGER,new_people INTEGER,created_at TEXT)").run();
+        const id = "dummy-" + crypto.randomUUID().slice(0, 8);
+        await env.DB.prepare("INSERT INTO visitor_stats VALUES(?,?,?,?,?,?,?)")
+          .bind(id, body.month, nums.visits, nums.calls, nums.groups, nums.newPeople, new Date().toISOString()).run();
+        return json(req, { ok: true, prototype: true, dummy: true, id, counts: nums }, 201);
+      }
+
       if (path === "/api/luna" && req.method === "POST") return lunaHandler(req, env);
       if (path === "/api/luna" && req.method === "GET")
         return json(req, { ok: true, prototype: true, enabled: env.BCS_LUNA_ENABLED === "1" && !!env.LUNA_API_KEY,
