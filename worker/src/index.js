@@ -84,8 +84,8 @@ async function lunaHandler(req, env) {
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.LUNA_API_KEY}` },
-    body: JSON.stringify({ model: "gpt-6-luna", temperature: 0, store: false,
-      max_tokens: spec.maxTokens,
+    body: JSON.stringify({ model: "gpt-6-luna", store: false,
+      max_completion_tokens: spec.maxTokens,
       messages: [{ role: "user", content: spec.prompt(text.replace(/"/g, "'")) }] }),
   });
   if (!res.ok) return err(req, 502, "LUNA_UPSTREAM", "Luna call failed (" + res.status + ")", res.status === 429);
@@ -151,13 +151,45 @@ export default {
           tasks: Object.keys(LUNA_TASKS), caps: { daily: LUNA_DAILY_CAP, monthly: LUNA_MONTHLY_CAP },
           note: "Fail-closed until LUNA_API_KEY secret + BCS_LUNA_ENABLED=1 are set in Cloudflare dashboard." });
 
-      // Live Azure TTS placeholder — honest 501 until charity key is set server-side.
+      // Live Azure TTS — server-side key only, short dummy text, capped.
       if (path === "/api/tts" && req.method === "POST") {
         if (!env.AZURE_SPEECH_KEY)
           return err(req, 501, "AZURE_TTS_PLACEHOLDER",
             "Live Azure TTS is a placeholder. Pre-generated clips are real; a charity Azure key must be pasted server-side (Worker secret AZURE_SPEECH_KEY) by Jon/Dave to enable live synthesis.", false);
-        return err(req, 501, "AZURE_TTS_NOT_ENABLED",
-          "Key present but live synthesis is not enabled in this dummy prototype.", false);
+        const raw = await req.text();
+        if (raw.length > 2000) return err(req, 413, "TOO_LARGE", "Dummy text too large");
+        let body; try { body = JSON.parse(raw); } catch { return err(req, 400, "BAD_JSON", "Body must be JSON"); }
+        const text = String(body.text || "").trim();
+        if (!text || text.length > 300) return err(req, 422, "BAD_TEXT", "Short dummy text required, max 300 chars");
+        const VOICES = { en:["en-GB","en-GB-SoniaNeural"], ro:["ro-RO","ro-RO-AlinaNeural"],
+          gu:["gu-IN","gu-IN-DhwaniNeural"], pa:["pa-IN","pa-IN-OjasNeural"],
+          ta:["ta-IN","ta-IN-PallaviNeural"], ur:["ur-PK","ur-PK-UzmaNeural"],
+          pl:["pl-PL","pl-PL-ZofiaNeural"], ar:["ar-EG","ar-EG-SalmaNeural"] };
+        const [locale, voice] = VOICES[body.lang] || VOICES.en;
+        const region = ["uksouth","ukwest","westeurope","northeurope"].includes(env.AZURE_SPEECH_REGION)
+          ? env.AZURE_SPEECH_REGION : "uksouth";
+        const day = new Date().toISOString().slice(0, 10);
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS tts_usage(day TEXT PRIMARY KEY,calls INTEGER,chars INTEGER)").run();
+        const used = await env.DB.prepare("SELECT calls,chars FROM tts_usage WHERE day=?").bind(day).first();
+        if ((used?.calls || 0) >= 100 || (used?.chars || 0) + text.length > 20000)
+          return err(req, 429, "TTS_CAP", "TTS prototype cap reached (100 calls / 20k chars per day)", false);
+        const esc = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${locale}"><voice name="${voice}"><prosody rate="-10%">${esc}</prosody></voice></speak>`;
+        const started = Date.now();
+        const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+          method: "POST",
+          headers: { "Content-Type": "application/ssml+xml",
+            "User-Agent": "bcs-possible2-prototype",
+            "X-Microsoft-OutputFormat": "audio-16khz-128kbitrate-mono-mp3",
+            "Ocp-Apim-Subscription-Key": env.AZURE_SPEECH_KEY },
+          body: ssml,
+        });
+        if (!res.ok) return err(req, 502, "AZURE_UPSTREAM", "Azure TTS failed (" + res.status + ")", res.status === 429);
+        const audio = await res.arrayBuffer();
+        await env.DB.prepare("INSERT INTO tts_usage(day,calls,chars) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET calls=calls+1,chars=chars+excluded.chars").bind(day, text.length).run();
+        return new Response(audio, { headers: { "Content-Type": "audio/mpeg",
+          "X-BCS-Voice": voice, "X-BCS-Chars": String(text.length),
+          "X-BCS-Latency-Ms": String(Date.now() - started), ...cors(req) } });
       }
 
       // Reset dummy submissions (seed services/groups are kept). Prototype only.

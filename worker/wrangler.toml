@@ -21,3 +21,6 @@ bucket_name = "bcs-possible2-audio"
 # Live Luna (fail-closed): Jon pastes secrets himself in Cloudflare dashboard:
 #   LUNA_API_KEY (secret), BCS_LUNA_ENABLED=1 (variable/secret), AZURE_SPEECH_KEY (secret)
 # Never set these from a connector/surrogate.
+
+[vars]
+BCS_LUNA_ENABLED = "1"
