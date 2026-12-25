@@ -726,6 +726,32 @@ window.checkTranslation=async()=>{const v=document.getElementById("tcIn").value.
   const d=await r.json();if(!d.ok)throw new Error(d.message);
   out.innerHTML=`<div class="honest"><strong>Verdict:</strong> ${esc(d.result.verdict||"review")}<ul>${(d.result.issues||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><strong>Human check required:</strong> yes. Draft only.</p></div>`;
  }catch(e){out.innerHTML='<div class="honest"><strong>Manual fallback:</strong> Luna unavailable. Check register, script, gender agreement and local usage with a human speaker. Human check required.</div>'}};
+const COVERAGE=[
+["Help Now, crisis, exit, discreet","#/home","Open/closed bar, Samaritans/Shout/999, Exit, discreet view"],
+["Pathway, plan, print, share","#/pathway","Answers reshape plan; save, print and share on device"],
+["Services, groups, booking","#/groups","Honest cards, real drop-ins, dummy reminder/callback"],
+["Checklist and family circle","#/practical","Tick, assign, undo, print paperwork checklist"],
+["Listen: podcasts and Azure TTS","#/library","Remembered podcasts, Azure welcome, card Listen buttons"],
+["Multilingual, RTL, interpreter, Easy Read, BSL","#/formats","8 languages, RTL Urdu/Arabic, sample Easy Read, BSL placeholder"],
+["Voice input and Whisper","#/testpack","Mock demo below plus real on-device Whisper opt-in"],
+["Journal and remembrance candle","#/journal","Device-only letters; warmer candle with memory word"],
+["Ask BCS","#/ask","Dummy thread, status, simulated human reply"],
+["Children and schools","#/children","Age bands, consent, school route, no child account"],
+["Professionals and referral","#/professionals","Eligibility, consent, urgent route separated"],
+["Volunteer and donate","#/about","Training, sponsorship, NowDonate subordinate to help"],
+["Visitors: roles, worried, handbook","#/visitors/worried","Pretend roles, safeguarding route, handbook search"],
+["Visitors: supervision, rota, stats, expenses","#/visitors/stats","Sample supervision/rota, counts-only stats, expenses sample"],
+["Trustee Luna proposition and approval","#/ops","Scruffy update to proposition, Dave approve/edit/reject, undo, audit"],
+["Luna search, Ask draft, translation, feedback","#/formats/check","Narrow sensor tasks, cited draft, translation check, themes"],
+["Backend sync, offline, PWA install","#/home","Dummy Worker/D1, offline queue, installable PWA"],
+["QR poster","#/poster","A4/A5 poster, venue deep links GP/library/school/faith/funeral"],
+["Seasonal hours","#/ops","Christmas/New Year/bank-holiday override demo"],
+["Search, text size, accessibility","#/formats","Plain-need search, large text, Easy Read spacing, focus states"]];
+window.mockWhisper=async()=>{const out=document.getElementById("mockOut"),box=document.getElementById("mockText");
+ out.textContent="Mock demo: playing an Azure welcome clip as simulated speech…";playAzure();
+ const text="I need somewhere to talk in Gujarati near Harrow";box.value="";
+ for(let i=0;i<=text.length;i++){box.value=text.slice(0,i);await new Promise(r=>setTimeout(r,35))}
+ out.innerHTML="<strong>Mock transcript ready — edit it before use.</strong> This was simulated typing, not recognition. Real route: on-device Whisper opt-in below; voice discarded, transcript editable."};
 const PERSONAS=[
 ["spouse","Newly bereaved spouse","#/pathway","Plan names talk/group help and one practical next step; Help Now visible"],
 ["adult-child","Adult child after a parent's death","#/pathway","Plan fits parent loss; callback and paperwork routes clear"],
@@ -759,7 +785,16 @@ VIEWS.testpack=()=>{const done=TEST_TASKS.filter(t=>S.testFeedback[t.id]).length
  <div class="grid g2">${PERSONAS.map(([id,title,start,success])=>`<article class="card ${S.testFeedback["persona-"+id]?"taskdone":""}"><p class="eyebrow">Persona</p><h3>${title}</h3>
  <p><strong>Success:</strong> ${success}</p><p class="row"><a class="btn small" href="${start}">Start pathway</a>
  <button class="btn small ${S.testFeedback["persona-"+id]==="easy"?"":"alt"}" onclick="testFeedback('persona-${id}','easy')">That was easy</button>
- <button class="btn small ${S.testFeedback["persona-"+id]==="confusing"?"":"alt"}" onclick="testFeedback('persona-${id}','confusing')">That was confusing</button></p></article>`).join("")}</div></section>`};
+ <button class="btn small ${S.testFeedback["persona-"+id]==="confusing"?"":"alt"}" onclick="testFeedback('persona-${id}','confusing')">That was confusing</button></p></article>`).join("")}</div></section>
+ <section class="card"><h2>Voice demo — mock Whisper</h2>
+ <p>Labelled mock: an Azure TTS clip plays as simulated speech and a transcript types itself. Edit it before use.</p>
+ <label>Transcript<textarea id="mockText" placeholder="Mock transcript will appear here…"></textarea></label>
+ <p class="row"><button class="btn" onclick="mockWhisper()">Play mock Whisper demo</button>
+ <button class="btn alt" onclick="voiceInto('mockText')">Real Whisper opt-in</button></p>
+ <p id="mockOut" aria-live="polite" class="meta">Real Whisper downloads only after consent, runs on-device, voice discarded.</p></section>
+ <section><h2>Coverage matrix — every feature, one tap away</h2>
+ <p class="lede">Cumulatively, the tasks and personas above exercise the whole prototype. This checklist proves nothing is hidden.</p>
+ <div class="grid g2">${COVERAGE.map(([title,start,why])=>`<article class="card"><h3>✓ ${title}</h3><p>${why}</p><p><a class="btn small alt" href="${start}">Try it</a></p></article>`).join("")}</div></section>`};
 const QR_VENUES=[["gp","GP surgery","My Pathway and callback"],["library","Library","Listen, read and print a plan"],["school","School","Children and schools"],["faith","Faith venue","Faith-matched listening, opt-in"],["funeral","Funeral director","Practical checklist first"]];
 VIEWS.poster=()=>`<p class="eyebrow">QR poster · prototype</p><h1>Poster for real places</h1>
 <p class="lede">Print A4 or A5 for GP surgeries, libraries, schools, faith venues and funeral directors. Each QR opens a first screen shaped for that moment.</p>
