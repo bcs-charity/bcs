@@ -200,12 +200,13 @@ check('advanced dedup + Drive warning', !read('advanced-personal-info.html').inc
 check('donate select not tap', read('you-can-donate-here-1.html').includes('Please select the green'));
 check('editorial meta removed', !read('previous-events-1.html').includes('No day or venue'));
 check('carousel no page scroll', read('previous-conferences-1.html').includes('t.scrollLeft=i*t.clientWidth'));
-check('cache bust v45', read('index.html').includes('styles.css?v=45') && read('index.html').includes('design.js?v=37') && read('index.html').includes('functional.js?v=11'));
+check('cache bust v46', read('index.html').includes('styles.css?v=46') && read('index.html').includes('design.js?v=38') && read('index.html').includes('functional.js?v=11'));
 check('demo phone no-wrap', css.includes('.sim-demo-note a[href^="tel:"]{white-space:nowrap}'));
-check('advanced title/h1/underline', read('advanced-personal-info.html').includes('<title>Advanced Personal Information') && read('advanced-personal-info.html').includes('bc-page-h1') && designJs.includes("'advanced-personal-info.html':'podcast'"));
+check('advanced title/h1/no top-nav underline', read('advanced-personal-info.html').includes('<title>Advanced Personal Information') && read('advanced-personal-info.html').includes('bc-page-h1') && designJs.includes("'advanced-personal-info.html':null") && !designJs.includes("'advanced-personal-info.html':'podcast'") && !designJs.includes("'advanced-personal-info.html':'gethelp'"));
 check('video hint below not overlay, select wording', fn.includes('bcs-video-hint-below') && fn.includes('Select to play') && !fn.includes('Tap to play'));
 check('donate exact button + new tab note', read('you-can-donate-here-1.html').includes('HERE\u201d button above (opens NowDonate in a new tab)'));
 check('contact H1 in hero panel, one H1', (read('contact-us-1.html').match(/<h1/g)||[]).length===1 && read('contact-us-1.html').includes('bc-contact-hero-panel'));
+check('contact hero tightened + panel visible phone', css.includes('.bc-contact-hero img{height:100%;min-height:360px;max-height:460px') && css.includes('.bc-contact-hero>div>div{display:flex}'));
 
 console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

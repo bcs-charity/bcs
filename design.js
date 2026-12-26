@@ -434,10 +434,10 @@ ready(function(){
   (function(){
     var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
     if(page===''||page==='index.html')page='index.html';
-    var map={'index.html':'home','resources.html':'podcast','advanced-personal-info.html':'podcast','news.html':'podcast','newsletters.html':'podcast','previous-events-1.html':'podcast','previous-conferences-1.html':'podcast','conference-2020-2024.html':'podcast','video-library-1.html':'podcast','bereavement-care-book-1.html':'podcast','blog.html':'podcast','bereavement-feedback-1.html':'podcast','search.html':'search','training.html':'involved','join-our-team.html':'involved','bereavement-supporters.html':'involved','you-can-donate-here-1.html':'involved','our-donors.html':'involved','background.html':'about','trustees.html':'about','our-employees-1.html':'about','membership.html':'about','testimonials-1.html':'about','annual-report.html':'about','safeguarding-policies.html':'about','policies-gdpr-and-api.html':'about'};
-    var want=map[page]||'gethelp';
+    var map={'index.html':'home','resources.html':'podcast','advanced-personal-info.html':null,'news.html':'podcast','newsletters.html':'podcast','previous-events-1.html':'podcast','previous-conferences-1.html':'podcast','conference-2020-2024.html':'podcast','video-library-1.html':'podcast','bereavement-care-book-1.html':'podcast','blog.html':'podcast','bereavement-feedback-1.html':'podcast','search.html':'search','training.html':'involved','join-our-team.html':'involved','bereavement-supporters.html':'involved','you-can-donate-here-1.html':'involved','our-donors.html':'involved','background.html':'about','trustees.html':'about','our-employees-1.html':'about','membership.html':'about','testimonials-1.html':'about','annual-report.html':'about','safeguarding-policies.html':'about','policies-gdpr-and-api.html':'about'};
+    var want=Object.prototype.hasOwnProperty.call(map,page)?map[page]:'gethelp';
     document.querySelectorAll('header nav a.active').forEach(function(a){a.classList.remove('active');a.removeAttribute('aria-current');});
-    var item=document.querySelector('header nav .navitem[data-nav="'+want+'"] > a');
+    var item=want?document.querySelector('header nav .navitem[data-nav="'+want+'"] > a'):null;
     if(item){item.classList.add('active');item.setAttribute('aria-current','page');}
   })();
   setupNav();
