@@ -1,5 +1,6 @@
 // Portal callback form: structured choices must arrive in English for the office,
-// free text stays original with an office translate link, preferred language prominent.
+// free text stays original with an office translate link, language written in prominent,
+// adjacent English-only/no-translators warning and bilingual-adult question (Dave-approved 26 Dec).
 import {spawn} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
 const root=fs.existsSync(process.cwd()+'/languages.html')?process.cwd():process.env.HOME+'/workspace/bcs-possible2';
 const server=http.createServer((req,res)=>{const f=path.join(root,decodeURIComponent(req.url.split('#')[0].split('?')[0]));fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':'application/octet-stream'});res.end(d)}})});
@@ -21,7 +22,7 @@ for(const lang of Object.keys(EN)){
   const out=await ev(`(()=>{const f=document.getElementById('f');
     f.elements.name.value='Test Person';f.elements.phone.value='07000000000';
     f.elements.help.selectedIndex=2;f.elements.time.selectedIndex=0;
-    f.elements.safe.selectedIndex=1;f.elements.who.selectedIndex=1;
+    f.elements.safe.selectedIndex=1;f.elements.bilingual.selectedIndex=0;f.elements.who.selectedIndex=1;
 f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     const url=buildCallbackMailto(new FormData(f));
     const u=new URL(url);
@@ -30,8 +31,8 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
       selects:[...f.querySelectorAll('select')].map(s=>s.name+':'+s.value),timeOptions:[...f.elements.time.options].map(o=>o.value+'='+o.textContent)};})()`);
   const checks={
     langValueEnglish:out.langValue===EN[lang],
-    subjectProminent:out.subject.includes('PREFERRED LANGUAGE: '+EN[lang])&&!out.subject.toLowerCase().includes('interpreter'),
-    bodyHeadline:out.body.startsWith('*** PREFERRED LANGUAGE: '+EN[lang]),
+    subjectProminent:out.subject.includes('LANGUAGE WRITTEN IN: '+EN[lang])&&!out.subject.includes('PREFERRED')&&!out.subject.toLowerCase().includes('interpreter'),
+    bodyHeadline:out.body.startsWith('*** LANGUAGE WRITTEN IN: '+EN[lang])&&out.body.includes('Language you are writing in: '+EN[lang])&&out.body.includes('Bilingual adult will help translate: Yes')&&!out.body.includes('Preferred language'),
     helpEnglish:out.body.includes('Help wanted: A visiting volunteer'),
     timeEnglish:out.body.includes('Best time to call: Morning'),
     safeEnglish:out.body.includes('Safe to leave a message: No'),
@@ -39,7 +40,7 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     noTranslators:out.body.includes('Our support service is in English. We do not have translators.')&&!out.body.toLowerCase().includes('interpreter requested'),
     freeOriginal:out.body.includes('FREE TEXT ORIGINAL '+lang)&&out.body.includes('not translated'),
     translateLink:out.body.includes('https://translate.google.com/?sl='+lang+'&tl=en'),
-    noOverflow:!out.overflow,noCheckbox:out.noCheckbox,noEvening:out.timeOptions.length===3&&out.timeOptions.map(x=>x.split('=')[0]).join('|')==='Morning|Afternoon|Any time during office hours'};
+    labelRenamed:!out.pageText.includes('Preferred language')&&out.selects.some(x=>x.startsWith('bilingual:Yes')),noOverflow:!out.overflow,noCheckbox:out.noCheckbox,noEvening:out.timeOptions.length===3&&out.timeOptions.map(x=>x.split('=')[0]).join('|')==='Morning|Afternoon|Any time during office hours'};
   const bad=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
   console.log(lang,bad.length?'FAIL '+bad.join(','):'ok',out.selects.join(' '));
   if(bad.length){fail++;console.log(out.subject);console.log(out.body)}
