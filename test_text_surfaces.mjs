@@ -142,5 +142,14 @@ check('all Listen controls share single-playback state, second press pauses',
   }));
 }
 
+// RTL in-page switch: hashchange reload must not restore LTR horizontal
+// scroll into RTL (view shifted sideways, right edge clipped on phone).
+check('RTL switch resets horizontal scroll, preserves vertical via history state',
+  portal.includes('html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}') &&
+  portal.includes("history.replaceState({bcsLangY:window.scrollY},'')") &&
+  portal.includes("history.scrollRestoration='manual'") &&
+  portal.includes('window.scrollTo(0,y)') &&
+  portal.indexOf('bcsLangY') < portal.indexOf('<style>'));
+
 console.log(fail ? `\n${fail} FAILURES` : '\nALL PASS');
 process.exit(fail ? 1 : 0);
