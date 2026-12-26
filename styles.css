@@ -1762,3 +1762,19 @@ html[data-design="original"] .bc-contact-band{padding-top:56px;padding-bottom:56
 @media(max-width:767px){html[data-design="original"] .bc-podcast-band{padding-top:47px;padding-bottom:47px}}
 html[data-design="original"] .bc-podcast-band .bcs-player{margin:0 auto 30px}
 html[data-design="original"] .bc-podcast-band p:last-child .bcs-player{margin-bottom:0}
+
+/* v41 phone-audit fixes (26 Dec 2026): banner pill contrast, mobile
+   menu clearance/chevrons, email wrapping, visible message label. */
+/* Inner-page Christmas pill: a#rotmsg color:inherit (line ~725) was
+   overriding the pill's white text, leaving black on dark green. */
+html[data-design="original"] body:not(:has(.prod-hero)) .announce a#rotmsg{color:#fff}
+html[data-design="original"] a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
+html[data-design="original"] .bc-field-label-ta{display:block}
+@media(max-width:1023px){
+ /* Close (x) sits in the header above the fixed menu; give the first
+    row clear space so it cannot overlap GET HELP's chevron. */
+ html[data-design="original"] body.open header nav{padding-top:104px}
+ html[data-design="original"] body.open .burger{position:relative;z-index:3}
+ html[data-design="original"] header nav .navitem>a .chev{font-size:26px;line-height:1;padding:6px 2px 6px 12px}
+ html[data-design="original"] body.open .navitem.open .dropdown{display:block!important}
+}

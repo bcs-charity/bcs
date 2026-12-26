@@ -460,6 +460,7 @@ ready(function(){
     closeMobile(true);
   });
   document.addEventListener('focusout',function(e){
+    if(document.body.classList.contains('open'))return; /* mobile menu: taps manage open state */
     var item=e.target.closest&&e.target.closest('.navitem.open');
     if(item&&!item.contains(e.relatedTarget)){
       item.classList.remove('open');

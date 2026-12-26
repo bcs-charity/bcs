@@ -78,3 +78,9 @@ html[data-design="original"] form.contact .sim-error{color:#b3261e;font-weight:6
 .bcs-video-caption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));font:700 15px/1.35 Arial,sans-serif;text-align:left;pointer-events:none}
 .bcs-video-hint{display:block;font-weight:400;font-size:13px;margin-top:2px}
 .bcs-video-facade{min-height:180px}
+
+/* Loaded player keeps its title and a direct fallback link, so a
+   black Drive player is never an unlabelled dead end (phone audit). */
+.bcs-player-title{font:700 15px/1.4 Arial,sans-serif;color:#1b1b1b;margin:0 0 8px;text-align:left}
+.bcs-player-fallback{font:400 14px/1.4 Arial,sans-serif;margin:8px 0 0;text-align:left}
+.bcs-player-fallback a{color:#14512a}

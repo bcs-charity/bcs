@@ -453,7 +453,18 @@
           box.style.maxWidth = '100%';
         }
         box.classList.add('bcs-player-loaded');
+        var cap2 = document.createElement('p');
+        cap2.className = 'bcs-player-title';
+        cap2.textContent = title;
         box.replaceChild(frame, btn);
+        box.insertBefore(cap2, frame);
+        if (/drive\.google\.com/.test(src)) {
+          var fb = document.createElement('p');
+          fb.className = 'bcs-player-fallback';
+          fb.innerHTML = 'If the player stays black, press play inside it, or ' +
+            '<a href="' + a.href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">open it in Google Drive</a>.';
+          box.appendChild(fb);
+        }
       });
     });
   }
@@ -664,6 +675,15 @@
     var today = new Date(); today.setHours(0,0,0,0);
     document.querySelectorAll('[data-end]').forEach(function (el) {
       if (new Date(el.getAttribute('data-end') + 'T23:59:59') < today) el.hidden = true;
+    });
+    /* Renumber visible Upcoming Events after past items hide, so the
+       list never starts at 2 (phone audit: Carol Singing had passed). */
+    var evNum = 0;
+    document.querySelectorAll('.bcup article[data-end]').forEach(function (art) {
+      if (art.hidden) return;
+      evNum += 1;
+      var h = art.querySelector('h2,h3,h4');
+      if (h) h.textContent = h.textContent.replace(/^\s*\d+\.\s*/, evNum + '. ');
     });
     new MutationObserver(function () { rewriteLinks(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-design'] });

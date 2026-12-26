@@ -153,5 +153,27 @@ check('health ok, no content', r.status === 200 && (await r.text()) === 'ok');
 check('_headers noindex for Cloudflare Pages',
   read('_headers').includes('X-Robots-Tag: noindex, nofollow'));
 
+
+/* ---- phone-audit fixes (26 Dec 2026) ---- */
+const css = read('styles.css');
+check('inner banner pill text white on dark green',
+  css.includes('body:not(:has(.prod-hero)) .announce a#rotmsg{color:#fff}'));
+check('mobile menu first row clears close button',
+  css.includes('body.open header nav{padding-top:104px}'));
+check('mobile chevrons enlarged', css.includes('.navitem>a .chev{font-size:26px'));
+check('mobile open submenu forced visible',
+  css.includes('body.open .navitem.open .dropdown{display:block!important}'));
+check('long email addresses wrap', css.includes('a[href^="mailto:"]{overflow-wrap:anywhere'));
+check('homepage message label visible', css.includes('.bc-field-label-ta{display:block}'));
+check('loaded player keeps title + Drive fallback',
+  fn.includes('bcs-player-title') && fn.includes('open it in Google Drive'));
+check('upcoming events renumber after past items hide',
+  fn.includes('Renumber visible Upcoming Events'));
+check('Advanced form button same-tab (phone tap navigates)',
+  !read('advanced-personal-info.html').includes('usp=share_link" target="_blank" rel="noopener">Get the form'));
+const easy = [...read('index.html').matchAll(/easyfundraising\.org\.uk\/causes\/([a-z-]+)\//g)].map(m=>m[1]);
+check('Easyfundraising links use known bcharrow cause',
+  easy.length > 0 && easy.every(x => x === 'bcharrow'));
+
 console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
 process.exit(fail ? 1 : 0);
