@@ -1861,3 +1861,14 @@ html[data-design="original"] img.bc-singers{object-position:center top!important
 @media(max-width:1023px){
  html[data-design="original"] body.open .burger{position:fixed!important;top:12px!important;right:12px!important;z-index:9999!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:104px!important;height:48px!important;min-height:48px!important;padding:0 16px!important;color:#161616!important;background:#fff!important;border:3px solid #00da8b!important;border-radius:999px!important;opacity:1!important;visibility:visible!important}
 }
+
+/* v45 desktop retest fixes */
+html[data-design="original"] .bc-page-h1{font-family:Georgia,'Times New Roman',serif;font-size:44px;line-height:1.15;font-weight:700;color:#00875a;margin:0 0 18px}
+html[data-design="original"] .bc-form-h2{font-family:Georgia,serif;font-size:32px;color:#00875a;text-align:center;margin:0 0 18px}
+html[data-design="original"] .bc-contact-hero-panel{background:#eef6f0;display:flex;flex-direction:column;justify-content:center;padding:32px 40px}
+html[data-design="original"] .bc-contact-hero-panel p{font-size:19px;line-height:1.5;margin:0 0 12px;color:#1b1b1b}
+html[data-design="original"] .bc-contact-hero-panel a{font-weight:700;color:#005231;white-space:nowrap}
+@media(max-width:767px){html[data-design="original"] .bc-page-h1{font-size:32px}html[data-design="original"] .bc-contact-hero-panel{padding:24px}}
+.sim-demo-note a[href^="tel:"]{white-space:nowrap}
+.bcs-video-hint-below{display:block;background:#e6eedd;border:1.5px solid #9db8a4;border-radius:8px;padding:10px 14px;font:700 16px/1.45 Arial,sans-serif;color:#14512a;margin:8px 0 0;text-align:left}
+.bcs-player-loading{font-size:16px!important}

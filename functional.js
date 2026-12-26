@@ -418,7 +418,7 @@
         if (poster) {
           var caption = document.createElement('span');
           caption.className = 'bcs-video-caption';
-          caption.innerHTML = title.replace(/[<>&"]/g,'') + '<span class="bcs-video-hint">Tap to play — video controls appear in the player</span>';
+          caption.textContent = title;
           btn.appendChild(caption);
         }
         var play = document.createElement('span');
@@ -437,6 +437,7 @@
         btn.setAttribute('aria-label', 'Play here: ' + title);
       }
       box.appendChild(btn);
+      if (isVideo) { var hint=document.createElement('p'); hint.className='bcs-video-hint-below'; hint.textContent='Select to play \u2014 video controls appear in the player.'; box.appendChild(hint); }
       a.insertAdjacentElement('afterend', box);
       a.hidden = true;
       btn.addEventListener('click', function () {
@@ -470,6 +471,7 @@
         cap2.className = 'bcs-player-title';
         cap2.textContent = title;
         box.replaceChild(frame, btn);
+        if (typeof hint !== 'undefined' && hint) hint.textContent='If the player looks black, press play inside it.';
         box.insertBefore(loading, frame);
         box.insertBefore(cap2, loading);
         if (/drive\.google\.com/.test(src)) {
