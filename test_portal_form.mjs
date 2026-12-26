@@ -1,6 +1,7 @@
 // Portal callback form: structured choices must arrive in English for the office,
 // free text stays original with an office translate link, language written in prominent,
 // adjacent English-only/no-translators warning and bilingual-adult question (Dave-approved 26 Dec).
+// Shorter top banner (Dave-approved 26 Dec): exact English, all languages, full-website link preserved.
 import {spawn} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
 const root=fs.existsSync(process.cwd()+'/languages.html')?process.cwd():process.env.HOME+'/workspace/bcs-possible2';
 const server=http.createServer((req,res)=>{const f=path.join(root,decodeURIComponent(req.url.split('#')[0].split('?')[0]));fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':'application/octet-stream'});res.end(d)}})});
@@ -33,7 +34,10 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
         return !!(lab.querySelector('strong')&&lab.querySelector('strong').textContent.trim().length>3
           &&warn&&warn.getAttribute('role')==='note'&&warn.textContent.trim().length>20
           &&bil&&bil.querySelector('select[name=bilingual]'));})(),
-      labelText:f.elements.language.closest('label').querySelector('strong').textContent.trim()};})()`);
+      labelText:f.elements.language.closest('label').querySelector('strong').textContent.trim(),
+      topText:document.querySelector('.honesty p').textContent.trim(),
+      topHref:document.querySelector('.honesty a').href,
+      topLinkText:document.querySelector('.honesty a').textContent.trim()};})()`);
   const checks={
     langValueEnglish:out.langValue===EN[lang],
     subjectProminent:out.subject.includes('LANGUAGE WRITTEN IN: '+EN[lang])&&!out.subject.includes('PREFERRED')&&!out.subject.toLowerCase().includes('interpreter'),
@@ -48,10 +52,13 @@ f.elements.msg.value='FREE TEXT ORIGINAL ${lang}';
     labelRenamed:!out.pageText.includes('Preferred language')&&out.selects.some(x=>x.startsWith('bilingual:Yes')),
     adjacentWarnBilingual:out.adjacent===true,
     englishLabel:lang!=='en'||out.labelText==='Language you are writing in',
+    topBannerShort:out.topText.length>40&&out.topText.length<280&&out.topHref==='https://bereavementcareandsupport.co.uk/'&&out.topLinkText.length>3,
+    topBannerEnglish:lang!=='en'||out.topText==='Draft translation, not yet checked by a native speaker. Our support is in English only and we do not provide translators. Please use our full English website for everything else.',
+    topBannerNoSorry:!out.topText.startsWith('Sorry'),
     noOverflow:!out.overflow,noCheckbox:out.noCheckbox,noEvening:out.timeOptions.length===3&&out.timeOptions.map(x=>x.split('=')[0]).join('|')==='Morning|Afternoon|Any time during office hours'};
   const bad=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
   console.log(lang,bad.length?'FAIL '+bad.join(','):'ok',out.selects.join(' '));
-  if(bad.length){fail++;console.log(out.subject);console.log(out.body)}
+  if(bad.length){fail++;console.log(out.subject);console.log(out.body);console.log('TOP:',JSON.stringify(out.topText),out.topHref,out.topLinkText)}
   if(lang==='ur'){
     await ev(`(()=>{const f=document.getElementById('f');f.reset();f.scrollIntoView()})()`);await sleep(400);
     const shot=await send('Page.captureScreenshot',{format:'png'});
