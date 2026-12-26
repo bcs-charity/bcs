@@ -377,7 +377,7 @@
         btn.className = 'bcs-player-btn';
         var orig = design() === 'original';
         btn.innerHTML = orig
-          ? '\uD83D\uDD0A ' + title.replace(/[<>&"]/g, '')
+          ? (a.closest('.bc-podcast-band') ? '' : '\uD83D\uDD0A ') + title.replace(/[<>&"]/g, '')
           : '<span aria-hidden="true">\u25B6</span> Play here: ' + title.replace(/[<>&"]/g, '');
         btn.setAttribute('aria-label', 'Play here: ' + title);
       }
@@ -591,6 +591,19 @@
     initForms();
     initPlayers();
     initMaps();
+    document.querySelectorAll('[data-toggle-form]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.getElementById(a.getAttribute('data-toggle-form'));
+        if (!t) return;
+        e.preventDefault();
+        var open = t.hidden;
+        t.hidden = !open;
+        a.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) { t.scrollIntoView({behavior:'smooth',block:'start'});
+          var f = t.querySelector('input,select,textarea'); if (f) f.focus({preventScroll:true}); }
+      });
+    });
+
     initFinder();
     initGroupMap();
     // Hide past events (live widgets do the same via data-end)
