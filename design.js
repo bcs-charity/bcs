@@ -9,10 +9,10 @@
   function norm(d){ return (d==='calm'||d==='improved') ? 'possible' : d; }
   var CLEAN_TWIN_HOST = location.hostname === 'new.bereavementcareandsupport.co.uk';
   function initial() {
-    if (CLEAN_TWIN_HOST) return 'original';
-    var q = norm(new URLSearchParams(location.search).get('design'));
-    if (valid(q)) return q;
-    try { var s = norm(localStorage.getItem('bcs-design')); if (valid(s)) return s; } catch (e) {}
+    /* Clean twin (26 Dec 2026): Original parity only. Possible lives in
+       its separate gated prototype repo; ?design=possible and any stale
+       stored choice are ignored on every host, so no prototype design
+       or hidden Possible panel can surface from the twin. */
     return 'original';
   }
   var current = initial();
@@ -57,7 +57,7 @@
     document.body.appendChild(bar);
     apply(current, false);
   }
-  if (!CLEAN_TWIN_HOST) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build(); }
+  /* Design switcher retired on the twin: Original only (see initial). */
 })();
 // Announcement: seasonal message is static (no rotation of essential information).
 (function(){addEventListener('scroll',function(){var h=document.querySelector('header');if(h)h.classList.toggle('shrunk',scrollY>40);},{passive:true});})();

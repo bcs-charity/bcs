@@ -1,0 +1,157 @@
+// BCS twin parity fixes (26 Dec 2026): honest form modes, contact
+// required-field alignment, Advanced Personal Info link, no prototype
+// routes/panels in the twin, and the Cloudflare Pages gate middleware.
+// Run from repo root: node test_parity_gate_forms.mjs
+import fs from 'fs';
+import crypto from 'crypto';
+import { onRequest, parseCredentials, gateConfig, verifyPassword,
+         makeCookieValue, verifyCookieValue, safeNext } from './functions/_middleware.js';
+
+let fail = 0;
+const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) fail++; };
+const read = (p) => fs.readFileSync(p, 'utf8');
+
+/* ---- forms: no false send, simulated default ---- */
+const fn = read('functional.js');
+check('no google-form false-send (window.open + done(true))',
+  !/window\.open\(cfg\.googleFormUrl/.test(fn));
+check('legacy google-form is honest link alias',
+  fn.includes("cfg.mode === 'google-form-link' || cfg.mode === 'google-form'"));
+check('link and embed modes implemented',
+  fn.includes('google-form-embed') && fn.includes('embedded=true') &&
+  fn.includes('sent only when you press Submit'));
+check('all forms simulated with null URLs by default',
+  (fn.match(/mode: 'simulated', googleFormUrl: null, endpoint: null/g) || []).length === 6);
+check('simulated submit keeps typed answers (no reset in demo path)',
+  fn.includes('Typed answers stay in the form'));
+check('endpoint failure keeps answers and says so',
+  fn.includes('Your answers are still in the form below'));
+check('google URL validation restricts host/path or /go/ route',
+  fn.includes("u.hostname === 'docs.google.com'") && fn.includes('/go\\/'));
+
+/* ---- contact required alignment: Name* Email* only ---- */
+for (const file of ['index.html', 'contact-us-1.html', 'how-we-can-help-you.html']) {
+  const html = read(file);
+  const form = html.match(/<form[^>]*data-sim-form="contact"[^>]*>(.*?)<\/form>/s)[1];
+  const req = {};
+  for (const m of form.matchAll(/<(?:input|textarea|select)([^>]*)>/g)) {
+    const name = (m[1].match(/name="([^"]*)"/) || [])[1];
+    if (name) req[name] = /\brequired\b/.test(m[1]);
+  }
+  check(file + ' contact required = Name+Email only',
+    req.Name === true && req.Email === true && req.Phone === false && req.Message === false);
+}
+
+/* ---- Advanced Personal Info: direct Drive mirror, no advert warning ---- */
+const api = read('advanced-personal-info.html');
+const res = read('resources.html');
+const drive = 'https://drive.google.com/file/d/10ZfTyV1RirKJlCOR_U409MAgE2sFSF3h/view?usp=share_link';
+check('advert warning removed (button goes straight to Drive)',
+  !api.includes('An advert may show first'));
+check('both Advanced Personal Info occurrences use same Drive mirror',
+  api.includes(drive) && res.includes(drive));
+
+/* ---- no hidden Possible panels / prototype routes in twin ---- */
+const index = read('index.html');
+check('index has no possible-home panel', !index.includes('possible-home'));
+check('index has no prototype links',
+  !/possible-2|bcs-prototypes|design=possible/.test(index));
+check('no prototype route files',
+  !fs.existsSync('possible-2.html') && !fs.existsSync('possible.html') &&
+  !fs.existsSync('prototype.html'));
+const design = read('design.js');
+check('design.js forces Original (Possible ignored on every host)',
+  design.includes("return 'original';") &&
+  design.includes('Design switcher retired'));
+
+/* ---- gate middleware ---- */
+const salt = crypto.randomBytes(16);
+const hash = crypto.pbkdf2Sync('correct horse battery', salt, 210000, 32, 'sha256');
+const creds = 'dave:pbkdf2$210000$' + salt.toString('base64') + '$' + hash.toString('base64');
+const env = { BCS_GATE_CREDENTIALS: creds, BCS_GATE_SECRET: 'x'.repeat(48) };
+const cfg = gateConfig(env);
+check('valid env parses', !!cfg && cfg.credentials.has('dave'));
+check('absent secrets fail closed (config null)', gateConfig({}) === null);
+check('short secret rejected', gateConfig({ BCS_GATE_CREDENTIALS: creds, BCS_GATE_SECRET: 'short' }) === null);
+check('malformed credentials rejected', parseCredentials('dave:plaintext') === null);
+check('weak iterations rejected',
+  parseCredentials('dave:pbkdf2$1000$' + salt.toString('base64') + '$' + hash.toString('base64')) === null);
+check('correct password verifies', await verifyPassword(cfg, 'dave', 'correct horse battery'));
+check('wrong password rejected', !(await verifyPassword(cfg, 'dave', 'wrong')));
+check('unknown name rejected', !(await verifyPassword(cfg, 'mallory', 'correct horse battery')));
+
+const now = Math.floor(Date.now() / 1000);
+const cookie = await makeCookieValue(cfg, 'dave', now);
+check('cookie verifies', (await verifyCookieValue(cfg, cookie, now)) === 'dave');
+check('tampered cookie rejected',
+  (await verifyCookieValue(cfg, cookie.slice(0, -2) + 'AA', now)) === null);
+check('expired cookie rejected',
+  (await verifyCookieValue(cfg, await makeCookieValue(cfg, 'dave', now - 40 * 86400), now)) === null);
+const cfgV2 = gateConfig({ ...env, BCS_GATE_VERSION: '2' });
+check('version bump invalidates cookie',
+  (await verifyCookieValue(cfgV2, cookie, now)) === null);
+
+check('safeNext keeps deep link', safeNext('/languages.html#ro') === '/languages.html#ro');
+check('safeNext blocks open redirect', safeNext('//evil.example/') === '/' &&
+  safeNext('https://evil.example/') === '/' && safeNext('/\\evil') === '/');
+check('safeNext blocks gate loop', safeNext('/__gate/login') === '/');
+
+const nextOk = async () => new Response('TWIN CONTENT', { status: 200 });
+const call = (req, e = env) => onRequest({ request: req, env: e, next: nextOk });
+
+// Fail closed without secrets: 503, no content.
+let r = await call(new Request('https://new.example/'), {});
+check('no secrets -> 503 setup required, no content',
+  r.status === 503 && !(await r.text()).includes('TWIN CONTENT'));
+// Unauthenticated deep link -> login page, no content, next preserved.
+r = await call(new Request('https://new.example/languages.html'));
+let body = await r.text();
+check('unauthenticated -> 401 login, no twin content',
+  r.status === 401 && body.includes('private preview') && !body.includes('TWIN CONTENT'));
+check('login preserves deep-link next', body.includes('/languages.html'));
+check('login page noindex + no-store',
+  r.headers.get('x-robots-tag') === 'noindex, nofollow' &&
+  r.headers.get('cache-control') === 'no-store');
+// Assets/admin gated too.
+for (const p of ['/admin/', '/assets/img/logo.png', '/assets/docs/x.pdf', '/functional.js', '/404.html']) {
+  r = await call(new Request('https://new.example' + p));
+  check('gated: ' + p, r.status === 401 && !(await r.text()).includes('TWIN CONTENT'));
+}
+// ACME pass-through.
+r = await call(new Request('https://new.example/.well-known/acme-challenge/abc'), {});
+check('ACME challenge passes through even unconfigured', r.status === 200);
+// Wrong login.
+const login = (u, p, nxt) => new Request('https://new.example/__gate/login', {
+  method: 'POST', body: new URLSearchParams({ username: u, password: p, next: nxt }),
+});
+r = await call(login('dave', 'wrong', '/languages.html'));
+check('wrong password -> 401 generic', r.status === 401 &&
+  (await r.text()).includes('not recognised'));
+// Correct login -> 303 to deep link + HttpOnly cookie.
+r = await call(login('dave', 'correct horse battery', '/languages.html'));
+const setCookie = r.headers.get('set-cookie') || '';
+check('correct login -> 303 deep link', r.status === 303 &&
+  r.headers.get('location') === '/languages.html');
+check('session cookie HttpOnly Secure SameSite=Lax',
+  setCookie.includes('HttpOnly') && setCookie.includes('Secure') &&
+  setCookie.includes('SameSite=Lax') && setCookie.startsWith('bcs_gate='));
+// Authenticated request passes with noindex/private headers.
+const cookiePair = setCookie.split(';')[0];
+r = await call(new Request('https://new.example/admin/', { headers: { Cookie: cookiePair } }));
+check('authenticated -> content + noindex/private',
+  r.status === 200 && (await r.text()) === 'TWIN CONTENT' &&
+  r.headers.get('x-robots-tag') === 'noindex, nofollow' &&
+  r.headers.get('cache-control') === 'private, no-store');
+// Logout clears cookie.
+r = await call(new Request('https://new.example/__gate/logout'));
+check('logout clears cookie', r.status === 303 &&
+  (r.headers.get('set-cookie') || '').includes('Max-Age=0'));
+// Health reveals nothing.
+r = await call(new Request('https://new.example/__gate/health'));
+check('health ok, no content', r.status === 200 && (await r.text()) === 'ok');
+
+check('_headers noindex for Cloudflare Pages',
+  read('_headers').includes('X-Robots-Tag: noindex, nofollow'));
+
+console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
+process.exit(fail ? 1 : 0);

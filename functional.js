@@ -1,7 +1,8 @@
-/* BCS functional layer (23 Dec 2026): simulated forms, in-page players,
-   map embed, design persistence across internal navigation.
-   Forms here NEVER send anything: no network request, no mailto, no
-   Google Forms. Success state says so plainly, with real contact routes. */
+/* BCS functional layer: forms, in-page players, map embed.
+   Default form mode is simulated and sends nothing. A form only becomes
+   real when FORM_CONFIG below names a charity-owned destination; the
+   honest link/embed patterns never claim a message was sent before the
+   visitor has submitted it in the destination form itself. */
 (function () {
   'use strict';
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
@@ -158,20 +159,30 @@
     });
   }
 
-  /* ---- Simulated forms ---- */
-  /* Single place defining each form's mode/destination. Real routing
-     later is a config change here plus a destination Dave owns
-     (Google Form or Worker-to-email); until then every form is
-     simulated and sends nothing, whatever its markup says. */
-  /* Dave-account pathway: real responses go only to Dave/charity-owned
-     restricted destination, notification admin@bereavementcareandsupport.co.uk,
-     retention/access agreed by Dave/trustees.
-     Never route real responses to Jon. Until Dave decides, every form
-     stays simulated: googleFormUrl/endpoint are placeholders (null)
-     and nothing is sent, whatever a visitor types. To go live later,
-     set mode:'google-form' + googleFormUrl (Dave-owned form) or
-     mode:'endpoint' + endpoint (Dave-owned HTTPS endpoint) here only,
-     after Dave/trustees agree notification, access and retention. */
+  /* ---- Forms ---- */
+  /* Single place defining each form's mode/destination.
+     Modes:
+       simulated          default; sends nothing, says so plainly, and
+                          keeps the visitor's typed answers on the page.
+       google-form-link   replaces the demonstration fields with a clear
+                          button to the charity-owned Google Form. The
+                          visitor fills the form once, there, and only
+                          Google's confirmation means it was sent.
+       google-form-embed  embeds that charity Google Form in place, with
+                          a direct-link fallback. Same honesty rule.
+       google-form        legacy alias for google-form-link. It must
+                          never open a form and claim the typed answers
+                          were sent: they would not have been transferred.
+       endpoint           POSTs to a charity-owned HTTPS endpoint and
+                          only claims success on an OK response; typed
+                          answers are kept if sending fails.
+     Real responses go only to a Dave/charity-owned restricted
+     destination, notification admin@bereavementcareandsupport.co.uk,
+     with retention/access agreed by Dave/trustees. Never route real
+     responses to Jon. Until charity URLs exist every form stays
+     simulated with googleFormUrl/endpoint null. Volunteer/membership
+     are dormant config only: no visitor form exists for them in twin
+     parity, so do not invent one here. */
   var FORM_CONFIG = {
     contact:   { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
     referral:  { mode: 'simulated', googleFormUrl: null, endpoint: null, owner: 'Dave charity account', notification: 'admin@bereavementcareandsupport.co.uk', restricted: true },
@@ -254,8 +265,46 @@
     });
     return firstBad;
   }
+  function validGoogleFormUrl(url) {
+    if (!url || typeof url !== 'string') return false;
+    if (/^\/go\/(contact|referral|feedback|training)$/.test(url)) return true;
+    try {
+      var u = new URL(url);
+      return u.protocol === 'https:' && u.hostname === 'docs.google.com' &&
+        /^\/forms\//.test(u.pathname);
+    } catch (e) { return false; }
+  }
+  function googleFormMode(cfg) {
+    if (!cfg || !validGoogleFormUrl(cfg.googleFormUrl)) return null;
+    if (cfg.mode === 'google-form-link' || cfg.mode === 'google-form') return 'link';
+    if (cfg.mode === 'google-form-embed') return 'embed';
+    return null;
+  }
+  function renderGoogleForm(form, cfg, mode) {
+    var key = form.getAttribute('data-sim-form') || 'form';
+    var label = key.charAt(0).toUpperCase() + key.slice(1) + ' form';
+    form.setAttribute('data-google-form-mode', mode);
+    form.removeAttribute('novalidate');
+    if (mode === 'embed' && /^https:/.test(cfg.googleFormUrl)) {
+      var src = cfg.googleFormUrl + (cfg.googleFormUrl.indexOf('?') === -1 ? '?' : '&') + 'embedded=true';
+      form.innerHTML = '<p>Please complete the form below. Your answers are sent only when you press Submit in the form.</p>' +
+        '<iframe title="' + label + '" src="' + src.replace(/"/g, '&quot;') + '" ' +
+        'style="width:100%;min-height:900px;border:0" loading="lazy"></iframe>' +
+        '<p>If the form does not load, <a href="' + cfg.googleFormUrl.replace(/"/g, '&quot;') +
+        '" target="_blank" rel="noopener">open the ' + label.toLowerCase() + ' in a new tab</a>.</p>' +
+        '<p>' + HELPLINES + '</p>';
+    } else {
+      form.innerHTML = '<p>Please use our secure form. It opens in a new tab, and your answers are sent only when you press Submit there.</p>' +
+        '<p><a class="sim-submit" style="display:inline-block;text-decoration:none" href="' +
+        cfg.googleFormUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">Open the ' +
+        label.toLowerCase() + '</a></p><p>' + HELPLINES + '</p>';
+    }
+  }
   function initForms() {
     document.querySelectorAll('form[data-sim-form]').forEach(function (form) {
+      var cfg0 = FORM_CONFIG[form.getAttribute('data-sim-form')] || {};
+      var gMode = googleFormMode(cfg0);
+      if (gMode) { renderGoogleForm(form, cfg0, gMode); return; }
       form.setAttribute('novalidate', '');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -279,16 +328,20 @@
           form.appendChild(status);
         }
         var cfg = FORM_CONFIG[form.getAttribute('data-sim-form')] || {};
-        if ((cfg.mode === 'endpoint' && cfg.endpoint) || (cfg.mode === 'google-form' && cfg.googleFormUrl)) {
-          var status2 = form.querySelector('.sim-status') || status;
-          status2.innerHTML = '<strong>Sending…</strong>'; status2.hidden = false;
+        if (cfg.mode === 'endpoint' && cfg.endpoint && /^https:/.test(cfg.endpoint)) {
+          status.innerHTML = '<strong>Sending\u2026</strong>'; status.hidden = false;
           var done = function(ok) {
-            status2.innerHTML = ok ? '<strong>Thank you — your message has been sent.</strong><p>Bereavement Care will reply during office hours (Monday, Wednesday and Thursday, 9am to 3pm).</p><p>' + HELPLINES + '</p>' : '<strong>Sorry — your message could not be sent.</strong><p>Please call <a href="tel:02084275720">020 8427 5720</a> or email <a href="mailto:admin@bereavementcareandsupport.co.uk">admin@bereavementcareandsupport.co.uk</a>.</p><p>' + HELPLINES + '</p>';
-            if (ok) form.reset(); status2.setAttribute('tabindex','-1'); status2.focus();
+            status.innerHTML = ok ? '<strong>Thank you \u2014 your message has been sent.</strong><p>Bereavement Care will reply during office hours (Monday, Wednesday and Thursday, 9am to 3pm).</p><p>' + HELPLINES + '</p>' : '<strong>Sorry \u2014 your message could not be sent.</strong><p>Your answers are still in the form below, so nothing is lost. Please try again, or call <a href="tel:02084275720">020 8427 5720</a> or email <a href="mailto:admin@bereavementcareandsupport.co.uk">admin@bereavementcareandsupport.co.uk</a>.</p><p>' + HELPLINES + '</p>';
+            if (ok) form.reset();
+            status.setAttribute('tabindex','-1'); status.focus();
           };
-          if (cfg.mode === 'google-form') { window.open(cfg.googleFormUrl, '_blank', 'noopener'); done(true); return; }
           fetch(cfg.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))}).then(function(r){done(r.ok);}).catch(function(){done(false);});
           return;
+        }
+        if (cfg.mode === 'google-form' || cfg.mode === 'google-form-link' || cfg.mode === 'google-form-embed') {
+          /* Misconfigured real form (no valid charity URL): never claim
+             sent, never discard typed answers. Fall through to the
+             demonstration wording below, which says nothing was sent. */
         }
         var nameInput = form.querySelector('[name="Name"],[name="name"]');
         var first = nameInput && nameInput.value.trim() ? ' ' + nameInput.value.trim().split(/\s+/)[0] : '';
@@ -301,7 +354,8 @@
         status.hidden = false;
         status.setAttribute('tabindex', '-1');
         status.focus();
-        form.reset();
+        /* Typed answers stay in the form: a demonstration must not
+           silently discard what a bereaved visitor just wrote. */
       });
       form.querySelectorAll('input,textarea,select').forEach(function (input) {
         input.addEventListener('input', function () { clearError(input); });
