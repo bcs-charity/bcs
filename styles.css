@@ -1778,3 +1778,19 @@ html[data-design="original"] .bc-field-label-ta{display:block}
  html[data-design="original"] header nav .navitem>a .chev{font-size:26px;line-height:1;padding:6px 2px 6px 12px}
  html[data-design="original"] body.open .navitem.open .dropdown{display:block!important}
 }
+
+/* v42 phone-retest fixes (26 Dec 2026): scrolled-state menu close.
+   Root cause: the later white-header !important rule overrode the
+   open-menu transparent header, leaving a white close x on white when
+   the menu was opened after scrolling (header.shrunk). The close
+   control now carries its own dark disc + white ring, so it is high
+   contrast on white header, black menu, or any scrolled state, with
+   no hover needed. */
+@media(max-width:1023px){
+ html[data-design="original"] body.open header,
+ html[data-design="original"] body.open header.shrunk{background:transparent!important;box-shadow:none!important}
+ html[data-design="original"] body.open .burger,
+ html[data-design="original"] body.open header.shrunk .burger{color:#fff!important;background:#161616!important;border:2px solid #fff!important;border-radius:50%;box-shadow:0 0 0 2px #161616;opacity:1!important;visibility:visible!important}
+ html[data-design="original"] body.open .burger:hover,
+ html[data-design="original"] body.open .burger:focus-visible{color:#fff!important;background:#14532d!important;outline:3px solid #00da8b;outline-offset:2px}
+}

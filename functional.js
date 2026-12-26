@@ -61,6 +61,7 @@
       '.bcs-player-audio iframe{height:220px;aspect-ratio:auto;width:100%}',
       '@media(max-width:700px){.bcs-player-audio{min-height:200px}.bcs-player-audio iframe{height:200px}}',
       '.bcs-player-podcast{max-width:100%}',
+      '.bcs-player-loading{font:700 15px/1.4 Arial,sans-serif;color:#14512a;margin:0 0 8px;text-align:left}',
       '.bcs-player-podcast iframe{width:100%}',
       '.bcs-video-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font:700 18px/1.35 Arial,sans-serif;text-align:left;pointer-events:none}',
       '.bcs-video-facade-title{left:0;right:0;bottom:0;padding:34px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:left;font-size:18px;pointer-events:none}',
@@ -453,11 +454,21 @@
           box.style.maxWidth = '100%';
         }
         box.classList.add('bcs-player-loaded');
+        box.setAttribute('aria-busy', 'true');
+        var loading = document.createElement('p');
+        loading.className = 'bcs-player-loading';
+        loading.setAttribute('role', 'status');
+        loading.textContent = 'Loading player\u2026 if it stays black, press play inside it.';
+        frame.addEventListener('load', function () {
+          box.removeAttribute('aria-busy');
+          if (loading.parentNode) loading.parentNode.removeChild(loading);
+        });
         var cap2 = document.createElement('p');
         cap2.className = 'bcs-player-title';
         cap2.textContent = title;
         box.replaceChild(frame, btn);
-        box.insertBefore(cap2, frame);
+        box.insertBefore(loading, frame);
+        box.insertBefore(cap2, loading);
         if (/drive\.google\.com/.test(src)) {
           var fb = document.createElement('p');
           fb.className = 'bcs-player-fallback';

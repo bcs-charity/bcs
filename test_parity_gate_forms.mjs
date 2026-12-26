@@ -175,5 +175,14 @@ const easy = [...read('index.html').matchAll(/easyfundraising\.org\.uk\/causes\/
 check('Easyfundraising links use known bcharrow cause',
   easy.length > 0 && easy.every(x => x === 'bcharrow'));
 
+check('scrolled open-menu close always high contrast (no hover needed)',
+  css.includes('body.open header.shrunk{background:transparent!important') &&
+  css.includes('body.open header.shrunk .burger{color:#fff!important;background:#161616!important;border:2px solid #fff!important'));
+check('homepage message label not duplicated by placeholder',
+  !read('index.html').includes('placeholder="How can we help?"'));
+check('player loading state signposted and cleared on load',
+  fn.includes('bcs-player-loading') && fn.includes("box.setAttribute('aria-busy', 'true')") &&
+  fn.includes("frame.addEventListener('load'"));
+
 console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
 process.exit(fail ? 1 : 0);
