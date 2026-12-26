@@ -384,12 +384,21 @@ ready(function(){
     var open=document.body.classList.contains('open');
     burger.setAttribute('aria-expanded',open?'true':'false');
     burger.setAttribute('aria-label',open?'Close menu':'Menu');
-    burger.textContent=open?'\u00d7':'\u2630';
-    /* Inline contrast: phone retest showed black-on-black close even
-       with v42 CSS (cached stylesheet / specificity). Inline styles
-       cannot be overridden by a stale stylesheet. */
-    if(open){burger.style.cssText='color:#fff!important;background:#161616!important;border:2px solid #fff!important;border-radius:50%;box-shadow:0 0 0 2px #161616;opacity:1;visibility:visible;-webkit-text-fill-color:#fff'}
-    else{burger.style.cssText=''}
+    /* v44: real-phone retest still showed no visible close glyph in
+       v43 despite inline contrast — the lone \u00d7 character inside the
+       sticky header was not visibly rendered over the fixed black menu
+       (header stacking / glyph rendering), though the control worked.
+       Open state is now a fixed top-right pill above the overlay with
+       an SVG cross plus the word Close, all inline-styled, so no font
+       glyph, stylesheet cache, header state or scroll position can
+       hide it. White pill, black text: visible on the black menu. */
+    if(open){
+      burger.innerHTML='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18" style="display:block;flex:0 0 auto"><path d="M2 2 L16 16 M16 2 L2 16" stroke="#161616" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span aria-hidden="true" style="display:block;font-size:17px;font-weight:700;line-height:1;color:#161616;-webkit-text-fill-color:#161616">Close</span>';
+      burger.style.cssText='position:fixed!important;top:12px!important;right:12px!important;z-index:9999!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:104px!important;height:48px!important;min-height:48px!important;padding:0 16px!important;margin:0!important;color:#161616!important;background:#fff!important;border:3px solid #00da8b!important;border-radius:999px!important;box-shadow:0 2px 12px rgba(0,0,0,.55)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer;-webkit-text-fill-color:#161616';
+    }else{
+      burger.textContent='\u2630';
+      burger.style.cssText='';
+    }
   }
   function closeMobile(refocus){
     if(!document.body.classList.contains('open'))return;

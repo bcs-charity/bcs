@@ -1855,3 +1855,9 @@ html[data-design="original"] img.bc-singers{object-position:center top!important
  html[data-design="original"] .sim-form-box,html[data-design="original"] .bc-training-card{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
  html[data-design="original"] .sim-demo-note{overflow-wrap:anywhere}
 }
+
+/* v44: open-menu close is a fixed SVG+Close pill (see design.js
+   syncBurger); CSS mirror so it holds even before JS inline styles. */
+@media(max-width:1023px){
+ html[data-design="original"] body.open .burger{position:fixed!important;top:12px!important;right:12px!important;z-index:9999!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:104px!important;height:48px!important;min-height:48px!important;padding:0 16px!important;color:#161616!important;background:#fff!important;border:3px solid #00da8b!important;border-radius:999px!important;opacity:1!important;visibility:visible!important}
+}

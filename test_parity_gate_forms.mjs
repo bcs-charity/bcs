@@ -185,7 +185,8 @@ check('player loading state signposted and cleared on load',
   fn.includes("frame.addEventListener('load'"));
 
 /* ---- v43 desktop + phone retest ---- */
-check('burger close inline contrast (cache-proof)', designJs.includes("-webkit-text-fill-color:#fff") && designJs.includes("burger.style.cssText"));
+check('burger close SVG+Close fixed pill (v44)', designJs.includes('viewBox="0 0 18 18"') && designJs.includes('>Close</span>') && designJs.includes('position:fixed!important;top:12px!important;right:12px!important;z-index:9999!important') && css.includes('body.open .burger{position:fixed!important'));
+check('burger close no lone times glyph', !designJs.includes("open?'\\u00d7'"));
 check('active nav by pathname', designJs.includes("'resources.html':'podcast'") && designJs.includes("'previous-conferences-1.html':'podcast'"));
 check('shrunk header visual height + margin footprint', css.includes('header.shrunk{height:118px;margin-bottom:64px'));
 check('anchor scroll-margin', css.includes('[id]{scroll-margin-top:200px}'));
@@ -199,7 +200,7 @@ check('advanced dedup + Drive warning', !read('advanced-personal-info.html').inc
 check('donate select not tap', read('you-can-donate-here-1.html').includes('Please select the green'));
 check('editorial meta removed', !read('previous-events-1.html').includes('No day or venue'));
 check('carousel no page scroll', read('previous-conferences-1.html').includes('t.scrollLeft=i*t.clientWidth'));
-check('cache bust v43', read('index.html').includes('styles.css?v=43') && read('index.html').includes('design.js?v=35') && read('index.html').includes('functional.js?v=10'));
+check('cache bust v44', read('index.html').includes('styles.css?v=44') && read('index.html').includes('design.js?v=36') && read('index.html').includes('functional.js?v=10'));
 
 console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
 process.exit(fail ? 1 : 0);
