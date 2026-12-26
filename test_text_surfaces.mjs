@@ -151,5 +151,14 @@ check('RTL switch resets horizontal scroll, preserves vertical via history state
   portal.includes('window.scrollTo(0,y)') &&
   portal.indexOf('bcsLangY') < portal.indexOf('<style>'));
 
+// Dave/Jon 26 Dec: three spare Get help start boxes removed from portal;
+// wizard entry, crisis route and phone fallback must remain.
+check('three Get help start boxes removed, wizard/crisis/fallback preserved',
+  !portal.includes('<h2>${t[18]}</h2>') &&
+  !portal.includes('[[19,20],[21,22],[23,24]]') &&
+  portal.includes('<section class="card wizard" id="wizard"') &&
+  portal.includes('116 123') && portal.includes('85258') && portal.includes('0800 1111') &&
+  portal.includes('tel:+442084275720'));
+
 console.log(fail ? `\n${fail} FAILURES` : '\nALL PASS');
 process.exit(fail ? 1 : 0);
