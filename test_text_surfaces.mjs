@@ -26,7 +26,7 @@ const engine = read('assets/text-surfaces.js');
 const portal = read('languages.html');
 check('portal mounts text surfaces + scripts, still noindex',
   portal.includes('id="textSurfaces"') && portal.includes('assets/text-surfaces-data.js?v=1') &&
-  portal.includes('assets/text-surfaces.js?v=1') && portal.includes('name="robots" content="noindex"'));
+  portal.includes('assets/text-surfaces.js?v=2') && portal.includes('name="robots" content="noindex"'));
 check('no storage/sending/analytics in engine',
   !/localStorage|sessionStorage|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie/.test(engine));
 check('no autoplay', !/autoplay/.test(engine) && engine.includes('data-audio'));
@@ -117,6 +117,28 @@ for (const code of langs) {
     if (!uri || !uri.startsWith('data:audio/mpeg;base64,')) return false;
     const buf = Buffer.from(uri.split(',')[1], 'base64');
     return buf.length > 50000 && (buf[0] === 0xff || buf.slice(0, 3).toString() === 'ID3');
+  }));
+}
+
+// Welcome Listen: lazy Azure clips en + 7, draft label, toggle/single playback.
+check('welcome audio lazy-loaded, no eager script, draft label, pause state',
+  !portal.includes('<script src="assets/audio-p2-data.js"></script>') &&
+  portal.includes("sc.src='assets/audio-p2-data.js?v=1'") &&
+  portal.includes('Draft audio — native speaker not checked yet.') &&
+  portal.includes('aria-pressed="false" onclick="playWelcome(this)"') &&
+  portal.includes('⏸') && portal.includes('bcsStopAudio') && portal.includes('bcsStopSpeech'));
+check('all Listen controls share single-playback state, second press pauses',
+  engine.includes('window.__BCS_AUDIO_STATE') && portal.includes('window.__BCS_AUDIO_STATE') &&
+  engine.includes('st.audio.paused') && engine.includes('stopSpeech(); stopAudio();') &&
+  engine.includes("setBtn(btn, label, true)") && engine.includes('restoreAudioBtn'));
+{
+  const w3 = {};
+  new Function('window', read('assets/audio-p2-data.js'))(w3);
+  check('welcome audio has en + 7 valid mp3 clips', langs.every(code => {
+    const uri = w3.P2_AUDIO[code];
+    if (!uri || !uri.startsWith('data:audio/mpeg;base64,')) return false;
+    const buf = Buffer.from(uri.split(',')[1], 'base64');
+    return buf.length > 150000 && (buf[0] === 0xff || buf.slice(0, 3).toString() === 'ID3');
   }));
 }
 

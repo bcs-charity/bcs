@@ -29,7 +29,7 @@
   function p(k) { return '<p>' + esc(tr(k)) + '</p>'; }
   function draft() { return '<p class="ts-draft">' + esc(tr('shared.draft')) + '</p>'; }
   function listen(surface) {
-    return '<p><button type="button" class="ts-listen" data-audio="' + surface + '">▶ ' +
+    return '<p><button type="button" class="ts-listen" aria-pressed="false" data-audio="' + surface + '">▶ ' +
       esc(tr('knowledge_pack.audio_version')) + '</button> <span class="ts-draft">' +
       esc(tr('shared.draft')) + '</span></p>';
   }
@@ -288,22 +288,72 @@
       leafletHtml() + knowledgeHtml() +
       '<section class="crisis" id="ts-crisis"><h2>' + esc(tr('knowledge_pack.crisis')) + '</h2>' +
       crisisNote() + '</section>';
+    restoreAudioBtn();
   }
 
-  var audioEl = null;
+  function audioState() {
+    return window.__BCS_AUDIO_STATE || (window.__BCS_AUDIO_STATE =
+      { audio: null, btn: null, label: '', loading: null, speechBtn: null, speechLabel: '', surface: null });
+  }
+  function setBtn(btn, label, playing) {
+    if (!btn) return;
+    btn.textContent = (playing ? '⏸ ' : '▶ ') + label;
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.classList.toggle('playing', !!playing);
+  }
+  function stopAudio() {
+    var st = audioState();
+    if (st.audio) { st.audio.pause(); try { st.audio.currentTime = 0; } catch (e) {} }
+    if (st.btn) setBtn(st.btn, st.label, false);
+    st.audio = null; st.btn = null; st.label = ''; st.surface = null;
+  }
+  function stopSpeech() {
+    var st = audioState();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (st.speechBtn) {
+      st.speechBtn.textContent = '🔊 ' + st.speechLabel;
+      st.speechBtn.setAttribute('aria-pressed', 'false');
+      st.speechBtn.classList.remove('playing');
+    }
+    st.speechBtn = null; st.speechLabel = '';
+  }
+  function restoreAudioBtn() {
+    var st = audioState();
+    if (!st.surface || st.surface === 'welcome') return;
+    var btn = document.querySelector && document.querySelector('[data-audio="' + st.surface + '"]');
+    if (btn && st.audio) {
+      st.btn = btn;
+      setBtn(btn, st.label, !st.audio.paused);
+    }
+  }
   function playAudio(surface, btn) {
+    var st = audioState(), label = tr('knowledge_pack.audio_version');
+    if (st.btn === btn && st.audio && st.surface === surface) {
+      if (st.audio.paused) { st.audio.play(); setBtn(btn, label, true); }
+      else { st.audio.pause(); setBtn(btn, label, false); }
+      return;
+    }
+    if (st.loading === btn) return;
+    stopSpeech(); stopAudio();
     function go() {
+      st.loading = null;
       var src = window.BCS_AUDIO && window.BCS_AUDIO[code] && window.BCS_AUDIO[code][surface];
-      if (!src) { btn.textContent = '▶ ' + tr('knowledge_pack.audio_version'); return; }
-      if (audioEl) { audioEl.pause(); }
-      audioEl = new Audio(src);
-      audioEl.play();
+      btn.disabled = false;
+      if (!src) { setBtn(btn, label, false); return; }
+      var a = new Audio(src);
+      st.audio = a; st.btn = btn; st.label = label; st.surface = surface;
+      a.onended = function () { if (st.audio === a) stopAudio(); };
+      a.onerror = function () { if (st.audio === a) stopAudio(); };
+      setBtn(btn, label, true);
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { if (st.audio === a) stopAudio(); });
     }
     if (window.BCS_AUDIO && window.BCS_AUDIO[code]) { go(); return; }
+    st.loading = btn; btn.disabled = true; btn.textContent = '… ' + label;
     var s = document.createElement('script');
     s.src = 'assets/audio-text-' + code + '.js?v=1';
     s.onload = go;
-    s.onerror = function () { btn.textContent = '▶ ' + tr('knowledge_pack.audio_version'); };
+    s.onerror = function () { st.loading = null; btn.disabled = false; setBtn(btn, label, false); };
     document.head.appendChild(s);
   }
 
