@@ -461,7 +461,10 @@
         loading.textContent = 'Loading player\u2026 if it stays black, press play inside it.';
         frame.addEventListener('load', function () {
           box.removeAttribute('aria-busy');
-          if (loading.parentNode) loading.parentNode.removeChild(loading);
+          /* Keep hint visible: Drive iframe load fires while the
+             player is still black, so removing it hid the signpost
+             exactly when it was needed (phone retest). */
+          loading.textContent = 'Player loaded \u2014 if it looks black, press play inside it.';
         });
         var cap2 = document.createElement('p');
         cap2.className = 'bcs-player-title';
@@ -680,6 +683,19 @@
       });
     });
 
+    /* Direct #referral-form load: open collapsed form and land on it
+       (was landing at top, form hidden). Checkbox must not look
+       invalid before interaction: clear any aria-invalid on init. */
+    document.querySelectorAll('form[data-sim-form] [aria-invalid]').forEach(function(el){el.removeAttribute('aria-invalid');});
+    if (location.hash) {
+      var hashTarget = document.getElementById(location.hash.slice(1));
+      if (hashTarget && hashTarget.hidden && hashTarget.querySelector('form')) {
+        hashTarget.hidden = false;
+        var tog = document.querySelector('[data-toggle-form="' + hashTarget.id + '"]');
+        if (tog) tog.setAttribute('aria-expanded', 'true');
+        setTimeout(function(){ hashTarget.scrollIntoView({block:'start'}); }, 60);
+      }
+    }
     initFinder();
     initGroupMap();
     // Hide past events (live widgets do the same via data-end)

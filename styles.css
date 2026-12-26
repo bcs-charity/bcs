@@ -1794,3 +1794,64 @@ html[data-design="original"] .bc-field-label-ta{display:block}
  html[data-design="original"] body.open .burger:hover,
  html[data-design="original"] body.open .burger:focus-visible{color:#fff!important;background:#14532d!important;outline:3px solid #00da8b;outline-offset:2px}
 }
+
+/* ===== v43 desktop Chrome audit + phone retest root-cause fixes =====
+   Sticky header: shrunk visual bar is now the element height itself
+   (118px desktop) with margin-bottom preserving the 182px flow
+   footprint, so no transparent 70px overlay cuts nav/text and no
+   layout jump when .shrunk toggles. Anchors get scroll-margin. */
+html[data-design="original"] [id]{scroll-margin-top:200px}
+@media(min-width:1024px){
+ html[data-design="original"] header.shrunk{height:118px;margin-bottom:64px;background:#fff!important;align-items:center;padding-top:8px;padding-bottom:8px}
+ html[data-design="original"] body:not(:has(.prod-hero)) header.shrunk{margin-bottom:32px}
+ html[data-design="original"] header.shrunk nav{margin-top:0}
+ html[data-design="original"] header.shrunk .logo{margin-top:0}
+ /* GET HELP dropdown fits without inner scrollbar at desktop heights */
+ html[data-design="original"] .dropdown{max-height:calc(100vh - 200px);overflow-y:auto}
+ html[data-design="original"] .dropdown a{padding-top:3px;padding-bottom:3px;line-height:22px}
+ /* duplicate GET HELP top-level hidden wide; SEARCH stays unique */
+ html[data-design="original"] .navitem[data-nav="gethelp2"]{display:none!important}
+ /* hero one line at 1920 */
+ html[data-design="original"] .prod-hero h1{max-width:760px;width:auto;font-size:48px;line-height:1.2;white-space:nowrap}
+ html[data-design="original"] .prod-hero .sub{max-width:640px}
+}
+@media(max-width:1023px){
+ html[data-design="original"] [id]{scroll-margin-top:150px}
+ html[data-design="original"] header.shrunk{height:76px;margin-bottom:20px;background:#fff!important}
+ html[data-design="original"] body.open header.shrunk{background:transparent!important}
+}
+@media(max-width:767px){
+ html[data-design="original"] header.shrunk{height:76px;margin-bottom:60px}
+ html[data-design="original"] body.open header.shrunk{background:transparent!important}
+}
+/* Banner consistency: bright bar, black text, homepage and inner alike
+   (was black-on-bright home vs white pill inner). */
+html[data-design="original"] body:not(:has(.prod-hero)) .announce{background:#00d084!important;height:auto;min-height:35px;padding:0}
+html[data-design="original"] body:not(:has(.prod-hero)) .announce a#rotmsg{background:transparent!important;color:#000!important;border-radius:0;max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
+/* Contact labels visible (not placeholder-only) desktop and phone */
+html[data-design="original"] .bc-contact-form label,
+html[data-design="original"] .bc-contact-grid form.contact label{font-size:16px!important;color:#1b1b1b!important;font-weight:600}
+html[data-design="original"] .bc-field-label{position:static;display:block;font-size:16px;line-height:1.35;color:#1b1b1b;margin:0 0 6px}
+html[data-design="original"] .bc-field-label-ta{display:block!important}
+html[data-design="original"] .bc-contact-form input,
+html[data-design="original"] .bc-contact-grid form.contact input{height:auto;min-height:50px;padding:12px 16px}
+html[data-design="original"] .bc-contact-form textarea,
+html[data-design="original"] .bc-contact-grid form.contact textarea{padding:12px 16px}
+html[data-design="original"] .bc-contact-form label .sr-only{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+/* Resources readable measure, left aligned */
+html[data-design="original"] .bc-resources{max-width:760px;margin:0 auto;text-align:left}
+html[data-design="original"] .bc-resources p{line-height:1.7;text-align:left}
+html[data-design="original"] .bc-resources a{display:inline-block;padding:3px 0}
+/* Advanced heading size */
+html[data-design="original"] .bc-advanced h1{font-size:44px;line-height:1.25}
+@media(max-width:767px){html[data-design="original"] .bc-advanced h1{font-size:32px}}
+/* Previous Events singer heads not cropped */
+html[data-design="original"] img.bc-singers{object-position:center top!important}
+/* Player loading/hint always visible above black Drive frame */
+.bcs-player-loading{display:block!important;background:#e6eedd;border:1.5px solid #9db8a4;border-radius:8px;padding:10px 14px;font:700 15px/1.45 Arial,sans-serif;color:#14512a;margin:0 0 8px;text-align:left;position:relative;z-index:2}
+.bcs-player-title{font:700 16px/1.4 Arial,sans-serif;color:#1b1b1b;margin:0 0 6px;text-align:left}
+/* Phone demo box / training card wrap */
+@media(max-width:767px){
+ html[data-design="original"] .sim-form-box,html[data-design="original"] .bc-training-card{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ html[data-design="original"] .sim-demo-note{overflow-wrap:anywhere}
+}

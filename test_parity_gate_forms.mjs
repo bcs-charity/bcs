@@ -59,10 +59,10 @@ check('index has no prototype links',
 check('no prototype route files',
   !fs.existsSync('possible-2.html') && !fs.existsSync('possible.html') &&
   !fs.existsSync('prototype.html'));
-const design = read('design.js');
+const designJs = read('design.js');
 check('design.js forces Original (Possible ignored on every host)',
-  design.includes("return 'original';") &&
-  design.includes('Design switcher retired'));
+  designJs.includes("return 'original';") &&
+  designJs.includes('Design switcher retired'));
 
 /* ---- gate middleware ---- */
 const salt = crypto.randomBytes(16);
@@ -156,8 +156,8 @@ check('_headers noindex for Cloudflare Pages',
 
 /* ---- phone-audit fixes (26 Dec 2026) ---- */
 const css = read('styles.css');
-check('inner banner pill text white on dark green',
-  css.includes('body:not(:has(.prod-hero)) .announce a#rotmsg{color:#fff}'));
+check('banner consistent black on bright home+inner (v43)',
+  css.includes('body:not(:has(.prod-hero)) .announce a#rotmsg{background:transparent!important;color:#000!important'));
 check('mobile menu first row clears close button',
   css.includes('body.open header nav{padding-top:104px}'));
 check('mobile chevrons enlarged', css.includes('.navitem>a .chev{font-size:26px'));
@@ -183,6 +183,23 @@ check('homepage message label not duplicated by placeholder',
 check('player loading state signposted and cleared on load',
   fn.includes('bcs-player-loading') && fn.includes("box.setAttribute('aria-busy', 'true')") &&
   fn.includes("frame.addEventListener('load'"));
+
+/* ---- v43 desktop + phone retest ---- */
+check('burger close inline contrast (cache-proof)', designJs.includes("-webkit-text-fill-color:#fff") && designJs.includes("burger.style.cssText"));
+check('active nav by pathname', designJs.includes("'resources.html':'podcast'") && designJs.includes("'previous-conferences-1.html':'podcast'"));
+check('shrunk header visual height + margin footprint', css.includes('header.shrunk{height:118px;margin-bottom:64px'));
+check('anchor scroll-margin', css.includes('[id]{scroll-margin-top:200px}'));
+check('dropdown fits desktop', css.includes('.dropdown{max-height:calc(100vh - 200px)'));
+check('duplicate GET HELP hidden wide', css.includes('.navitem[data-nav="gethelp2"]{display:none!important}'));
+check('hero one line wide', css.includes('.prod-hero h1{max-width:760px;width:auto;font-size:48px'));
+check('contact labels visible not placeholder-only', css.includes('.bc-contact-form label,') && !read('contact-us-1.html').includes('placeholder='));
+check('player hint persists after load', fn.includes('Player loaded') && !fn.includes('loading.parentNode.removeChild(loading)'));
+check('referral hash opens form', fn.includes('Direct #referral-form load'));
+check('advanced dedup + Drive warning', !read('advanced-personal-info.html').includes('This is your funeral') && read('advanced-personal-info.html').includes('opens a document in Google Drive'));
+check('donate select not tap', read('you-can-donate-here-1.html').includes('Please select the green'));
+check('editorial meta removed', !read('previous-events-1.html').includes('No day or venue'));
+check('carousel no page scroll', read('previous-conferences-1.html').includes('t.scrollLeft=i*t.clientWidth'));
+check('cache bust v43', read('index.html').includes('styles.css?v=43') && read('index.html').includes('design.js?v=35') && read('index.html').includes('functional.js?v=10'));
 
 console.log(fail ? '\n' + fail + ' FAILURES' : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

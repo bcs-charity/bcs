@@ -385,6 +385,11 @@ ready(function(){
     burger.setAttribute('aria-expanded',open?'true':'false');
     burger.setAttribute('aria-label',open?'Close menu':'Menu');
     burger.textContent=open?'\u00d7':'\u2630';
+    /* Inline contrast: phone retest showed black-on-black close even
+       with v42 CSS (cached stylesheet / specificity). Inline styles
+       cannot be overridden by a stale stylesheet. */
+    if(open){burger.style.cssText='color:#fff!important;background:#161616!important;border:2px solid #fff!important;border-radius:50%;box-shadow:0 0 0 2px #161616;opacity:1;visibility:visible;-webkit-text-fill-color:#fff'}
+    else{burger.style.cssText=''}
   }
   function closeMobile(refocus){
     if(!document.body.classList.contains('open'))return;
@@ -415,6 +420,17 @@ ready(function(){
       nav.appendChild(ph);
     }
   }
+  /* Active underline by pathname (hardcoded class was wrong on
+     Resources=GET HELP, Previous Conferences=HOME). */
+  (function(){
+    var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+    if(page===''||page==='index.html')page='index.html';
+    var map={'index.html':'home','resources.html':'podcast','news.html':'podcast','newsletters.html':'podcast','previous-events-1.html':'podcast','previous-conferences-1.html':'podcast','conference-2020-2024.html':'podcast','video-library-1.html':'podcast','bereavement-care-book-1.html':'podcast','blog.html':'podcast','bereavement-feedback-1.html':'podcast','search.html':'search','training.html':'involved','join-our-team.html':'involved','bereavement-supporters.html':'involved','you-can-donate-here-1.html':'involved','our-donors.html':'involved','background.html':'about','trustees.html':'about','our-employees-1.html':'about','membership.html':'about','testimonials-1.html':'about','annual-report.html':'about','safeguarding-policies.html':'about','policies-gdpr-and-api.html':'about'};
+    var want=map[page]||'gethelp';
+    document.querySelectorAll('header nav a.active').forEach(function(a){a.classList.remove('active');a.removeAttribute('aria-current');});
+    var item=document.querySelector('header nav .navitem[data-nav="'+want+'"] > a');
+    if(item){item.classList.add('active');item.setAttribute('aria-current','page');}
+  })();
   setupNav();
   if(nav)new MutationObserver(function(){setupNav();}).observe(nav,{childList:true});
   new MutationObserver(function(){closeMenus();if(!isOriginal())closeMobile(false);setupNav();})
