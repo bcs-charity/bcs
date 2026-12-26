@@ -1,0 +1,3471 @@
+{
+  "schema": "bcs-text-translations-consolidated/v1",
+  "source_schema": "bcs-text-translations-source/v1",
+  "generated_by": "Herald consolidation of GPT Thinking against Google Translate evidence",
+  "status": "draft-native-unchecked",
+  "languages": [
+    "ro",
+    "gu",
+    "pa",
+    "ta",
+    "ur",
+    "pl",
+    "ar"
+  ],
+  "source_items": 191,
+  "translations_count": 1337,
+  "translations": {
+    "shared.draft": {
+      "ro": "Traducere provizorie — vă rugăm să ne spuneți dacă ceva nu este clar sau este greșit.",
+      "gu": "અનુવાદનો મુસદ્દો — કંઈ અસ્પષ્ટ કે ખોટું હોય તો કૃપા કરીને અમને જણાવો.",
+      "pa": "ਅਨੁਵਾਦ ਦਾ ਮਸੌਦਾ — ਜੇ ਕੋਈ ਗੱਲ ਅਸਪਸ਼ਟ ਜਾਂ ਗਲਤ ਹੋਵੇ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਸਾਨੂੰ ਦੱਸੋ।",
+      "ta": "வரைவு மொழிபெயர்ப்பு — ஏதேனும் தெளிவில்லாமல் அல்லது தவறாக இருந்தால் எங்களுக்குத் தெரிவிக்கவும்.",
+      "ur": "ترجمے کا مسودہ — اگر کوئی بات واضح نہ ہو یا غلط ہو تو براہِ کرم ہمیں بتائیں۔",
+      "pl": "Wersja robocza tłumaczenia — prosimy dać nam znać, jeśli coś jest niejasne lub nieprawidłowe.",
+      "ar": "مسودة ترجمة — يُرجى إبلاغنا إذا كان أي شيء غير واضح أو غير صحيح."
+    },
+    "shared.english_service": {
+      "ro": "Serviciul nostru de sprijin este oferit în limba engleză. Nu avem traducători.",
+      "gu": "અમારી સહાય સેવા અંગ્રેજીમાં છે. અમારી પાસે અનુવાદકો નથી.",
+      "pa": "ਸਾਡੀ ਸਹਾਇਤਾ ਸੇਵਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਡੇ ਕੋਲ ਅਨੁਵਾਦਕ ਨਹੀਂ ਹਨ।",
+      "ta": "எங்கள் ஆதரவு சேவை ஆங்கிலத்தில் வழங்கப்படுகிறது. எங்களிடம் மொழிபெயர்ப்பாளர்கள் இல்லை.",
+      "ur": "ہماری معاونت کی خدمت انگریزی میں ہے۔ ہمارے پاس مترجم نہیں ہیں۔",
+      "pl": "Nasza pomoc jest udzielana w języku angielskim. Nie dysponujemy tłumaczami.",
+      "ar": "تُقدَّم خدمة الدعم لدينا باللغة الإنجليزية. وليس لدينا مترجمون."
+    },
+    "shared.personal_translation": {
+      "ro": "Pentru convorbiri telefonice și vizite, va trebui să aveți propria persoană care să vă ajute cu traducerea, de exemplu un membru adult bilingv al familiei sau un prieten de încredere care vorbește ambele limbi.",
+      "gu": "ફોન પર વાતચીત અને મુલાકાતો માટે અનુવાદમાં મદદ કરવા માટે તમારે પોતાની વ્યવસ્થા કરવી પડશે, જેમ કે બંને ભાષાઓ જાણતા પરિવારના પુખ્ત સભ્ય અથવા વિશ્વાસુ મિત્રની મદદ લેવી.",
+      "pa": "ਫ਼ੋਨ ਕਾਲਾਂ ਅਤੇ ਮੁਲਾਕਾਤਾਂ ਲਈ, ਅਨੁਵਾਦ ਵਿੱਚ ਮਦਦ ਵਾਸਤੇ ਤੁਹਾਨੂੰ ਆਪਣੇ ਵੱਲੋਂ ਕਿਸੇ ਵਿਅਕਤੀ ਦੀ ਸਹਾਇਤਾ ਲੈਣੀ ਹੋਵੇਗੀ, ਜਿਵੇਂ ਕਿ ਦੋਵੇਂ ਭਾਸ਼ਾਵਾਂ ਜਾਣਨ ਵਾਲਾ ਪਰਿਵਾਰ ਦਾ ਕੋਈ ਬਾਲਗ ਮੈਂਬਰ ਜਾਂ ਭਰੋਸੇਯੋਗ ਦੋਸਤ।",
+      "ta": "தொலைபேசி உரையாடல்கள் மற்றும் நேரடி வருகைகளின்போது மொழிபெயர்க்க உதவ, இரு மொழிகளையும் அறிந்த குடும்பத்தின் வயது வந்த உறுப்பினர் அல்லது நம்பகமான நண்பர் போன்ற ஒருவரின் உதவியை நீங்களே ஏற்பாடு செய்ய வேண்டும்.",
+      "ur": "فون پر بات چیت اور ملاقاتوں کے لیے ترجمے میں مدد دینے والا اپنا کوئی فرد آپ کو ساتھ رکھنا ہوگا، مثلاً خاندان کا کوئی بالغ فرد یا قابلِ اعتماد دوست جو دونوں زبانیں جانتا ہو۔",
+      "pl": "Podczas rozmów telefonicznych i wizyt trzeba samodzielnie zapewnić sobie pomoc w tłumaczeniu, na przykład ze strony dwujęzycznego dorosłego członka rodziny lub zaufanego przyjaciela znającego oba języki.",
+      "ar": "لإجراء المكالمات والزيارات، ستحتاجون إلى ترتيب مساعدة شخصية للترجمة بأنفسكم، مثل أحد أفراد الأسرة البالغين ممن يتحدثون اللغتين أو صديق موثوق يتحدث اللغتين."
+    },
+    "shared.personal_choice": {
+      "ro": "Alegeți dumneavoastră persoana care vă ajută să traduceți. Vă rugăm să alegeți numai pe cineva în care aveți încredere în privința informațiilor private.",
+      "gu": "અનુવાદમાં તમને કોણ મદદ કરે તે તમે પસંદ કરો. ખાનગી માહિતી જેને જણાવવામાં તમને વિશ્વાસ હોય એવી વ્યક્તિને જ પસંદ કરો.",
+      "pa": "ਤੁਸੀਂ ਚੁਣੋ ਕਿ ਅਨੁਵਾਦ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕੌਣ ਕਰੇਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਸਿਰਫ਼ ਉਸੇ ਵਿਅਕਤੀ ਨੂੰ ਚੁਣੋ ਜਿਸ 'ਤੇ ਤੁਸੀਂ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰਨ ਲਈ ਭਰੋਸਾ ਕਰਦੇ ਹੋ।",
+      "ta": "மொழிபெயர்ப்பில் உங்களுக்கு யார் உதவ வேண்டும் என்பதை நீங்களே தேர்ந்தெடுக்கவும். தனிப்பட்ட தகவல்களைப் பகிர நம்பிக்கை உள்ள ஒருவரை மட்டுமே தேர்ந்தெடுக்கவும்.",
+      "ur": "ترجمے میں آپ کی مدد کون کرے گا، یہ آپ خود منتخب کریں۔ براہِ کرم صرف ایسے شخص کو چنیں جس پر آپ نجی معلومات کے معاملے میں بھروسا کرتے ہوں۔",
+      "pl": "To Państwo wybierają osobę, która pomoże w tłumaczeniu. Prosimy wybrać wyłącznie kogoś, komu ufają Państwo w sprawach prywatnych.",
+      "ar": "أنتم تختارون الشخص الذي يساعدكم في الترجمة. لا تختاروا إلا شخصاً تثقون به للاطلاع على معلوماتكم الخاصة."
+    },
+    "shared.consent_confidentiality": {
+      "ro": "Vă vom cere consimțământul înainte de a discuta chestiuni private cu persoana care vă ajută la traducere. Informațiile pe care ni le comunicați sunt confidențiale, în limitele obligațiilor noastre de protecție (safeguarding).",
+      "gu": "તમારા માટે અનુવાદ કરતી વ્યક્તિ સાથે ખાનગી બાબતોની ચર્ચા કરતાં પહેલાં અમે તમારી સંમતિ માંગીશું. તમે અમને જે જણાવો તે અમારી સુરક્ષા સંબંધિત જવાબદારીઓની મર્યાદામાં ગુપ્ત રાખવામાં આવશે.",
+      "pa": "ਤੁਹਾਡੇ ਲਈ ਅਨੁਵਾਦ ਕਰਨ ਵਾਲੇ ਵਿਅਕਤੀ ਨਾਲ ਨਿੱਜੀ ਮਾਮਲਿਆਂ ਬਾਰੇ ਗੱਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਲਵਾਂਗੇ। ਤੁਸੀਂ ਸਾਨੂੰ ਜੋ ਦੱਸੋਗੇ ਉਹ ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਦੀ ਹੱਦ ਅੰਦਰ ਗੁਪਤ ਰੱਖਿਆ ਜਾਵੇਗਾ।",
+      "ta": "உங்களுக்காக மொழிபெயர்க்கும் நபருடன் தனிப்பட்ட விஷயங்களைப் பேசுவதற்கு முன் உங்கள் ஒப்புதலைக் கேட்போம். நீங்கள் எங்களிடம் கூறுவது, பாதுகாப்பு தொடர்பான எங்கள் கடமைகளுக்கு உட்பட்டு ரகசியமாக வைக்கப்படும்.",
+      "ur": "آپ کے لیے ترجمہ کرنے والے شخص سے نجی معاملات پر بات کرنے سے پہلے ہم آپ کی رضامندی لیں گے۔ آپ ہمیں جو کچھ بتائیں گے وہ تحفظ سے متعلق ہماری ذمہ داریوں کے تحت خفیہ رکھا جائے گا۔",
+      "pl": "Przed omówieniem prywatnych spraw z osobą tłumaczącą poprosimy Państwa o zgodę. Informacje przekazane nam przez Państwa są poufne, z zastrzeżeniem naszych obowiązków związanych z ochroną i bezpieczeństwem.",
+      "ar": "سنطلب موافقتكم قبل مناقشة الأمور الخاصة مع الشخص الذي يترجم لكم. وما تخبروننا به يظل سرياً، مع مراعاة واجباتنا المتعلقة بالحماية والسلامة."
+    },
+    "shared.child_translator_no": {
+      "ro": "Vă rugăm să nu cereți unui copil să traducă în cadrul sprijinului pentru persoane îndoliate.",
+      "gu": "શોકસહાય માટે કોઈ બાળકને અનુવાદ કરવા વિનંતી ન કરો.",
+      "pa": "ਸੋਗ ਸਹਾਇਤਾ ਲਈ ਕਿਸੇ ਬੱਚੇ ਨੂੰ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਨਾ ਕਹੋ।",
+      "ta": "இழப்பால் துயரத்தில் இருப்போருக்கான ஆதரவைப் பெறும்போது, குழந்தையிடம் மொழிபெயர்க்கச் சொல்ல வேண்டாம்.",
+      "ur": "سوگوار افراد کی معاونت کے لیے کسی بچے سے ترجمہ کرنے کو نہ کہیں۔",
+      "pl": "Prosimy nie prosić dziecka o tłumaczenie podczas korzystania ze wsparcia w żałobie.",
+      "ar": "يُرجى عدم الطلب من طفل أن يترجم عند الحصول على دعم في حالات الفقد."
+    },
+    "shared.written_only": {
+      "ro": "Informațiile traduse vă pot ajuta să înțelegeți serviciul nostru, dar aceasta nu înseamnă că vă putem oferi vizite, convorbiri telefonice sau grupuri în limba dumneavoastră.",
+      "gu": "અનુવાદિત માહિતી અમારી સેવા સમજવામાં મદદ કરી શકે છે, પરંતુ તેનો અર્થ એ નથી કે અમે તમારી ભાષામાં મુલાકાતો, ફોન પર વાતચીત અથવા સમૂહો આપી શકીએ.",
+      "pa": "ਅਨੁਵਾਦ ਕੀਤੀ ਜਾਣਕਾਰੀ ਤੁਹਾਨੂੰ ਸਾਡੀ ਸੇਵਾ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹੈ, ਪਰ ਇਸਦਾ ਇਹ ਮਤਲਬ ਨਹੀਂ ਕਿ ਅਸੀਂ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮੁਲਾਕਾਤਾਂ, ਫ਼ੋਨ ਕਾਲਾਂ ਜਾਂ ਸਮੂਹ ਮੁਹੱਈਆ ਕਰ ਸਕਦੇ ਹਾਂ।",
+      "ta": "மொழிபெயர்க்கப்பட்ட தகவல்கள் எங்கள் சேவையைப் புரிந்துகொள்ள உதவலாம். ஆனால் உங்கள் மொழியில் நேரடி வருகைகள், தொலைபேசி உரையாடல்கள் அல்லது குழு அமர்வுகளை நாங்கள் வழங்க முடியும் என்று இதற்கு அர்த்தமில்லை.",
+      "ur": "ترجمہ شدہ معلومات ہماری خدمت کو سمجھنے میں آپ کی مدد کر سکتی ہیں، لیکن اس کا مطلب یہ نہیں کہ ہم آپ کی زبان میں ملاقاتیں، فون کالز یا گروپ فراہم کر سکتے ہیں۔",
+      "pl": "Przetłumaczone informacje mogą pomóc Państwu zrozumieć naszą usługę, ale nie oznacza to, że możemy zapewnić wizyty, rozmowy telefoniczne lub spotkania grupowe w Państwa języku.",
+      "ar": "قد تساعدكم المعلومات المترجمة على فهم خدمتنا، لكنها لا تعني أننا نستطيع توفير زيارات أو مكالمات أو مجموعات بلغتكم."
+    },
+    "shared.referral_language": {
+      "ro": "Când ne contactați sau sunteți îndrumați către noi, vă rugăm să ne spuneți ce limbă preferați și dacă un adult bilingv vă va ajuta la traducere.",
+      "gu": "તમે અમારો સંપર્ક કરો અથવા તમને અમારી પાસે મોકલવામાં આવે ત્યારે, કૃપા કરીને તમારી પસંદગીની ભાષા જણાવો અને અનુવાદમાં કોઈ દ્વિભાષી પુખ્ત વ્યક્તિ મદદ કરશે કે નહીં તે પણ જણાવો.",
+      "pa": "ਜਦੋਂ ਤੁਸੀਂ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ ਜਾਂ ਤੁਹਾਨੂੰ ਸਾਡੇ ਕੋਲ ਭੇਜਿਆ ਜਾਵੇ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਦੱਸੋ ਅਤੇ ਇਹ ਵੀ ਦੱਸੋ ਕਿ ਕੀ ਕੋਈ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਅਨੁਵਾਦ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰੇਗਾ।",
+      "ta": "எங்களைத் தொடர்புகொள்ளும்போது அல்லது எங்களிடம் பரிந்துரைக்கப்படும்போது, உங்களுக்கு விருப்பமான மொழி எது என்பதையும், மொழிபெயர்க்க இரு மொழிகளையும் அறிந்த வயது வந்த ஒருவர் உதவுவாரா என்பதையும் தெரிவிக்கவும்.",
+      "ur": "آپ ہم سے رابطہ کریں یا آپ کو ہمارے پاس بھیجا جائے، تو براہِ کرم اپنی پسندیدہ زبان بتائیں اور یہ بھی بتائیں کہ کیا کوئی دو زبانیں جاننے والا بالغ ترجمے میں آپ کی مدد کرے گا۔",
+      "pl": "Gdy kontaktują się Państwo z nami lub zostają do nas skierowani, prosimy podać preferowany język oraz informację, czy w tłumaczeniu pomoże Państwu osoba dorosła znająca oba języki.",
+      "ar": "عند التواصل معنا أو إحالتكم إلينا، يُرجى إخبارنا باللغة التي تفضلونها وما إذا كان شخص بالغ يتحدث اللغتين سيساعدكم في الترجمة."
+    },
+    "shared.onboarding_language": {
+      "ro": "Înainte de începerea sprijinului, vom stabili împreună cum va avea loc traducerea, cine va fi prezent și ce informații poate auzi acea persoană.",
+      "gu": "સહાય શરૂ થાય તે પહેલાં, અનુવાદ કેવી રીતે થશે, કોણ હાજર રહેશે અને તે વ્યક્તિ કઈ માહિતી સાંભળી શકશે તે અમે સાથે મળીને નક્કી કરીશું.",
+      "pa": "ਸਹਾਇਤਾ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ, ਅਸੀਂ ਮਿਲ ਕੇ ਤੈਅ ਕਰਾਂਗੇ ਕਿ ਅਨੁਵਾਦ ਕਿਵੇਂ ਹੋਵੇਗਾ, ਕੌਣ ਮੌਜੂਦ ਹੋਵੇਗਾ ਅਤੇ ਉਹ ਵਿਅਕਤੀ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਸੁਣ ਸਕੇਗਾ।",
+      "ta": "ஆதரவு தொடங்குவதற்கு முன், மொழிபெயர்ப்பு எவ்வாறு நடைபெறும், யார் உடனிருப்பார்கள், அவர்கள் எந்தத் தகவலைக் கேட்கலாம் என்பவற்றை நாம் இணைந்து ஒப்புக்கொள்வோம்.",
+      "ur": "معاونت شروع ہونے سے پہلے ہم باہم اتفاق کریں گے کہ ترجمہ کیسے ہوگا، کون موجود ہوگا اور اس شخص کو کون سی معلومات سننے کی اجازت ہوگی۔",
+      "pl": "Przed rozpoczęciem wsparcia wspólnie ustalimy, jak będzie przebiegać tłumaczenie, kto będzie obecny i jakie informacje ta osoba może usłyszeć.",
+      "ar": "قبل بدء الدعم، سنتفق معاً على كيفية إجراء الترجمة، ومن سيكون حاضراً، وما المعلومات التي يجوز لذلك الشخص سماعها."
+    },
+    "shared.visit_translation": {
+      "ro": "Persoana care face vizitele pentru sprijin în doliu vorbește engleză. Dacă aveți nevoie de traducere în timpul unei vizite, adultul bilingv ales de dumneavoastră trebuie să fie prezent.",
+      "gu": "શોકસહાય માટે મુલાકાતે આવતી વ્યક્તિ અંગ્રેજી બોલે છે. મુલાકાત દરમિયાન અનુવાદની જરૂર હોય તો તમે પસંદ કરેલી દ્વિભાષી પુખ્ત વ્યક્તિ હાજર હોવી જરૂરી છે.",
+      "pa": "ਸੋਗ ਸਹਾਇਤਾ ਲਈ ਆਉਣ ਵਾਲਾ ਵਿਜ਼ਟਰ ਅੰਗਰੇਜ਼ੀ ਬੋਲਦਾ ਹੈ। ਜੇ ਮੁਲਾਕਾਤ ਦੌਰਾਨ ਅਨੁਵਾਦ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਤੁਹਾਡੇ ਵੱਲੋਂ ਚੁਣਿਆ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਉੱਥੇ ਮੌਜੂਦ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+      "ta": "இழப்பு ஆதரவு வருகைக்கு வரும் நபர் ஆங்கிலம் பேசுவார். வருகையின்போது மொழிபெயர்ப்பு தேவைப்பட்டால், நீங்கள் தேர்ந்தெடுத்த இரு மொழிகளையும் அறிந்த வயது வந்தவர் அங்கு இருக்க வேண்டும்.",
+      "ur": "سوگوار افراد سے ملنے والا معاون انگریزی بولتا ہے۔ ملاقات کے دوران ترجمے کی ضرورت ہو تو آپ کا منتخب کردہ دو زبانیں جاننے والا بالغ فرد وہاں موجود ہونا ضروری ہے۔",
+      "pl": "Osoba odwiedzająca w ramach wsparcia w żałobie mówi po angielsku. Jeśli podczas wizyty potrzebują Państwo tłumaczenia, wybrana przez Państwa dwujęzyczna osoba dorosła musi być obecna.",
+      "ar": "يتحدث الشخص الذي يقدم زيارة دعم الفقد باللغة الإنجليزية. وإذا احتجتم إلى الترجمة أثناء الزيارة، فيجب حضور الشخص البالغ ثنائي اللغة الذي اخترتموه."
+    },
+    "shared.call_translation": {
+      "ro": "Apelurile telefonice de la biroul nostru se desfășoară în engleză. Dacă aveți nevoie de traducere în timpul unui apel, vă rugăm să aveți alături adultul bilingv ales de dumneavoastră.",
+      "gu": "અમારી કચેરીના ફોન કૉલ અંગ્રેજીમાં થાય છે. કૉલ દરમિયાન અનુવાદની જરૂર હોય તો કૃપા કરીને તમે પસંદ કરેલી દ્વિભાષી પુખ્ત વ્યક્તિને તમારી સાથે રાખો.",
+      "pa": "ਸਾਡੇ ਦਫ਼ਤਰ ਦੀਆਂ ਫ਼ੋਨ ਕਾਲਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੁੰਦੀਆਂ ਹਨ। ਜੇ ਕਾਲ ਦੌਰਾਨ ਅਨੁਵਾਦ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਚੁਣੇ ਹੋਏ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਨੂੰ ਆਪਣੇ ਨਾਲ ਰੱਖੋ।",
+      "ta": "எங்கள் அலுவலகத்திலிருந்து வரும் தொலைபேசி அழைப்புகள் ஆங்கிலத்தில் இருக்கும். அழைப்பின்போது மொழிபெயர்ப்பு தேவைப்பட்டால், நீங்கள் தேர்ந்தெடுத்த இரு மொழிகளையும் அறிந்த வயது வந்தவரை உங்களுடன் வைத்திருக்கவும்.",
+      "ur": "ہمارے دفتر کی فون کالز انگریزی میں ہوتی ہیں۔ کال کے دوران ترجمے کی ضرورت ہو تو براہِ کرم اپنے منتخب کردہ دو زبانیں جاننے والے بالغ فرد کو اپنے ساتھ رکھیں۔",
+      "pl": "Rozmowy telefoniczne z naszego biura odbywają się po angielsku. Jeśli podczas rozmowy potrzebują Państwo tłumaczenia, prosimy mieć przy sobie wybraną dwujęzyczną osobę dorosłą.",
+      "ar": "مكالمات مكتبنا الهاتفية باللغة الإنجليزية. إذا احتجتم إلى الترجمة أثناء المكالمة، فيُرجى أن يكون الشخص البالغ ثنائي اللغة الذي اخترتموه معكم."
+    },
+    "shared.group_language": {
+      "ro": "Întâlnirile grupurilor fără programare se desfășoară în engleză. Puteți veni cu un adult bilingv care să vă ajute, dar grupul nu poate asigura traducerea.",
+      "gu": "બુકિંગ વિના આવી શકાય તેવા સમૂહો અંગ્રેજીમાં યોજાય છે. મદદ માટે તમે દ્વિભાષી પુખ્ત વ્યક્તિને સાથે લાવી શકો છો, પરંતુ સમૂહમાં અનુવાદની વ્યવસ્થા નથી.",
+      "pa": "ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੁੰਦੇ ਹਨ। ਮਦਦ ਲਈ ਤੁਸੀਂ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਨੂੰ ਨਾਲ ਲਿਆ ਸਕਦੇ ਹੋ, ਪਰ ਸਮੂਹ ਵੱਲੋਂ ਅਨੁਵਾਦ ਦੀ ਸਹੂਲਤ ਨਹੀਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ।",
+      "ta": "முன்பதிவின்றி கலந்துகொள்ளும் குழு அமர்வுகள் ஆங்கிலத்தில் நடைபெறும். உதவிக்காக இரு மொழிகளையும் அறிந்த வயது வந்த ஒருவரை அழைத்து வரலாம்; ஆனால் குழுவால் மொழிபெயர்ப்பு வழங்க முடியாது.",
+      "ur": "بغیر پیشگی بکنگ کے آنے والے گروپ انگریزی میں ہوتے ہیں۔ آپ اپنی مدد کے لیے دو زبانیں جاننے والے کسی بالغ فرد کو ساتھ لا سکتے ہیں، لیکن گروپ ترجمے کی سہولت فراہم نہیں کر سکتا۔",
+      "pl": "Spotkania grup bez zapisów odbywają się po angielsku. Mogą Państwo przyjść z dwujęzyczną osobą dorosłą, która pomoże w tłumaczeniu, ale grupa nie zapewnia tłumaczenia.",
+      "ar": "تُعقد المجموعات التي يمكن الحضور إليها دون حجز مسبق باللغة الإنجليزية. يمكنكم إحضار شخص بالغ يتحدث اللغتين لمساعدتكم، لكن المجموعة لا تستطيع توفير الترجمة."
+    },
+    "shared.no_interpreter_promise": {
+      "ro": "Nu putem garanta disponibilitatea unui interpret, a unui voluntar care vorbește aceeași limbă sau a unui sprijin individual în limba dumneavoastră.",
+      "gu": "અમે દુભાષિયો, તમારી જ ભાષા બોલતો સ્વયંસેવક અથવા તમારી ભાષામાં એક-થી-એક સહાય આપવાની ખાતરી આપી શકતા નથી.",
+      "pa": "ਅਸੀਂ ਦੁਭਾਸ਼ੀਏ, ਤੁਹਾਡੀ ਹੀ ਭਾਸ਼ਾ ਬੋਲਣ ਵਾਲੇ ਸਵੈਸੇਵਕ ਜਾਂ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਕ-ਤੋਂ-ਇਕ ਸਹਾਇਤਾ ਦੇਣ ਦਾ ਵਾਅਦਾ ਨਹੀਂ ਕਰ ਸਕਦੇ।",
+      "ta": "வாய்மொழி மொழிபெயர்ப்பாளர், உங்கள் மொழியைப் பேசும் தன்னார்வலர் அல்லது உங்கள் மொழியில் ஒருவருக்கு ஒருவர் ஆதரவு வழங்குவோம் என்று எங்களால் உறுதியளிக்க முடியாது.",
+      "ur": "ہم ترجمان، آپ کی زبان بولنے والے رضاکار یا آپ کی زبان میں انفرادی معاونت کا وعدہ نہیں کر سکتے۔",
+      "pl": "Nie możemy zagwarantować obecności tłumacza ustnego, wolontariusza mówiącego w tym samym języku ani indywidualnego wsparcia w Państwa języku.",
+      "ar": "لا يمكننا أن نعد بتوفير مترجم فوري أو متطوع يتحدث لغتكم أو دعم فردي بلغتكم."
+    },
+    "shared.signpost_interpreters": {
+      "ro": "Dacă aveți nevoie de sprijin în limba dumneavoastră, vă putem îndruma către organizații care este posibil să ofere interpreți sau sprijin în mai multe limbi.",
+      "gu": "તમને તમારી ભાષામાં સહાયની જરૂર હોય તો, અમે તમને એવી સંસ્થાઓ વિશે માહિતી આપી શકીએ છીએ જ્યાં દુભાષિયા અથવા અનેક ભાષાઓમાં સહાય મળતી હોઈ શકે.",
+      "pa": "ਜੇ ਤੁਹਾਨੂੰ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਸਹਾਇਤਾ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਅਜਿਹੀਆਂ ਸੰਸਥਾਵਾਂ ਬਾਰੇ ਦੱਸ ਸਕਦੇ ਹਾਂ ਜੋ ਦੁਭਾਸ਼ੀਏ ਜਾਂ ਕਈ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸਹਾਇਤਾ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰ ਸਕਦੀਆਂ ਹਨ।",
+      "ta": "உங்கள் மொழியில் ஆதரவு தேவைப்பட்டால், வாய்மொழி வாய்மொழி மொழிபெயர்ப்பாளர்கள் அல்லது பல மொழி ஆதரவை வழங்கக்கூடிய அமைப்புகள் பற்றிய தகவலை உங்களுக்கு வழங்கலாம்.",
+      "ur": "اگر آپ کو اپنی زبان میں معاونت درکار ہے تو ہم آپ کو ایسی تنظیموں کے بارے میں بتا سکتے ہیں جو ترجمان یا کئی زبانوں میں مدد فراہم کر سکتی ہیں۔",
+      "pl": "Jeśli potrzebują Państwo wsparcia w swoim języku, możemy wskazać organizacje, które mogą oferować tłumaczy ustnych lub pomoc w wielu językach.",
+      "ar": "إذا كنتم بحاجة إلى دعم بلغتكم، فيمكننا إرشادكم إلى مؤسسات قد توفر مترجمين فوريين أو دعماً بلغات متعددة."
+    },
+    "shared.crisis_english": {
+      "ro": "Dacă aveți nevoie de ajutor urgent chiar acum, folosiți numerele pentru situații de criză de pe această pagină. Formularea în limba engleză este cea oficială și prevalează.",
+      "gu": "તમને અત્યારે તાત્કાલિક મદદની જરૂર હોય તો આ પાનાં પર આપેલા કટોકટીના નંબરોનો ઉપયોગ કરો. અંગ્રેજી લખાણ જ અધિકૃત છે.",
+      "pa": "ਜੇ ਤੁਹਾਨੂੰ ਹੁਣੇ ਤੁਰੰਤ ਮਦਦ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਇਸ ਪੰਨੇ 'ਤੇ ਦਿੱਤੇ ਸੰਕਟਕਾਲੀਨ ਨੰਬਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ। ਅੰਗਰੇਜ਼ੀ ਲਿਖਤ ਹੀ ਅਧਿਕਾਰਤ ਹੈ।",
+      "ta": "இப்போது அவசர உதவி தேவைப்பட்டால், இந்தப் பக்கத்தில் உள்ள நெருக்கடி உதவி எண்களைப் பயன்படுத்தவும். ஆங்கில உரையே அதிகாரப்பூர்வமானது.",
+      "ur": "اگر آپ کو ابھی فوری مدد کی ضرورت ہے تو اس صفحے پر دیے گئے بحرانی حالات کے نمبروں پر رابطہ کریں۔ انگریزی عبارت ہی مستند اور حتمی ہے۔",
+      "pl": "Jeśli potrzebują Państwo natychmiastowej pomocy, prosimy skorzystać z numerów kryzysowych podanych na tej stronie. Wiążąca jest wersja angielska.",
+      "ar": "إذا كنتم بحاجة إلى مساعدة عاجلة الآن، فاستخدموا أرقام الدعم في الأزمات الواردة في هذه الصفحة. النص الإنجليزي هو النص المعتمد."
+    },
+    "shared.office_hours": {
+      "ro": "Programul biroului este luni, miercuri și joi, între orele 09:00 și 15:00.",
+      "gu": "કચેરીનો સમય સોમવાર, બુધવાર અને ગુરુવારે સવારે 9 થી બપોરે 3 વાગ્યા સુધી છે.",
+      "pa": "ਦਫ਼ਤਰ ਦਾ ਸਮਾਂ ਸੋਮਵਾਰ, ਬੁੱਧਵਾਰ ਅਤੇ ਵੀਰਵਾਰ ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਦੁਪਹਿਰ 3 ਵਜੇ ਤੱਕ ਹੈ।",
+      "ta": "அலுவலக நேரம் திங்கள், புதன் மற்றும் வியாழக்கிழமைகளில் காலை 9 மணி முதல் பிற்பகல் 3 மணி வரை.",
+      "ur": "دفتر کے اوقات پیر، بدھ اور جمعرات کو صبح 9 بجے سے دوپہر 3 بجے تک ہیں۔",
+      "pl": "Biuro jest czynne w poniedziałki, środy i czwartki w godzinach 9.00–15.00.",
+      "ar": "ساعات عمل المكتب هي يوم الاثنين والأربعاء والخميس، من الساعة 9 صباحاً حتى 3 مساءً."
+    },
+    "shared.phone": {
+      "ro": "Sunați la Bereavement Care la numărul {phone}.",
+      "gu": "{phone} નંબર પર Bereavement Care ને ફોન કરો.",
+      "pa": "{phone} ਨੰਬਰ 'ਤੇ Bereavement Care ਨੂੰ ਕਾਲ ਕਰੋ।",
+      "ta": "{phone} என்ற எண்ணில் Bereavement Care-ஐ அழைக்கவும்.",
+      "ur": "{phone} پر Bereavement Care کو فون کریں۔",
+      "pl": "Prosimy zadzwonić do Bereavement Care pod numer {phone}.",
+      "ar": "اتصلوا بـ Bereavement Care على الرقم {phone}."
+    },
+    "shared.callback": {
+      "ro": "Solicitați să vă sunăm înapoi",
+      "gu": "ફરીથી ફોન કરવા વિનંતી કરો",
+      "pa": "ਵਾਪਸੀ ਕਾਲ ਦੀ ਬੇਨਤੀ ਕਰੋ",
+      "ta": "மீண்டும் தொலைபேசியில் அழைக்கக் கோருங்கள்",
+      "ur": "واپس فون کرنے کی درخواست کریں",
+      "pl": "Prośba o oddzwonienie",
+      "ar": "طلب معاودة الاتصال"
+    },
+    "shared.back": {
+      "ro": "Înapoi",
+      "gu": "પાછળ",
+      "pa": "ਪਿੱਛੇ",
+      "ta": "பின் செல்",
+      "ur": "واپس",
+      "pl": "Wstecz",
+      "ar": "رجوع"
+    },
+    "shared.restart": {
+      "ro": "Începeți din nou",
+      "gu": "ફરીથી શરૂ કરો",
+      "pa": "ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ",
+      "ta": "மீண்டும் தொடங்கவும்",
+      "ur": "دوبارہ شروع کریں",
+      "pl": "Zacznij od nowa",
+      "ar": "ابدؤوا من جديد"
+    },
+    "shared.continue": {
+      "ro": "Continuați",
+      "gu": "ચાલુ રાખો",
+      "pa": "ਜਾਰੀ ਰੱਖੋ",
+      "ta": "தொடரவும்",
+      "ur": "جاری رکھیں",
+      "pl": "Dalej",
+      "ar": "متابعة"
+    },
+    "shared.not_sure": {
+      "ro": "Nu sunt sigur(ă)",
+      "gu": "ખાતરી નથી",
+      "pa": "ਪੱਕਾ ਨਹੀਂ",
+      "ta": "உறுதியாகத் தெரியவில்லை",
+      "ur": "یقین نہیں ہے",
+      "pl": "Nie mam pewności",
+      "ar": "لست على يقين"
+    },
+    "shared.none": {
+      "ro": "Niciuna dintre acestea",
+      "gu": "આમાંથી એકેય નહીં",
+      "pa": "ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਨਹੀਂ",
+      "ta": "இவற்றில் எதுவுமில்லை",
+      "ur": "ان میں سے کوئی نہیں",
+      "pl": "Żadna z tych opcji",
+      "ar": "لا شيء من هذه الخيارات"
+    },
+    "shared.talk_person": {
+      "ro": "Vorbiți în schimb cu o persoană",
+      "gu": "તેના બદલે કોઈ વ્યક્તિ સાથે વાત કરો",
+      "pa": "ਇਸ ਦੀ ਬਜਾਏ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰੋ",
+      "ta": "அதற்குப் பதிலாக ஒருவருடன் பேசவும்",
+      "ur": "اس کے بجائے کسی شخص سے بات کریں",
+      "pl": "Wolę porozmawiać z kimś",
+      "ar": "التحدث إلى شخص بدلاً من ذلك"
+    },
+    "shared.your_choices": {
+      "ro": "Opțiunile dumneavoastră — numai pe această pagină",
+      "gu": "તમારી પસંદગીઓ — ફક્ત આ પાનાં પર",
+      "pa": "ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ — ਸਿਰਫ਼ ਇਸ ਪੰਨੇ 'ਤੇ",
+      "ta": "உங்கள் தெரிவுகள் — இந்தப் பக்கத்தில் மட்டுமே",
+      "ur": "آپ کے انتخاب — صرف اسی صفحے پر",
+      "pl": "Państwa wybory — tylko na tej stronie",
+      "ar": "خياراتكم — في هذه الصفحة فقط"
+    },
+    "shared.answers_not_sent": {
+      "ro": "Răspunsurile dumneavoastră rămân pe această pagină. Nu sunt salvate și nici trimise.",
+      "gu": "તમારા જવાબો આ પાનાં પર જ રહે છે. તે સાચવવામાં કે મોકલવામાં આવતા નથી.",
+      "pa": "ਤੁਹਾਡੇ ਜਵਾਬ ਇਸ ਪੰਨੇ 'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ। ਉਹ ਸੰਭਾਲੇ ਨਹੀਂ ਜਾਂਦੇ ਅਤੇ ਭੇਜੇ ਵੀ ਨਹੀਂ ਜਾਂਦੇ।",
+      "ta": "உங்கள் பதில்கள் இந்தப் பக்கத்திலேயே இருக்கும். அவை சேமிக்கப்படவோ அனுப்பப்படவோ மாட்டா.",
+      "ur": "آپ کے جوابات اسی صفحے پر رہتے ہیں۔ انہیں محفوظ یا ارسال نہیں کیا جاتا۔",
+      "pl": "Twoje odpowiedzi pozostają na tej stronie. Nie są zapisywane ani wysyłane.",
+      "ar": "تبقى إجاباتكم في هذه الصفحة. ولا تُحفظ أو تُرسل."
+    },
+    "shared.signpost_only": {
+      "ro": "Acest ghid prezintă doar opțiuni și servicii către care puteți fi îndrumați. Nu stabilește eligibilitatea, gradul de urgență sau măsurile de protecție necesare.",
+      "gu": "આ માર્ગદર્શિકા ફક્ત ઉપલબ્ધ વિકલ્પો વિશે માહિતી આપે છે. તે પાત્રતા, તાત્કાલિકતાની જરૂરિયાત અથવા સુરક્ષા સંબંધિત નિર્ણય કરતી નથી.",
+      "pa": "ਇਹ ਗਾਈਡ ਸਿਰਫ਼ ਉਪਲਬਧ ਵਿਕਲਪਾਂ ਵੱਲ ਦਿਸ਼ਾ ਦਿੰਦੀ ਹੈ। ਇਹ ਯੋਗਤਾ, ਤੁਰੰਤਤਾ ਜਾਂ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਫ਼ੈਸਲਾ ਨਹੀਂ ਕਰਦੀ।",
+      "ta": "இந்த வழிகாட்டி கிடைக்கக்கூடிய தெரிவுகளை மட்டுமே சுட்டிக்காட்டுகிறது. தகுதி, அவசரத் தன்மை அல்லது பாதுகாப்பு தொடர்பான முடிவுகளை இது எடுக்காது.",
+      "ur": "یہ رہنما صرف راستوں کی نشاندہی کرتا ہے۔ یہ اہلیت، فوری ضرورت یا تحفظ سے متعلق فیصلہ نہیں کرتا۔",
+      "pl": "Ten przewodnik jedynie wskazuje dostępne możliwości. Nie rozstrzyga o uprawnieniach, pilności ani kwestiach ochrony i bezpieczeństwa.",
+      "ar": "يقتصر هذا الدليل على الإرشاد إلى الخيارات، ولا يحدد الأهلية أو درجة الاستعجال أو ما يتعلق بالحماية."
+    },
+    "shared.free_confidential": {
+      "ro": "Sprijinul este gratuit și confidențial, în limitele obligațiilor noastre de protecție (safeguarding).",
+      "gu": "સહાય મફત અને ગુપ્ત છે, અમારી સુરક્ષા સંબંધિત જવાબદારીઓની મર્યાદામાં.",
+      "pa": "ਸਹਾਇਤਾ ਮੁਫ਼ਤ ਅਤੇ ਗੁਪਤ ਹੈ, ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਦੀ ਹੱਦ ਅੰਦਰ।",
+      "ta": "ஆதரவு இலவசமானதும் ரகசியமானதும் ஆகும்; இது பாதுகாப்பு தொடர்பான எங்கள் கடமைகளுக்கு உட்பட்டது.",
+      "ur": "معاونت مفت اور خفیہ ہے، تاہم تحفظ سے متعلق ہماری ذمہ داریاں لاگو ہوں گی۔",
+      "pl": "Wsparcie jest bezpłatne i poufne, z zastrzeżeniem naszych obowiązków związanych z ochroną i bezpieczeństwem.",
+      "ar": "الدعم مجاني وسري، مع مراعاة واجباتنا المتعلقة بالحماية والسلامة."
+    },
+    "shared.check_before_travel": {
+      "ro": "Vă rugăm să verificați înainte de a porni la drum, mai ales în zilele de sărbătoare legală și în perioada Crăciunului.",
+      "gu": "પ્રવાસે નીકળતાં પહેલાં કૃપા કરીને તપાસ કરી લો, ખાસ કરીને બેંક રજાઓ (જાહેર રજાઓ) અને ક્રિસમસ દરમિયાન.",
+      "pa": "ਸਫ਼ਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਜਾਣਕਾਰੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ, ਖ਼ਾਸ ਕਰਕੇ ਬੈਂਕ ਛੁੱਟੀਆਂ ਅਤੇ ਕ੍ਰਿਸਮਸ ਦੇ ਸਮੇਂ।",
+      "ta": "பயணம் செய்வதற்கு முன், குறிப்பாக வங்கி விடுமுறை நாட்களிலும் கிறிஸ்துமஸ் காலத்திலும், சரிபார்க்கவும்.",
+      "ur": "سفر کرنے سے پہلے براہِ کرم تصدیق کر لیں، خاص طور پر سرکاری تعطیلات (بینک ہالیڈیز) اور کرسمس کے دوران۔",
+      "pl": "Prosimy sprawdzić informacje przed podróżą, szczególnie w dni wolne od pracy (bank holidays) i w okresie Bożego Narodzenia.",
+      "ar": "يُرجى التحقق قبل السفر، ولا سيما في العطلات الرسمية وفترة عيد الميلاد."
+    },
+    "shared.learn_more": {
+      "ro": "Aflați mai multe",
+      "gu": "વધુ જાણો",
+      "pa": "ਹੋਰ ਜਾਣੋ",
+      "ta": "மேலும் அறியவும்",
+      "ur": "مزید جانیں",
+      "pl": "Dowiedz się więcej",
+      "ar": "اعرفوا المزيد"
+    },
+    "shared.contact_office": {
+      "ro": "Contactați biroul",
+      "gu": "કચેરીનો સંપર્ક કરો",
+      "pa": "ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+      "ta": "அலுவலகத்தைத் தொடர்புகொள்ளவும்",
+      "ur": "دفتر سے رابطہ کریں",
+      "pl": "Skontaktuj się z biurem",
+      "ar": "اتصلوا بالمكتب"
+    },
+    "shared.urgent_now": {
+      "ro": "Am nevoie de ajutor urgent acum",
+      "gu": "મને અત્યારે તાત્કાલિક મદદની જરૂર છે",
+      "pa": "ਮੈਨੂੰ ਹੁਣੇ ਤੁਰੰਤ ਮਦਦ ਦੀ ਲੋੜ ਹੈ",
+      "ta": "எனக்கு இப்போது அவசர உதவி தேவை",
+      "ur": "مجھے ابھی فوری مدد کی ضرورت ہے",
+      "pl": "Potrzebuję natychmiastowej pomocy",
+      "ar": "أحتاج إلى مساعدة عاجلة الآن"
+    },
+    "dropin.title": {
+      "ro": "Găsiți un grup fără programare",
+      "gu": "બુકિંગ વિના આવી શકાય તેવો સમૂહ શોધો",
+      "pa": "ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲਾ ਸਮੂਹ ਲੱਭੋ",
+      "ta": "முன்பதிவின்றி கலந்துகொள்ளும் குழுவைக் கண்டறியவும்",
+      "ur": "بغیر پیشگی بکنگ کے آنے والا گروپ تلاش کریں",
+      "pl": "Znajdź grupę bez zapisów",
+      "ar": "اعثروا على مجموعة يمكن الحضور إليها دون حجز مسبق"
+    },
+    "dropin.intro": {
+      "ro": "Grupurile noastre fără programare sunt locuri primitoare în care puteți vorbi, asculta sau pur și simplu sta cu o ceașcă de ceai, alături de persoane care înțeleg cum este să pierzi pe cineva.",
+      "gu": "અમારા બુકિંગ વિના આવી શકાય તેવા સમૂહો હૂંફાળું સ્થળ છે, જ્યાં તમે વાત કરી શકો, સાંભળી શકો અથવા ફક્ત ચાનો કપ લઈને બેસી શકો; ત્યાં એવા લોકો હોય છે જેઓ કોઈને ગુમાવવાનો અનુભવ સમજે છે.",
+      "pa": "ਸਾਡੇ ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ ਦੋਸਤਾਨਾ ਥਾਂ ਹਨ, ਜਿੱਥੇ ਤੁਸੀਂ ਗੱਲ ਕਰ ਸਕਦੇ ਹੋ, ਸੁਣ ਸਕਦੇ ਹੋ ਜਾਂ ਸਿਰਫ਼ ਚਾਹ ਦਾ ਕੱਪ ਲੈ ਕੇ ਬੈਠ ਸਕਦੇ ਹੋ। ਉੱਥੇ ਹੋਰ ਲੋਕ ਵੀ ਹੁੰਦੇ ਹਨ ਜੋ ਕਿਸੇ ਆਪਣੇ ਨੂੰ ਗੁਆਉਣ ਦਾ ਅਹਿਸਾਸ ਸਮਝਦੇ ਹਨ।",
+      "ta": "எங்கள் முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள் நட்பான இடமாகும். அங்கு நீங்கள் பேசலாம், கேட்கலாம் அல்லது ஒரு கோப்பைத் தேநீருடன் அமைதியாக அமரலாம். ஒருவரை இழப்பது எப்படி இருக்கும் என்பதைப் புரிந்துகொள்ளும் மற்றவர்களும் அங்கு இருப்பார்கள்.",
+      "ur": "ہمارے بغیر پیشگی بکنگ کے گروپ دوستانہ جگہیں ہیں جہاں آپ بات کر سکتے ہیں، سن سکتے ہیں یا صرف چائے کا کپ لے کر بیٹھ سکتے ہیں۔ وہاں ایسے دوسرے لوگ بھی ہوتے ہیں جو کسی اپنے کو کھونے کے تجربے کو سمجھتے ہیں۔",
+      "pl": "Nasze grupy bez zapisów to przyjazne miejsca, w których można porozmawiać, posłuchać lub po prostu usiąść z filiżanką herbaty wśród osób rozumiejących, jak to jest kogoś stracić.",
+      "ar": "مجموعاتنا التي يمكن الحضور إليها دون حجز مسبق أماكن ودودة يمكنكم فيها التحدث أو الاستماع أو مجرد الجلوس مع كوب من الشاي إلى جانب أشخاص يفهمون معنى فقدان شخص عزيز."
+    },
+    "dropin.q_day": {
+      "ro": "Ce zi vi se potrivește?",
+      "gu": "તમને કયો દિવસ અનુકૂળ છે?",
+      "pa": "ਤੁਹਾਡੇ ਲਈ ਕਿਹੜਾ ਦਿਨ ਢੁੱਕਵਾਂ ਹੈ?",
+      "ta": "உங்களுக்கு ஏற்ற நாள் எது?",
+      "ur": "آپ کے لیے کون سا دن مناسب ہے؟",
+      "pl": "Który dzień Państwu odpowiada?",
+      "ar": "أي يوم يناسبكم؟"
+    },
+    "dropin.day_help": {
+      "ro": "Alegeți o zi. Nu există un răspuns greșit și puteți reveni pentru a încerca o altă zi.",
+      "gu": "એક દિવસ પસંદ કરો. કોઈ જવાબ ખોટો નથી; તમે પાછા જઈને બીજો દિવસ પણ પસંદ કરી શકો છો.",
+      "pa": "ਕੋਈ ਦਿਨ ਚੁਣੋ। ਕੋਈ ਵੀ ਜਵਾਬ ਗਲਤ ਨਹੀਂ ਹੈ ਅਤੇ ਤੁਸੀਂ ਵਾਪਸ ਜਾ ਕੇ ਕੋਈ ਹੋਰ ਦਿਨ ਅਜ਼ਮਾ ਸਕਦੇ ਹੋ।",
+      "ta": "ஒரு நாளைத் தேர்ந்தெடுக்கவும். தவறான பதில் என்று எதுவும் இல்லை; நீங்கள் திரும்பிச் சென்று வேறு நாளையும் முயற்சிக்கலாம்.",
+      "ur": "ایک دن منتخب کریں۔ کوئی جواب غلط نہیں ہے، اور آپ واپس جا کر کوئی دوسرا دن بھی آزما سکتے ہیں۔",
+      "pl": "Wybierz dzień. Nie ma złej odpowiedzi — możesz wrócić i wybrać inny dzień.",
+      "ar": "اختاروا يوماً. لا توجد إجابة خاطئة، ويمكنكم الرجوع وتجربة يوم آخر."
+    },
+    "dropin.all_days": {
+      "ro": "Toate zilele",
+      "gu": "બધા દિવસો",
+      "pa": "ਸਾਰੇ ਦਿਨ",
+      "ta": "எல்லா நாட்களும்",
+      "ur": "تمام دن",
+      "pl": "Wszystkie dni",
+      "ar": "كل الأيام"
+    },
+    "dropin.monday": {
+      "ro": "Luni",
+      "gu": "સોમવાર",
+      "pa": "ਸੋਮਵਾਰ",
+      "ta": "திங்கட்கிழமை",
+      "ur": "پیر",
+      "pl": "Poniedziałek",
+      "ar": "الاثنين"
+    },
+    "dropin.tuesday": {
+      "ro": "Marți",
+      "gu": "મંગળવાર",
+      "pa": "ਮੰਗਲਵਾਰ",
+      "ta": "செவ்வாய்க்கிழமை",
+      "ur": "منگل",
+      "pl": "Wtorek",
+      "ar": "الثلاثاء"
+    },
+    "dropin.thursday": {
+      "ro": "Joi",
+      "gu": "ગુરુવાર",
+      "pa": "ਵੀਰਵਾਰ",
+      "ta": "வியாழக்கிழமை",
+      "ur": "جمعرات",
+      "pl": "Czwartek",
+      "ar": "الخميس"
+    },
+    "dropin.friday": {
+      "ro": "Vineri",
+      "gu": "શુક્રવાર",
+      "pa": "ਸ਼ੁੱਕਰਵਾਰ",
+      "ta": "வெள்ளிக்கிழமை",
+      "ur": "جمعہ",
+      "pl": "Piątek",
+      "ar": "الجمعة"
+    },
+    "dropin.your_groups": {
+      "ro": "Grupurile dumneavoastră",
+      "gu": "તમારા સમૂહો",
+      "pa": "ਤੁਹਾਡੇ ਸਮੂਹ",
+      "ta": "உங்கள் குழுக்கள்",
+      "ur": "آپ کے گروپ",
+      "pl": "Twoje grupy",
+      "ar": "مجموعاتكم"
+    },
+    "dropin.your_group": {
+      "ro": "Grupul dumneavoastră",
+      "gu": "તમારો સમૂહ",
+      "pa": "ਤੁਹਾਡਾ ਸਮੂਹ",
+      "ta": "உங்கள் குழு",
+      "ur": "آپ کا گروپ",
+      "pl": "Twoja grupa",
+      "ar": "مجموعتكم"
+    },
+    "dropin.full_details": {
+      "ro": "Iată toate detaliile. Ne-ar face plăcere să vă vedem.",
+      "gu": "અહીં સંપૂર્ણ વિગતો છે. તમને મળીને અમને આનંદ થશે.",
+      "pa": "ਇੱਥੇ ਪੂਰੇ ਵੇਰਵੇ ਹਨ। ਸਾਨੂੰ ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖੁਸ਼ੀ ਹੋਵੇਗੀ।",
+      "ta": "முழு விவரங்கள் இங்கே உள்ளன. உங்களைச் சந்திப்பதில் எங்களுக்கு மகிழ்ச்சி இருக்கும்.",
+      "ur": "یہاں مکمل تفصیلات ہیں۔ آپ سے مل کر ہمیں خوشی ہوگی۔",
+      "pl": "Oto wszystkie szczegóły. Będzie nam miło Państwa zobaczyć.",
+      "ar": "إليكم التفاصيل كاملة. يسعدنا لقاؤكم."
+    },
+    "dropin.just_turn_up": {
+      "ro": "Puteți veni direct, fără rezervare.",
+      "gu": "તમે સીધા આવી શકો છો; અગાઉથી બુકિંગ કરવાની જરૂર નથી.",
+      "pa": "ਤੁਸੀਂ ਬਿਨਾਂ ਬੁਕਿੰਗ ਦੇ ਸਿੱਧੇ ਆ ਸਕਦੇ ਹੋ।",
+      "ta": "முன்பதிவு தேவையில்லை; நேரடியாக வரலாம்.",
+      "ur": "آپ بغیر بکنگ کے براہِ راست آ سکتے ہیں۔",
+      "pl": "Wystarczy przyjść — rezerwacja nie jest potrzebna.",
+      "ar": "يمكنكم الحضور مباشرةً دون حاجة إلى حجز."
+    },
+    "dropin.private_chat": {
+      "ro": "La fiecare grup este disponibilă o discuție privată, dacă preferați să vorbiți individual.",
+      "gu": "દરેક સમૂહમાં ખાનગી વાતચીતની સુવિધા ઉપલબ્ધ છે, જો તમે એકલા કોઈની સાથે વાત કરવાનું વધુ પસંદ કરો.",
+      "pa": "ਜੇ ਤੁਸੀਂ ਕਿਸੇ ਨਾਲ ਇਕ-ਤੋਂ-ਇਕ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਹਰ ਸਮੂਹ ਵਿੱਚ ਨਿੱਜੀ ਗੱਲਬਾਤ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਹੈ।",
+      "ta": "நீங்கள் தனியாக ஒருவருடன் பேச விரும்பினால், ஒவ்வொரு குழுவிலும் தனிப்பட்ட உரையாடலுக்கான வசதி உள்ளது.",
+      "ur": "اگر آپ انفرادی طور پر بات کرنا پسند کریں تو ہر گروپ میں نجی گفتگو کی سہولت موجود ہے۔",
+      "pl": "W każdej grupie można porozmawiać prywatnie, jeśli wolą Państwo rozmowę indywidualną.",
+      "ar": "تتوفر محادثة خاصة في كل مجموعة إذا كنتم تفضلون التحدث على انفراد."
+    },
+    "dropin.good_to_know": {
+      "ro": "Bine de știut",
+      "gu": "જાણવા જેવી માહિતી",
+      "pa": "ਜਾਣਨ ਯੋਗ ਗੱਲਾਂ",
+      "ta": "தெரிந்துகொள்ள வேண்டியவை",
+      "ur": "جاننے کے لیے مفید باتیں",
+      "pl": "Warto wiedzieć",
+      "ar": "معلومات مفيدة"
+    },
+    "dropin.directions": {
+      "ro": "Cum ajungeți acolo",
+      "gu": "ત્યાં કેવી રીતે પહોંચવું",
+      "pa": "ਉੱਥੇ ਕਿਵੇਂ ਪਹੁੰਚਣਾ ਹੈ",
+      "ta": "செல்லும் வழி",
+      "ur": "راستے کی ہدایات",
+      "pl": "Dojazd",
+      "ar": "إرشادات الوصول"
+    },
+    "dropin.show_map": {
+      "ro": "Afișați harta",
+      "gu": "નકશો બતાવો",
+      "pa": "ਨਕਸ਼ਾ ਦਿਖਾਓ",
+      "ta": "வரைபடத்தைக் காட்டவும்",
+      "ur": "نقشہ دکھائیں",
+      "pl": "Pokaż mapę",
+      "ar": "إظهار الخريطة"
+    },
+    "dropin.map_help": {
+      "ro": "Harta se încarcă numai când apăsați pe ea.",
+      "gu": "તમે તેને સ્પર્શો ત્યારે જ નકશો લોડ થશે.",
+      "pa": "ਨਕਸ਼ਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਵੱਲੋਂ ਉਸ ਨੂੰ ਦਬਾਉਣ 'ਤੇ ਹੀ ਲੋਡ ਹੁੰਦਾ ਹੈ।",
+      "ta": "நீங்கள் தட்டும்போது மட்டுமே வரைபடம் ஏற்றப்படும்.",
+      "ur": "نقشہ صرف آپ کے دبانے پر ہی لوڈ ہوگا۔",
+      "pl": "Mapa wczytuje się dopiero po jej dotknięciu.",
+      "ar": "لا تُحمَّل الخريطة إلا عند النقر عليها."
+    },
+    "dropin.when": {
+      "ro": "Când",
+      "gu": "ક્યારે",
+      "pa": "ਕਦੋਂ",
+      "ta": "எப்போது",
+      "ur": "کب",
+      "pl": "Kiedy",
+      "ar": "متى"
+    },
+    "dropin.time": {
+      "ro": "Ora",
+      "gu": "સમય",
+      "pa": "ਸਮਾਂ",
+      "ta": "நேரம்",
+      "ur": "وقت",
+      "pl": "Godzina",
+      "ar": "الوقت"
+    },
+    "dropin.venue": {
+      "ro": "Locul întâlnirii",
+      "gu": "સ્થળ",
+      "pa": "ਸਥਾਨ",
+      "ta": "இடம்",
+      "ur": "مقام",
+      "pl": "Miejsce",
+      "ar": "المكان"
+    },
+    "dropin.phone_label": {
+      "ro": "Telefon",
+      "gu": "ફોન",
+      "pa": "ਫ਼ੋਨ",
+      "ta": "தொலைபேசி",
+      "ur": "فون",
+      "pl": "Telefon",
+      "ar": "الهاتف"
+    },
+    "dropin.group": {
+      "ro": "Grup",
+      "gu": "સમૂહ",
+      "pa": "ਸਮੂਹ",
+      "ta": "குழு",
+      "ur": "گروپ",
+      "pl": "Grupa",
+      "ar": "مجموعة"
+    },
+    "dropin.mens_group": {
+      "ro": "Grupul bărbaților",
+      "gu": "પુરુષો માટેનો સમૂહ",
+      "pa": "ਮਰਦਾਂ ਦਾ ਸਮੂਹ",
+      "ta": "ஆண்களுக்கான குழு",
+      "ur": "مردوں کا گروپ",
+      "pl": "Grupa dla mężczyzn",
+      "ar": "مجموعة الرجال"
+    },
+    "dropin.second_monday": {
+      "ro": "A doua zi de luni a lunii",
+      "gu": "બીજો સોમવાર",
+      "pa": "ਦੂਜਾ ਸੋਮਵਾਰ",
+      "ta": "இரண்டாவது திங்கட்கிழமை",
+      "ur": "دوسرا پیر",
+      "pl": "Drugi poniedziałek",
+      "ar": "ثاني يوم اثنين"
+    },
+    "dropin.last_friday": {
+      "ro": "Ultima zi de vineri a lunii",
+      "gu": "છેલ્લો શુક્રવાર",
+      "pa": "ਆਖ਼ਰੀ ਸ਼ੁੱਕਰਵਾਰ",
+      "ta": "கடைசி வெள்ளிக்கிழமை",
+      "ur": "آخری جمعہ",
+      "pl": "Ostatni piątek",
+      "ar": "آخر يوم جمعة"
+    },
+    "dropin.third_tuesday": {
+      "ro": "A treia zi de marți a lunii",
+      "gu": "ત્રીજો મંગળવાર",
+      "pa": "ਤੀਜਾ ਮੰਗਲਵਾਰ",
+      "ta": "மூன்றாவது செவ்வாய்க்கிழமை",
+      "ur": "تیسرا منگل",
+      "pl": "Trzeci wtorek",
+      "ar": "ثالث يوم ثلاثاء"
+    },
+    "dropin.first_monday": {
+      "ro": "Prima zi de luni a lunii",
+      "gu": "પહેલો સોમવાર",
+      "pa": "ਪਹਿਲਾ ਸੋਮਵਾਰ",
+      "ta": "முதல் திங்கட்கிழமை",
+      "ur": "پہلا پیر",
+      "pl": "Pierwszy poniedziałek",
+      "ar": "أول يوم اثنين"
+    },
+    "dropin.third_monday": {
+      "ro": "A treia zi de luni a lunii",
+      "gu": "ત્રીજો સોમવાર",
+      "pa": "ਤੀਜਾ ਸੋਮਵਾਰ",
+      "ta": "மூன்றாவது திங்கட்கிழமை",
+      "ur": "تیسرا پیر",
+      "pl": "Trzeci poniedziałek",
+      "ar": "ثالث يوم اثنين"
+    },
+    "dropin.every_monday": {
+      "ro": "În fiecare zi de luni",
+      "gu": "દરેક સોમવારે",
+      "pa": "ਹਰ ਸੋਮਵਾਰ",
+      "ta": "ஒவ்வொரு திங்கட்கிழமையும்",
+      "ur": "ہر پیر",
+      "pl": "W każdy poniedziałek",
+      "ar": "كل يوم اثنين"
+    },
+    "dropin.every_thursday": {
+      "ro": "În fiecare zi de joi",
+      "gu": "દરેક ગુરુવારે",
+      "pa": "ਹਰ ਵੀਰਵਾਰ",
+      "ta": "ஒவ்வொரு வியாழக்கிழமையும்",
+      "ur": "ہر جمعرات",
+      "pl": "W każdy czwartek",
+      "ar": "كل يوم خميس"
+    },
+    "dropin.not_sure_talk": {
+      "ro": "Nu sunteți sigur(ă) sau doriți să vorbiți mai întâi?",
+      "gu": "ખાતરી નથી અથવા પહેલાં વાત કરવા માંગો છો?",
+      "pa": "ਪੱਕਾ ਨਹੀਂ, ਜਾਂ ਪਹਿਲਾਂ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ?",
+      "ta": "உறுதியாகத் தெரியவில்லையா அல்லது முதலில் பேச விரும்புகிறீர்களா?",
+      "ur": "یقین نہیں ہے، یا پہلے بات کرنا چاہتے ہیں؟",
+      "pl": "Nie mają Państwo pewności lub chcą najpierw porozmawiać?",
+      "ar": "لستم متأكدين، أو ترغبون في التحدث أولاً؟"
+    },
+    "dropin.outside_hours": {
+      "ro": "În afara programului biroului, vă rugăm să lăsați un mesaj, iar cineva vă va suna înapoi.",
+      "gu": "કચેરીના સમયની બહાર, કૃપા કરીને સંદેશ મૂકો અને કોઈ તમને પાછો ફોન કરશે.",
+      "pa": "ਦਫ਼ਤਰ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ, ਕਿਰਪਾ ਕਰਕੇ ਸੁਨੇਹਾ ਛੱਡੋ ਅਤੇ ਕੋਈ ਤੁਹਾਨੂੰ ਵਾਪਸ ਫ਼ੋਨ ਕਰੇਗਾ।",
+      "ta": "அலுவலக நேரத்திற்கு வெளியே, தயவுசெய்து ஒரு செய்தியை விட்டுச் செல்லுங்கள்; ஒருவர் உங்களை மீண்டும் அழைப்பார்.",
+      "ur": "دفتر کے اوقات کے بعد، براہِ کرم پیغام چھوڑ دیں؛ کوئی آپ کو واپس فون کرے گا۔",
+      "pl": "Poza godzinami pracy biura prosimy zostawić wiadomość — ktoś do Państwa oddzwoni.",
+      "ar": "خارج ساعات عمل المكتب، يُرجى ترك رسالة وسيتصل بكم شخص ما."
+    },
+    "dropin.bring_translator": {
+      "ro": "Grupurile se desfășoară în engleză. Puteți veni cu un adult bilingv care să vă ajute la traducere.",
+      "gu": "સમૂહો અંગ્રેજીમાં યોજાય છે. અનુવાદમાં મદદ કરવા માટે તમે દ્વિભાષી પુખ્ત વ્યક્તિને સાથે લાવી શકો છો.",
+      "pa": "ਸਮੂਹ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੁੰਦੇ ਹਨ। ਅਨੁਵਾਦ ਵਿੱਚ ਮਦਦ ਲਈ ਤੁਸੀਂ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਨੂੰ ਨਾਲ ਲਿਆ ਸਕਦੇ ਹੋ।",
+      "ta": "குழுக்கள் ஆங்கிலத்தில் நடைபெறும். மொழிபெயர்க்க உதவ இரு மொழிகளையும் அறிந்த வயது வந்த ஒருவரை அழைத்து வரலாம்.",
+      "ur": "گروپ انگریزی میں ہوتے ہیں۔ ترجمے میں مدد کے لیے آپ دو زبانیں جاننے والے کسی بالغ فرد کو ساتھ لا سکتے ہیں۔",
+      "pl": "Spotkania grup odbywają się po angielsku. Mogą Państwo przyjść z dwujęzyczną osobą dorosłą, która pomoże w tłumaczeniu.",
+      "ar": "تُعقد المجموعات باللغة الإنجليزية. يمكنكم إحضار شخص بالغ يتحدث اللغتين لمساعدتكم في الترجمة."
+    },
+    "dropin.no_group_day": {
+      "ro": "Nu este listat niciun grup pentru această zi. Vă rugăm să încercați o altă zi sau să contactați biroul.",
+      "gu": "આ દિવસ માટે કોઈ સમૂહની માહિતી નથી. કૃપા કરીને બીજો દિવસ પસંદ કરો અથવા કચેરીનો સંપર્ક કરો.",
+      "pa": "ਇਸ ਦਿਨ ਲਈ ਕੋਈ ਸਮੂਹ ਦਰਜ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਦਿਨ ਅਜ਼ਮਾਓ ਜਾਂ ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+      "ta": "இந்த நாளுக்காக எந்தக் குழுவும் பட்டியலிடப்படவில்லை. வேறு நாளை முயற்சிக்கவும் அல்லது அலுவலகத்தைத் தொடர்புகொள்ளவும்.",
+      "ur": "اس دن کے لیے کوئی گروپ درج نہیں ہے۔ براہِ کرم کوئی دوسرا دن آزمائیں یا دفتر سے رابطہ کریں۔",
+      "pl": "W tym dniu nie ma wymienionej żadnej grupy. Prosimy wybrać inny dzień lub skontaktować się z biurem.",
+      "ar": "لا توجد مجموعة مدرجة لهذا اليوم. يُرجى تجربة يوم آخر أو الاتصال بالمكتب."
+    },
+    "children.title": {
+      "ro": "Sprijinirea unui copil sau tânăr îndoliat",
+      "gu": "શોકગ્રસ્ત બાળક અથવા યુવાનને સહાય",
+      "pa": "ਸੋਗ ਨਾਲ ਜੂਝ ਰਹੇ ਬੱਚੇ ਜਾਂ ਨੌਜਵਾਨ ਦੀ ਸਹਾਇਤਾ",
+      "ta": "இழப்பால் துயரத்தில் இருக்கும் குழந்தை அல்லது இளைஞருக்கு ஆதரவு",
+      "ur": "سوگوار بچے یا نوجوان کی معاونت",
+      "pl": "Wsparcie dla dziecka lub młodej osoby w żałobie",
+      "ar": "دعم طفل أو شاب أو شابة يمر بحالة فقد"
+    },
+    "children.intro": {
+      "ro": "Copiii înțeleg adesea mai mult decât își dau seama adulții și pot intra și ieși foarte repede din stări emoționale intense.",
+      "gu": "બાળકો ઘણી વાર પુખ્ત વયના લોકો સમજે છે તેના કરતાં વધુ સમજે છે, અને તેમની તીવ્ર લાગણીઓ ઝડપથી બદલાતી રહે છે.",
+      "pa": "ਬੱਚੇ ਅਕਸਰ ਬਾਲਗਾਂ ਦੀ ਸੋਚ ਤੋਂ ਵੱਧ ਸਮਝਦੇ ਹਨ ਅਤੇ ਉਹ ਬਹੁਤ ਤੇਜ਼ੀ ਨਾਲ ਤੀਬਰ ਭਾਵਨਾਵਾਂ ਵਿੱਚ ਆਉਂਦੇ-ਜਾਂਦੇ ਰਹਿ ਸਕਦੇ ਹਨ।",
+      "ta": "பெரியவர்கள் உணர்வதைவிட குழந்தைகள் பெரும்பாலும் அதிகமாகப் புரிந்துகொள்வார்கள்; அவர்கள் தீவிரமான உணர்வுகளுக்குள் விரைவாகச் சென்று மீண்டும் வெளியே வரக்கூடும்.",
+      "ur": "بچے اکثر بڑوں کے اندازے سے زیادہ سمجھتے ہیں، اور ان کے شدید جذبات بہت تیزی سے ابھر اور کم ہو سکتے ہیں۔",
+      "pl": "Dzieci często rozumieją więcej, niż sądzą dorośli, a silne emocje mogą u nich bardzo szybko przychodzić i mijać.",
+      "ar": "غالباً ما يفهم الأطفال أكثر مما يدركه الكبار، وقد تشتد مشاعرهم وتهدأ بسرعة كبيرة."
+    },
+    "children.q_who": {
+      "ro": "Pe cine sprijiniți?",
+      "gu": "તમે કોને સહાય કરી રહ્યા છો?",
+      "pa": "ਤੁਸੀਂ ਕਿਸ ਦੀ ਸਹਾਇਤਾ ਕਰ ਰਹੇ ਹੋ?",
+      "ta": "யாருக்கு நீங்கள் ஆதரவு அளிக்கிறீர்கள்?",
+      "ur": "آپ کس کی معاونت کر رہے ہیں؟",
+      "pl": "Komu Państwo pomagają?",
+      "ar": "من الشخص الذي تدعمونه؟"
+    },
+    "children.child_5_11": {
+      "ro": "Un copil cu vârsta între 5 și 11 ani",
+      "gu": "5 થી 11 વર્ષની વયનું બાળક",
+      "pa": "5 ਤੋਂ 11 ਸਾਲ ਦਾ ਬੱਚਾ",
+      "ta": "5 முதல் 11 வயதுடைய குழந்தை",
+      "ur": "5 سے 11 سال کی عمر کا بچہ",
+      "pl": "Dziecko w wieku od 5 do 11 lat",
+      "ar": "طفل يتراوح عمره بين 5 و11 عاماً"
+    },
+    "children.young_12_17": {
+      "ro": "Un adolescent cu vârsta între 12 și 17 ani",
+      "gu": "12 થી 17 વર્ષની વયનો યુવાન",
+      "pa": "12 ਤੋਂ 17 ਸਾਲ ਦਾ ਨੌਜਵਾਨ",
+      "ta": "12 முதல் 17 வயதுடைய இளம் நபர்",
+      "ur": "12 سے 17 سال کی عمر کا نوجوان",
+      "pl": "Młoda osoba w wieku od 12 do 17 lat",
+      "ar": "شاب أو شابة يتراوح عمره أو عمرها بين 12 و17 عاماً"
+    },
+    "children.young_adult_18_25": {
+      "ro": "Un tânăr adult cu vârsta între 18 și 25 de ani",
+      "gu": "18 થી 25 વર્ષની વયનો યુવાન પુખ્ત",
+      "pa": "18 ਤੋਂ 25 ਸਾਲ ਦਾ ਨੌਜਵਾਨ ਬਾਲਗ",
+      "ta": "18 முதல் 25 வயதுடைய இளம் வயது வந்தவர்",
+      "ur": "18 سے 25 سال کی عمر کا نوجوان بالغ",
+      "pl": "Młoda osoba dorosła w wieku od 18 do 25 lat",
+      "ar": "شاب أو شابة يتراوح عمره أو عمرها بين 18 و25 عاماً"
+    },
+    "children.school": {
+      "ro": "O școală sau un profesionist",
+      "gu": "શાળા અથવા વ્યવસાયિક વ્યક્તિ",
+      "pa": "ਕੋਈ ਸਕੂਲ ਜਾਂ ਪੇਸ਼ੇਵਰ",
+      "ta": "ஒரு பள்ளி அல்லது தொழில்முறை நிபுணர்",
+      "ur": "کوئی اسکول یا پیشہ ور فرد",
+      "pl": "Szkoła lub specjalista",
+      "ar": "مدرسة أو مهني"
+    },
+    "children.q_need": {
+      "ro": "Ce v-ar ajuta cel mai mult acum?",
+      "gu": "અત્યારે સૌથી વધુ શું મદદરૂપ થશે?",
+      "pa": "ਇਸ ਵੇਲੇ ਸਭ ਤੋਂ ਵੱਧ ਕਿਸ ਚੀਜ਼ ਨਾਲ ਮਦਦ ਮਿਲੇਗੀ?",
+      "ta": "இப்போது எது மிகவும் உதவியாக இருக்கும்?",
+      "ur": "اس وقت سب سے زیادہ مددگار کیا ہوگا؟",
+      "pl": "Co byłoby teraz najbardziej pomocne?",
+      "ar": "ما أكثر ما قد يساعد الآن؟"
+    },
+    "children.understand_behaviour": {
+      "ro": "Înțelegerea doliului și a comportamentului",
+      "gu": "શોક અને વર્તનને સમજવું",
+      "pa": "ਸੋਗ ਅਤੇ ਵਿਹਾਰ ਨੂੰ ਸਮਝਣਾ",
+      "ta": "துயரத்தையும் நடத்தையையும் புரிந்துகொள்வது",
+      "ur": "غم اور رویّے کو سمجھنا",
+      "pl": "Zrozumienie żałoby i zachowania",
+      "ar": "فهم الحزن والسلوك"
+    },
+    "children.one_to_one": {
+      "ro": "Sprijin individual",
+      "gu": "એક-થી-એક સહાય",
+      "pa": "ਇਕ-ਤੋਂ-ਇਕ ਸਹਾਇਤਾ",
+      "ta": "ஒருவருக்கு ஒருவர் ஆதரவு",
+      "ur": "انفرادی معاونت",
+      "pl": "Wsparcie indywidualne",
+      "ar": "دعم فردي"
+    },
+    "children.school_support": {
+      "ro": "Sprijin la școală",
+      "gu": "શાળામાં સહાય",
+      "pa": "ਸਕੂਲ ਵਿੱਚ ਸਹਾਇਤਾ",
+      "ta": "பள்ளியில் ஆதரவு",
+      "ur": "اسکول میں معاونت",
+      "pl": "Wsparcie w szkole",
+      "ar": "الدعم في المدرسة"
+    },
+    "children.referral": {
+      "ro": "Trimiterea către serviciu",
+      "gu": "સહાય માટે ભલામણ મોકલવી",
+      "pa": "ਸਹਾਇਤਾ ਲਈ ਰੈਫ਼ਰਲ ਭੇਜਣਾ",
+      "ta": "ஆதரவுக்கான பரிந்துரையை அனுப்புதல்",
+      "ur": "معاونت کے لیے ریفرل بھیجنا",
+      "pl": "Skierowanie po pomoc",
+      "ar": "الإحالة للحصول على الدعم"
+    },
+    "children.talk_first": {
+      "ro": "Să discutăm mai întâi situația",
+      "gu": "પહેલાં વાતચીત કરીને સમજવું",
+      "pa": "ਪਹਿਲਾਂ ਗੱਲਬਾਤ ਕਰਕੇ ਸਮਝਣਾ",
+      "ta": "முதலில் பேசி நிலைமையைப் புரிந்துகொள்வது",
+      "ur": "پہلے بات کرکے معاملہ سمجھنا",
+      "pl": "Najpierw omówienie sytuacji",
+      "ar": "مناقشة الأمر أولاً"
+    },
+    "children.safe_space": {
+      "ro": "Oferim copiilor un spațiu sigur și confidențial în care să proceseze pierderea în ritmul propriu, în limitele obligațiilor noastre de protecție (safeguarding).",
+      "gu": "અમે બાળકોને પોતાની ગતિએ થયેલા નુકસાનની લાગણીઓ સમજવા માટે સુરક્ષિત અને ગુપ્ત જગ્યા આપીએ છીએ; આ અમારી સુરક્ષા સંબંધિત જવાબદારીઓની મર્યાદામાં છે.",
+      "pa": "ਅਸੀਂ ਬੱਚਿਆਂ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਹੋਏ ਨੁਕਸਾਨ ਨੂੰ ਸਮਝਣ ਲਈ ਸੁਰੱਖਿਅਤ ਅਤੇ ਗੁਪਤ ਥਾਂ ਦਿੰਦੇ ਹਾਂ, ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਦੀ ਹੱਦ ਅੰਦਰ।",
+      "ta": "குழந்தைகள் தங்கள் சொந்த வேகத்தில் இழப்பை உணர்ந்து புரிந்துகொள்ள, பாதுகாப்பான மற்றும் ரகசியமான இடத்தை நாங்கள் வழங்குகிறோம்; இது பாதுகாப்பு தொடர்பான எங்கள் கடமைகளுக்கு உட்பட்டது.",
+      "ur": "ہم بچوں کو ایک محفوظ اور خفیہ ماحول فراہم کرتے ہیں جہاں وہ اپنی رفتار سے فقدان کے تجربے سے گزر سکیں۔ یہ تحفظ سے متعلق ہماری ذمہ داریوں کے تابع ہے۔",
+      "pl": "Zapewniamy dzieciom bezpieczną i poufną przestrzeń, w której mogą przeżywać stratę we własnym tempie, z uwzględnieniem naszych obowiązków związanych z ochroną i bezpieczeństwem.",
+      "ar": "نوفر للأطفال مساحة آمنة وسرية للتعامل مع الفقد وفقاً لوتيرتهم الخاصة، مع مراعاة واجباتنا المتعلقة بالحماية والسلامة."
+    },
+    "children.creative": {
+      "ro": "Copiii mai mici pot folosi joaca, arta și poveștile pentru a comunica sentimentele pentru care încă nu au cuvinte.",
+      "gu": "નાના બાળકો એવી લાગણીઓ વ્યક્ત કરવા માટે રમત, કલા અને વાર્તાઓનો ઉપયોગ કરી શકે છે, જેને વ્યક્ત કરવા માટે હજી તેમની પાસે શબ્દો નથી.",
+      "pa": "ਛੋਟੇ ਬੱਚੇ ਉਹ ਭਾਵਨਾਵਾਂ ਦੱਸਣ ਲਈ ਖੇਡ, ਕਲਾ ਅਤੇ ਕਹਾਣੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਲਈ ਹਾਲੇ ਉਨ੍ਹਾਂ ਕੋਲ ਸ਼ਬਦ ਨਹੀਂ ਹਨ।",
+      "ta": "சொற்களால் இன்னும் வெளிப்படுத்த முடியாத உணர்வுகளைச் சொல்ல இளைய குழந்தைகள் விளையாட்டு, கலை மற்றும் கதைசொல்லலைப் பயன்படுத்தலாம்.",
+      "ur": "چھوٹے بچے ان احساسات کو ظاہر کرنے کے لیے کھیل، فن اور کہانی سنانے کا سہارا لے سکتے ہیں جن کے لیے ابھی ان کے پاس الفاظ نہیں ہیں۔",
+      "pl": "Młodsze dzieci mogą wykorzystywać zabawę, sztukę i opowiadanie historii, aby wyrazić uczucia, na które nie znajdują jeszcze słów.",
+      "ar": "قد يستخدم الأطفال الأصغر سناً اللعب والفن ورواية القصص للتعبير عن مشاعر لا يملكون الكلمات اللازمة لوصفها بعد."
+    },
+    "children.adolescent": {
+      "ro": "Tinerilor li se oferă un spațiu confidențial în care să vorbească despre pierdere, identitate și viitor.",
+      "gu": "કિશોરોને નુકસાન, પોતાની ઓળખ અને ભવિષ્ય વિશે વાત કરવા માટે ગુપ્ત જગ્યા આપવામાં આવે છે.",
+      "pa": "ਕਿਸ਼ੋਰਾਂ ਨੂੰ ਨੁਕਸਾਨ, ਪਛਾਣ ਅਤੇ ਭਵਿੱਖ ਬਾਰੇ ਗੱਲ ਕਰਨ ਲਈ ਗੁਪਤ ਥਾਂ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।",
+      "ta": "இழப்பு, அடையாளம் மற்றும் எதிர்காலம் குறித்து பேச இளம் பருவத்தினருக்கு ரகசியமான இடம் வழங்கப்படுகிறது.",
+      "ur": "نوعمروں کو نقصان، شناخت اور مستقبل کے بارے میں بات کرنے کے لیے ایک خفیہ جگہ فراہم کی جاتی ہے۔",
+      "pl": "Nastolatkom oferuje się poufną przestrzeń do rozmowy o stracie, tożsamości i przyszłości.",
+      "ar": "تُتاح للمراهقين مساحة سرية للتحدث عن الفقد والهوية والمستقبل."
+    },
+    "children.school_liaison": {
+      "ro": "Putem colabora cu școala copilului, cu acordul necesar, pentru a-l sprijini în timpul zilei de școală.",
+      "gu": "સંમતિ મળ્યા પછી, શાળાના દિવસ દરમિયાન બાળકને સહાય કરવા માટે અમે તેની શાળા સાથે મળીને કામ કરી શકીએ છીએ.",
+      "pa": "ਸਹਿਮਤੀ ਨਾਲ, ਅਸੀਂ ਸਕੂਲ ਦੇ ਦਿਨ ਦੌਰਾਨ ਬੱਚੇ ਦੀ ਸਹਾਇਤਾ ਕਰਨ ਲਈ ਉਸ ਦੇ ਸਕੂਲ ਨਾਲ ਮਿਲ ਕੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹਾਂ।",
+      "ta": "ஒப்புதல் கிடைத்தால், பள்ளி நேரத்தில் குழந்தைக்கு ஆதரவளிக்க அதன் பள்ளியுடன் இணைந்து பணியாற்றலாம்.",
+      "ur": "اتفاق کے ساتھ، ہم بچے کو اسکول کے دن میں مدد دینے کے لیے اس کے اسکول کے ساتھ مل کر کام کر سکتے ہیں۔",
+      "pl": "Za zgodą możemy współpracować ze szkołą dziecka, aby wspierać je w ciągu dnia szkolnego.",
+      "ar": "يمكننا العمل بالتعاون مع مدرسة الطفل، بعد الاتفاق، لدعمه خلال اليوم الدراسي."
+    },
+    "children.referral_who": {
+      "ro": "Trimiterile pentru persoanele sub 18 ani provin, de regulă, de la un părinte sau tutore, o școală, CAMHS (serviciul de sănătate mintală pentru copii și adolescenți) sau autoritatea locală (Local Authority).",
+      "gu": "18 વર્ષથી ઓછી ઉંમરના બાળકો માટેની ભલામણો સામાન્ય રીતે માતા-પિતા અથવા વાલી, શાળા, CAMHS અથવા સ્થાનિક સત્તામંડળ (Local Authority) તરફથી આવે છે.",
+      "pa": "18 ਸਾਲ ਤੋਂ ਘੱਟ ਉਮਰ ਵਾਲਿਆਂ ਲਈ ਰੈਫ਼ਰਲ ਆਮ ਤੌਰ 'ਤੇ ਮਾਤਾ-ਪਿਤਾ ਜਾਂ ਸਰਪ੍ਰਸਤ, ਸਕੂਲ, CAMHS ਜਾਂ ਸਥਾਨਕ ਅਥਾਰਟੀ (Local Authority) ਵੱਲੋਂ ਆਉਂਦੇ ਹਨ।",
+      "ta": "18 வயதுக்குட்பட்டவர்களுக்கான பரிந்துரைகள் பொதுவாக பெற்றோர் அல்லது பாதுகாவலர், பள்ளி, CAMHS அல்லது உள்ளூர் அதிகார அமைப்பு (Local Authority) மூலமாக வருகின்றன.",
+      "ur": "18 سال سے کم عمر بچوں کے ریفرل عموماً والد/والدہ یا سرپرست، اسکول، CAMHS (بچوں اور نوعمروں کی ذہنی صحت کی خدمات) یا مقامی اتھارٹی (Local Authority) کی طرف سے آتے ہیں۔",
+      "pl": "Skierowania osób poniżej 18. roku życia pochodzą zazwyczaj od rodzica lub opiekuna, szkoły, CAMHS (służby zdrowia psychicznego dzieci i młodzieży) albo władz lokalnych (Local Authority).",
+      "ar": "تأتي الإحالات لمن هم دون 18 عاماً عادةً من أحد الوالدين أو الوصي، أو المدرسة، أو CAMHS (خدمات الصحة النفسية للأطفال والمراهقين)، أو السلطة المحلية (Local Authority)."
+    },
+    "children.parent_consent": {
+      "ro": "Trimiterile necesită consimțământul părinților, cu excepția cazului în care există o îngrijorare privind siguranța (safeguarding).",
+      "gu": "સુરક્ષા સંબંધિત ચિંતા હોય તે સિવાય, ભલામણ માટે માતા-પિતાની સંમતિ જરૂરી છે.",
+      "pa": "ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਚਿੰਤਾ ਹੋਣ ਤੋਂ ਇਲਾਵਾ, ਰੈਫ਼ਰਲ ਲਈ ਮਾਤਾ-ਪਿਤਾ ਦੀ ਸਹਿਮਤੀ ਲੋੜੀਂਦੀ ਹੈ।",
+      "ta": "பாதுகாப்பு தொடர்பான கவலை இல்லாதவரை, பரிந்துரைக்கு பெற்றோரின் ஒப்புதல் தேவை.",
+      "ur": "تحفظ سے متعلق تشویش کی صورت کے سوا، ریفرل کے لیے والدین کی رضامندی ضروری ہے۔",
+      "pl": "Skierowanie wymaga zgody rodziców/opiekunów, chyba że istnieją obawy dotyczące bezpieczeństwa (safeguarding).",
+      "ar": "تتطلب الإحالات موافقة الوالدين، ما لم توجد مخاوف تتعلق بالحماية والسلامة."
+    },
+    "children.referral_fields": {
+      "ro": "Vă rugăm să ne comunicați prenumele și vârsta copilului, relația sau rolul dumneavoastră, cine a murit și ce ajutor este necesar.",
+      "gu": "કૃપા કરીને બાળકનું પ્રથમ નામ અને ઉંમર, બાળક સાથેનો તમારો સંબંધ અથવા તમારી ભૂમિકા, કોનું મૃત્યુ થયું છે અને કઈ મદદની જરૂર છે તે જણાવો.",
+      "pa": "ਕਿਰਪਾ ਕਰਕੇ ਬੱਚੇ ਦਾ ਪਹਿਲਾ ਨਾਮ ਅਤੇ ਉਮਰ, ਬੱਚੇ ਨਾਲ ਤੁਹਾਡਾ ਰਿਸ਼ਤਾ ਜਾਂ ਭੂਮਿਕਾ, ਕਿਸ ਦੀ ਮੌਤ ਹੋਈ ਹੈ ਅਤੇ ਕਿਹੜੀ ਮਦਦ ਦੀ ਲੋੜ ਹੈ—ਇਹ ਦੱਸੋ।",
+      "ta": "குழந்தையின் முதல் பெயர் மற்றும் வயது, குழந்தையுடன் உங்கள் உறவு அல்லது பங்கு, யார் இறந்துள்ளார், என்ன உதவி தேவை என்பவற்றைத் தெரிவிக்கவும்.",
+      "ur": "براہِ کرم بچے کا پہلا نام اور عمر، بچے سے آپ کا رشتہ یا کردار، کس کا انتقال ہوا ہے اور کس مدد کی ضرورت ہے، یہ بتائیں۔",
+      "pl": "Prosimy podać imię i wiek dziecka, Państwa relację z dzieckiem lub rolę, kto zmarł oraz jaka pomoc jest potrzebna.",
+      "ar": "يُرجى إخبارنا بالاسم الأول للطفل وعمره، وصلتكُم به أو دوركم، ومن الشخص الذي توفي، وما المساعدة المطلوبة."
+    },
+    "children.no_child_surname": {
+      "ro": "Vă rugăm să nu trimiteți numele de familie al copilului în primul mesaj.",
+      "gu": "કૃપા કરીને પહેલા સંદેશમાં બાળકની અટક મોકલશો નહીં.",
+      "pa": "ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲੇ ਸੁਨੇਹੇ ਵਿੱਚ ਬੱਚੇ ਦਾ ਖ਼ਾਨਦਾਨੀ ਨਾਮ ਨਾ ਭੇਜੋ।",
+      "ta": "முதல் செய்தியில் குழந்தையின் குடும்பப் பெயரை அனுப்ப வேண்டாம்.",
+      "ur": "براہِ کرم پہلے پیغام میں بچے کا خاندانی نام نہ بھیجیں۔",
+      "pl": "Prosimy nie podawać nazwiska dziecka w pierwszej wiadomości.",
+      "ar": "يُرجى عدم إرسال اسم عائلة الطفل في الرسالة الأولى."
+    },
+    "children.visiting_scheme": {
+      "ro": "Programul nostru de vizite pentru copii oferă sprijin gratuit în Harrow și Hillingdon, adaptat vârstei și personalității copilului.",
+      "gu": "અમારી બાળકો માટેની મુલાકાત યોજના Harrow અને Hillingdon વિસ્તારમાં મફત સહાય આપે છે, જે બાળકની ઉંમર અને વ્યક્તિત્વને અનુરૂપ હોય છે.",
+      "pa": "ਸਾਡੀ ਬੱਚਿਆਂ ਲਈ ਮੁਲਾਕਾਤ ਯੋਜਨਾ Harrow ਅਤੇ Hillingdon ਵਿੱਚ ਮੁਫ਼ਤ ਸਹਾਇਤਾ ਦਿੰਦੀ ਹੈ, ਜੋ ਬੱਚੇ ਦੀ ਉਮਰ ਅਤੇ ਸ਼ਖ਼ਸੀਅਤ ਮੁਤਾਬਕ ਹੁੰਦੀ ਹੈ।",
+      "ta": "எங்கள் குழந்தைகளுக்கான வருகைத் திட்டம் Harrow மற்றும் Hillingdon முழுவதும் இலவச ஆதரவை வழங்குகிறது; அது குழந்தையின் வயது மற்றும் ஆளுமைக்கு ஏற்ப அமைக்கப்படுகிறது.",
+      "ur": "ہماری بچوں کے لیے وزٹ اسکیم Harrow اور Hillingdon بھر میں مفت معاونت فراہم کرتی ہے، جو بچے کی عمر اور شخصیت کے مطابق ہوتی ہے۔",
+      "pl": "Nasz program wizyt dla dzieci oferuje bezpłatne wsparcie na terenie Harrow i Hillingdon, dostosowane do wieku i osobowości dziecka.",
+      "ar": "يوفر برنامج الزيارات للأطفال لدينا دعماً مجانياً في أنحاء Harrow وHillingdon، بما يتناسب مع عمر الطفل وشخصيته."
+    },
+    "children.home_school": {
+      "ro": "Sprijinul poate fi oferit acasă, la școală, online sau față în față, în funcție de ceea ce se stabilește de comun acord.",
+      "gu": "જે અંગે સંમતિ થાય તેના આધારે સહાય ઘરે, શાળામાં, ઑનલાઇન અથવા રૂબરૂ મળી શકે છે.",
+      "pa": "ਜਿਸ ਗੱਲ 'ਤੇ ਸਹਿਮਤੀ ਹੋਵੇ ਉਸ ਮੁਤਾਬਕ ਸਹਾਇਤਾ ਘਰ ਵਿੱਚ, ਸਕੂਲ ਵਿੱਚ, ਆਨਲਾਈਨ ਜਾਂ ਆਹਮੋ-ਸਾਹਮਣੇ ਹੋ ਸਕਦੀ ਹੈ।",
+      "ta": "ஒப்புக்கொள்ளப்படும் ஏற்பாட்டைப் பொறுத்து, வீட்டில், பள்ளியில், இணையவழியில் அல்லது நேரில் ஆதரவு வழங்கப்படலாம்.",
+      "ur": "باہمی اتفاق کے مطابق معاونت گھر پر، اسکول میں، آن لائن یا بالمشافہ ہو سکتی ہے۔",
+      "pl": "Wsparcie może odbywać się w domu, w szkole, online lub osobiście — zależnie od uzgodnionych ustaleń.",
+      "ar": "قد يُقدَّم الدعم في المنزل أو المدرسة أو عبر الإنترنت أو وجهاً لوجه، وفقاً لما يتم الاتفاق عليه."
+    },
+    "children.language_children": {
+      "ro": "Sprijinul este oferit în engleză și nu avem traducători. Este posibil ca un adult bilingv ales de familie să fie nevoit să ajute în timpul convorbirilor telefonice și al vizitelor.",
+      "gu": "સહાય અંગ્રેજીમાં છે અને અમારી પાસે અનુવાદકો નથી. ફોન કૉલ અને મુલાકાતો માટે પરિવાર દ્વારા પસંદ કરેલી દ્વિભાષી પુખ્ત વ્યક્તિની મદદની જરૂર પડી શકે છે.",
+      "pa": "ਸਹਾਇਤਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ ਅਤੇ ਸਾਡੇ ਕੋਲ ਅਨੁਵਾਦਕ ਨਹੀਂ ਹਨ। ਫ਼ੋਨ ਕਾਲਾਂ ਅਤੇ ਮੁਲਾਕਾਤਾਂ ਲਈ ਪਰਿਵਾਰ ਵੱਲੋਂ ਚੁਣੇ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਦੀ ਮਦਦ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।",
+      "ta": "ஆதரவு ஆங்கிலத்தில் வழங்கப்படுகிறது; எங்களிடம் மொழிபெயர்ப்பாளர்கள் இல்லை. தொலைபேசி அழைப்புகள் மற்றும் வருகைகளுக்கு குடும்பத்தினர் தேர்ந்தெடுக்கும் இரு மொழிகளையும் அறிந்த வயது வந்தவர் உதவ வேண்டியிருக்கலாம்.",
+      "ur": "معاونت انگریزی میں ہے اور ہمارے پاس مترجم نہیں ہیں۔ فون کالز اور ملاقاتوں میں خاندان کے منتخب کردہ دو زبانیں جاننے والے بالغ فرد کی مدد درکار ہو سکتی ہے۔",
+      "pl": "Wsparcie jest udzielane po angielsku i nie dysponujemy tłumaczami. Podczas rozmów telefonicznych i wizyt może być potrzebna pomoc dwujęzycznej osoby dorosłej wybranej przez rodzinę.",
+      "ar": "يُقدَّم الدعم باللغة الإنجليزية وليس لدينا مترجمون. وقد يحتاج الأمر إلى مساعدة شخص بالغ يتحدث اللغتين وتختاره الأسرة أثناء المكالمات والزيارات."
+    },
+    "children.professional_help": {
+      "ro": "Școlile și profesioniștii pot solicita informații despre formare, consultanță și resurse.",
+      "gu": "શાળાઓ અને વ્યાવસાયિકો તાલીમ, પરામર્શ અને સંસાધનો વિશે પૂછપરછ કરી શકે છે.",
+      "pa": "ਸਕੂਲ ਅਤੇ ਪੇਸ਼ੇਵਰ ਸਿਖਲਾਈ, ਸਲਾਹ-ਮਸ਼ਵਰੇ ਅਤੇ ਸਰੋਤਾਂ ਬਾਰੇ ਪੁੱਛ ਸਕਦੇ ਹਨ।",
+      "ta": "பள்ளிகளும் நிபுணர்களும் பயிற்சி, ஆலோசனை மற்றும் வளங்கள் குறித்து கேட்கலாம்.",
+      "ur": "اسکول اور پیشہ ور افراد تربیت، مشاورت اور وسائل کے بارے میں پوچھ سکتے ہیں۔",
+      "pl": "Szkoły i specjaliści mogą pytać o szkolenia, konsultacje i materiały.",
+      "ar": "يمكن للمدارس والمهنيين الاستفسار عن التدريب والاستشارات والموارد."
+    },
+    "children.end_refer": {
+      "ro": "Îndrumați un copil sau tânăr către servicii de sprijin",
+      "gu": "બાળક અથવા યુવાન માટે સહાયની ભલામણ મોકલો",
+      "pa": "ਬੱਚੇ ਜਾਂ ਨੌਜਵਾਨ ਲਈ ਸਹਾਇਤਾ ਦਾ ਰੈਫ਼ਰਲ ਭੇਜੋ",
+      "ta": "குழந்தை அல்லது இளைஞருக்கான ஆதரவு பரிந்துரையை அனுப்பவும்",
+      "ur": "کسی بچے یا نوجوان کے لیے معاونت کا ریفرل بھیجیں",
+      "pl": "Skieruj dziecko lub młodą osobę po pomoc",
+      "ar": "إحالة طفل أو شاب للحصول على الدعم"
+    },
+    "children.end_talk": {
+      "ro": "Vorbiți cu noi despre un copil",
+      "gu": "બાળક વિશે અમારી સાથે વાત કરો",
+      "pa": "ਕਿਸੇ ਬੱਚੇ ਬਾਰੇ ਸਾਡੇ ਨਾਲ ਗੱਲ ਕਰੋ",
+      "ta": "ஒரு குழந்தையைப் பற்றி எங்களுடன் பேசவும்",
+      "ur": "کسی بچے کے بارے میں ہم سے بات کریں",
+      "pl": "Porozmawiaj z nami o dziecku",
+      "ar": "تحدثوا معنا عن طفل"
+    },
+    "support_us.title": {
+      "ro": "Sprijiniți Bereavement Care",
+      "gu": "Bereavement Care ને સહાય કરો",
+      "pa": "Bereavement Care ਦੀ ਸਹਾਇਤਾ ਕਰੋ",
+      "ta": "Bereavement Care-க்கு ஆதரவளிக்கவும்",
+      "ur": "Bereavement Care کی مدد کریں",
+      "pl": "Wesprzyj Bereavement Care",
+      "ar": "ادعموا Bereavement Care"
+    },
+    "support_us.intro": {
+      "ro": "Sprijinul nostru pentru persoanele îndoliate este gratuit pentru cei pe care îi ajutăm. Donațiile, voluntarii și activitățile de strângere de fonduri ne ajută să fim alături de oameni atunci când este cel mai important.",
+      "gu": "અમે જેમને મદદ કરીએ છીએ તેમના માટે અમારી શોકસહાય મફત છે. દાન, સ્વયંસેવકો અને ભંડોળ એકત્ર કરવાની પ્રવૃત્તિઓ અમને સૌથી જરૂરી સમયે લોકોની સાથે રહેવામાં મદદ કરે છે.",
+      "pa": "ਜਿਨ੍ਹਾਂ ਲੋਕਾਂ ਦੀ ਅਸੀਂ ਮਦਦ ਕਰਦੇ ਹਾਂ ਉਨ੍ਹਾਂ ਲਈ ਸਾਡੀ ਸੋਗ ਸਹਾਇਤਾ ਮੁਫ਼ਤ ਹੈ। ਦਾਨ, ਸਵੈਸੇਵਕ ਅਤੇ ਫੰਡ ਇਕੱਠਾ ਕਰਨ ਦੇ ਯਤਨ ਸਾਨੂੰ ਸਭ ਤੋਂ ਲੋੜੀਂਦੇ ਵੇਲੇ ਲੋਕਾਂ ਦੇ ਨਾਲ ਖੜ੍ਹੇ ਰਹਿਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
+      "ta": "நாங்கள் உதவும் நபர்களுக்கு எங்கள் இழப்பு ஆதரவு இலவசம். நன்கொடைகள், தன்னார்வலர்கள் மற்றும் நிதி திரட்டும் முயற்சிகள், மிகவும் தேவைப்படும் நேரத்தில் அவர்களுடன் இருக்க எங்களுக்கு உதவுகின்றன.",
+      "ur": "جن لوگوں کی ہم مدد کرتے ہیں ان کے لیے ہماری سوگ کی معاونت مفت ہے۔ عطیات، رضاکار اور چندہ جمع کرنے کی سرگرمیاں ہمیں ضرورت کے وقت ساتھ دینے میں مدد کرتی ہیں۔",
+      "pl": "Nasze wsparcie w żałobie jest bezpłatne dla osób, którym pomagamy. Darowizny, wolontariusze i zbiórki funduszy pomagają nam być obok ludzi wtedy, gdy najbardziej nas potrzebują.",
+      "ar": "دعمنا في حالات الفقد مجاني للأشخاص الذين نساعدهم. وتساعدنا التبرعات والمتطوعون وأنشطة جمع التبرعات على الوقوف إلى جانب الناس عندما تكون الحاجة إلينا أشد."
+    },
+    "support_us.q_how": {
+      "ro": "Cum ați dori să ajutați?",
+      "gu": "તમે કેવી રીતે મદદ કરવા માંગો છો?",
+      "pa": "ਤੁਸੀਂ ਕਿਵੇਂ ਮਦਦ ਕਰਨੀ ਚਾਹੋਗੇ?",
+      "ta": "நீங்கள் எவ்வாறு உதவ விரும்புகிறீர்கள்?",
+      "ur": "آپ کس طرح مدد کرنا چاہیں گے؟",
+      "pl": "W jaki sposób chcą Państwo pomóc?",
+      "ar": "كيف ترغبون في المساعدة؟"
+    },
+    "support_us.volunteer": {
+      "ro": "Faceți voluntariat",
+      "gu": "સ્વયંસેવક બનો",
+      "pa": "ਸਵੈਸੇਵਾ ਕਰੋ",
+      "ta": "தன்னார்வலராகப் பணியாற்றவும்",
+      "ur": "رضاکار بنیں",
+      "pl": "Wolontariat",
+      "ar": "التطوع"
+    },
+    "support_us.donate": {
+      "ro": "Faceți o donație",
+      "gu": "દાન આપો",
+      "pa": "ਦਾਨ ਦਿਓ",
+      "ta": "நன்கொடை வழங்கவும்",
+      "ur": "عطیہ دیں",
+      "pl": "Przekaż darowiznę",
+      "ar": "تبرعوا"
+    },
+    "support_us.fundraise": {
+      "ro": "Strângeți fonduri",
+      "gu": "ભંડોળ એકત્ર કરો",
+      "pa": "ਫੰਡ ਇਕੱਠਾ ਕਰੋ",
+      "ta": "நிதி திரட்டவும்",
+      "ur": "چندہ جمع کریں",
+      "pl": "Zbieraj fundusze",
+      "ar": "اجمعوا التبرعات"
+    },
+    "support_us.business": {
+      "ro": "Sprijin din partea companiilor",
+      "gu": "વ્યવસાયો તરફથી સહાય",
+      "pa": "ਕਾਰੋਬਾਰੀ ਸਹਾਇਤਾ",
+      "ta": "வணிக ஆதரவு",
+      "ur": "کاروباری معاونت",
+      "pl": "Wsparcie ze strony firm",
+      "ar": "دعم من الشركات"
+    },
+    "support_us.volunteer_time": {
+      "ro": "Oferiți-vă timpul în mod regulat ca vizitator pentru sprijin în doliu, la un grup fără programare sau ajutând la birou.",
+      "gu": "શોકસહાય માટે મુલાકાતે જનાર તરીકે, બુકિંગ વિના આવી શકાય તેવા સમૂહમાં અથવા કચેરીમાં મદદ કરીને નિયમિત સમય આપો.",
+      "pa": "ਸੋਗ ਸਹਾਇਤਾ ਲਈ ਮੁਲਾਕਾਤ ਕਰਨ ਵਾਲੇ ਵਜੋਂ, ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ ਵਿੱਚ ਜਾਂ ਦਫ਼ਤਰ ਦੀ ਮਦਦ ਕਰਕੇ ਨਿਯਮਿਤ ਸਮਾਂ ਦਿਓ।",
+      "ta": "இழப்பு ஆதரவு வருகையாளர், முன்பதிவின்றி கலந்துகொள்ளும் குழு அல்லது அலுவலகப் பணிகளில் உதவுவதற்காகத் தொடர்ந்து நேரத்தை ஒதுக்குங்கள்.",
+      "ur": "سوگوار افراد سے ملنے والے معاون رضاکار کے طور پر، بغیر پیشگی بکنگ کے گروپ میں یا دفتر میں مدد دے کر باقاعدگی سے وقت دیں۔",
+      "pl": "Regularnie poświęcaj czas na wizyty wspierające osoby w żałobie, pomoc w grupie bez zapisów lub pracę w biurze.",
+      "ar": "خصصوا وقتاً منتظماً لتقديم زيارات دعم للمفجوعين، أو للمساعدة في مجموعة يمكن الحضور إليها دون حجز مسبق، أو في المكتب."
+    },
+    "support_us.volunteer_skills": {
+      "ro": "Puneți la dispoziție competențe precum design, activități administrative, lucrul cu baze de date, conducerea autovehiculelor sau instruirea.",
+      "gu": "ડિઝાઇન, વહીવટી કામ, ડેટાબેઝનું કામ, વાહન ચલાવવું અથવા તાલીમ જેવી કુશળતાઓ આપો.",
+      "pa": "ਡਿਜ਼ਾਈਨ, ਪ੍ਰਬੰਧਕੀ ਕੰਮ, ਡੇਟਾਬੇਸ ਦਾ ਕੰਮ, ਗੱਡੀ ਚਲਾਉਣ ਜਾਂ ਸਿਖਲਾਈ ਵਰਗੀਆਂ ਆਪਣੀਆਂ ਕੁਸ਼ਲਤਾਵਾਂ ਸਾਂਝੀਆਂ ਕਰੋ।",
+      "ta": "வடிவமைப்பு, நிர்வாகம், தரவுத்தளப் பணிகள், வாகனம் ஓட்டுதல் அல்லது பயிற்சி அளித்தல் போன்ற திறன்களைப் பகிருங்கள்.",
+      "ur": "ڈیزائن، دفتری انتظام، ڈیٹا بیس کا کام، گاڑی چلانا یا تربیت دینا جیسی مہارتیں فراہم کریں۔",
+      "pl": "Podziel się umiejętnościami, takimi jak projektowanie, administracja, obsługa baz danych, prowadzenie samochodu lub szkolenia.",
+      "ar": "شاركوا مهارات مثل التصميم والأعمال الإدارية والعمل على قواعد البيانات وقيادة السيارات أو تقديم التدريب."
+    },
+    "support_us.volunteer_mix": {
+      "ro": "Poate fi o combinație de timp și competențe",
+      "gu": "સમય અને કુશળતાનું મિશ્રણ",
+      "pa": "ਸਮੇਂ ਅਤੇ ਹੁਨਰਾਂ ਦਾ ਮਿਲਾਪ",
+      "ta": "நேரமும் திறன்களும் கலந்த பங்களிப்பு",
+      "ur": "وقت اور مہارتوں کا امتزاج",
+      "pl": "Połączenie czasu i umiejętności",
+      "ar": "مزيج من الوقت والمهارات"
+    },
+    "support_us.volunteer_training": {
+      "ro": "Vizitatorii care oferă sprijin în doliu beneficiază de instruire completă.",
+      "gu": "શોકસહાય માટે મુલાકાતે જનાર સ્વયંસેવકોને સંપૂર્ણ તાલીમ આપવામાં આવે છે.",
+      "pa": "ਸੋਗ ਸਹਾਇਤਾ ਲਈ ਮੁਲਾਕਾਤ ਕਰਨ ਵਾਲੇ ਸਵੈਸੇਵਕਾਂ ਨੂੰ ਪੂਰੀ ਸਿਖਲਾਈ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।",
+      "ta": "இழப்பு ஆதரவு வருகையாளர்களுக்கு முழுமையான பயிற்சி வழங்கப்படுகிறது.",
+      "ur": "سوگوار افراد سے ملنے والے معاون رضاکاروں کو مکمل تربیت دی جاتی ہے۔",
+      "pl": "Osoby odwiedzające w ramach wsparcia w żałobie otrzymują pełne przeszkolenie.",
+      "ar": "يتلقى مقدمو زيارات دعم الفقد تدريباً كاملاً."
+    },
+    "support_us.donate_once": {
+      "ro": "Un dar oferit o singură dată",
+      "gu": "એક વખતનું દાન",
+      "pa": "ਇੱਕ ਵਾਰ ਦਾ ਦਾਨ",
+      "ta": "ஒருமுறை நன்கொடை",
+      "ur": "یک بار کا عطیہ",
+      "pl": "Jednorazowa darowizna",
+      "ar": "تبرع لمرة واحدة"
+    },
+    "support_us.donate_regular": {
+      "ro": "O donație regulată",
+      "gu": "નિયમિત દાન",
+      "pa": "ਨਿਯਮਿਤ ਦਾਨ",
+      "ta": "தொடர்ச்சியான நன்கொடை",
+      "ur": "باقاعدہ عطیہ",
+      "pl": "Regularna darowizna",
+      "ar": "تبرع منتظم"
+    },
+    "support_us.donate_memory": {
+      "ro": "O donație în memoria cuiva",
+      "gu": "કોઈની યાદમાં દાન",
+      "pa": "ਕਿਸੇ ਦੀ ਯਾਦ ਵਿੱਚ ਦਾਨ",
+      "ta": "ஒருவரின் நினைவாக நன்கொடை",
+      "ur": "کسی کی یاد میں عطیہ",
+      "pl": "Darowizna ku pamięci zmarłej osoby",
+      "ar": "تبرع تخليداً لذكرى شخص"
+    },
+    "support_us.donate_legacy": {
+      "ro": "Includeți Bereavement Care în testamentul dumneavoastră",
+      "gu": "તમારી વસિયતમાં Bereavement Care નો ઉલ્લેખ કરો",
+      "pa": "ਆਪਣੀ ਵਸੀਅਤ ਵਿੱਚ Bereavement Care ਨੂੰ ਯਾਦ ਰੱਖੋ",
+      "ta": "உங்கள் உயிலில் Bereavement Care-ஐ நினைவில் கொள்ளுங்கள்",
+      "ur": "اپنی وصیت میں Bereavement Care کو یاد رکھیں",
+      "pl": "Uwzględnij Bereavement Care w swoim testamencie",
+      "ar": "اذكروا Bereavement Care في وصيتكم"
+    },
+    "support_us.donate_free": {
+      "ro": "Fiecare donație ajută la menținerea gratuității sprijinului nostru pentru persoanele îndoliate din Harrow și Hillingdon.",
+      "gu": "દરેક દાન Harrow અને Hillingdon માં શોકગ્રસ્ત લોકો માટે અમારી સહાય મફત રાખવામાં મદદ કરે છે.",
+      "pa": "ਹਰ ਦਾਨ Harrow ਅਤੇ Hillingdon ਵਿੱਚ ਸੋਗ ਨਾਲ ਜੂਝ ਰਹੇ ਲੋਕਾਂ ਲਈ ਸਾਡੀ ਸਹਾਇਤਾ ਮੁਫ਼ਤ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।",
+      "ta": "ஒவ்வொரு நன்கொடையும் Harrow மற்றும் Hillingdon பகுதிகளில் துயரத்தில் இருப்போருக்கான எங்கள் ஆதரவை இலவசமாகத் தொடர உதவுகிறது.",
+      "ur": "ہر عطیہ Harrow اور Hillingdon میں سوگوار افراد کے لیے ہماری معاونت مفت رکھنے میں مدد دیتا ہے۔",
+      "pl": "Każda darowizna pomaga utrzymać bezpłatne wsparcie dla osób w żałobie w Harrow i Hillingdon.",
+      "ar": "يساعد كل تبرع في استمرار تقديم دعمنا مجاناً للمفجوعين في Harrow وHillingdon."
+    },
+    "support_us.gift_aid": {
+      "ro": "Dacă sunteți eligibil(ă), Gift Aid poate suplimenta donația dumneavoastră fără niciun cost suplimentar pentru dumneavoastră.",
+      "gu": "તમે પાત્ર હો તો, Gift Aid તમારા માટે કોઈ વધારાના ખર્ચ વિના તમારા દાનમાં વધારો કરી શકે છે.",
+      "pa": "ਜੇ ਤੁਸੀਂ ਯੋਗ ਹੋ, ਤਾਂ Gift Aid ਤੁਹਾਡੇ ਲਈ ਬਿਨਾਂ ਕਿਸੇ ਵਾਧੂ ਖ਼ਰਚੇ ਦੇ ਤੁਹਾਡੇ ਦਾਨ ਵਿੱਚ ਵਾਧਾ ਕਰ ਸਕਦਾ ਹੈ।",
+      "ta": "நீங்கள் தகுதியுடையவராக இருந்தால், உங்களுக்கு கூடுதல் செலவில்லாமல் Gift Aid உங்கள் நன்கொடையை அதிகரிக்கலாம்.",
+      "ur": "اگر آپ اہل ہیں تو Gift Aid آپ کے لیے بغیر کسی اضافی خرچ کے آپ کے عطیے میں اضافہ کر سکتا ہے۔",
+      "pl": "Jeśli spełniasz warunki, Gift Aid może zwiększyć wartość Twojej darowizny bez dodatkowych kosztów dla Ciebie.",
+      "ar": "إذا كنتم مؤهلين، فقد تزيد Gift Aid قيمة تبرعكم دون أي تكلفة إضافية عليكم."
+    },
+    "support_us.fundraise_event": {
+      "ro": "Un eveniment sau o provocare",
+      "gu": "એક કાર્યક્રમ અથવા પડકાર",
+      "pa": "ਕੋਈ ਸਮਾਗਮ ਜਾਂ ਚੁਣੌਤੀ",
+      "ta": "ஒரு நிகழ்வு அல்லது சவால்",
+      "ur": "کوئی ایونٹ یا چیلنج",
+      "pl": "Wydarzenie lub wyzwanie",
+      "ar": "فعالية أو تحدٍ"
+    },
+    "support_us.fundraise_collection": {
+      "ro": "O colectă",
+      "gu": "દાન એકત્ર કરવું",
+      "pa": "ਇਕੱਠਾ ਕਰਨ ਦੀ ਮੁਹਿੰਮ",
+      "ta": "நிதி சேகரிப்பு",
+      "ur": "چندہ جمع کرنے کی مہم",
+      "pl": "Zbiórka",
+      "ar": "جمع التبرعات"
+    },
+    "support_us.fundraise_committee": {
+      "ro": "Alăturați-vă comitetului de strângere de fonduri",
+      "gu": "ભંડોળ એકત્ર કરવાની સમિતિમાં જોડાઓ",
+      "pa": "ਫੰਡ ਇਕੱਠਾ ਕਰਨ ਵਾਲੀ ਕਮੇਟੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+      "ta": "நிதி திரட்டும் குழுவில் இணையுங்கள்",
+      "ur": "چندہ جمع کرنے والی کمیٹی میں شامل ہوں",
+      "pl": "Dołącz do komitetu ds. zbiórek funduszy",
+      "ar": "انضموا إلى لجنة جمع التبرعات"
+    },
+    "support_us.business_membership": {
+      "ro": "Membri corporativi",
+      "gu": "કોર્પોરેટ સભ્યપદ",
+      "pa": "ਕਾਰਪੋਰੇਟ ਮੈਂਬਰਸ਼ਿਪ",
+      "ta": "நிறுவன உறுப்பினர் நிலை",
+      "ur": "کارپوریٹ رکنیت",
+      "pl": "Członkostwo firmowe",
+      "ar": "عضوية الشركات"
+    },
+    "support_us.business_gift": {
+      "ro": "O donație sau o sponsorizare din partea unei companii",
+      "gu": "કંપની તરફથી ભેટ અથવા પ્રાયોજકતા",
+      "pa": "ਕੰਪਨੀ ਵੱਲੋਂ ਤੋਹਫ਼ਾ ਜਾਂ ਸਪਾਂਸਰਸ਼ਿਪ",
+      "ta": "ஒரு நிறுவனத்தின் நன்கொடை அல்லது ஸ்பான்சர்ஷிப்",
+      "ur": "کسی کمپنی کی طرف سے عطیہ یا کفالت",
+      "pl": "Darowizna lub sponsoring firmy",
+      "ar": "هدية أو رعاية من شركة"
+    },
+    "support_us.business_skills": {
+      "ro": "Competențele echipei noastre",
+      "gu": "અમારી ટીમની કુશળતાઓ",
+      "pa": "ਸਾਡੀ ਟੀਮ ਦੇ ਹੁਨਰ",
+      "ta": "எங்கள் குழுவின் திறன்கள்",
+      "ur": "ہماری ٹیم کی مہارتیں",
+      "pl": "Umiejętności naszego zespołu",
+      "ar": "مهارات فريقنا"
+    },
+    "support_us.no_pressure": {
+      "ro": "Nu există nicio presiune și niciun angajament dacă răspundeți la aceste întrebări.",
+      "gu": "આ પ્રશ્નોના જવાબ આપવાથી કોઈ દબાણ કે પ્રતિબદ્ધતા ઊભી થતી નથી.",
+      "pa": "ਇਨ੍ਹਾਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇਣ ਨਾਲ ਕੋਈ ਦਬਾਅ ਜਾਂ ਵਚਨਬੱਧਤਾ ਨਹੀਂ ਹੁੰਦੀ।",
+      "ta": "இந்தக் கேள்விகளுக்குப் பதிலளிப்பதால் எந்த அழுத்தமும் பொறுப்பேற்பும் இல்லை.",
+      "ur": "ان سوالات کے جواب دینے سے آپ پر کوئی دباؤ نہیں ہوگا اور نہ ہی کوئی ذمہ داری عائد ہوگی۔",
+      "pl": "Odpowiedzi na te pytania nie wiążą się z żadną presją ani zobowiązaniem.",
+      "ar": "لا يترتب على الإجابة عن هذه الأسئلة أي ضغط أو التزام."
+    },
+    "support_us.next_conversation": {
+      "ro": "Următorul pas este o discuție prietenoasă cu biroul nostru.",
+      "gu": "આગળનું પગલું અમારી કચેરી સાથે મૈત્રીપૂર્ણ વાતચીત કરવાનું છે.",
+      "pa": "ਅਗਲਾ ਕਦਮ ਸਾਡੇ ਦਫ਼ਤਰ ਨਾਲ ਦੋਸਤਾਨਾ ਗੱਲਬਾਤ ਕਰਨਾ ਹੈ।",
+      "ta": "அடுத்த படி எங்கள் அலுவலகத்துடன் நட்பான உரையாடல்.",
+      "ur": "اگلا قدم ہمارے دفتر کے ساتھ دوستانہ گفتگو ہے۔",
+      "pl": "Następnym krokiem będzie przyjazna rozmowa z naszym biurem.",
+      "ar": "الخطوة التالية هي إجراء محادثة ودية مع مكتبنا."
+    },
+    "support_us.donate_button": {
+      "ro": "Donați astăzi",
+      "gu": "આજે દાન આપો",
+      "pa": "ਅੱਜ ਹੀ ਦਾਨ ਦਿਓ",
+      "ta": "இன்றே நன்கொடை வழங்குங்கள்",
+      "ur": "آج ہی عطیہ دیں",
+      "pl": "Wpłać darowiznę już dziś",
+      "ar": "تبرعوا اليوم"
+    },
+    "support_us.join_team": {
+      "ro": "Alăturați-vă echipei noastre",
+      "gu": "અમારી ટીમમાં જોડાઓ",
+      "pa": "ਸਾਡੀ ਟੀਮ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+      "ta": "எங்கள் குழுவில் இணையுங்கள்",
+      "ur": "ہماری ٹیم میں شامل ہوں",
+      "pl": "Dołącz do naszego zespołu",
+      "ar": "انضموا إلى فريقنا"
+    },
+    "support_us.our_donors": {
+      "ro": "Donatorii noștri",
+      "gu": "અમારા દાતાઓ",
+      "pa": "ਸਾਡੇ ਦਾਨੀ",
+      "ta": "எங்கள் நன்கொடையாளர்கள்",
+      "ur": "ہمارے عطیہ دہندگان",
+      "pl": "Nasi darczyńcy",
+      "ar": "المتبرعون لدينا"
+    },
+    "support_us.membership": {
+      "ro": "Calitatea de membru",
+      "gu": "સભ્યપદ",
+      "pa": "ਮੈਂਬਰਸ਼ਿਪ",
+      "ta": "உறுப்பினர் நிலை",
+      "ur": "رکنیت",
+      "pl": "Członkostwo",
+      "ar": "العضوية"
+    },
+    "supporting_someone.title": {
+      "ro": "Sprijinirea unei persoane îndoliate",
+      "gu": "શોકગ્રસ્ત વ્યક્તિને સહાય",
+      "pa": "ਸੋਗ ਨਾਲ ਜੂਝ ਰਹੇ ਕਿਸੇ ਵਿਅਕਤੀ ਦੀ ਸਹਾਇਤਾ",
+      "ta": "துயரத்தில் இருக்கும் ஒருவருக்கு ஆதரவளித்தல்",
+      "ur": "سوگوار شخص کی معاونت",
+      "pl": "Wspieranie osoby w żałobie",
+      "ar": "دعم شخص يمر بحالة فقد"
+    },
+    "supporting_someone.intro": {
+      "ro": "Nu trebuie să găsiți cuvintele potrivite. Să ascultați, să păstrați legătura și să oferiți ajutor practic poate face o diferență reală.",
+      "gu": "તમારે યોગ્ય શબ્દો શોધવાની જરૂર નથી. ધ્યાનથી સાંભળવું, સંપર્કમાં રહેવું અને વ્યવહારુ મદદ આપવી ખરેખર મોટો ફરક પાડી શકે છે.",
+      "pa": "ਤੁਹਾਨੂੰ ਬਿਲਕੁਲ ਸਹੀ ਸ਼ਬਦਾਂ ਦੀ ਲੋੜ ਨਹੀਂ। ਸੁਣਨਾ, ਸੰਪਰਕ ਵਿੱਚ ਰਹਿਣਾ ਅਤੇ ਅਮਲੀ ਮਦਦ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਨਾ ਵੱਡਾ ਫ਼ਰਕ ਪਾ ਸਕਦਾ ਹੈ।",
+      "ta": "சரியான சொற்களைக் கண்டுபிடிக்க வேண்டிய அவசியமில்லை. கவனித்துக் கேட்பதும், தொடர்பில் இருப்பதும், நடைமுறை உதவி வழங்குவதும் உண்மையான மாற்றத்தை ஏற்படுத்தலாம்.",
+      "ur": "آپ کو بالکل درست الفاظ تلاش کرنے کی ضرورت نہیں۔ سننا، رابطے میں رہنا اور عملی مدد پیش کرنا واقعی فرق پیدا کر سکتا ہے۔",
+      "pl": "Nie trzeba mieć właściwych słów. Słuchanie, utrzymywanie kontaktu i oferowanie praktycznej pomocy może naprawdę wiele zmienić.",
+      "ar": "لا تحتاجون إلى العثور على الكلمات المناسبة تماماً. فالاستماع والبقاء على تواصل وتقديم المساعدة العملية قد يُحدث فرقاً حقيقياً."
+    },
+    "supporting_someone.q_relationship": {
+      "ro": "Pe cine sprijiniți?",
+      "gu": "તમે કોને સહાય કરી રહ્યા છો?",
+      "pa": "ਤੁਸੀਂ ਕਿਸ ਦੀ ਸਹਾਇਤਾ ਕਰ ਰਹੇ ਹੋ?",
+      "ta": "யாருக்கு நீங்கள் ஆதரவு அளிக்கிறீர்கள்?",
+      "ur": "آپ کس کی معاونت کر رہے ہیں؟",
+      "pl": "Komu pomagasz?",
+      "ar": "من الشخص الذي تدعمونه؟"
+    },
+    "supporting_someone.family": {
+      "ro": "Un membru al familiei",
+      "gu": "પરિવારનો સભ્ય",
+      "pa": "ਪਰਿਵਾਰ ਦਾ ਮੈਂਬਰ",
+      "ta": "குடும்ப உறுப்பினர்",
+      "ur": "خاندان کا کوئی فرد",
+      "pl": "Członek rodziny",
+      "ar": "أحد أفراد الأسرة"
+    },
+    "supporting_someone.friend": {
+      "ro": "Un prieten",
+      "gu": "મિત્ર",
+      "pa": "ਦੋਸਤ",
+      "ta": "நண்பர்",
+      "ur": "دوست",
+      "pl": "Przyjaciel",
+      "ar": "صديق أو صديقة"
+    },
+    "supporting_someone.colleague": {
+      "ro": "Un coleg",
+      "gu": "સહકર્મી",
+      "pa": "ਸਹਿਕਰਮੀ",
+      "ta": "சக பணியாளர்",
+      "ur": "ساتھی کارکن",
+      "pl": "Współpracownik",
+      "ar": "زميل أو زميلة"
+    },
+    "supporting_someone.neighbour": {
+      "ro": "Un vecin",
+      "gu": "પાડોશી",
+      "pa": "ਗੁਆਂਢੀ",
+      "ta": "அண்டை வீட்டுக்காரர்",
+      "ur": "پڑوسی",
+      "pl": "Sąsiad",
+      "ar": "جار أو جارة"
+    },
+    "supporting_someone.child": {
+      "ro": "Un copil sau un tânăr",
+      "gu": "બાળક અથવા યુવાન",
+      "pa": "ਬੱਚਾ ਜਾਂ ਨੌਜਵਾਨ",
+      "ta": "குழந்தை அல்லது இளைஞர்",
+      "ur": "بچہ یا نوجوان",
+      "pl": "Dziecko lub młoda osoba",
+      "ar": "طفل أو شاب أو شابة"
+    },
+    "supporting_someone.q_worry": {
+      "ro": "Ce vă îngrijorează cel mai mult?",
+      "gu": "તમને સૌથી વધુ શાની ચિંતા છે?",
+      "pa": "ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਕਿਸ ਗੱਲ ਦੀ ਚਿੰਤਾ ਹੈ?",
+      "ta": "எதைப் பற்றி நீங்கள் அதிகம் கவலைப்படுகிறீர்கள்?",
+      "ur": "آپ کو سب سے زیادہ کس بات کی فکر ہے؟",
+      "pl": "Co najbardziej Cię niepokoi?",
+      "ar": "ما أكثر ما يقلقكم؟"
+    },
+    "supporting_someone.what_say": {
+      "ro": "Ce să spuneți",
+      "gu": "શું કહેવું",
+      "pa": "ਕੀ ਕਹਿਣਾ ਹੈ",
+      "ta": "என்ன சொல்வது",
+      "ur": "کیا کہیں",
+      "pl": "Co powiedzieć",
+      "ar": "ما يمكن قوله"
+    },
+    "supporting_someone.they_withdraw": {
+      "ro": "S-a retras",
+      "gu": "તેઓએ પોતાને અલગ કરી લીધા છે",
+      "pa": "ਉਹ ਹੋਰਨਾਂ ਤੋਂ ਦੂਰ ਹੋ ਗਏ ਹਨ",
+      "ta": "அவர்கள் மற்றவர்களிடமிருந்து விலகியுள்ளனர்",
+      "ur": "انہوں نے خود کو الگ کر لیا ہے",
+      "pl": "Ta osoba się wycofała",
+      "ar": "لقد انعزل هذا الشخص عن الآخرين"
+    },
+    "supporting_someone.practical": {
+      "ro": "Ajutor practic",
+      "gu": "વ્યવહારુ મદદ",
+      "pa": "ਅਮਲੀ ਮਦਦ",
+      "ta": "நடைமுறை உதவி",
+      "ur": "عملی مدد",
+      "pl": "Praktyczna pomoc",
+      "ar": "مساعدة عملية"
+    },
+    "supporting_someone.urgent_worry": {
+      "ro": "Sunt îngrijorat(ă) pentru siguranța lor",
+      "gu": "મને તેમની સુરક્ષાની ચિંતા છે",
+      "pa": "ਮੈਨੂੰ ਉਨ੍ਹਾਂ ਦੀ ਸੁਰੱਖਿਆ ਦੀ ਚਿੰਤਾ ਹੈ",
+      "ta": "அவர்களின் பாதுகாப்பு குறித்து எனக்குக் கவலை உள்ளது",
+      "ur": "مجھے ان کی حفاظت کی فکر ہے",
+      "pl": "Martwię się o bezpieczeństwo tej osoby",
+      "ar": "أشعر بالقلق على سلامة هذا الشخص"
+    },
+    "supporting_someone.refer_them": {
+      "ro": "Îndrumarea lor către servicii de sprijin",
+      "gu": "તેમને સહાય માટે મોકલવું",
+      "pa": "ਉਨ੍ਹਾਂ ਨੂੰ ਸਹਾਇਤਾ ਲਈ ਰੈਫ਼ਰ ਕਰਨਾ",
+      "ta": "ஆதரவுக்காக அவர்களைப் பரிந்துரைத்தல்",
+      "ur": "انہیں معاونت کے لیے ریفر کرنا",
+      "pl": "Skierowanie ich po wsparcie",
+      "ar": "إحالتهم للحصول على الدعم"
+    },
+    "supporting_someone.listen": {
+      "ro": "Ascultați fără să încercați să le rezolvați durerea provocată de pierdere.",
+      "gu": "તેમના શોકને દૂર કરવાનો પ્રયાસ કર્યા વિના તેમની વાત સાંભળો.",
+      "pa": "ਉਨ੍ਹਾਂ ਦੇ ਸੋਗ ਨੂੰ ਠੀਕ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੇ ਬਿਨਾਂ ਉਨ੍ਹਾਂ ਦੀ ਗੱਲ ਸੁਣੋ।",
+      "ta": "அவர்களின் துயரத்தைச் சரிசெய்ய முயற்சிக்காமல் கேளுங்கள்.",
+      "ur": "ان کے غم کو ٹھیک کرنے کی کوشش کیے بغیر ان کی بات سنیں۔",
+      "pl": "Słuchaj, nie próbując naprawiać ich żałoby.",
+      "ar": "استمعوا إليهم دون محاولة إصلاح حزنهم."
+    },
+    "supporting_someone.name_person": {
+      "ro": "Folosiți numele persoanei care a murit, dacă persoana îndoliată dorește să vorbească despre ea.",
+      "gu": "શોકગ્રસ્ત વ્યક્તિ જો તેમના વિશે વાત કરવા માંગે તો મૃત્યુ પામેલી વ્યક્તિનું નામ લો.",
+      "pa": "ਜੇ ਸੋਗ ਨਾਲ ਜੂਝ ਰਿਹਾ ਵਿਅਕਤੀ ਉਸ ਬਾਰੇ ਗੱਲ ਕਰਨਾ ਚਾਹੇ, ਤਾਂ ਮਰਨ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਨਾਮ ਲਵੋ।",
+      "ta": "அவர்கள் இறந்த நபரைப் பற்றி பேச விரும்பினால், அந்த நபரின் பெயரைப் பயன்படுத்துங்கள்.",
+      "ur": "اگر وہ اس شخص کے بارے میں بات کرنا چاہیں تو انتقال کرنے والے شخص کا نام لیں۔",
+      "pl": "Używaj imienia i nazwiska zmarłej osoby, jeśli osoba w żałobie chce o niej rozmawiać.",
+      "ar": "استخدموا اسم الشخص المتوفى إذا كان الشخص المفجوع يرغب في الحديث عنه."
+    },
+    "supporting_someone.avoid_cliches": {
+      "ro": "Evitați să spuneți că știți exact ce simte persoana sau că ar trebui să fi trecut deja peste pierdere.",
+      "gu": "તેમને કેવું લાગે છે તે તમને બરાબર ખબર છે એવું કહેવાનું ટાળો, અથવા હવે તો તેઓએ આમાંથી બહાર આવી જવું જોઈએ એવું પણ ન કહો.",
+      "pa": "ਇਹ ਕਹਿਣ ਤੋਂ ਬਚੋ ਕਿ ਤੁਹਾਨੂੰ ਬਿਲਕੁਲ ਪਤਾ ਹੈ ਉਹ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰਦੇ ਹਨ, ਜਾਂ ਹੁਣ ਤੱਕ ਉਨ੍ਹਾਂ ਨੂੰ ਇਸ ਦੁੱਖ ਤੋਂ ਉੱਭਰ ਜਾਣਾ ਚਾਹੀਦਾ ਸੀ।",
+      "ta": "அவர்கள் எப்படி உணர்கிறார்கள் என்பதைத் துல்லியமாகத் தெரியும் என்றோ, இந்நேரத்திற்குள் அவர்கள் அதிலிருந்து மீண்டிருக்க வேண்டும் என்றோ கூறுவதைத் தவிர்க்கவும்.",
+      "ur": "یہ کہنے سے گریز کریں کہ آپ کو بالکل معلوم ہے وہ کیسا محسوس کر رہے ہیں، یا انہیں اب تک اس غم سے نکل آنا چاہیے تھا۔",
+      "pl": "Unikaj mówienia, że dokładnie wiesz, co ta osoba czuje, lub że powinna już mieć to za sobą.",
+      "ar": "تجنبوا القول إنكم تعرفون تماماً ما يشعرون به، أو إنه كان ينبغي لهم تجاوز الأمر حتى الآن."
+    },
+    "supporting_someone.keep_contact": {
+      "ro": "Păstrați legătura și după înmormântare, când sprijinul din partea altora se diminuează adesea.",
+      "gu": "અંતિમવિધિ પછી પણ સંપર્કમાં રહો; ઘણી વાર એ સમયે અન્ય લોકોની મદદ ઓછી થવા લાગે છે.",
+      "pa": "ਅੰਤਿਮ ਸੰਸਕਾਰ ਤੋਂ ਬਾਅਦ ਵੀ ਸੰਪਰਕ ਵਿੱਚ ਰਹੋ, ਕਿਉਂਕਿ ਅਕਸਰ ਉਸ ਵੇਲੇ ਹੋਰਨਾਂ ਦੀ ਮਦਦ ਘੱਟ ਹੋ ਜਾਂਦੀ ਹੈ।",
+      "ta": "இறுதிச் சடங்கிற்குப் பிறகும் தொடர்பில் இருங்கள்; அந்த நேரத்தில் மற்றவர்களின் ஆதரவு பெரும்பாலும் குறையத் தொடங்கும்.",
+      "ur": "جنازے کے بعد بھی رابطے میں رہیں، کیونکہ اکثر اس وقت دوسروں کی معاونت کم ہونے لگتی ہے۔",
+      "pl": "Utrzymuj kontakt także po pogrzebie, gdy wsparcie innych często słabnie.",
+      "ar": "حافظوا على التواصل بعد الجنازة أيضاً، إذ غالباً ما يقل دعم الآخرين عندها."
+    },
+    "supporting_someone.practical_offer": {
+      "ro": "Oferiți ajutor practic concret, de exemplu cumpărături, transport, mese sau documente, și acceptați răspunsul „nu”.",
+      "gu": "ખરીદી, આવનજાવન, ભોજન અથવા કાગળકામ જેવી ચોક્કસ વ્યવહારુ મદદની ઓફર કરો અને તેઓ ના કહે તો તે સ્વીકારો.",
+      "pa": "ਖਰੀਦਦਾਰੀ, ਆਉਣ-ਜਾਣ, ਖਾਣਾ ਜਾਂ ਕਾਗਜ਼ੀ ਕੰਮ ਵਰਗੀ ਖ਼ਾਸ ਅਮਲੀ ਮਦਦ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਇਨਕਾਰ ਨੂੰ ਸਵੀਕਾਰ ਕਰੋ।",
+      "ta": "கடைக்குச் செல்வது, பயண உதவி, உணவு அல்லது ஆவணப் பணிகள் போன்ற குறிப்பிட்ட நடைமுறை உதவியை முன்வையுங்கள்; அவர்கள் வேண்டாம் என்றால் அதை ஏற்றுக்கொள்ளுங்கள்.",
+      "ur": "خریداری، سواری، کھانا یا کاغذی کارروائی جیسی مخصوص عملی مدد پیش کریں، اور ان کے انکار کو قبول کریں۔",
+      "pl": "Zaproponuj konkretną pomoc, na przykład zakupy, podwiezienie, posiłki lub załatwianie dokumentów, i zaakceptuj odmowę.",
+      "ar": "اعرضوا مساعدة عملية محددة، مثل التسوق أو توصيلهم بالسيارة أو الوجبات أو الأعمال الورقية، وتقبلوا الرفض."
+    },
+    "supporting_someone.consent_referral": {
+      "ro": "Cereți mai întâi acordul persoanei înainte de a o îndruma către servicii de sprijin, cu excepția cazului în care există o îngrijorare privind siguranța (safeguarding).",
+      "gu": "સુરક્ષા સંબંધિત ચિંતા હોય તે સિવાય, કોઈને સહાય માટે મોકલતાં પહેલાં પહેલાં તેમને પૂછો અને તેમની સંમતિ મેળવો.",
+      "pa": "ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਚਿੰਤਾ ਹੋਣ ਤੋਂ ਇਲਾਵਾ, ਕਿਸੇ ਨੂੰ ਸਹਾਇਤਾ ਲਈ ਰੈਫ਼ਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉਸ ਵਿਅਕਤੀ ਨੂੰ ਪੁੱਛੋ ਅਤੇ ਉਸ ਦੀ ਸਹਿਮਤੀ ਲਵੋ।",
+      "ta": "பாதுகாப்பு தொடர்பான கவலை இல்லாதவரை, ஒருவரை ஆதரவுக்காகப் பரிந்துரைக்கும் முன் அவரிடம் கேட்டு ஒப்புதல் பெறுங்கள்.",
+      "ur": "حفاظت سے متعلق تشویش کی صورت کے سوا، کسی کو معاونت کے لیے ریفر کرنے سے پہلے اس سے پوچھیں اور اس کی رضامندی حاصل کریں۔",
+      "pl": "Najpierw zapytaj tę osobę i uzyskaj jej zgodę na skierowanie po wsparcie, chyba że istnieją obawy o jej bezpieczeństwo.",
+      "ar": "اسألوا الشخص أولاً واحصلوا على موافقته قبل إحالته للحصول على الدعم، ما لم توجد مخاوف تتعلق بالسلامة."
+    },
+    "supporting_someone.safety": {
+      "ro": "Dacă există posibilitatea ca cineva să acționeze în urma gândurilor de a-și face rău, solicitați ajutor urgent chiar acum, folosind numerele pentru situații de criză de pe această pagină.",
+      "gu": "કોઈ વ્યક્તિ પોતાને નુકસાન પહોંચાડવાના વિચારો પર અમલ કરી શકે તેવી શક્યતા હોય, તો આ પાનાં પરના કટોકટીના નંબરોનો ઉપયોગ કરીને અત્યારે જ તાત્કાલિક મદદ મેળવો.",
+      "pa": "ਜੇ ਕਿਸੇ ਵਿਅਕਤੀ ਵੱਲੋਂ ਆਪਣੇ ਆਪ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾਉਣ ਦੇ ਵਿਚਾਰਾਂ 'ਤੇ ਅਮਲ ਕਰਨ ਦੀ ਸੰਭਾਵਨਾ ਹੋਵੇ, ਤਾਂ ਇਸ ਪੰਨੇ 'ਤੇ ਦਿੱਤੇ ਸੰਕਟਕਾਲੀਨ ਨੰਬਰਾਂ ਰਾਹੀਂ ਹੁਣੇ ਤੁਰੰਤ ਮਦਦ ਲਵੋ।",
+      "ta": "ஒருவர் தமக்குத் தீங்கு விளைவிக்கும் எண்ணங்களின்படி செயல்படக்கூடும் என்றால், இந்தப் பக்கத்தில் உள்ள நெருக்கடி உதவி எண்களைப் பயன்படுத்தி உடனடியாக அவசர உதவியை நாடுங்கள்.",
+      "ur": "اگر کسی شخص کے اپنے آپ کو نقصان پہنچانے کے خیالات پر عمل کرنے کا امکان ہو تو اس صفحے پر دیے گئے بحرانی حالات کے نمبروں کے ذریعے ابھی فوری مدد حاصل کریں۔",
+      "pl": "Jeśli ktoś może podjąć działanie pod wpływem myśli o zrobieniu sobie krzywdy, należy natychmiast skorzystać z pomocy, dzwoniąc pod numery kryzysowe podane na tej stronie.",
+      "ar": "إذا كان من الممكن أن يُقدم شخص على إيذاء نفسه، فاطلبوا المساعدة العاجلة الآن باستخدام أرقام الدعم في الأزمات الواردة في هذه الصفحة."
+    },
+    "supporting_someone.supporter_grief": {
+      "ro": "Sprijinirea unei alte persoane poate readuce la suprafață propriul dumneavoastră doliu. Și dumneavoastră puteți cere sprijin.",
+      "gu": "બીજાને સહાય કરતી વખતે તમારો પોતાનો શોક પણ ફરી ઊભરી શકે છે. તમે પણ સહાય માંગી શકો છો.",
+      "pa": "ਕਿਸੇ ਹੋਰ ਦੀ ਸਹਾਇਤਾ ਕਰਦਿਆਂ ਤੁਹਾਡਾ ਆਪਣਾ ਸੋਗ ਵੀ ਉੱਭਰ ਸਕਦਾ ਹੈ। ਤੁਸੀਂ ਵੀ ਸਹਾਇਤਾ ਮੰਗ ਸਕਦੇ ਹੋ।",
+      "ta": "மற்றொருவருக்கு ஆதரவளிப்பது உங்கள் சொந்த துயரத்தையும் மீண்டும் எழுப்பலாம். நீங்களும் ஆதரவு கேட்கலாம்.",
+      "ur": "کسی اور کی مدد کرنے سے آپ کا اپنا غم بھی تازہ ہو سکتا ہے۔ آپ بھی معاونت مانگ سکتے ہیں۔",
+      "pl": "Wspieranie kogoś innego może przywołać Twój własny żal po stracie. Ty również możesz poprosić o wsparcie.",
+      "ar": "قد تثير مساعدة شخص آخر مشاعر الحزن الخاصة بكم أيضاً. ويمكنكم أنتم كذلك طلب الدعم."
+    },
+    "supporting_someone.translation_help": {
+      "ro": "Dacă traduceți pentru această persoană, comunicați informațiile private numai cu acordul ei și în limitele obligațiilor de protecție (safeguarding).",
+      "gu": "તમે તેમના માટે અનુવાદ કરો તો, ખાનગી માહિતી ફક્ત તેમની સંમતિથી અને સુરક્ષા સંબંધિત જવાબદારીઓની મર્યાદામાં જ જણાવો.",
+      "pa": "ਜੇ ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਲਈ ਅਨੁਵਾਦ ਕਰੋ, ਤਾਂ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਦੀ ਸਹਿਮਤੀ ਨਾਲ ਅਤੇ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਦੀ ਹੱਦ ਅੰਦਰ ਹੀ ਸਾਂਝੀ ਕਰੋ।",
+      "ta": "அவர்களுக்காக நீங்கள் மொழிபெயர்த்தால், அவர்களின் ஒப்புதலுடனும் பாதுகாப்பு தொடர்பான கடமைகளுக்கு உட்பட்டும் மட்டுமே தனிப்பட்ட தகவல்களைப் பகிரவும்.",
+      "ur": "اگر آپ ان کے لیے ترجمہ کرتے ہیں تو نجی معلومات صرف ان کی رضامندی سے اور تحفظ سے متعلق ذمہ داریوں کے تحت ہی شیئر کریں۔",
+      "pl": "Jeśli tłumaczysz dla tej osoby, udostępniaj prywatne informacje wyłącznie za jej zgodą i z uwzględnieniem obowiązków związanych z ochroną i bezpieczeństwem.",
+      "ar": "إذا ترجمتم لهذا الشخص، فلا تشاركوا المعلومات الخاصة إلا بموافقته ومع مراعاة واجبات الحماية والسلامة."
+    },
+    "supporting_someone.end_talk": {
+      "ro": "Vorbiți cu noi despre sprijinirea unei persoane",
+      "gu": "કોઈને સહાય કરવા વિશે અમારી સાથે વાત કરો",
+      "pa": "ਕਿਸੇ ਦੀ ਸਹਾਇਤਾ ਕਰਨ ਬਾਰੇ ਸਾਡੇ ਨਾਲ ਗੱਲ ਕਰੋ",
+      "ta": "ஒருவருக்கு ஆதரவளிப்பது பற்றி எங்களுடன் பேசுங்கள்",
+      "ur": "کسی کی معاونت کے بارے میں ہم سے بات کریں",
+      "pl": "Porozmawiaj z nami o wspieraniu kogoś",
+      "ar": "تحدثوا معنا عن دعم شخص ما"
+    },
+    "supporting_someone.end_refer": {
+      "ro": "Îndrumați pe cineva către servicii de sprijin",
+      "gu": "કોઈને સહાય માટે ભલામણ મોકલો",
+      "pa": "ਕਿਸੇ ਨੂੰ ਸਹਾਇਤਾ ਲਈ ਰੈਫ਼ਰ ਕਰੋ",
+      "ta": "ஒருவரை ஆதரவுக்காகப் பரிந்துரைக்கவும்",
+      "ur": "کسی کو معاونت کے لیے ریفر کریں",
+      "pl": "Skieruj kogoś po wsparcie",
+      "ar": "أحيلوا شخصاً للحصول على الدعم"
+    },
+    "leaflet.title": {
+      "ro": "Bereavement Care",
+      "gu": "Bereavement Care",
+      "pa": "Bereavement Care",
+      "ta": "Bereavement Care",
+      "ur": "Bereavement Care",
+      "pl": "Bereavement Care",
+      "ar": "Bereavement Care"
+    },
+    "leaflet.strapline": {
+      "ro": "Sprijin gratuit și confidențial pentru persoane îndoliate în Harrow și Hillingdon",
+      "gu": "Harrow અને Hillingdon માં શોકગ્રસ્ત લોકો માટે મફત અને ગુપ્ત સહાય",
+      "pa": "Harrow ਅਤੇ Hillingdon ਵਿੱਚ ਸੋਗ ਨਾਲ ਜੂਝ ਰਹੇ ਲੋਕਾਂ ਲਈ ਮੁਫ਼ਤ ਅਤੇ ਗੁਪਤ ਸਹਾਇਤਾ",
+      "ta": "Harrow மற்றும் Hillingdon பகுதிகளில் துயரத்தில் இருப்போருக்கான இலவசமான, ரகசியமான ஆதரவு",
+      "ur": "Harrow اور Hillingdon میں سوگوار افراد کے لیے مفت اور خفیہ معاونت",
+      "pl": "Bezpłatne i poufne wsparcie w żałobie w Harrow i Hillingdon",
+      "ar": "دعم مجاني وسري للمفجوعين في Harrow وHillingdon"
+    },
+    "leaflet.who_we_help": {
+      "ro": "Oferim sprijin adulților, copiilor și tinerilor după moartea cuiva.",
+      "gu": "કોઈના મૃત્યુ પછી અમે પુખ્ત વયના લોકો, બાળકો અને યુવાનોને સહાય કરીએ છીએ.",
+      "pa": "ਕਿਸੇ ਦੀ ਮੌਤ ਤੋਂ ਬਾਅਦ ਅਸੀਂ ਬਾਲਗਾਂ, ਬੱਚਿਆਂ ਅਤੇ ਨੌਜਵਾਨਾਂ ਦੀ ਸਹਾਇਤਾ ਕਰਦੇ ਹਾਂ।",
+      "ta": "ஒருவர் இறந்த பிறகு பெரியவர்கள், குழந்தைகள் மற்றும் இளைஞர்களுக்கு ஆதரவளிக்கிறோம்.",
+      "ur": "کسی کے انتقال کے بعد ہم بالغوں، بچوں اور نوجوانوں کی معاونت کرتے ہیں۔",
+      "pl": "Wspieramy dorosłych, dzieci i młodzież po czyjejś śmierci.",
+      "ar": "نقدم الدعم للبالغين والأطفال والشباب بعد وفاة شخص ما."
+    },
+    "leaflet.what_we_offer": {
+      "ro": "Vizite individuale, grupuri fără programare, sprijin pentru copii, instruire și îndrumare către alte servicii.",
+      "gu": "એક-થી-એક મુલાકાતો, બુકિંગ વિના આવી શકાય તેવા સમૂહો, બાળકો માટે સહાય, તાલીમ અને અન્ય સેવાઓ તરફ માર્ગદર્શન.",
+      "pa": "ਇਕ-ਤੋਂ-ਇਕ ਮੁਲਾਕਾਤਾਂ, ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ, ਬੱਚਿਆਂ ਲਈ ਸਹਾਇਤਾ, ਸਿਖਲਾਈ ਅਤੇ ਹੋਰ ਸੇਵਾਵਾਂ ਵੱਲ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼।",
+      "ta": "ஒருவருக்கு ஒருவர் வருகைகள், முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள், குழந்தைகளுக்கான ஆதரவு, பயிற்சி மற்றும் பிற சேவைகளுக்கான வழிகாட்டுதல்.",
+      "ur": "انفرادی ملاقاتیں، بغیر پیشگی بکنگ کے گروپ، بچوں کے لیے معاونت، تربیت اور دیگر خدمات کی جانب رہنمائی۔",
+      "pl": "Wizyty indywidualne, grupy bez zapisów, wsparcie dla dzieci, szkolenia i wskazywanie innych form pomocy.",
+      "ar": "زيارات فردية، ومجموعات يمكن الحضور إليها دون حجز مسبق، ودعم للأطفال، وتدريب، وإرشاد إلى خدمات أخرى."
+    },
+    "leaflet.first_contact": {
+      "ro": "Primul contact se face telefonic sau prin e-mail. Ne puteți contacta direct sau o altă persoană ne poate contacta cu acordul dumneavoastră.",
+      "gu": "પ્રથમ સંપર્ક ફોન અથવા ઇમેઇલ દ્વારા કરો. તમે પોતે અમારો સંપર્ક કરી શકો છો અથવા તમારી સંમતિથી કોઈ અન્ય વ્યક્તિ કરી શકે છે.",
+      "pa": "ਪਹਿਲਾ ਸੰਪਰਕ ਫ਼ੋਨ ਜਾਂ ਈਮੇਲ ਰਾਹੀਂ ਕਰੋ। ਤੁਸੀਂ ਖ਼ੁਦ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਨਾਲ ਕੋਈ ਹੋਰ ਵਿਅਕਤੀ ਕਰ ਸਕਦਾ ਹੈ।",
+      "ta": "முதலில் தொலைபேசி அல்லது மின்னஞ்சல் மூலம் தொடர்புகொள்ளுங்கள். நீங்கள் நேரடியாகத் தொடர்புகொள்ளலாம் அல்லது உங்கள் ஒப்புதலுடன் வேறு ஒருவர் தொடர்புகொள்ளலாம்.",
+      "ur": "پہلا رابطہ فون یا ای میل کے ذریعے کریں۔ آپ خود ہم سے رابطہ کر سکتے ہیں یا آپ کی رضامندی سے کوئی اور شخص رابطہ کر سکتا ہے۔",
+      "pl": "Pierwszy kontakt należy nawiązać telefonicznie lub przez e-mail. Mogą Państwo skontaktować się z nami samodzielnie albo za Państwa zgodą może to zrobić ktoś inny.",
+      "ar": "تواصلوا معنا أولاً بالهاتف أو البريد الإلكتروني. يمكنكم التواصل معنا بأنفسكم، أو يمكن لشخص آخر التواصل معنا بموافقتكم."
+    },
+    "leaflet.initial_conversation": {
+      "ro": "Vă vom suna înapoi pentru a discuta cu grijă despre situația dumneavoastră, fără nicio presiune.",
+      "gu": "કોઈ દબાણ વિના તમારી પરિસ્થિતિ વિશે સમજપૂર્વક વાત કરવા અમે તમને પાછો ફોન કરીશું.",
+      "pa": "ਕੋਈ ਦਬਾਅ ਪਾਏ ਬਿਨਾਂ, ਤੁਹਾਡੀ ਸਥਿਤੀ ਨੂੰ ਸਮਝਣ ਲਈ ਅਸੀਂ ਤੁਹਾਨੂੰ ਵਾਪਸ ਫ਼ੋਨ ਕਰਾਂਗੇ।",
+      "ta": "எந்த அழுத்தமும் இன்றி, உங்கள் நிலைமையை மென்மையாகப் புரிந்துகொள்ள நாங்கள் உங்களை மீண்டும் அழைப்போம்.",
+      "ur": "ہم آپ کی صورتحال کو نرمی سے سمجھنے کے لیے، بغیر کسی دباؤ کے، آپ کو واپس فون کریں گے۔",
+      "pl": "Oddzwonimy, aby spokojnie omówić Państwa sytuację, bez żadnej presji.",
+      "ar": "سنعاود الاتصال بكم للتعرف بلطف على وضعكم، دون أي ضغط."
+    },
+    "leaflet.appropriate_support": {
+      "ro": "Vom discuta împreună ce v-ar putea ajuta cel mai mult sau vă vom îndruma către alte servicii dacă nu vă putem ajuta.",
+      "gu": "તમને સૌથી વધુ શું મદદરૂપ થઈ શકે તેની ચર્ચા અમે સાથે મળીને કરીશું, અથવા જો અમે મદદ ન કરી શકીએ તો તમને અન્ય સેવાઓ તરફ દોરીશું.",
+      "pa": "ਤੁਹਾਡੇ ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਕੀ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਬਾਰੇ ਅਸੀਂ ਮਿਲ ਕੇ ਗੱਲ ਕਰਾਂਗੇ; ਜੇ ਅਸੀਂ ਮਦਦ ਨਾ ਕਰ ਸਕੀਏ ਤਾਂ ਤੁਹਾਨੂੰ ਹੋਰ ਸੇਵਾਵਾਂ ਬਾਰੇ ਦੱਸਾਂਗੇ।",
+      "ta": "எது மிகவும் உதவியாக இருக்கும் என்பதை நாம் சேர்ந்து பேசுவோம்; எங்களால் உதவ முடியாவிட்டால், வேறு சேவைகள் பற்றிய தகவலை வழங்குவோம்.",
+      "ur": "ہم مل کر بات کریں گے کہ آپ کے لیے کیا سب سے زیادہ مددگار ہو سکتا ہے، یا اگر ہم مدد نہیں کر سکتے تو آپ کو دوسری خدمات کے بارے میں بتائیں گے۔",
+      "pl": "Wspólnie omówimy, co może najbardziej pomóc, lub wskażemy inne miejsca, jeśli nie będziemy mogli pomóc.",
+      "ar": "سنتحدث معاً عما قد يكون أكثر فائدة لكم، أو نرشدكم إلى جهات أخرى إذا لم نتمكن من المساعدة."
+    },
+    "leaflet.visits": {
+      "ro": "Vizitele sunt, de obicei, individuale, durează aproximativ o oră pe săptămână și au loc la o oră stabilită de comun acord.",
+      "gu": "મુલાકાતો સામાન્ય રીતે એક-થી-એક હોય છે, અઠવાડિયામાં લગભગ એક કલાક ચાલે છે અને બંને પક્ષે સંમતિ આપેલા સમયે યોજાય છે.",
+      "pa": "ਮੁਲਾਕਾਤਾਂ ਆਮ ਤੌਰ 'ਤੇ ਇਕ-ਤੋਂ-ਇਕ ਹੁੰਦੀਆਂ ਹਨ, ਹਫ਼ਤੇ ਵਿੱਚ ਲਗਭਗ ਇੱਕ ਘੰਟਾ ਚੱਲਦੀਆਂ ਹਨ ਅਤੇ ਦੋਵਾਂ ਦੀ ਸਹਿਮਤੀ ਨਾਲ ਤੈਅ ਕੀਤੇ ਸਮੇਂ 'ਤੇ ਹੁੰਦੀਆਂ ਹਨ।",
+      "ta": "வருகைகள் பொதுவாகத் ஒருவருக்கு ஒருவர் என்ற முறையில் நடைபெறும்; வாரத்திற்கு சுமார் ஒரு மணி நேரம், இருவரும் ஒப்புக்கொண்ட நேரத்தில் நடைபெறும்.",
+      "ur": "ملاقاتیں عموماً انفرادی ہوتی ہیں، ہفتے میں تقریباً ایک گھنٹہ، اور باہمی رضامندی سے طے شدہ وقت پر ہوتی ہیں۔",
+      "pl": "Wizyty odbywają się zazwyczaj indywidualnie, trwają około godziny tygodniowo i odbywają się w terminie uzgodnionym przez obie strony.",
+      "ar": "تكون الزيارات عادةً فردية، لمدة ساعة تقريباً أسبوعياً، وفي وقت يتفق عليه الطرفان."
+    },
+    "leaflet.groups": {
+      "ro": "Grupuri fără programare: puteți veni direct, fără rezervare. Vă rugăm să verificați informațiile înainte de a porni la drum.",
+      "gu": "બુકિંગ વિના આવી શકાય તેવા સમૂહો: તમે સીધા આવી શકો છો; બુકિંગની જરૂર નથી. મુસાફરી પહેલાં કૃપા કરીને તપાસ કરી લો.",
+      "pa": "ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ: ਤੁਸੀਂ ਬਿਨਾਂ ਬੁਕਿੰਗ ਦੇ ਸਿੱਧੇ ਆ ਸਕਦੇ ਹੋ। ਸਫ਼ਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਜਾਣਕਾਰੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+      "ta": "முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள்: முன்பதிவு தேவையில்லை; நேரடியாக வரலாம். பயணம் செய்வதற்கு முன் சரிபார்க்கவும்.",
+      "ur": "بغیر پیشگی بکنگ کے گروپ: آپ بغیر بکنگ کے براہِ راست آ سکتے ہیں۔ سفر کرنے سے پہلے براہِ کرم تصدیق کر لیں۔",
+      "pl": "Grupy bez zapisów: wystarczy przyjść, rezerwacja nie jest potrzebna. Prosimy sprawdzić informacje przed podróżą.",
+      "ar": "المجموعات التي يمكن الحضور إليها دون حجز مسبق: يمكنكم الحضور مباشرةً دون حجز. يُرجى التحقق قبل السفر."
+    },
+    "leaflet.children": {
+      "ro": "Sprijinul pentru copii poate avea loc acasă, la școală, online sau față în față, cu acordul necesar.",
+      "gu": "સંમતિ મુજબ બાળકોને સહાય ઘરે, શાળામાં, ઑનલાઇન અથવા રૂબરૂ મળી શકે છે.",
+      "pa": "ਸਹਿਮਤੀ ਮੁਤਾਬਕ ਬੱਚਿਆਂ ਨੂੰ ਸਹਾਇਤਾ ਘਰ ਵਿੱਚ, ਸਕੂਲ ਵਿੱਚ, ਆਨਲਾਈਨ ਜਾਂ ਆਹਮੋ-ਸਾਹਮਣੇ ਮਿਲ ਸਕਦੀ ਹੈ।",
+      "ta": "ஒப்புக்கொள்ளப்பட்ட ஏற்பாட்டின்படி, குழந்தைகளுக்கான ஆதரவு வீட்டில், பள்ளியில், இணையவழியில் அல்லது நேரில் வழங்கப்படலாம்.",
+      "ur": "باہمی اتفاق کے مطابق بچوں کو گھر پر، اسکول میں، آن لائن یا بالمشافہ معاونت دی جا سکتی ہے۔",
+      "pl": "Wsparcie dla dzieci może odbywać się w domu, w szkole, online lub osobiście, po uzgodnieniu.",
+      "ar": "قد يُقدَّم الدعم للأطفال في المنزل أو المدرسة أو عبر الإنترنت أو وجهاً لوجه، بالاتفاق."
+    },
+    "leaflet.language_box": {
+      "ro": "Informații în limba dumneavoastră: sprijinul direct, oferit de oameni este în engleză și nu avem traducători. Pentru convorbiri telefonice și vizite, vă rugăm să veniți cu un adult bilingv care să traducă pentru dumneavoastră.",
+      "gu": "તમારી ભાષામાં માહિતી: અમારી તરફથી મળતી માનવીય સહાય અંગ્રેજીમાં છે અને અમારી પાસે અનુવાદકો નથી. ફોન કૉલ અને મુલાકાતો માટે, કૃપા કરીને અનુવાદ કરવા માટે પોતાની સાથે દ્વિભાષી પુખ્ત વ્યક્તિ લાવો.",
+      "pa": "ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਜਾਣਕਾਰੀ: ਸਾਡੀ ਮਨੁੱਖੀ ਸਹਾਇਤਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ ਅਤੇ ਸਾਡੇ ਕੋਲ ਅਨੁਵਾਦਕ ਨਹੀਂ ਹਨ। ਫ਼ੋਨ ਕਾਲਾਂ ਅਤੇ ਮੁਲਾਕਾਤਾਂ ਲਈ, ਕਿਰਪਾ ਕਰਕੇ ਅਨੁਵਾਦ ਕਰਨ ਵਾਸਤੇ ਆਪਣੇ ਨਾਲ ਦੋਭਾਸ਼ੀ ਬਾਲਗ ਲਿਆਓ।",
+      "ta": "உங்கள் மொழியில் தகவல்: எங்கள் மனித ஆதரவு ஆங்கிலத்தில் உள்ளது; எங்களிடம் மொழிபெயர்ப்பாளர்கள் இல்லை. தொலைபேசி உரையாடல்கள் மற்றும் வருகைகளுக்கு, மொழிபெயர்க்க உதவும் இரு மொழிகளையும் அறிந்த வயது வந்த ஒருவரை நீங்களே அழைத்து வரவும்.",
+      "ur": "آپ کی زبان میں معلومات: ہماری انسانی معاونت انگریزی میں ہے اور ہمارے پاس مترجم نہیں ہیں۔ فون کالز اور ملاقاتوں کے لیے، براہِ کرم ترجمے کے لیے اپنے ساتھ دو زبانیں جاننے والا بالغ فرد لائیں۔",
+      "pl": "Informacje w Państwa języku: bezpośrednie wsparcie udzielane przez ludzi jest w języku angielskim i nie dysponujemy tłumaczami. Podczas rozmów telefonicznych i wizyt prosimy o obecność wybranej przez Państwa dwujęzycznej osoby dorosłej, która będzie tłumaczyć.",
+      "ar": "معلومات بلغتكم: الدعم البشري الذي نقدمه باللغة الإنجليزية وليس لدينا مترجمون. للمكالمات والزيارات، يُرجى إحضار شخص بالغ يتحدث اللغتين ليتولى الترجمة لكم."
+    },
+    "leaflet.qr": {
+      "ro": "Scanați pentru informații în alte limbi",
+      "gu": "અન્ય ભાષાઓમાં માહિતી માટે સ્કૅન કરો",
+      "pa": "ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਜਾਣਕਾਰੀ ਲਈ ਸਕੈਨ ਕਰੋ",
+      "ta": "பிற மொழிகளில் தகவல்களைப் பெற ஸ்கேன் செய்யவும்",
+      "ur": "دوسری زبانوں میں معلومات کے لیے اسکین کریں",
+      "pl": "Zeskanuj, aby uzyskać informacje w innych językach",
+      "ar": "امسحوا الرمز للاطلاع على المعلومات بلغات أخرى"
+    },
+    "leaflet.large_print": {
+      "ro": "Text cu caractere mari disponibil la cerere",
+      "gu": "વિનંતી પર મોટા અક્ષરોમાં માહિતી ઉપલબ્ધ છે",
+      "pa": "ਬੇਨਤੀ ਕਰਨ 'ਤੇ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਜਾਣਕਾਰੀ ਉਪਲਬਧ ਹੈ",
+      "ta": "கோரிக்கையின் பேரில் பெரிய எழுத்து வடிவம் கிடைக்கும்",
+      "ur": "درخواست پر بڑے حروف میں مواد دستیاب ہے۔",
+      "pl": "Wersja wydrukowana dużą czcionką dostępna na życzenie",
+      "ar": "تتوفر نسخة مطبوعة بخط كبير عند الطلب"
+    },
+    "leaflet.charity_number": {
+      "ro": "Numărul de înregistrare al organizației caritabile {charity_number}",
+      "gu": "નોંધાયેલ ચેરિટી નંબર {charity_number}",
+      "pa": "ਰਜਿਸਟਰਡ ਚੈਰਿਟੀ ਨੰਬਰ {charity_number}",
+      "ta": "பதிவு செய்யப்பட்ட தொண்டு நிறுவன எண் {charity_number}",
+      "ur": "رجسٹرڈ خیراتی ادارے کا نمبر {charity_number}",
+      "pl": "Numer zarejestrowanej organizacji charytatywnej {charity_number}",
+      "ar": "رقم الجمعية الخيرية المسجلة {charity_number}"
+    },
+    "leaflet.address": {
+      "ro": "{address}",
+      "gu": "{address}",
+      "pa": "{address}",
+      "ta": "{address}",
+      "ur": "{address}",
+      "pl": "{address}",
+      "ar": "{address}"
+    },
+    "leaflet.email": {
+      "ro": "E-mail: {email}",
+      "gu": "ઇમેઇલ: {email}",
+      "pa": "ਈਮੇਲ: {email}",
+      "ta": "மின்னஞ்சல்: {email}",
+      "ur": "ای میل: {email}",
+      "pl": "E-mail: {email}",
+      "ar": "البريد الإلكتروني: {email}"
+    },
+    "leaflet.website": {
+      "ro": "Site web: {website}",
+      "gu": "વેબસાઇટ: {website}",
+      "pa": "ਵੈੱਬਸਾਈਟ: {website}",
+      "ta": "இணையதளம்: {website}",
+      "ur": "ویب سائٹ: {website}",
+      "pl": "Strona internetowa: {website}",
+      "ar": "الموقع الإلكتروني: {website}"
+    },
+    "leaflet.download": {
+      "ro": "Descărcați acest pliant",
+      "gu": "આ પત્રિકા ડાઉનલોડ કરો",
+      "pa": "ਇਹ ਪਰਚਾ ਡਾਊਨਲੋਡ ਕਰੋ",
+      "ta": "இந்தத் துண்டுப் பிரசுரத்தைப் பதிவிறக்கவும்",
+      "ur": "یہ کتابچہ ڈاؤن لوڈ کریں",
+      "pl": "Pobierz tę ulotkę",
+      "ar": "نزّلوا هذا المنشور"
+    },
+    "leaflet.print": {
+      "ro": "Imprimați acest pliant",
+      "gu": "આ પત્રિકા છાપો",
+      "pa": "ਇਹ ਪਰਚਾ ਛਾਪੋ",
+      "ta": "இந்தத் துண்டுப் பிரசுரத்தை அச்சிடவும்",
+      "ur": "یہ کتابچہ پرنٹ کریں",
+      "pl": "Wydrukuj tę ulotkę",
+      "ar": "اطبعوا هذا المنشور"
+    },
+    "knowledge_pack.title": {
+      "ro": "Pachet de informații despre doliu",
+      "gu": "શોક અંગેની માહિતીનો સંગ્રહ",
+      "pa": "ਸੋਗ ਬਾਰੇ ਜਾਣਕਾਰੀ ਪੈਕ",
+      "ta": "இழப்பு தொடர்பான தகவல் தொகுப்பு",
+      "ur": "سوگ سے متعلق معلومات کا مجموعہ",
+      "pl": "Pakiet informacji o żałobie",
+      "ar": "حزمة معلومات عن الفقد"
+    },
+    "knowledge_pack.intro": {
+      "ro": "Informații importante, reunite într-un singur loc, pe care le puteți citi în ritmul dumneavoastră.",
+      "gu": "મહત્વપૂર્ણ માહિતી એક જ જગ્યાએ, તમે તમારી અનુકૂળતાએ વાંચી શકો તે રીતે.",
+      "pa": "ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਇੱਕ ਥਾਂ 'ਤੇ, ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਆਪਣੇ ਸਮੇਂ ਅਨੁਸਾਰ ਪੜ੍ਹ ਸਕਦੇ ਹੋ।",
+      "ta": "முக்கியமான தகவல்கள் ஒரே இடத்தில்; உங்கள் நேரத்திற்கு ஏற்ப வாசிக்கலாம்.",
+      "ur": "اہم معلومات ایک ہی جگہ پر، جنہیں آپ اپنے وقت کے مطابق پڑھ سکتے ہیں۔",
+      "pl": "Ważne informacje w jednym miejscu, do przeczytania w dogodnym dla Państwa czasie.",
+      "ar": "معلومات مهمة في مكان واحد، يمكنكم قراءتها في الوقت الذي يناسبكم."
+    },
+    "knowledge_pack.contents": {
+      "ro": "Cuprins",
+      "gu": "વિષયસૂચિ",
+      "pa": "ਸਮੱਗਰੀ",
+      "ta": "உள்ளடக்கம்",
+      "ur": "فہرستِ مضامین",
+      "pl": "Spis treści",
+      "ar": "المحتويات"
+    },
+    "knowledge_pack.first_days": {
+      "ro": "Primele zile după un deces",
+      "gu": "મૃત્યુ પછીના શરૂઆતના દિવસો",
+      "pa": "ਮੌਤ ਤੋਂ ਬਾਅਦ ਦੇ ਪਹਿਲੇ ਦਿਨ",
+      "ta": "ஒருவர் இறந்த பிறகான முதல் நாட்கள்",
+      "ur": "وفات کے بعد کے ابتدائی دن",
+      "pl": "Pierwsze dni po śmierci",
+      "ar": "الأيام الأولى بعد الوفاة"
+    },
+    "knowledge_pack.practical_steps": {
+      "ro": "Pași practici",
+      "gu": "વ્યવહારુ પગલાં",
+      "pa": "ਅਮਲੀ ਕਦਮ",
+      "ta": "நடைமுறை நடவடிக்கைகள்",
+      "ur": "عملی اقدامات",
+      "pl": "Praktyczne kroki",
+      "ar": "خطوات عملية"
+    },
+    "knowledge_pack.grief_feelings": {
+      "ro": "Sentimentele din perioada de doliu",
+      "gu": "શોક દરમિયાન થતી લાગણીઓ",
+      "pa": "ਸੋਗ ਦੌਰਾਨ ਦੀਆਂ ਭਾਵਨਾਵਾਂ",
+      "ta": "துயரத்தின் போது ஏற்படும் உணர்வுகள்",
+      "ur": "غم کے دوران کے احساسات",
+      "pl": "Uczucia w żałobie",
+      "ar": "مشاعر الحزن والفقد"
+    },
+    "knowledge_pack.children_grief": {
+      "ro": "Copiii și doliul",
+      "gu": "બાળકો અને શોક",
+      "pa": "ਬੱਚੇ ਅਤੇ ਸੋਗ",
+      "ta": "குழந்தைகளும் துயரமும்",
+      "ur": "بچے اور سوگ",
+      "pl": "Dzieci i żałoba",
+      "ar": "الأطفال والحزن"
+    },
+    "knowledge_pack.supporting_others": {
+      "ro": "Sprijinirea altor persoane",
+      "gu": "બીજાને સહાય કરવી",
+      "pa": "ਹੋਰਨਾਂ ਦੀ ਸਹਾਇਤਾ ਕਰਨਾ",
+      "ta": "மற்றவர்களுக்கு ஆதரவளித்தல்",
+      "ur": "کسی اور کی معاونت",
+      "pl": "Wspieranie innych",
+      "ar": "دعم شخص آخر"
+    },
+    "knowledge_pack.groups_visits": {
+      "ro": "Grupuri și vizite",
+      "gu": "સમૂહો અને મુલાકાતો",
+      "pa": "ਸਮੂਹ ਅਤੇ ਮੁਲਾਕਾਤਾਂ",
+      "ta": "குழுக்களும் வருகைகளும்",
+      "ur": "گروپ اور ملاقاتیں",
+      "pl": "Grupy i wizyty",
+      "ar": "المجموعات والزيارات"
+    },
+    "knowledge_pack.money_paperwork": {
+      "ro": "Bani și documente",
+      "gu": "પૈસા અને કાગળકામ",
+      "pa": "ਪੈਸੇ ਅਤੇ ਕਾਗਜ਼ੀ ਕਾਰਵਾਈ",
+      "ta": "பணம் மற்றும் ஆவணப்பணிகள்",
+      "ur": "رقم اور کاغذی کارروائی",
+      "pl": "Pieniądze i dokumenty",
+      "ar": "المال والأعمال الورقية"
+    },
+    "knowledge_pack.anniversaries": {
+      "ro": "Aniversări și zile speciale",
+      "gu": "વર્ષગાંઠો અને ખાસ દિવસો",
+      "pa": "ਬਰਸੀਆਂ ਅਤੇ ਖ਼ਾਸ ਦਿਨ",
+      "ta": "நினைவு நாட்கள் மற்றும் சிறப்பு நாட்கள்",
+      "ur": "برسیاں اور خاص دن",
+      "pl": "Rocznice i wyjątkowe dni",
+      "ar": "الذكريات السنوية والأيام الخاصة"
+    },
+    "knowledge_pack.when_more_help": {
+      "ro": "Când să solicitați mai mult ajutor",
+      "gu": "વધુ મદદ ક્યારે લેવી",
+      "pa": "ਹੋਰ ਮਦਦ ਕਦੋਂ ਲੈਣੀ",
+      "ta": "கூடுதல் உதவியை எப்போது நாடுவது",
+      "ur": "مزید مدد کب حاصل کریں",
+      "pl": "Kiedy szukać dalszej pomocy",
+      "ar": "متى تطلبون مزيداً من المساعدة"
+    },
+    "knowledge_pack.crisis": {
+      "ro": "Ajutor urgent",
+      "gu": "તાત્કાલિક મદદ",
+      "pa": "ਤੁਰੰਤ ਮਦਦ",
+      "ta": "அவசர உதவி",
+      "ur": "فوری مدد",
+      "pl": "Pilna pomoc",
+      "ar": "مساعدة عاجلة"
+    },
+    "knowledge_pack.contacts": {
+      "ro": "Contacte utile",
+      "gu": "ઉપયોગી સંપર્કો",
+      "pa": "ਲਾਭਦਾਇਕ ਸੰਪਰਕ",
+      "ta": "பயனுள்ள தொடர்புகள்",
+      "ur": "مفید رابطے",
+      "pl": "Przydatne kontakty",
+      "ar": "جهات اتصال مفيدة"
+    },
+    "knowledge_pack.read_listen": {
+      "ro": "Citiți sau ascultați",
+      "gu": "વાંચો અથવા સાંભળો",
+      "pa": "ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ",
+      "ta": "படிக்கவும் அல்லது கேட்கவும்",
+      "ur": "پڑھیں یا سنیں",
+      "pl": "Czytaj lub słuchaj",
+      "ar": "اقرؤوا أو استمعوا"
+    },
+    "knowledge_pack.watch": {
+      "ro": "Vizionați",
+      "gu": "જુઓ",
+      "pa": "ਦੇਖੋ",
+      "ta": "பார்க்கவும்",
+      "ur": "دیکھیں",
+      "pl": "Oglądaj",
+      "ar": "شاهدوا"
+    },
+    "knowledge_pack.download_pdf": {
+      "ro": "Descărcați PDF-ul",
+      "gu": "PDF ડાઉનલોડ કરો",
+      "pa": "PDF ਡਾਊਨਲੋਡ ਕਰੋ",
+      "ta": "PDF-ஐப் பதிவிறக்கவும்",
+      "ur": "PDF ڈاؤن لوڈ کریں",
+      "pl": "Pobierz PDF",
+      "ar": "تنزيل ملف PDF"
+    },
+    "knowledge_pack.audio_version": {
+      "ro": "Versiunea audio",
+      "gu": "ઑડિયો આવૃત્તિ",
+      "pa": "ਆਡੀਓ ਸੰਸਕਰਣ",
+      "ta": "ஒலி வடிவம்",
+      "ur": "آڈیو ورژن",
+      "pl": "Wersja audio",
+      "ar": "النسخة الصوتية"
+    },
+    "knowledge_pack.video_version": {
+      "ro": "Versiunea video",
+      "gu": "વિડિયો આવૃત્તિ",
+      "pa": "ਵੀਡੀਓ ਸੰਸਕਰਣ",
+      "ta": "காணொளி வடிவம்",
+      "ur": "ویڈیو ورژن",
+      "pl": "Wersja wideo",
+      "ar": "نسخة الفيديو"
+    },
+    "knowledge_pack.wizard_version": {
+      "ro": "Întrebări ghidate",
+      "gu": "માર્ગદર્શિત પ્રશ્નો",
+      "pa": "ਮਾਰਗਦਰਸ਼ਿਤ ਸਵਾਲ",
+      "ta": "வழிகாட்டும் கேள்விகள்",
+      "ur": "رہنمائی والے سوالات",
+      "pl": "Pytania prowadzące krok po kroku",
+      "ar": "أسئلة إرشادية"
+    },
+    "knowledge_pack.leaflet_version": {
+      "ro": "Versiunea pliantului",
+      "gu": "પત્રિકા આવૃત્તિ",
+      "pa": "ਪਰਚਾ ਸੰਸਕਰਣ",
+      "ta": "துண்டுப் பிரசுர வடிவம்",
+      "ur": "کتابچے کا ورژن",
+      "pl": "Wersja ulotki",
+      "ar": "نسخة المنشور"
+    },
+    "knowledge_pack.drawings_note": {
+      "ro": "Ilustrațiile au rolul de a crea o atmosferă calmă și primitoare pentru acest pachet; ele nu înlocuiesc informațiile scrise.",
+      "gu": "ચિત્રોનો હેતુ આ સંગ્રહને શાંત અને આવકારદાયક બનાવવાનો છે; તે લખેલી માહિતીને બદલે નથી.",
+      "pa": "ਤਸਵੀਰਾਂ ਦਾ ਮਕਸਦ ਇਸ ਪੈਕ ਨੂੰ ਸ਼ਾਂਤ ਅਤੇ ਸੁਆਗਤਯੋਗ ਬਣਾਉਣਾ ਹੈ; ਉਹ ਲਿਖਤੀ ਜਾਣਕਾਰੀ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦੀਆਂ।",
+      "ta": "இந்தத் தொகுப்பு அமைதியாகவும் வரவேற்பானதாகவும் உணரப்படுவதற்காகவே படங்கள் சேர்க்கப்பட்டுள்ளன; அவை எழுதப்பட்ட தகவல்களுக்கு மாற்றாக இல்லை.",
+      "ur": "تصویروں کا مقصد اس مجموعے کو پُرسکون اور خوش آمدیدی بنانا ہے؛ وہ تحریری معلومات کا متبادل نہیں ہیں۔",
+      "pl": "Ilustracje mają sprawić, że pakiet będzie spokojny i przyjazny; nie zastępują informacji pisemnych.",
+      "ar": "تهدف الرسوم التوضيحية إلى جعل هذه الحزمة هادئة ومرحِّبة؛ وهي لا تحل محل المعلومات المكتوبة."
+    },
+    "knowledge_pack.check_details": {
+      "ro": "Orele și locurile de desfășurare ale grupurilor se pot schimba. Vă rugăm să verificați înainte de a porni la drum.",
+      "gu": "સમૂહોના સમય અને સ્થળ બદલાઈ શકે છે. મુસાફરી પહેલાં કૃપા કરીને તપાસ કરી લો.",
+      "pa": "ਸਮੂਹਾਂ ਦੇ ਸਮੇਂ ਅਤੇ ਥਾਵਾਂ ਬਦਲ ਸਕਦੇ ਹਨ। ਸਫ਼ਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ।",
+      "ta": "குழுக்களின் நேரங்களும் இடங்களும் மாறக்கூடும். பயணம் செய்வதற்கு முன் சரிபார்க்கவும்.",
+      "ur": "گروپ کے اوقات اور مقامات تبدیل ہو سکتے ہیں۔ سفر کرنے سے پہلے براہِ کرم تصدیق کر لیں۔",
+      "pl": "Godziny i miejsca spotkań grup mogą się zmieniać. Prosimy sprawdzić informacje przed podróżą.",
+      "ar": "قد تتغير مواعيد المجموعات وأماكن انعقادها. يُرجى التحقق قبل السفر."
+    },
+    "knowledge_pack.language_note": {
+      "ro": "Acest pachet conține doar informații și îndrumări către alte servicii. Sprijinul direct, oferit de oameni este în engleză și nu avem traducători.",
+      "gu": "આ સંગ્રહમાં ફક્ત માહિતી અને અન્ય સેવાઓ તરફ માર્ગદર્શન છે. અમારી તરફથી મળતી માનવીય સહાય અંગ્રેજીમાં છે અને અમારી પાસે અનુવાદકો નથી.",
+      "pa": "ਇਸ ਪੈਕ ਵਿੱਚ ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਅਤੇ ਹੋਰ ਸੇਵਾਵਾਂ ਵੱਲ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਹਨ। ਸਾਡੀ ਮਨੁੱਖੀ ਸਹਾਇਤਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ ਅਤੇ ਸਾਡੇ ਕੋਲ ਅਨੁਵਾਦਕ ਨਹੀਂ ਹਨ।",
+      "ta": "இந்தத் தொகுப்பு தகவல் மற்றும் பிற சேவைகளுக்கான வழிகாட்டுதலை மட்டுமே வழங்குகிறது. எங்கள் மனித ஆதரவு ஆங்கிலத்தில் உள்ளது; எங்களிடம் மொழிபெயர்ப்பாளர்கள் இல்லை.",
+      "ur": "یہ پیک صرف معلومات اور دوسری خدمات کی جانب رہنمائی فراہم کرتا ہے۔ ہماری انسانی معاونت انگریزی میں ہے اور ہمارے پاس مترجم نہیں ہیں۔",
+      "pl": "Ten pakiet zawiera wyłącznie informacje i wskazówki dotyczące innych usług. Bezpośrednie wsparcie udzielane przez ludzi jest w języku angielskim i nie dysponujemy tłumaczami.",
+      "ar": "تقتصر هذه الحزمة على المعلومات والإرشاد إلى خدمات أخرى. الدعم البشري الذي نقدمه باللغة الإنجليزية وليس لدينا مترجمون."
+    }
+  },
+  "decisions": [
+    {
+      "id": "shared.personal_translation",
+      "language": "ro",
+      "category": "shared",
+      "change": "un membru adult al familiei -> un membru adult bilingv al familiei",
+      "reason": "bilingual applies to both options",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.written_only",
+      "language": "ro",
+      "category": "shared",
+      "change": "Practic, informa -> Informa",
+      "reason": "remove softening addition",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.group_language",
+      "language": "ro",
+      "category": "shared",
+      "change": "grupurilor cu participare liberă -> grupurilor fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.title",
+      "language": "ro",
+      "category": "dropin",
+      "change": "un grup cu participare liberă -> un grup fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "ro",
+      "category": "dropin",
+      "change": "Grupurile noastre cu participare liberă -> Grupurile noastre fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "ro",
+      "category": "support_us",
+      "change": "la un grup cu participare liberă -> la un grup fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "ro",
+      "category": "leaflet",
+      "change": "grupuri cu participare liberă -> grupuri fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "ro",
+      "category": "leaflet",
+      "change": "Grupuri cu participare liberă -> Grupuri fără programare",
+      "reason": "drop-in means no booking, not merely open/free participation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.office_hours",
+      "language": "ro",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "natural 24-hour time; Google evidence",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Programul biroului este luni, miercuri și joi, de la 9:00 dimineața până la 3:00 după-amiaza."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ro",
+      "category": "shared",
+      "change": "responsabilităților noastre de protecție și siguranță -> obligațiilor noastre de protecție (safeguarding)",
+      "reason": "preserve safeguarding duty",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.free_confidential",
+      "language": "ro",
+      "category": "shared",
+      "change": "responsabilităților noastre de protecție și siguranță -> obligațiilor noastre de protecție (safeguarding)",
+      "reason": "preserve safeguarding duty",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.safe_space",
+      "language": "ro",
+      "category": "children",
+      "change": "responsabilităților noastre de protecție și siguranță -> obligațiilor noastre de protecție (safeguarding)",
+      "reason": "preserve safeguarding duty",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ro",
+      "category": "shared",
+      "change": "Vă vom cere acordul -> Vă vom cere consimțământul",
+      "reason": "consent not mere agreement",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.title",
+      "language": "ro",
+      "category": "children",
+      "change": "copil sau adolescent îndoliat -> copil sau tânăr îndoliat",
+      "reason": "young person broader than adolescent",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.end_refer",
+      "language": "ro",
+      "category": "children",
+      "change": "adolescent -> tânăr",
+      "reason": "young person broader than adolescent",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.child",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "adolescent -> tânăr",
+      "reason": "young person broader than adolescent",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.intro",
+      "language": "ro",
+      "category": "children",
+      "change": "pot trece foarte repede de la o emoție intensă la alta -> pot intra și ieși foarte repede din stări emoționale intense",
+      "reason": "feelings move in and out",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral",
+      "language": "ro",
+      "category": "children",
+      "change": "Trimiterea unei solicitări de sprijin -> Trimiterea către serviciu",
+      "reason": "referral terminology",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.parent_consent",
+      "language": "ro",
+      "category": "children",
+      "change": "Solicitările necesită acordul părinților -> Trimiterile necesită consimțământul părinților",
+      "reason": "referral and consent terminology",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.parent_consent",
+      "language": "ro",
+      "category": "children",
+      "change": "o problemă de protecție și siguranță -> o îngrijorare privind siguranța (safeguarding)",
+      "reason": "safeguarding concern threshold",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.consent_referral",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "o problemă de siguranță -> o îngrijorare privind siguranța (safeguarding)",
+      "reason": "safety concern threshold",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "ro",
+      "category": "children",
+      "change": "CAMHS sau Local Authority -> CAMHS (serviciul de sănătate mintală pentru copii și adolescenți) sau autoritatea locală (Local Authority)",
+      "reason": "explain institutions",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "ro",
+      "category": "children",
+      "change": "Solicitările -> Trimiterile",
+      "reason": "referral terminology",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.business_membership",
+      "language": "ro",
+      "category": "support_us",
+      "change": "Aderare corporativă -> Membri corporativi",
+      "reason": "natural membership wording",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.membership",
+      "language": "ro",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "natural membership wording; Google evidence",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Aderare"
+    },
+    {
+      "id": "supporting_someone.intro",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "cuvintele perfecte -> cuvintele potrivite",
+      "reason": "right words not perfect words",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.they_withdraw",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "remove added interpretation",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "S-a retras și evită contactul"
+    },
+    {
+      "id": "leaflet.who_we_help",
+      "language": "ro",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "remove added close person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Oferim sprijin adulților, copiilor și tinerilor după moartea unei persoane apropiate."
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "ro",
+      "category": "leaflet",
+      "change": "sprijinul oferit de echipa noastră -> sprijinul direct, oferit de oameni",
+      "reason": "human support includes volunteers, not only team",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.directions",
+      "language": "ro",
+      "category": "dropin",
+      "change": "full string replaced",
+      "reason": "venue directions",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Indicații de orientare"
+    },
+    {
+      "id": "shared.crisis_english",
+      "language": "ro",
+      "category": "shared",
+      "change": "numerele de criză -> numerele pentru situații de criză",
+      "reason": "natural crisis numbers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.safety",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "numerele de criză -> numerele pentru situații de criză",
+      "reason": "natural crisis numbers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.personal_translation",
+      "language": "pl",
+      "category": "shared",
+      "change": "dorosłego członka rodziny lub zaufanego znajomego -> dwujęzycznego dorosłego członka rodziny lub zaufanego przyjaciela",
+      "reason": "bilingual both options; friend not acquaintance",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.referral_language",
+      "language": "pl",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "gender-neutral syntax",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Kontaktując się z nami lub będąc do nas kierowanym, prosimy podać preferowany język oraz informację, czy w tłumaczeniu pomoże Państwu osoba dorosła znająca oba języki."
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "pl",
+      "category": "shared",
+      "change": "obecności tłumacza -> obecności tłumacza ustnego",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_interpreters",
+      "language": "pl",
+      "category": "shared",
+      "change": "oferować tłumaczy -> oferować tłumaczy ustnych",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.office_hours",
+      "language": "pl",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "natural 24-hour time",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Biuro jest czynne w poniedziałki, środy i czwartki od 9:00 rano do 3:00 po południu."
+    },
+    {
+      "id": "shared.group_language",
+      "language": "pl",
+      "category": "shared",
+      "change": "grup otwartych -> grup bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.title",
+      "language": "pl",
+      "category": "dropin",
+      "change": "grupę otwartą -> grupę bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "pl",
+      "category": "dropin",
+      "change": "Nasze otwarte grupy -> Nasze grupy bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "pl",
+      "category": "support_us",
+      "change": "grupie otwartej -> grupie bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "pl",
+      "category": "leaflet",
+      "change": "grupy otwarte -> grupy bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "pl",
+      "category": "leaflet",
+      "change": "Grupy otwarte -> Grupy bez zapisów",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.not_sure",
+      "language": "pl",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "not sure, gender-neutral",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Nie wiem na pewno"
+    },
+    {
+      "id": "shared.talk_person",
+      "language": "pl",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "preserve instead/choice",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Porozmawiaj z kimś"
+    },
+    {
+      "id": "shared.your_choices",
+      "language": "pl",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "choices not answers; formal register",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Twoje odpowiedzi — tylko na tej stronie"
+    },
+    {
+      "id": "shared.check_before_travel",
+      "language": "pl",
+      "category": "shared",
+      "change": "dni świąteczne -> dni wolne od pracy (bank holidays)",
+      "reason": "bank holidays",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.title",
+      "language": "pl",
+      "category": "children",
+      "change": "full string replaced",
+      "reason": "bereaved not orphaned",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Wsparcie dla osieroconego dziecka lub młodej osoby"
+    },
+    {
+      "id": "children.intro",
+      "language": "pl",
+      "category": "children",
+      "change": "ich silne emocje mogą bardzo szybko się zmieniać -> silne emocje mogą u nich bardzo szybko przychodzić i mijać",
+      "reason": "feelings come and go",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "pl",
+      "category": "children",
+      "change": "CAMHS albo Local Authority -> CAMHS (służby zdrowia psychicznego dzieci i młodzieży) albo władz lokalnych (Local Authority)",
+      "reason": "explain institutions",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.parent_consent",
+      "language": "pl",
+      "category": "children",
+      "change": "full string replaced",
+      "reason": "parental consent and safeguarding threshold",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Skierowanie wymaga zgody rodzica, chyba że istnieją obawy dotyczące bezpieczeństwa lub ochrony dziecka."
+    },
+    {
+      "id": "children.referral_fields",
+      "language": "pl",
+      "category": "children",
+      "change": "full string replaced",
+      "reason": "grammar/case",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Prosimy podać imię dziecka, jego wiek, Państwa relację lub rolę, informację o tym, kto zmarł, oraz potrzebnej pomocy."
+    },
+    {
+      "id": "support_us.business",
+      "language": "pl",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "support from businesses",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Wsparcie firm"
+    },
+    {
+      "id": "support_us.donate_memory",
+      "language": "pl",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "natural gift in memory",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Darowizna ku czyjejś pamięci"
+    },
+    {
+      "id": "supporting_someone.intro",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "Nie musisz znaleźć właściwych słów -> Nie trzeba mieć właściwych słów",
+      "reason": "right words; register-neutral",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.they_withdraw",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "singular person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Wycofali się z kontaktów"
+    },
+    {
+      "id": "supporting_someone.urgent_worry",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "singular person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Martwię się o ich bezpieczeństwo"
+    },
+    {
+      "id": "supporting_someone.name_person",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "Używaj imienia zmarłej osoby -> Używaj imienia i nazwiska zmarłej osoby",
+      "reason": "name not only first name",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.avoid_cliches",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "singular person; be over it",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Unikaj mówienia, że dokładnie wiesz, co czują, lub że już powinni byli dojść do siebie."
+    },
+    {
+      "id": "supporting_someone.consent_referral",
+      "language": "pl",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "safety concern not threat",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Najpierw zapytaj tę osobę i uzyskaj jej zgodę na skierowanie po wsparcie, chyba że istnieje zagrożenie bezpieczeństwa."
+    },
+    {
+      "id": "leaflet.who_we_help",
+      "language": "pl",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "remove added close person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Wspieramy dorosłych, dzieci i młodzież po śmierci bliskiej osoby."
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "pl",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "human support includes volunteers; calls cannot bring person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Informacje w Państwa języku: wsparcie udzielane przez naszych pracowników jest w języku angielskim i nie dysponujemy tłumaczami. Na rozmowy telefoniczne i wizyty prosimy przyprowadzić własną dwujęzyczną osobę dorosłą, która będzie tłumaczyć."
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "pl",
+      "category": "knowledge_pack",
+      "change": "Wsparcie udzielane przez naszych pracowników -> Bezpośrednie wsparcie udzielane przez ludzi",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.large_print",
+      "language": "pl",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "large print natural wording",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Duży druk dostępny na życzenie"
+    },
+    {
+      "id": "knowledge_pack.intro",
+      "language": "pl",
+      "category": "knowledge_pack",
+      "change": "full string replaced",
+      "reason": "natural wording",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Ważne informacje w jednym miejscu, do przeczytania we własnym czasie."
+    },
+    {
+      "id": "knowledge_pack.wizard_version",
+      "language": "pl",
+      "category": "knowledge_pack",
+      "change": "full string replaced",
+      "reason": "guided questions",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Pytania z przewodnikiem"
+    },
+    {
+      "id": "knowledge_pack.when_more_help",
+      "language": "pl",
+      "category": "knowledge_pack",
+      "change": "full string replaced",
+      "reason": "more help",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "Kiedy szukać dodatkowej pomocy"
+    },
+    {
+      "id": "dropin.map_help",
+      "language": "pl",
+      "category": "dropin",
+      "change": "po kliknięciu -> po jej dotknięciu",
+      "reason": "tap",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "gu",
+      "category": "leaflet",
+      "change": "અમારા કર્મચારીઓ દ્વારા આપવામાં આવતી સહાય -> અમારી તરફથી મળતી માનવીય સહાય",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "gu",
+      "category": "knowledge_pack",
+      "change": "અમારા કર્મચારીઓ દ્વારા આપવામાં આવતી સહાય -> અમારી તરફથી મળતી માનવીય સહાય",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "pa",
+      "category": "leaflet",
+      "change": "ਸਾਡੇ ਕਰਮਚਾਰੀਆਂ ਵੱਲੋਂ ਦਿੱਤੀ ਜਾਂਦੀ ਸਹਾਇਤਾ -> ਸਾਡੀ ਮਨੁੱਖੀ ਸਹਾਇਤਾ",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "pa",
+      "category": "knowledge_pack",
+      "change": "ਸਾਡੇ ਕਰਮਚਾਰੀਆਂ ਵੱਲੋਂ ਦਿੱਤੀ ਜਾਂਦੀ ਸਹਾਇਤਾ -> ਸਾਡੀ ਮਨੁੱਖੀ ਸਹਾਇਤਾ",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "ta",
+      "category": "leaflet",
+      "change": "எங்கள் பணியாளர்கள் வழங்கும் ஆதரவு -> எங்கள் மனித ஆதரவு",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "ta",
+      "category": "knowledge_pack",
+      "change": "எங்கள் பணியாளர்கள் வழங்கும் ஆதரவு -> எங்கள் மனித ஆதரவு",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.group_language",
+      "language": "gu",
+      "category": "shared",
+      "change": "ખુલ્લા આવાગમનવાળા સમૂહો -> બુકિંગ વિના આવી શકાય તેવા સમૂહો",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.title",
+      "language": "gu",
+      "category": "dropin",
+      "change": "મુક્ત આવાગમનવાળો સમૂહ -> બુકિંગ વિના આવી શકાય તેવો સમૂહ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "gu",
+      "category": "dropin",
+      "change": "મુક્ત આવાગમનવાળા સમૂહો -> બુકિંગ વિના આવી શકાય તેવા સમૂહો",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "gu",
+      "category": "support_us",
+      "change": "મુક્ત આવાગમનવાળા સમૂહમાં -> બુકિંગ વિના આવી શકાય તેવા સમૂહમાં",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "gu",
+      "category": "leaflet",
+      "change": "મુક્ત આવાગમનવાળા સમૂહો -> બુકિંગ વિના આવી શકાય તેવા સમૂહો",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "gu",
+      "category": "leaflet",
+      "change": "મુક્ત આવાગમનવાળા સમૂહો -> બુકિંગ વિના આવી શકાય તેવા સમૂહો",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.group_language",
+      "language": "pa",
+      "category": "shared",
+      "change": "ਖੁੱਲ੍ਹੇ ਆਉਣ-ਜਾਣ ਵਾਲੇ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.title",
+      "language": "pa",
+      "category": "dropin",
+      "change": "ਖੁੱਲ੍ਹੇ ਆਉਣ-ਜਾਣ ਵਾਲਾ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲਾ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "pa",
+      "category": "dropin",
+      "change": "ਖੁੱਲ੍ਹੇ ਆਉਣ-ਜਾਣ ਵਾਲੇ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "pa",
+      "category": "support_us",
+      "change": "ਖੁੱਲ੍ਹੇ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "pa",
+      "category": "leaflet",
+      "change": "ਖੁੱਲ੍ਹੇ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "pa",
+      "category": "leaflet",
+      "change": "ਖੁੱਲ੍ਹੇ ਸਮੂਹ -> ਬਿਨਾਂ ਬੁਕਿੰਗ ਆਉਣ ਵਾਲੇ ਸਮੂਹ",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "ta",
+      "category": "dropin",
+      "change": "திறந்த குழுக்கள் -> முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள்",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "ta",
+      "category": "support_us",
+      "change": "திறந்த குழு -> முன்பதிவின்றி கலந்துகொள்ளும் குழு",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "ta",
+      "category": "leaflet",
+      "change": "திறந்த குழுக்கள் -> முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள்",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "ta",
+      "category": "leaflet",
+      "change": "திறந்த குழுக்கள் -> முன்பதிவின்றி கலந்துகொள்ளும் குழுக்கள்",
+      "reason": "drop-in means no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.directions",
+      "language": "gu",
+      "category": "dropin",
+      "change": "full string replaced",
+      "reason": "venue directions",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "માર્ગદર્શન"
+    },
+    {
+      "id": "dropin.directions",
+      "language": "pa",
+      "category": "dropin",
+      "change": "full string replaced",
+      "reason": "venue directions",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼"
+    },
+    {
+      "id": "dropin.directions",
+      "language": "ta",
+      "category": "dropin",
+      "change": "full string replaced",
+      "reason": "venue directions",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "வழிகாட்டுதல்"
+    },
+    {
+      "id": "support_us.business",
+      "language": "gu",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "support from businesses",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "વ્યવસાયિક સહાય"
+    },
+    {
+      "id": "support_us.business",
+      "language": "ta",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "business support",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "நிறுவனங்களின் ஆதரவு"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "gu",
+      "category": "children",
+      "change": "Local Authority -> સ્થાનિક સત્તામંડળ (Local Authority)",
+      "reason": "explain Local Authority",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "pa",
+      "category": "children",
+      "change": "Local Authority -> ਸਥਾਨਕ ਅਥਾਰਟੀ (Local Authority)",
+      "reason": "explain Local Authority",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "ta",
+      "category": "children",
+      "change": "Local Authority -> உள்ளூர் அதிகார அமைப்பு (Local Authority)",
+      "reason": "explain Local Authority",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "gu",
+      "category": "shared",
+      "change": "વ્યક્તિગત સહાય -> એક-થી-એક સહાય",
+      "reason": "one-to-one format",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "ta",
+      "category": "shared",
+      "change": "தனிப்பட்ட ஆதரவு -> ஒருவருக்கு ஒருவர் ஆதரவு",
+      "reason": "one-to-one format",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.one_to_one",
+      "language": "ta",
+      "category": "children",
+      "change": "தனிப்பட்ட ஆதரவு -> ஒருவருக்கு ஒருவர் ஆதரவு",
+      "reason": "one-to-one format",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "ta",
+      "category": "leaflet",
+      "change": "தனிப்பட்ட வருகைகள் -> ஒருவருக்கு ஒருவர் வருகைகள்",
+      "reason": "one-to-one format",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.visits",
+      "language": "ta",
+      "category": "leaflet",
+      "change": "தனிப்பட்ட முறையில் -> ஒருவருக்கு ஒருவர் என்ற முறையில்",
+      "reason": "one-to-one format",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "ta",
+      "category": "shared",
+      "change": "மொழிபெயர்ப்பாளர் -> வாய்மொழி மொழிபெயர்ப்பாளர்",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_interpreters",
+      "language": "ta",
+      "category": "shared",
+      "change": "மொழிபெயர்ப்பாளர் -> வாய்மொழி மொழிபெயர்ப்பாளர்",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_interpreters",
+      "language": "ta",
+      "category": "shared",
+      "change": "மொழிபெயர்ப்பாளர்கள் -> வாய்மொழி மொழிபெயர்ப்பாளர்கள்",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.answers_not_sent",
+      "language": "pa",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "not saved, not unsecured",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "ਤੁਹਾਡੇ ਜਵਾਬ ਇਸ ਪੰਨੇ 'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ। ਉਹ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੇ ਜਾਂ ਭੇਜੇ ਨਹੀਂ ਜਾਂਦੇ।"
+    },
+    {
+      "id": "dropin.private_chat",
+      "language": "pa",
+      "category": "dropin",
+      "change": "full string replaced",
+      "reason": "one-to-one with another person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "ਜੇ ਤੁਸੀਂ ਇਕੱਲੇ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਹਰ ਸਮੂਹ ਵਿੱਚ ਨਿੱਜੀ ਗੱਲਬਾਤ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਹੈ।"
+    },
+    {
+      "id": "dropin.q_day",
+      "language": "pa",
+      "category": "dropin",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.not_sure_talk",
+      "language": "pa",
+      "category": "dropin",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.q_who",
+      "language": "pa",
+      "category": "children",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.q_need",
+      "language": "pa",
+      "category": "children",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.q_how",
+      "language": "pa",
+      "category": "support_us",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.q_relationship",
+      "language": "pa",
+      "category": "supporting_someone",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.q_worry",
+      "language": "pa",
+      "category": "supporting_someone",
+      "change": "؟ -> ?",
+      "reason": "Gurmukhi question punctuation",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.check_before_travel",
+      "language": "gu",
+      "category": "shared",
+      "change": "જાહેર રજાઓ -> બેંક રજાઓ (જાહેર રજાઓ)",
+      "reason": "bank holidays",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.q_need",
+      "language": "gu",
+      "category": "children",
+      "change": "full string replaced",
+      "reason": "what would help, not help you",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "અત્યારે તમને સૌથી વધુ શામાં મદદ મળશે?"
+    },
+    {
+      "id": "supporting_someone.consent_referral",
+      "language": "gu",
+      "category": "supporting_someone",
+      "change": "તેમની સાથે વાત કરો -> પહેલાં તેમને પૂછો",
+      "reason": "ask person first",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.end_refer",
+      "language": "gu",
+      "category": "supporting_someone",
+      "change": "અન્ય સેવા તરફ મોકલો -> ભલામણ મોકલો",
+      "reason": "referral may be to this service",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.appropriate_support",
+      "language": "pa",
+      "category": "leaflet",
+      "change": "ਤੁਹਾਨੂੰ ਹੋਰ ਸੇਵਾਵਾਂ ਵੱਲ ਭੇਜਾਂਗੇ -> ਤੁਹਾਨੂੰ ਹੋਰ ਸੇਵਾਵਾਂ ਬਾਰੇ ਦੱਸਾਂਗੇ",
+      "reason": "signpost not send/transfer",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.intro",
+      "language": "ta",
+      "category": "children",
+      "change": "full string replaced",
+      "reason": "often and comparison",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "பெரியவர்கள் உணர்வதைவிட குழந்தைகள் பலவற்றைப் புரிந்துகொள்வார்கள்; அவர்கள் தீவிரமான உணர்வுகளுக்குள் விரைவாகச் சென்று மீண்டும் வெளியே வரக்கூடும்."
+    },
+    {
+      "id": "supporting_someone.name_person",
+      "language": "ta",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "talk about person not it",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "அவர்கள் அதைப் பற்றி பேச விரும்பினால், இறந்த நபரின் பெயரைப் பயன்படுத்துங்கள்."
+    },
+    {
+      "id": "support_us.business_membership",
+      "language": "ta",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "corporate membership",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "நிறுவன உறுப்பினர் தகுதி"
+    },
+    {
+      "id": "support_us.business_gift",
+      "language": "ta",
+      "category": "support_us",
+      "change": "ஆதரவு -> ஸ்பான்சர்ஷிப்",
+      "reason": "sponsorship",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.back",
+      "language": "ta",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "back button",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "பின்னால்"
+    },
+    {
+      "id": "dropin.day_help",
+      "language": "ta",
+      "category": "dropin",
+      "change": "பின்னால் சென்று -> திரும்பிச் சென்று",
+      "reason": "go back",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "ur",
+      "category": "shared",
+      "change": "ہم مترجم، -> ہم ترجمان،",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_interpreters",
+      "language": "ur",
+      "category": "shared",
+      "change": "جو مترجم یا -> جو ترجمان یا",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.no_interpreter_promise",
+      "language": "ar",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "cannot promise spoken interpreter",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "لا يمكننا ضمان توفير مترجم أو متطوع يتحدث لغتكم أو دعم فردي بلغتكم."
+    },
+    {
+      "id": "shared.signpost_interpreters",
+      "language": "ar",
+      "category": "shared",
+      "change": "قد توفر مترجمين -> قد توفر مترجمين فوريين",
+      "reason": "spoken interpreter distinction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.group_language",
+      "language": "ar",
+      "category": "shared",
+      "change": "لكن المجموعة لا توفر خدمة الترجمة -> لكن المجموعة لا تستطيع توفير الترجمة",
+      "reason": "cannot provide",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.personal_choice",
+      "language": "ar",
+      "category": "shared",
+      "change": "يُرجى اختيار شخص تثقون به فيما يتعلق بالمعلومات الخاصة فقط -> لا تختاروا إلا شخصاً تثقون به للاطلاع على معلوماتكم الخاصة",
+      "reason": "only scopes choice",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.crisis_english",
+      "language": "ar",
+      "category": "shared",
+      "change": "أرقام الطوارئ -> أرقام الدعم في الأزمات",
+      "reason": "crisis helplines not emergency numbers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.safety",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "أرقام الطوارئ -> أرقام الدعم في الأزمات",
+      "reason": "crisis helplines not emergency numbers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.safety",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "إذا كان من المحتمل أن يتصرف شخص ما بناءً على أفكار إيذاء نفسه -> إذا كان من الممكن أن يُقدم شخص على إيذاء نفسه",
+      "reason": "may, not likely",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "ur",
+      "category": "leaflet",
+      "change": "ہمارے عملے کی معاونت -> ہماری انسانی معاونت",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "ur",
+      "category": "knowledge_pack",
+      "change": "ہمارے عملے کی معاونت -> ہماری انسانی معاونت",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.language_box",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "يقدم موظفونا الدعم باللغة الإنجليزية -> الدعم البشري الذي نقدمه باللغة الإنجليزية",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "ar",
+      "category": "knowledge_pack",
+      "change": "يقدم موظفونا الدعم باللغة الإنجليزية -> الدعم البشري الذي نقدمه باللغة الإنجليزية",
+      "reason": "human support includes volunteers",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.group_language",
+      "language": "ar",
+      "category": "shared",
+      "change": "المجموعات المفتوحة -> المجموعات التي يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.title",
+      "language": "ar",
+      "category": "dropin",
+      "change": "مجموعة مفتوحة -> مجموعة يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "ar",
+      "category": "dropin",
+      "change": "مجموعاتنا المفتوحة -> مجموعاتنا التي يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "ar",
+      "category": "support_us",
+      "change": "مجموعة مفتوحة -> مجموعة يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "ومجموعات مفتوحة -> ومجموعات يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "المجموعات المفتوحة -> المجموعات التي يمكن الحضور إليها دون حجز مسبق",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.intro",
+      "language": "ur",
+      "category": "dropin",
+      "change": "کھلے گروپ -> بغیر پیشگی بکنگ کے گروپ",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.volunteer_time",
+      "language": "ur",
+      "category": "support_us",
+      "change": "کھلے گروپ -> بغیر پیشگی بکنگ کے گروپ",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.what_we_offer",
+      "language": "ur",
+      "category": "leaflet",
+      "change": "کھلے گروپ -> بغیر پیشگی بکنگ کے گروپ",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.groups",
+      "language": "ur",
+      "category": "leaflet",
+      "change": "کھلے گروپ -> بغیر پیشگی بکنگ کے گروپ",
+      "reason": "drop-in no booking",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "ur",
+      "category": "children",
+      "change": "والدین یا سرپرست، اسکول، CAMHS یا Local Authority -> والد/والدہ یا سرپرست، اسکول، CAMHS (بچوں اور نوعمروں کی ذہنی صحت کی خدمات) یا مقامی اتھارٹی (Local Authority)",
+      "reason": "explain institutions; a parent",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.referral_who",
+      "language": "ar",
+      "category": "children",
+      "change": "أو CAMHS، أو Local Authority -> أو CAMHS (خدمات الصحة النفسية للأطفال والمراهقين)، أو السلطة المحلية (Local Authority)",
+      "reason": "explain institutions",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.first_contact",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "imperative and contact not only phone",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "يكون التواصل الأول عبر الهاتف أو البريد الإلكتروني. يمكنكم الاتصال بنا بأنفسكم، أو يمكن لشخص آخر التواصل معنا بموافقتكم."
+    },
+    {
+      "id": "leaflet.initial_conversation",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "full string replaced",
+      "reason": "call back and gently explore",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "سنتصل بكم هاتفياً لمناقشة وضعكم بهدوء ولطف، دون أي ضغط."
+    },
+    {
+      "id": "shared.onboarding_language",
+      "language": "ur",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "agree and permission to hear",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "معاونت شروع ہونے سے پہلے ہم طے کریں گے کہ ترجمہ کیسے ہوگا، کون موجود ہوگا اور وہ شخص کون سی معلومات سن سکتا ہے۔"
+    },
+    {
+      "id": "shared.personal_translation",
+      "language": "ur",
+      "category": "shared",
+      "change": "مثلاً خاندان کا کوئی بالغ فرد جو دونوں زبانیں جانتا ہو یا کوئی قابلِ اعتماد دوست -> مثلاً خاندان کا کوئی بالغ فرد یا قابلِ اعتماد دوست جو دونوں زبانیں جانتا ہو",
+      "reason": "bilingual both options",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.personal_translation",
+      "language": "ar",
+      "category": "shared",
+      "change": "مثل أحد أفراد الأسرة البالغين أو صديق موثوق يتحدث اللغتين -> مثل أحد أفراد الأسرة البالغين ممن يتحدثون اللغتين أو صديق موثوق يتحدث اللغتين",
+      "reason": "bilingual both options",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.visit_translation",
+      "language": "ar",
+      "category": "shared",
+      "change": "فيجب حضور الشخص البالغ الذي اخترتموه ويتحدث اللغتين -> فيجب حضور الشخص البالغ ثنائي اللغة الذي اخترتموه",
+      "reason": "grammar",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.call_translation",
+      "language": "ar",
+      "category": "shared",
+      "change": "فيُرجى وجود الشخص البالغ الذي اخترتموه ويتحدث اللغتين معكم -> فيُرجى أن يكون الشخص البالغ ثنائي اللغة الذي اخترتموه معكم",
+      "reason": "grammar",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.school_liaison",
+      "language": "ur",
+      "category": "children",
+      "change": "ضروری رضامندی کے ساتھ -> اتفاق کے ساتھ",
+      "reason": "agreement not necessary consent",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.safe_space",
+      "language": "ur",
+      "category": "children",
+      "change": "نقصان کے تجربے کو سمجھ سکیں -> فقدان کے تجربے سے گزر سکیں",
+      "reason": "process loss",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.visit_translation",
+      "language": "ur",
+      "category": "shared",
+      "change": "سوگوار معاونت کے لیے آنے والا کارکن -> سوگوار افراد سے ملنے والا معاون",
+      "reason": "visitor may be volunteer",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.they_withdraw",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "singular person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "لقد انسحبوا وابتعدوا عن الآخرين"
+    },
+    {
+      "id": "supporting_someone.urgent_worry",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "full string replaced",
+      "reason": "singular person",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "أشعر بالقلق على سلامتهم"
+    },
+    {
+      "id": "support_us.donate_free",
+      "language": "ar",
+      "category": "support_us",
+      "change": "تساعد كل تبرع -> يساعد كل تبرع",
+      "reason": "grammar agreement",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.business",
+      "language": "ar",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "support from businesses",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "دعم الشركات"
+    },
+    {
+      "id": "support_us.volunteer_skills",
+      "language": "ar",
+      "category": "support_us",
+      "change": "والقيادة أو التدريب -> وقيادة السيارات أو تقديم التدريب",
+      "reason": "driving and giving training",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.no_pressure",
+      "language": "ur",
+      "category": "support_us",
+      "change": "نہ ہی کوئی وعدہ لازم ہوگا -> نہ ہی کوئی ذمہ داری عائد ہوگی",
+      "reason": "commitment not promise",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.end_refer",
+      "language": "ur",
+      "category": "supporting_someone",
+      "change": "کسی کو معاونت کے لیے بھیجیں -> کسی کو معاونت کے لیے ریفر کریں",
+      "reason": "referral not send person",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.appropriate_support",
+      "language": "ur",
+      "category": "leaflet",
+      "change": "کیا زیادہ مددگار -> کیا سب سے زیادہ مددگار",
+      "reason": "most helpful",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.q_need",
+      "language": "ur",
+      "category": "children",
+      "change": "اس وقت آپ کے لیے سب سے زیادہ مددگار کیا ہوگا؟ -> اس وقت سب سے زیادہ مددگار کیا ہوگا؟",
+      "reason": "help most, not necessarily for you",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.school",
+      "language": "ar",
+      "category": "children",
+      "change": "مدرسة أو مختص -> مدرسة أو مهني",
+      "reason": "professional not specialist",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.professional_help",
+      "language": "ar",
+      "category": "children",
+      "change": "للمدارس والمتخصصين -> للمدارس والمهنيين",
+      "reason": "professionals",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.directions",
+      "language": "ar",
+      "category": "dropin",
+      "change": "الاتجاهات -> إرشادات الوصول",
+      "reason": "venue directions",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.none",
+      "language": "ar",
+      "category": "shared",
+      "change": "لا شيء مما سبق -> لا شيء من هذه الخيارات",
+      "reason": "none of these",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "dropin.outside_hours",
+      "language": "ar",
+      "category": "dropin",
+      "change": "أحد الموظفين -> شخص ما",
+      "reason": "someone, not necessarily staff",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "leaflet.charity_number",
+      "language": "ar",
+      "category": "leaflet",
+      "change": "رقم تسجيل المؤسسة الخيرية -> رقم الجمعية الخيرية المسجلة",
+      "reason": "registered charity number",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.money_paperwork",
+      "language": "ar",
+      "category": "knowledge_pack",
+      "change": "المال والأوراق الرسمية -> المال والأعمال الورقية",
+      "reason": "paperwork",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.what_say",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "ماذا تقولون -> ما يمكن قوله",
+      "reason": "heading",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.call_translation",
+      "language": "ar",
+      "category": "shared",
+      "change": "تُجرى المكالمات الهاتفية من مكتبنا -> مكالمات مكتبنا الهاتفية",
+      "reason": "office calls",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_only",
+      "language": "ur",
+      "category": "shared",
+      "change": "صرف دستیاب راستوں اور خدمات کی -> صرف راستوں کی",
+      "reason": "remove confirmed availability",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.signpost_only",
+      "language": "ar",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "remove available; safeguarding decision",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "يقتصر هذا الدليل على الإرشاد إلى الخيارات المتاحة. ولا يحدد الأهلية أو درجة الاستعجال أو متطلبات الحماية."
+    },
+    {
+      "id": "supporting_someone.listen",
+      "language": "ur",
+      "category": "supporting_someone",
+      "change": "ان کے غم کو ختم کرنے کی کوشش -> ان کے غم کو ٹھیک کرنے کی کوشش",
+      "reason": "fix grief, not end it",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.listen",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "دون محاولة إنهاء حزنهم أو إصلاحه -> دون محاولة إصلاح حزنهم",
+      "reason": "fix grief",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.practical_offer",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "أو المواصلات أو إعداد الوجبات -> أو توصيلهم بالسيارة أو الوجبات",
+      "reason": "lifts and meals",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.visiting_scheme",
+      "language": "ur",
+      "category": "children",
+      "change": "Harrow اور Hillingdon میں -> Harrow اور Hillingdon بھر میں",
+      "reason": "across",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.visiting_scheme",
+      "language": "ar",
+      "category": "children",
+      "change": "في Harrow وHillingdon -> في أنحاء Harrow وHillingdon",
+      "reason": "across",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.supporting_others",
+      "language": "ur",
+      "category": "knowledge_pack",
+      "change": "full string replaced",
+      "reason": "someone else singular",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "دوسروں کی معاونت"
+    },
+    {
+      "id": "knowledge_pack.supporting_others",
+      "language": "ar",
+      "category": "knowledge_pack",
+      "change": "full string replaced",
+      "reason": "someone else singular",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "دعم الآخرين"
+    },
+    {
+      "id": "children.intro",
+      "language": "ur",
+      "category": "children",
+      "change": "ان کے شدید جذبات بہت تیزی سے بدل سکتے ہیں -> ان کے شدید جذبات بہت تیزی سے ابھر اور کم ہو سکتے ہیں",
+      "reason": "feelings come and go",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "children.intro",
+      "language": "ar",
+      "category": "children",
+      "change": "قد تتبدل مشاعرهم الشديدة بسرعة كبيرة -> قد تشتد مشاعرهم وتهدأ بسرعة كبيرة",
+      "reason": "feelings come and go",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "shared.check_before_travel",
+      "language": "ur",
+      "category": "shared",
+      "change": "بینک کی تعطیلات -> سرکاری تعطیلات (بینک ہالیڈیز)",
+      "reason": "bank holidays",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.fundraise_event",
+      "language": "ur",
+      "category": "support_us",
+      "change": "کوئی تقریب یا چیلنج -> کوئی ایونٹ یا چیلنج",
+      "reason": "event",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "support_us.donate_once",
+      "language": "ur",
+      "category": "support_us",
+      "change": "full string replaced",
+      "reason": "grammar",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "ایک مرتبہ عطیہ"
+    },
+    {
+      "id": "shared.not_sure",
+      "language": "ar",
+      "category": "shared",
+      "change": "full string replaced",
+      "reason": "gender-neutral not sure",
+      "evidence": "GPT vs Google Translate comparator and English source",
+      "gpt_original": "لست متأكداً"
+    },
+    {
+      "id": "children.title",
+      "language": "ar",
+      "category": "children",
+      "change": "طفل أو شاب -> طفل أو شاب أو شابة",
+      "reason": "gender-inclusive option label",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.child",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "طفل أو شاب -> طفل أو شاب أو شابة",
+      "reason": "gender-inclusive option label",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.friend",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "صديق -> صديق أو صديقة",
+      "reason": "gender-inclusive option label",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.colleague",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "زميل -> زميل أو زميلة",
+      "reason": "gender-inclusive option label",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.neighbour",
+      "language": "ar",
+      "category": "supporting_someone",
+      "change": "جار -> جار أو جارة",
+      "reason": "gender-inclusive option label",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "supporting_someone.translation_help",
+      "language": "ro",
+      "category": "supporting_someone",
+      "change": "responsabilităților de protecție și siguranță -> obligațiilor de protecție (safeguarding)",
+      "reason": "clear consolidation correction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    },
+    {
+      "id": "knowledge_pack.language_note",
+      "language": "ro",
+      "category": "knowledge_pack",
+      "change": "Sprijinul oferit de echipa noastră -> Sprijinul direct, oferit de oameni",
+      "reason": "clear consolidation correction",
+      "evidence": "GPT vs Google Translate comparator and English source"
+    }
+  ],
+  "gpt_notes": [
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ro",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "gu",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "pa",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ta",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ur",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "pl",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    },
+    {
+      "id": "shared.consent_confidentiality",
+      "language": "ar",
+      "issue": "The phrase 'safeguarding duties' is expressed as responsibilities for protection and safety. This preserves the qualification to confidentiality; it does not imply absolute confidentiality."
+    }
+  ],
+  "validation": {
+    "ids": 191,
+    "languages": 7,
+    "translations": 1337,
+    "empty": 0,
+    "placeholder_mismatches": 0,
+    "corrections": 201,
+    "corrections_by_language": {
+      "ro": 34,
+      "pl": 36,
+      "gu": 16,
+      "pa": 20,
+      "ta": 22,
+      "ur": 26,
+      "ar": 47
+    },
+    "corrections_by_category": {
+      "shared": 48,
+      "dropin": 23,
+      "support_us": 22,
+      "leaflet": 31,
+      "children": 34,
+      "supporting_someone": 30,
+      "knowledge_pack": 13
+    }
+  },
+  "uncertainties": [
+    "Native-speaker check required before public use in all seven languages; safeguarding and referral terminology are plain-language renderings and may not carry full UK statutory/service sense.",
+    "Polish register mixes formal Państwo in shared/leaflet strings with ty forms in some wizard/UI strings; one register should be chosen per surface by native reviewer.",
+    "Arabic address form is predominantly plural ـكم/ـوا and masculine-generic in GPT output; house style (plural vs singular/impersonal gender-neutral) needs native decision. Consolidated draft fixes clear inconsistencies only.",
+    "Children school liaison source says with agreement without specifying whose agreement; translations preserve ambiguity/consent wording and need service decision.",
+    "Support us business skills source Our team skills is ambiguous whose team; GPT reading preserved.",
+    "Referral terminology in Romanian, Gujarati, Tamil and Polish may read as recommendation/formal referral; native service-context check advised.",
+    "RTL visual rendering of Latin names/placeholders needs UI bidi isolation and real-value check.",
+    "Tamil imperative register mixes written and spoken-polite forms; native reviewer should standardise.",
+    "Google evidence had extraction spacing/merge caveats, especially Gujarati/Urdu; it was comparator only and not adopted wholesale."
+  ]
+}
